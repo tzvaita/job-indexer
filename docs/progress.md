@@ -155,6 +155,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Ashby:** done except two scheduled runs. 50 boards seeded; live runs of 5 boards (1,330 jobs, 1 invalid), second runs unchanged.
 - **SmartRecruiters:** done except two scheduled runs. 50 companies seeded; live runs of 4 (180 valid postings), second runs unchanged with no detail requests. ASML posts link-out jobs with empty descriptions (counted invalid). `seed-candidates` now validates a 3-posting sample with details, because detail platforms can't validate from the list alone.
 - **Workable:** done except two scheduled runs. 50 accounts seeded; five largest run twice (1,449 jobs, none invalid, second runs unchanged). The widget repeats a job per location (CXG: 1,580 rows, 559 jobs); rows are merged by shortcode. Rate limit 0.5/s; no 429s seen.
+- **Recruitee:** done except two scheduled runs. 50 companies seeded; five run twice (245 offers, none invalid, second runs unchanged). Fixed-term full-time offers are classed as temporary.
 
 ## After a restart
 
@@ -162,7 +163,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 126 passed
+uv run pytest -q              # should be 135 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

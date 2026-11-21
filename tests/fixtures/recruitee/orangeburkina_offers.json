@@ -1,0 +1,497 @@
+{
+ "offers": [
+  {
+   "hybrid": false,
+   "location_question_visible": true,
+   "max_hours": null,
+   "position": 73,
+   "min_hours": null,
+   "company_name": "GRowing Consulting",
+   "careers_url": "https://growing.consulting.com/o/candidature-spontanees-orange-burkina",
+   "open_questions": [
+    {
+     "id": 3391051,
+     "position": 1,
+     "options": {},
+     "required": false,
+     "body": "Quel est votre niveau d'\u00e9tude?",
+     "kind": "multi_choice",
+     "translations": {
+      "fr": {
+       "body": "Quel est votre niveau d'\u00e9tude?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 4984001,
+       "position": 0,
+       "body": "Bac",
+       "translations": {
+        "fr": {
+         "body": "Bac"
+        }
+       }
+      },
+      {
+       "id": 4984002,
+       "position": 1,
+       "body": "Bac+1",
+       "translations": {
+        "fr": {
+         "body": "Bac+1"
+        }
+       }
+      },
+      {
+       "id": 4984003,
+       "position": 2,
+       "body": "Bac+2",
+       "translations": {
+        "fr": {
+         "body": "Bac+2"
+        }
+       }
+      },
+      {
+       "id": 4984004,
+       "position": 3,
+       "body": "Bac+3",
+       "translations": {
+        "fr": {
+         "body": "Bac+3"
+        }
+       }
+      },
+      {
+       "id": 4984005,
+       "position": 4,
+       "body": "Bac+4",
+       "translations": {
+        "fr": {
+         "body": "Bac+4"
+        }
+       }
+      },
+      {
+       "id": 4984006,
+       "position": 5,
+       "body": "Bac+5",
+       "translations": {
+        "fr": {
+         "body": "Bac+5"
+        }
+       }
+      },
+      {
+       "id": 4984007,
+       "position": 6,
+       "body": "Bac+5 et plus",
+       "translations": {
+        "fr": {
+         "body": "Bac+5 et plus"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": 3391052,
+     "position": 2,
+     "options": {},
+     "required": false,
+     "body": "Vous \u00eates ",
+     "kind": "multi_choice",
+     "translations": {
+      "fr": {
+       "body": "Vous \u00eates "
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 4984008,
+       "position": 0,
+       "body": "Homme",
+       "translations": {
+        "fr": {
+         "body": "Homme"
+        }
+       }
+      },
+      {
+       "id": 4984009,
+       "position": 1,
+       "body": "Femme",
+       "translations": {
+        "fr": {
+         "body": "Femme"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": 3391053,
+     "position": 3,
+     "options": {},
+     "required": false,
+     "body": "Quelle est votre date de naissance",
+     "kind": "date",
+     "translations": {
+      "fr": {
+       "body": "Quelle est votre date de naissance"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 3391054,
+     "position": 4,
+     "options": {},
+     "required": false,
+     "body": "Quelle est votre nationalit\u00e9?",
+     "kind": "string",
+     "translations": {
+      "fr": {
+       "body": "Quelle est votre nationalit\u00e9?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 3391055,
+     "position": 5,
+     "options": {},
+     "required": true,
+     "body": "Quelle est le domaine de votre dipl\u00f4me ?",
+     "kind": "single_choice",
+     "translations": {
+      "fr": {
+       "body": "Quelle est le domaine de votre dipl\u00f4me ?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 4984010,
+       "position": 0,
+       "body": "Marketing",
+       "translations": {
+        "fr": {
+         "body": "Marketing"
+        }
+       }
+      },
+      {
+       "id": 4984011,
+       "position": 1,
+       "body": "Gestion Commerciale",
+       "translations": {
+        "fr": {
+         "body": "Gestion Commerciale"
+        }
+       }
+      },
+      {
+       "id": 4984012,
+       "position": 2,
+       "body": "Ressources Humaines",
+       "translations": {
+        "fr": {
+         "body": "Ressources Humaines"
+        }
+       }
+      },
+      {
+       "id": 4984013,
+       "position": 3,
+       "body": "DroitTransport &amp; Logistique",
+       "translations": {
+        "fr": {
+         "body": "DroitTransport &amp; Logistique"
+        }
+       }
+      },
+      {
+       "id": 4984014,
+       "position": 4,
+       "body": "Communication",
+       "translations": {
+        "fr": {
+         "body": "Communication"
+        }
+       }
+      },
+      {
+       "id": 4984015,
+       "position": 5,
+       "body": "Finance",
+       "translations": {
+        "fr": {
+         "body": "Finance"
+        }
+       }
+      },
+      {
+       "id": 4984016,
+       "position": 6,
+       "body": "Comptabilit\u00e9 Contr\u00f4le Audit",
+       "translations": {
+        "fr": {
+         "body": "Comptabilit\u00e9 Contr\u00f4le Audit"
+        }
+       }
+      },
+      {
+       "id": 4984017,
+       "position": 7,
+       "body": "Economie",
+       "translations": {
+        "fr": {
+         "body": "Economie"
+        }
+       }
+      },
+      {
+       "id": 4984018,
+       "position": 8,
+       "body": "Gestion de projet",
+       "translations": {
+        "fr": {
+         "body": "Gestion de projet"
+        }
+       }
+      },
+      {
+       "id": 4984019,
+       "position": 9,
+       "body": "Informatique / D\u00e9veloppement logiciel",
+       "translations": {
+        "fr": {
+         "body": "Informatique / D\u00e9veloppement logiciel"
+        }
+       }
+      },
+      {
+       "id": 4984020,
+       "position": 10,
+       "body": "R\u00e9seaux et T\u00e9l\u00e9communications",
+       "translations": {
+        "fr": {
+         "body": "R\u00e9seaux et T\u00e9l\u00e9communications"
+        }
+       }
+      },
+      {
+       "id": 4984021,
+       "position": 11,
+       "body": "Data Science / Intelligence Artificielle",
+       "translations": {
+        "fr": {
+         "body": "Data Science / Intelligence Artificielle"
+        }
+       }
+      },
+      {
+       "id": 4984022,
+       "position": 12,
+       "body": "Cybers\u00e9curit\u00e9",
+       "translations": {
+        "fr": {
+         "body": "Cybers\u00e9curit\u00e9"
+        }
+       }
+      },
+      {
+       "id": 4984023,
+       "position": 13,
+       "body": "Multim\u00e9dia et Design Digital",
+       "translations": {
+        "fr": {
+         "body": "Multim\u00e9dia et Design Digital"
+        }
+       }
+      },
+      {
+       "id": 4984024,
+       "position": 14,
+       "body": "Banque \u2013 Finance \u2013 Assurance",
+       "translations": {
+        "fr": {
+         "body": "Banque \u2013 Finance \u2013 Assurance"
+        }
+       }
+      },
+      {
+       "id": 4984025,
+       "position": 15,
+       "body": "G\u00e9nie \u00c9lectrique, \u00c9lectronique et \u00c9nerg\u00e9tique",
+       "translations": {
+        "fr": {
+         "body": "G\u00e9nie \u00c9lectrique, \u00c9lectronique et \u00c9nerg\u00e9tique"
+        }
+       }
+      },
+      {
+       "id": 4984026,
+       "position": 16,
+       "body": "Gestion des Entreprises\u00a0/\u00a0Management",
+       "translations": {
+        "fr": {
+         "body": "Gestion des Entreprises\u00a0/\u00a0Management"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "created_at": "2025-07-11 13:45:37 UTC",
+   "sharing_image": "https://recruitee-main.s3.eu-central-1.amazonaws.com/offers/2205814/normal_sharing_54w4gy1mwmur.png",
+   "employment_type_code": "internship",
+   "title": "CANDIDATURES SPONTANEES ORANGE BURKINA",
+   "education_code": "college_coursework",
+   "dynamic_fields": [],
+   "options_title": "off",
+   "options_cv": "required",
+   "category_code": "other",
+   "translations": {
+    "fr": {
+     "description": "<p><strong>Rejoignez-nous et saisissez l\u2019opportunit\u00e9 de faire partie d\u2019une entreprise dynamique ! D\u00e9posez votre candidature spontan\u00e9e et construisons ensemble votre avenir professionnel. \ud83d\ude80</strong></p>",
+     "title": "CANDIDATURES SPONTANEES ORANGE BURKINA",
+     "highlight": null,
+     "sharing_image": "https://recruitee-main.s3.eu-central-1.amazonaws.com/offers/2205814/normal_sharing_54w4gy1mwmur.png",
+     "requirements": null,
+     "sharing_title": "CANDIDATURES SPONTANEES ORANGE BURKINA",
+     "sharing_description": "Rejoignez-nous et saisissez l\u2019opportunit\u00e9 de faire partie d\u2019une entreprise dynamique ! D\u00e9posez votre candidature spontan\u00e9e et construisons ensemble votre avenir professionnel. \ud83d\ude80",
+     "locations_question": "\u00c0 partir de quel endroit aimeriez-vous travailler ?"
+    }
+   },
+   "on_site": true,
+   "published_at": "2025-08-26 14:02:50 UTC",
+   "sharing_description": "Rejoignez-nous et saisissez l\u2019opportunit\u00e9 de faire partie d\u2019une entreprise dynamique ! D\u00e9posez votre candidature spontan\u00e9e et construisons ensemble votre avenir professionnel. \ud83d\ude80",
+   "updated_at": "2026-08-05 07:20:23 UTC",
+   "tags": [],
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": null,
+    "currency": null
+   },
+   "country_code": "BF",
+   "state_name": "Centre",
+   "locations_question_required": true,
+   "options_photo": "off",
+   "max_hours_per_week": null,
+   "guid": "maypu",
+   "country": "Burkina Faso",
+   "slug": "candidature-spontanees-orange-burkina",
+   "options_phone": "required",
+   "highlight": null,
+   "options_cover_letter": "optional",
+   "description": "<p><strong>Rejoignez-nous et saisissez l\u2019opportunit\u00e9 de faire partie d\u2019une entreprise dynamique ! D\u00e9posez votre candidature spontan\u00e9e et construisons ensemble votre avenir professionnel. \ud83d\ude80</strong></p>",
+   "location": "Ouagadougou, Centre, Burkina Faso",
+   "cover_image": null,
+   "requirements": null,
+   "remote": false,
+   "mailbox_email": "job.maypu@orangeburkina.recruitee.com",
+   "careers_apply_url": "https://growing.consulting.com/o/candidature-spontanees-orange-burkina/c/new",
+   "locations_question": "\u00c0 partir de quel endroit aimeriez-vous travailler ?",
+   "id": 2205814,
+   "state_code": "03",
+   "experience_code": "student_college",
+   "locations_question_type": "multiple_choice",
+   "close_at": null,
+   "city": "Ouagadougou",
+   "postal_code": null,
+   "status": "published",
+   "min_hours_per_week": null,
+   "sharing_title": "CANDIDATURES SPONTANEES ORANGE BURKINA",
+   "locations": [
+    {
+     "id": 231579,
+     "name": "Ouagadougou",
+     "state": "Centre",
+     "country": "Burkina Faso",
+     "city": "Ouagadougou",
+     "translations": {
+      "fr": {
+       "name": "Ouagadougou",
+       "city": "Ouagadougou",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "BF",
+     "postal_code": null,
+     "state_code": "03",
+     "street": null,
+     "note": null
+    },
+    {
+     "id": 231578,
+     "name": "Ouahigouya",
+     "state": "Nord",
+     "country": "Burkina Faso",
+     "city": "Ouahigouya",
+     "translations": {
+      "fr": {
+       "name": "Ouahigouya",
+       "city": "Ouahigouya",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "BF",
+     "postal_code": null,
+     "state_code": "10",
+     "street": null,
+     "note": null
+    },
+    {
+     "id": 232646,
+     "name": "Bobo-Dioulasso",
+     "state": "Centre-Ouest",
+     "country": "Burkina Faso",
+     "city": "Bobo-Dioulasso",
+     "translations": {
+      "fr": {
+       "name": "Bobo-Dioulasso",
+       "city": "Bobo-Dioulasso",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "BF",
+     "postal_code": null,
+     "state_code": "06",
+     "street": null,
+     "note": null
+    },
+    {
+     "id": 204505,
+     "name": "Ouagadougou ",
+     "state": "Centre",
+     "country": "Burkina Faso",
+     "city": "ouagadougou",
+     "translations": {
+      "fr": {
+       "name": "Ouagadougou ",
+       "city": "ouagadougou",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "BF",
+     "postal_code": null,
+     "state_code": "03",
+     "street": null,
+     "note": null
+    }
+   ],
+   "options_salutation": "off",
+   "department": null
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+# Recruitee employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/recruitee.csv.
+platform: recruitee
+sources:
+  - identifier: "ixonbv"  # 16 jobs
+    company_name: "IXON Cloud"
+    url: "https://ixonbv.recruitee.com"
+  - identifier: "muto"  # 2 jobs
+    company_name: "muto heimatgastronomie GmbH"
+    url: "https://muto.recruitee.com"
+  - identifier: "orangeburkina"  # 1 jobs
+    company_name: "GRowing Consulting"
+    url: "https://orangeburkina.recruitee.com"
+  - identifier: "ogcglobal"  # 6 jobs
+    company_name: "OGC Global"
+    url: "https://ogcglobal.recruitee.com"
+  - identifier: "kultolymphades"  # 79 jobs
+    company_name: "KULT | OLYMP & HADES"
+    url: "https://kultolymphades.recruitee.com"
+  - identifier: "roxhealth"  # 2 jobs
+    company_name: "RoX Health"
+    url: "https://roxhealth.recruitee.com"
+  - identifier: "schneidermarketing"  # 5 jobs
+    company_name: "Schneider Marketing GmbH"
+    url: "https://schneidermarketing.recruitee.com"
+  - identifier: "youngandlaramore"  # 2 jobs
+    company_name: "Young & Laramore"
+    url: "https://youngandlaramore.recruitee.com"
+  - identifier: "shipitmultimodallogistics"  # 3 jobs
+    company_name: "Shipit"
+    url: "https://shipitmultimodallogistics.recruitee.com"
+  - identifier: "cesi"  # 11 jobs
+    company_name: "CESI"
+    url: "https://cesi.recruitee.com"
+  - identifier: "matchlab"  # 5 jobs
+    company_name: "Matchlab"
+    url: "https://matchlab.recruitee.com"
+  - identifier: "speedlinehub"  # 8 jobs
+    company_name: "SpeedlineHub"
+    url: "https://speedlinehub.recruitee.com"
+  - identifier: "atoo"  # 3 jobs
+    company_name: "ATOO Energie"
+    url: "https://atoo.recruitee.com"
+  - identifier: "commonland"  # 2 jobs
+    company_name: "Stichting Commonland"
+    url: "https://commonland.recruitee.com"
+  - identifier: "autexisag"  # 5 jobs
+    company_name: "Autexis AG"
+    url: "https://autexisag.recruitee.com"
+  - identifier: "madebytalents"  # 11 jobs
+    company_name: "BV MadeByTalents"
+    url: "https://madebytalents.recruitee.com"
+  - identifier: "pluecker"  # 7 jobs
+    company_name: "Bäckerei Plücker GmbH & Co.KG"
+    url: "https://pluecker.recruitee.com"
+  - identifier: "shippingtechnology"  # 3 jobs
+    company_name: "Shipping Technology"
+    url: "https://shippingtechnology.recruitee.com"
+  - identifier: "percassi"  # 51 jobs
+    company_name: "Percassi"
+    url: "https://percassi.recruitee.com"
+  - identifier: "pink"  # 6 jobs
+    company_name: "Pink"
+    url: "https://pink.recruitee.com"
+  - identifier: "weberravensburg"  # 1 jobs
+    company_name: "Weber GmbH Ravensburg"
+    url: "https://weberravensburg.recruitee.com"
+  - identifier: "americanlibraryinparis"  # 2 jobs
+    company_name: "American Library in Paris"
+    url: "https://americanlibraryinparis.recruitee.com"
+  - identifier: "omroepbrabant"  # 1 jobs
+    company_name: "Omroep Brabant"
+    url: "https://omroepbrabant.recruitee.com"
+  - identifier: "optiweb"  # 1 jobs
+    company_name: "Optiweb"
+    url: "https://optiweb.recruitee.com"
+  - identifier: "mainstream"  # 10 jobs
+    company_name: "Mainstream"
+    url: "https://mainstream.recruitee.com"
+  - identifier: "tsetsoftware"  # 2 jobs
+    company_name: "TSET"
+    url: "https://tsetsoftware.recruitee.com"
+  - identifier: "rockfeather"  # 5 jobs
+    company_name: "Rockfeather"
+    url: "https://rockfeather.recruitee.com"
+  - identifier: "indurex"  # 4 jobs
+    company_name: "Indurex"
+    url: "https://indurex.recruitee.com"
+  - identifier: "meerotterdamrijnmond"  # 15 jobs
+    company_name: "De Piergroep"
+    url: "https://meerotterdamrijnmond.recruitee.com"
+  - identifier: "marval"  # 3 jobs
+    company_name: "Club Pierre Charron (MARVAL)"
+    url: "https://marval.recruitee.com"
+  - identifier: "stichtingwaarborgfondsvoordezorgsector"  # 1 jobs
+    company_name: "Stichting Waarborgfonds voor de Zorgsector"
+    url: "https://stichtingwaarborgfondsvoordezorgsector.recruitee.com"
+  - identifier: "gemeentestaphorst"  # 1 jobs
+    company_name: "Gemeente Staphorst"
+    url: "https://gemeentestaphorst.recruitee.com"
+  - identifier: "adesso"  # 23 jobs
+    company_name: "adesso Netherlands"
+    url: "https://adesso.recruitee.com"
+  - identifier: "up42gmbh"  # 3 jobs
+    company_name: "UP42 GmbH"
+    url: "https://up42gmbh.recruitee.com"
+  - identifier: "spaarnesant1"  # 9 jobs
+    company_name: "Spaarnesant"
+    url: "https://spaarnesant1.recruitee.com"
+  - identifier: "hotelgent"  # 10 jobs
+    company_name: "Van der Valk Hotel Gent"
+    url: "https://hotelgent.recruitee.com"
+  - identifier: "vacancies"  # 4 jobs
+    company_name: "Arc"
+    url: "https://vacancies.recruitee.com"
+  - identifier: "verkaufenmitwerten"  # 8 jobs
+    company_name: "Verkaufen mit Werten GmbH"
+    url: "https://verkaufenmitwerten.recruitee.com"
+  - identifier: "sportschuledefcon"  # 8 jobs
+    company_name: "SPORTSCHULE DEFCON"
+    url: "https://sportschuledefcon.recruitee.com"
+  - identifier: "venuescanner"  # 1 jobs
+    company_name: "VenueScanner"
+    url: "https://venuescanner.recruitee.com"
+  - identifier: "holded"  # 8 jobs
+    company_name: "Holded"
+    url: "https://holded.recruitee.com"
+  - identifier: "billink"  # 2 jobs
+    company_name: "Billink"
+    url: "https://billink.recruitee.com"
+  - identifier: "wilcoxflegel"  # 18 jobs
+    company_name: "Wilcox + Flegel"
+    url: "https://wilcoxflegel.recruitee.com"
+  - identifier: "learned"  # 11 jobs
+    company_name: "Learned"
+    url: "https://learned.recruitee.com"
+  - identifier: "ccbsbugeysud"  # 3 jobs
+    company_name: "COMMUNAUTE DE COMMUNES BUGEY SUD"
+    url: "https://ccbsbugeysud.recruitee.com"
+  - identifier: "gpvmexico"  # 6 jobs
+    company_name: "GPV Mexico"
+    url: "https://gpvmexico.recruitee.com"
+  - identifier: "geodis"  # 27 jobs
+    company_name: "GEODIS Benelux"
+    url: "https://geodis.recruitee.com"
+  - identifier: "swh"  # 33 jobs
+    company_name: "One Mobility"
+    url: "https://swh.recruitee.com"
+  - identifier: "baeckereiapel"  # 6 jobs
+    company_name: "Heinrich Apel GmbH"
+    url: "https://baeckereiapel.recruitee.com"
+  - identifier: "onejar1"  # 55 jobs
+    company_name: "OneJar"
+    url: "https://onejar1.recruitee.com"
