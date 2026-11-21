@@ -1,0 +1,154 @@
+# PageUp employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/pageup.csv.
+platform: pageup
+sources:
+  - identifier: "1058/cw/en"  # 7 jobs
+    company_name: "SSE Contracting"
+    url: "https://careers.pageuppeople.com/1058/cw/en"
+  - identifier: "1220/cw/en"  # 28 jobs
+    company_name: "Adelaide University"
+    url: "https://careers.pageuppeople.com/1220/cw/en"
+  - identifier: "1094/cw/en-us"  # 132 jobs
+    company_name: "Eastern Kentucky University"
+    url: "https://careers.pageuppeople.com/1094/cw/en-us"
+  - identifier: "399/caw/en"  # 147 jobs
+    company_name: "Thiess"
+    url: "https://careers.pageuppeople.com/399/caw/en"
+  - identifier: "784/cw/en"  # 31 jobs
+    company_name: "Armaguard"
+    url: "https://careers.pageuppeople.com/784/cw/en"
+  - identifier: "1133/cw/en-us"  # 38 jobs
+    company_name: "Oklahoma City University"
+    url: "https://careers.pageuppeople.com/1133/cw/en-us"
+  - identifier: "530/caw/en"  # 7 jobs
+    company_name: "World Vision Australia"
+    url: "https://careers.pageuppeople.com/530/caw/en"
+  - identifier: "795/cw/en"  # 102 jobs
+    company_name: "NSW Department of Climate Change Energy the Environment and Water"
+    url: "https://careers.pageuppeople.com/795/cw/en"
+  - identifier: "1069/cw/en"  # 22 jobs
+    company_name: "Sydney Adventist Hospital"
+    url: "https://careers.pageuppeople.com/1069/cw/en"
+  - identifier: "1132/cw/en-us"  # 127 jobs
+    company_name: "University of North Dakota"
+    url: "https://careers.pageuppeople.com/1132/cw/en-us"
+  - identifier: "782/cw/en-us"  # 482 jobs
+    company_name: "Michigan State University"
+    url: "https://careers.pageuppeople.com/782/cw/en-us"
+  - identifier: "1131/cw/en-us"  # 56 jobs
+    company_name: "Elon University"
+    url: "https://careers.pageuppeople.com/1131/cw/en-us"
+  - identifier: "470/pa/en"  # 77 jobs
+    company_name: "Peter Alexander"
+    url: "https://careers.pageuppeople.com/470/pa/en"
+  - identifier: "806/ci/en"  # 20 jobs
+    company_name: "Halfords"
+    url: "https://careers.pageuppeople.com/806/ci/en"
+  - identifier: "789/cw/en-us"  # 49 jobs
+    company_name: "Widener University"
+    url: "https://careers.pageuppeople.com/789/cw/en-us"
+  - identifier: "737/cw/en"  # 17 jobs
+    company_name: "University of Canberra"
+    url: "https://careers.pageuppeople.com/737/cw/en"
+  - identifier: "759/cw/en"  # 191 jobs
+    company_name: "Tasmanian Government"
+    url: "https://careers.pageuppeople.com/759/cw/en"
+  - identifier: "876/cw/en-us"  # 84 jobs
+    company_name: "Yeshiva University"
+    url: "https://careers.pageuppeople.com/876/cw/en-us"
+  - identifier: "920/cw/en"  # 18 jobs
+    company_name: "Mercedes-AMG High Performance Powertrains"
+    url: "https://careers.pageuppeople.com/920/cw/en"
+  - identifier: "902/cw/en"  # 5 jobs
+    company_name: "Arts Centre Melbourne"
+    url: "https://careers.pageuppeople.com/902/cw/en"
+  - identifier: "470/smiggle/en"  # 66 jobs
+    company_name: "Smiggle"
+    url: "https://careers.pageuppeople.com/470/smiggle/en"
+  - identifier: "996/cw/en-us"  # 32 jobs
+    company_name: "ICAP at Columbia University"
+    url: "https://careers.pageuppeople.com/996/cw/en-us"
+  - identifier: "513/cw/en"  # 69 jobs
+    company_name: "Monash University"
+    url: "https://careers.pageuppeople.com/513/cw/en"
+  - identifier: "860/cw/en-us"  # 135 jobs
+    company_name: "Rowan University"
+    url: "https://careers.pageuppeople.com/860/cw/en-us"
+  - identifier: "438/caw/en"  # 203 jobs
+    company_name: "Myer"
+    url: "https://careers.pageuppeople.com/438/caw/en"
+  - identifier: "871/cw/en-us"  # 36 jobs
+    company_name: "Quinnipiac University"
+    url: "https://careers.pageuppeople.com/871/cw/en-us"
+  - identifier: "957/cw/en"  # 148 jobs
+    company_name: "Qube"
+    url: "https://careers.pageuppeople.com/957/cw/en"
+  - identifier: "1041/cw/en"  # 7 jobs
+    company_name: "Defence Housing Australia"
+    url: "https://careers.pageuppeople.com/1041/cw/en"
+  - identifier: "968/cw/en-us"  # 324 jobs
+    company_name: "Virginia Tech"
+    url: "https://careers.pageuppeople.com/968/cw/en-us"
+  - identifier: "391/cw/en"  # 2 jobs
+    company_name: "Melbourne Water"
+    url: "https://careers.pageuppeople.com/391/cw/en"
+  - identifier: "1000/cw/en"  # 1 jobs
+    company_name: "Knox City Council"
+    url: "https://careers.pageuppeople.com/1000/cw/en"
+  - identifier: "798/cg/en"  # 15 jobs
+    company_name: "BOC Group Life Assurance Company Limited"
+    url: "https://careers.pageuppeople.com/798/cg/en"
+  - identifier: "1151/cw/en-us"  # 390 jobs
+    company_name: "University of North Texas System"
+    url: "https://careers.pageuppeople.com/1151/cw/en-us"
+  - identifier: "967/cw/en-us"  # 68 jobs
+    company_name: "University of Connecticut"
+    url: "https://careers.pageuppeople.com/967/cw/en-us"
+  - identifier: "793/cw/en-us"  # 97 jobs
+    company_name: "Western Washington University"
+    url: "https://careers.pageuppeople.com/793/cw/en-us"
+  - identifier: "1010/cw/en-us"  # 187 jobs
+    company_name: "Ferris State University"
+    url: "https://careers.pageuppeople.com/1010/cw/en-us"
+  - identifier: "940/cw/en"  # 306 jobs
+    company_name: "Bed Bath N' Table"
+    url: "https://careers.pageuppeople.com/940/cw/en"
+  - identifier: "1027/cw/en"  # 24 jobs
+    company_name: "North Idaho College"
+    url: "https://careers.pageuppeople.com/1027/cw/en"
+  - identifier: "1112/ehq/en"  # 29 jobs
+    company_name: "Catholic Education Cairns"
+    url: "https://careers.pageuppeople.com/1112/ehq/en"
+  - identifier: "798/cw/en"  # 276 jobs
+    company_name: "Bank of China (Hong Kong) Limited"
+    url: "https://careers.pageuppeople.com/798/cw/en"
+  - identifier: "674/cw/en-us"  # 720 jobs
+    company_name: "University of Florida"
+    url: "https://careers.pageuppeople.com/674/cw/en-us"
+  - identifier: "726/cw/en-us"  # 152 jobs
+    company_name: "University of Oregon"
+    url: "https://careers.pageuppeople.com/726/cw/en-us"
+  - identifier: "858/cw/en-us"  # 88 jobs
+    company_name: "University of Delaware"
+    url: "https://careers.pageuppeople.com/858/cw/en-us"
+  - identifier: "1095/cw/en-us"  # 21 jobs
+    company_name: "Drake University"
+    url: "https://careers.pageuppeople.com/1095/cw/en-us"
+  - identifier: "1167/cw/en"  # 31 jobs
+    company_name: "UniSC"
+    url: "https://careers.pageuppeople.com/1167/cw/en"
+  - identifier: "763/cw/en-us"  # 104 jobs
+    company_name: "Seton Hall University"
+    url: "https://careers.pageuppeople.com/763/cw/en-us"
+  - identifier: "1152/cw/en-us"  # 94 jobs
+    company_name: "Regent University"
+    url: "https://careers.pageuppeople.com/1152/cw/en-us"
+  - identifier: "889/cw/en"  # 408 jobs
+    company_name: "Flight Centre"
+    url: "https://careers.pageuppeople.com/889/cw/en"
+  - identifier: "856/cw/en-us"  # 56 jobs
+    company_name: "Robert Morris University"
+    url: "https://careers.pageuppeople.com/856/cw/en-us"
+  - identifier: "941/cw/en"  # 6 jobs
+    company_name: "Linfox Logistics NZ"
+    url: "https://careers.pageuppeople.com/941/cw/en"

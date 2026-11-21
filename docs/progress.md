@@ -197,7 +197,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **BambooHR:** done except two scheduled runs. 50 companies seeded; six run twice (97 jobs, none invalid). `/careers/list` JSON plus a detail call per new/changed job. `locationType` codes inferred from data.
 - **JazzHR, iCIMS, Jobvite:** done except two scheduled runs. 50 sources each. JazzHR: list page + job pages (JSON-LD, else the page block; inactive accounts detected). iCIMS: paged search ("Page x of y") + job pages. Jobvite: ranged search pages with boundary re-reads + job pages (meta line when no JSON-LD).
 - **Shared:** a shorter spelling of a place ("Laurel, Maryland") now gives way to a fuller one ("Laurel, Maryland, United States") in `unique_locations`; postings whose location lists change record that once on their next run.
-- **PageUp:** connector and tests in; seeding in progress.
+- **PageUp:** done except two scheduled runs. 50 sites seeded; RSS feed per site (every job, full descriptions), one request per run.
 
 ## After a restart
 
