@@ -1,0 +1,154 @@
+# Dayforce employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/dayforce.csv.
+platform: dayforce
+sources:
+  - identifier: "raincity/candidateportal"  # 8 jobs
+    company_name: "RainCity Housing and Support Society"
+    url: "https://jobs.dayforcehcm.com/raincity/candidateportal"
+  - identifier: "goodwillsocal/candidateportal"  # 82 jobs
+    company_name: "Goodwill Southern California"
+    url: "https://jobs.dayforcehcm.com/goodwillsocal/candidateportal"
+  - identifier: "harrington/candidateportal"  # 40 jobs
+    company_name: "Harrington Process Solutions"
+    url: "https://jobs.dayforcehcm.com/harrington/candidateportal"
+  - identifier: "legence/thermaportal"  # 31 jobs
+    company_name: "Therma"
+    url: "https://jobs.dayforcehcm.com/legence/thermaportal"
+  - identifier: "bmsa/bmsacareers"  # 14 jobs
+    company_name: "Bridgestone Mining Solutions Australia"
+    url: "https://jobs.dayforcehcm.com/bmsa/bmsacareers"
+  - identifier: "truefood/candidateportal"  # 147 jobs
+    company_name: "True Food Kitchen"
+    url: "https://jobs.dayforcehcm.com/truefood/candidateportal"
+  - identifier: "washingtonmills/candidateportal"  # 17 jobs
+    company_name: "Washington Mills"
+    url: "https://jobs.dayforcehcm.com/washingtonmills/candidateportal"
+  - identifier: "lifetime/candidateportal"  # 28 jobs
+    company_name: "Lifetime Brands"
+    url: "https://jobs.dayforcehcm.com/lifetime/candidateportal"
+  - identifier: "commercecasino/candidateportal"  # 32 jobs
+    company_name: "Commerce Casino"
+    url: "https://jobs.dayforcehcm.com/commercecasino/candidateportal"
+  - identifier: "sla/candidateportal"  # 15 jobs
+    company_name: "Shangri La"
+    url: "https://jobs.dayforcehcm.com/sla/candidateportal"
+  - identifier: "peaktoolworks/candidateportal"  # 7 jobs
+    company_name: "Peak Toolworks"
+    url: "https://jobs.dayforcehcm.com/peaktoolworks/candidateportal"
+  - identifier: "gtr/candidateportal"  # 61 jobs
+    company_name: "Grand Traverse Resort and Spa"
+    url: "https://jobs.dayforcehcm.com/gtr/candidateportal"
+  - identifier: "transtar/candidateportal"  # 19 jobs
+    company_name: "Transtar LLC"
+    url: "https://jobs.dayforcehcm.com/transtar/candidateportal"
+  - identifier: "usrs1/sjraradcareers"  # 7 jobs
+    company_name: "South Jersey Radiology Physician Careers"
+    url: "https://jobs.dayforcehcm.com/usrs1/sjraradcareers"
+  - identifier: "golden1/candidateportal"  # 204 jobs
+    company_name: "Golden 1 Credit Union"
+    url: "https://jobs.dayforcehcm.com/golden1/candidateportal"
+  - identifier: "gearcentregroup/candidateportal"  # 7 jobs
+    company_name: "The Gear Centre Group of Companies"
+    url: "https://jobs.dayforcehcm.com/gearcentregroup/candidateportal"
+  - identifier: "medplast/candidateportal"  # 66 jobs
+    company_name: "Viant Medical"
+    url: "https://jobs.dayforcehcm.com/medplast/candidateportal"
+  - identifier: "buschgroupphg/candidateportal"  # 23 jobs
+    company_name: "BUSCH GROUP"
+    url: "https://jobs.dayforcehcm.com/buschgroupphg/candidateportal"
+  - identifier: "conestoga/candidateportal"  # 10 jobs
+    company_name: "Conestoga Meat Packers"
+    url: "https://jobs.dayforcehcm.com/conestoga/candidateportal"
+  - identifier: "vnatreasurecoast/candidateportal"  # 31 jobs
+    company_name: "VNA of the Treasure Coast"
+    url: "https://jobs.dayforcehcm.com/vnatreasurecoast/candidateportal"
+  - identifier: "ipg/ipg"  # 149 jobs
+    company_name: "Intertape Polymer Group (IPG)"
+    url: "https://jobs.dayforcehcm.com/ipg/ipg"
+  - identifier: "ascentaerospace/ascentaerospace"  # 37 jobs
+    company_name: "Ascent Aerospace"
+    url: "https://jobs.dayforcehcm.com/ascentaerospace/ascentaerospace"
+  - identifier: "jssa/candidateportal"  # 19 jobs
+    company_name: "JSSA"
+    url: "https://jobs.dayforcehcm.com/jssa/candidateportal"
+  - identifier: "cynosure/candidateportal"  # 20 jobs
+    company_name: "Cynosure, LLC"
+    url: "https://jobs.dayforcehcm.com/cynosure/candidateportal"
+  - identifier: "thehenryford/candidateportal"  # 8 jobs
+    company_name: "The Henry Ford Museum of American Innovation"
+    url: "https://jobs.dayforcehcm.com/thehenryford/candidateportal"
+  - identifier: "tesglobal/candidateportal"  # 20 jobs
+    company_name: "Tes Global"
+    url: "https://jobs.dayforcehcm.com/tesglobal/candidateportal"
+  - identifier: "firstrust/firstrustcandidateportal"  # 14 jobs
+    company_name: "Firstrust Bank"
+    url: "https://jobs.dayforcehcm.com/firstrust/firstrustcandidateportal"
+  - identifier: "jbfcs/candidateportal"  # 89 jobs
+    company_name: "JBFCS"
+    url: "https://jobs.dayforcehcm.com/jbfcs/candidateportal"
+  - identifier: "stbc/candidateportal"  # 1 jobs
+    company_name: "SkilledTradesBC"
+    url: "https://jobs.dayforcehcm.com/stbc/candidateportal"
+  - identifier: "seniorstar/candidateportal"  # 29 jobs
+    company_name: "Senior Star"
+    url: "https://jobs.dayforcehcm.com/seniorstar/candidateportal"
+  - identifier: "swaco/candidateportal"  # 3 jobs
+    company_name: "SWACO"
+    url: "https://jobs.dayforcehcm.com/swaco/candidateportal"
+  - identifier: "wallisco/candidateportal"  # 1 jobs
+    company_name: "Wallis Companies"
+    url: "https://jobs.dayforcehcm.com/wallisco/candidateportal"
+  - identifier: "crosscountry/candidateportal"  # 18 jobs
+    company_name: "Cross Country Healthcare"
+    url: "https://jobs.dayforcehcm.com/crosscountry/candidateportal"
+  - identifier: "trident/candidateportal"  # 39 jobs
+    company_name: "Trident Services Australia"
+    url: "https://jobs.dayforcehcm.com/trident/candidateportal"
+  - identifier: "ocwcog/candidateportal"  # 3 jobs
+    company_name: "Oregon Cascades West Council of Governments"
+    url: "https://jobs.dayforcehcm.com/ocwcog/candidateportal"
+  - identifier: "soahac/candidateportal"  # 7 jobs
+    company_name: "Southwest Ontario Aboriginal Health Access Centre"
+    url: "https://jobs.dayforcehcm.com/soahac/candidateportal"
+  - identifier: "viaflex/candidateportal"  # 41 jobs
+    company_name: "Viaflex, Inc."
+    url: "https://jobs.dayforcehcm.com/viaflex/candidateportal"
+  - identifier: "ptoiad/candidateportal"  # 35 jobs
+    company_name: "Puyallup Tribe of Indians"
+    url: "https://jobs.dayforcehcm.com/ptoiad/candidateportal"
+  - identifier: "frc/candidateportal"  # 28 jobs
+    company_name: "Friendship Retirement Community"
+    url: "https://jobs.dayforcehcm.com/frc/candidateportal"
+  - identifier: "sixflags/laronde"  # 2 jobs
+    company_name: "Six Flags La Ronde"
+    url: "https://jobs.dayforcehcm.com/sixflags/laronde"
+  - identifier: "pp9x887/candidateportal"  # 1 jobs
+    company_name: "Bromwich+Smith"
+    url: "https://jobs.dayforcehcm.com/pp9x887/candidateportal"
+  - identifier: "aveo/candidateportal"  # 54 jobs
+    company_name: "AVEO"
+    url: "https://jobs.dayforcehcm.com/aveo/candidateportal"
+  - identifier: "mvsh/candidateportal"  # 11 jobs
+    company_name: "Mountain View Seniors' Housing"
+    url: "https://jobs.dayforcehcm.com/mvsh/candidateportal"
+  - identifier: "gannett/candidateportal"  # 103 jobs
+    company_name: "USA TODAY Co."
+    url: "https://jobs.dayforcehcm.com/gannett/candidateportal"
+  - identifier: "winstead/supportstaff"  # 17 jobs
+    company_name: "Winstead PC"
+    url: "https://jobs.dayforcehcm.com/winstead/supportstaff"
+  - identifier: "rockyview/candidateportal"  # 6 jobs
+    company_name: "Rocky View County"
+    url: "https://jobs.dayforcehcm.com/rockyview/candidateportal"
+  - identifier: "csproviders/candidateportal"  # 25 jobs
+    company_name: "CHOC Specialists"
+    url: "https://jobs.dayforcehcm.com/csproviders/candidateportal"
+  - identifier: "canyoncounty/candidateportal"  # 26 jobs
+    company_name: "Canyon County"
+    url: "https://jobs.dayforcehcm.com/canyoncounty/candidateportal"
+  - identifier: "valnetinc/candidateportal"  # 12 jobs
+    company_name: "Valnet Inc."
+    url: "https://jobs.dayforcehcm.com/valnetinc/candidateportal"
+  - identifier: "dfb/candidateportal"  # 23 jobs
+    company_name: "DFCU Financial"
+    url: "https://jobs.dayforcehcm.com/dfb/candidateportal"
