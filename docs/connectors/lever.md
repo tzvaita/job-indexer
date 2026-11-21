@@ -7,7 +7,7 @@
 | Transport rung | 1 (plain HTTP) |
 | Rate limit | 2 requests/second per host (our own choice; none published) |
 | Code | `indexer/connectors/lever.py` |
-| Status | **Building**: refreshed every 12 hours by the worker; runs show on the dashboard (`/platforms/lever`). Not yet two scheduled runs per source |
+| Status | **Building**: refreshed every 12 hours by the worker; runs show on the dashboard (`/dashboard/platforms/lever`). Not yet two scheduled runs per source |
 
 ## Endpoints (verified live 2026-11-13)
 

@@ -37,7 +37,7 @@
   <tr>
     <td class="n">{{ run.id }}</td>
     <td class="small nowrap" title="{{ run.started_at | utc }}">{{ run.started_at | utc }}</td>
-    <td class="nowrap"><a href="/platforms/{{ row.platform }}">{{ row.platform }}</a>:<a href="{{ q(source=run.source_id) }}">{{ row.identifier }}</a>{% if row.company_name %} <span class="muted small">{{ row.company_name }}</span>{% endif %}</td>
+    <td class="nowrap"><a href="/dashboard/platforms/{{ row.platform }}">{{ row.platform }}</a>:<a href="{{ q(source=run.source_id) }}">{{ row.identifier }}</a>{% if row.company_name %} <span class="muted small">{{ row.company_name }}</span>{% endif %}</td>
     <td class="nowrap">{{ run_status(run) }}</td>
     <td class="n">{{ run.seen_count | num }}</td>
     <td class="n">{{ run.new_count | num }}</td>

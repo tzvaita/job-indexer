@@ -4,9 +4,9 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 ## Current state
 
-- **Done:** steps 1, 2 and 3 (refresh rules). Step 0 is done except CI (see open items).
-- **Next:** step 4, search and API: keyword, company and location search with paged results.
-- **Git:** steps 0–3 committed on `main`. No remote.
+- **Done:** steps 1 to 4 (search and API). Step 0 is done except CI (see open items).
+- **Next:** step 5, the other 14 Group A1 connectors (Ashby, SmartRecruiters, Workable, ...), then deploy a public demo. Deploying needs several open items first (see "Before step 5").
+- **Git:** steps 0–4 committed on `main`. No remote.
 - **Running:** `docker compose up -d` now starts a worker that refreshes all 11 sources every 12 hours.
 
 ## Open items to confirm
@@ -22,7 +22,9 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - [ ] Dashboard login (CLAUDE.md section 10). Today the dashboard is open to anyone who can reach the port; Compose binds it to 127.0.0.1 only.
 - [ ] Real contact in the user agent (`INDEXER_USER_AGENT`); still `+contact-pending`.
 - [ ] Terms of use and robots rules for Greenhouse and Lever (and each later platform).
-- [ ] API keys and rate limits on the public API.
+- [ ] API keys and rate limits on the public API. Today only `POST /v1/sources` is protected (admin token).
+- [ ] An HTML sanitiser (a new dependency, e.g. nh3) if the job page should show formatted descriptions; it shows plain text now. The API returns the raw HTML, documented as unsanitised.
+- [ ] A real `INDEXER_ADMIN_TOKEN` in the deployed environment.
 
 **Smaller, any time:**
 - [ ] CLAUDE.md section 1 still says "nothing built". Tenny's file; change only with Tenny's OK.
@@ -30,6 +32,8 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - [ ] Greenhouse sources stripe, gitlab and airbnb have never been run.
 - [ ] Real 429/503 responses, EU-hosted Greenhouse and Lever, custom-domain career pages (from step 1, still unverified).
 - [ ] Connector checklists: two *scheduled* runs each for Greenhouse and Lever. The worker now schedules them; check the dashboard after a day.
+- [ ] Search result quality on real queries: ranking looks right on spot checks, but `ts_rank` scores bunch near 1.0 on long descriptions. Tune the weights or normalisation if ordering looks off.
+- [ ] Company names: "A/S" and similar slash forms split into separate words in `company_key`; revisit with the deduplication test set (step 6).
 - [ ] `docs/dependencies.md` doesn't exist yet: list procrastinate (and its psycopg-pool, python-dateutil, tzdata) there at handoff.
 
 ## Decisions made with Tenny (2026-11-13)
@@ -66,6 +70,12 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - **Dashboard alerts are read-only** until the dashboard has a login. Alerts are handled from the CLI.
 - **Migrations:** Procrastinate ships its own Alembic branch, loaded through `version_locations`. Upgrade with `alembic upgrade heads`. Its revisions can't be downgraded; ours carry the branch label `indexer` (`alembic downgrade indexer@base`). Autogenerate refuses while Procrastinate's branch is unapplied, so the step 3 migration was written by hand.
 - **Not built in step 3:** closure rule 3 (close early on a 404 detail page), rule 4 (JSON-LD `validThrough`, step 8), the block detector (section 7), `source_daily_stats`, and a check that each host's full refresh fits in the interval (section 8). The worker calls the database synchronously inside async tasks, which blocks other tasks briefly; fine at 4 concurrent runs.
+- **Search returns jobs, not postings (step 4).** `jobs` and `companies` exist now so API ids stay stable when deduplication merges postings in step 6. Each posting gets its own job today. Fields come from the primary posting: open first, ATS before job board, most recently seen.
+- **URLs:** the dashboard moved to `/dashboard/...`, so the login can guard one prefix. `/` is the public search, `/jobs/{id}` a job page.
+- **Search:** Postgres full text with English stemming. Title and company weigh most, then locations, then the first 20,000 description characters. `company` and `location` are substring filters on trigram-indexed columns (`pg_trgm`, installed in `public` so test schemas see it). Relevance ignores `-excluded` terms, because `ts_rank` scores any query with a NOT as about zero.
+- **Paging:** keyset cursors (sort key + id), refused with 400 when reused with other filters. Applies to jobs, companies and sources.
+- **`POST /v1/sources`** needs `Authorization: Bearer $INDEXER_ADMIN_TOKEN`; disabled when unset. It never fetches the URL (detection is by pattern), so the internal-address block and redirect limit become necessary only when custom-domain detection fetches pages.
+- **Job page shows plain text,** escaped, because rendering employer HTML needs a sanitiser (not approved yet).
 - **Local ports:** 5432 and 8000 are taken on Tenny's machine (local Postgres and another project's container). Compose publishes Postgres on 5433 and the app on 8001.
 
 ## Session log
@@ -121,15 +131,31 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - Stalled-job recovery after killing a worker mid-run.
 - The worker over a long period (memory, connection pool).
 
+### 2026-11-21: step 4
+
+- `companies` and `jobs` tables with a weighted `tsvector`, `pg_trgm` indexes and `postings.job_id`. `indexer/jobs.py` keeps jobs in step with postings from the pipeline and closures; `indexer reindex-jobs` rebuilds them all.
+- `indexer/search.py`: full-text search, company/location/remote/type/platform/date/status filters, keyset cursors. Shared by `GET /v1/jobs` and the public search page.
+- API: `GET /v1/jobs`, `/v1/jobs/{id}` (every source and apply link), `/v1/companies`, paged `/v1/sources` with last run, `POST /v1/sources` (admin token), `/v1/stats` with jobs and companies. Guide in `docs/api.md`.
+- Public pages: `/` search and `/jobs/{id}`. Dashboard moved to `/dashboard/`.
+- Company-name normaliser `indexer/normalise/company.py`.
+- **Done-when tests:** `tests/test_search.py`: keyword (stemming, phrases, exclusions, ranking), company and location filters, combined filters, and paging with limits 1–3 returning every result once in order. 87 tests in all, ruff clean.
+- **Live:** reindexed 2,226 postings into 2,226 jobs and 11 companies in 2.8 s. Searches take 10–40 ms. Spot checks: "backend engineer" ranks title matches first; "machine learning" + London; Stripe + Dublin; "product designer" as a phrase. Found and fixed: exclusions flattened every score to zero. Checked the search page at desktop width and the job page at phone width in headless Chrome.
+
+**Unverified:**
+- Search speed at scale: 2,226 jobs is tiny. The indexes are in place but untested at 100,000+.
+- Ranking quality beyond spot checks.
+- The API under concurrent load.
+
 ## After a restart
 
 ```bash
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 71 passed
+uv run pytest -q              # should be 87 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing
-# dashboard: http://localhost:8001/ (rebuild after code changes: docker compose up -d --build)
+# search: http://localhost:8001/  dashboard: http://localhost:8001/dashboard/
+# rebuild after code changes: docker compose up -d --build
 ```

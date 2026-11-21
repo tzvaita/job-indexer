@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} · {{ company.name }}{% endblock %}
+{% block nav %}<strong>Job Indexer</strong><a href="/">Search</a><a href="/docs">API</a>{% endblock %}
+{% block content %}
+<p class="small"><a href="/">← Search</a></p>
+<h1>{{ job.title }}{% if job.status == 'closed' %} <span class="badge failed">closed</span>{% endif %}</h1>
+<p>{{ company.name }} · {{ job.location }}</p>
+<dl class="facts">
+  {% if job.locations | length > 1 %}<dt>Locations</dt><dd>{{ job.locations | join(' · ') }}</dd>{% endif %}
+  {% if job.remote %}<dt>Workplace</dt><dd>{{ job.remote }}</dd>{% endif %}
+  {% if job.employment_type %}<dt>Type</dt><dd>{{ job.employment_type | replace('_', ' ') }}</dd>{% endif %}
+  {% if job.salary_min is not none or job.salary_max is not none %}<dt>Salary</dt><dd>{{ job | salary }}</dd>{% endif %}
+  {% if job.posted_at %}<dt>Posted</dt><dd>{{ job.posted_at.strftime('%-d %b %Y') }}</dd>{% endif %}
+  <dt>First seen</dt><dd>{{ job.first_seen_at.strftime('%-d %b %Y') }}</dd>
+</dl>
+{% if primary and job.status == 'open' %}<p style="margin-top:16px"><a class="button" href="{{ primary.apply_url }}" rel="noreferrer nofollow">Apply</a></p>{% endif %}
+
+<h2>Where it is listed</h2>
+<ul>
+  {% for s in sources %}
+  <li><a href="{{ s.posting.source_url }}" rel="noreferrer nofollow">{{ s.platform }}: {{ s.source_identifier }}</a>{% if s.posting.status == 'closed' %} <span class="muted">(closed)</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+
+<h2>Description</h2>
+<div class="description">{{ primary.description_text if primary else '' }}</div>
+{% endblock %}

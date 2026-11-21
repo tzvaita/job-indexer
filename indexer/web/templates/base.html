@@ -88,16 +88,30 @@
     dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; font-size: 14px; }
     dl.facts dt { color: var(--muted); }
     dl.facts dd { margin: 0; }
+    /* public search */
+    form.search { display: grid; grid-template-columns: 2fr 1fr 1fr auto auto; gap: 8px; margin: 8px 0 16px; }
+    form.search input, form.search select, form.search button { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); min-width: 0; }
+    form.search button { background: var(--fg); color: var(--bg); border-color: var(--fg); cursor: pointer; }
+    @media (max-width: 720px) { form.search { grid-template-columns: 1fr 1fr; } form.search input[name=q] { grid-column: 1 / -1; } }
+    ol.results { list-style: none; padding: 0; margin: 0; }
+    ol.results li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    ol.results .t { font-size: 16px; font-weight: 600; text-decoration: none; }
+    ol.results .meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 2px 12px; }
+    .description { white-space: pre-line; max-width: 75ch; overflow-wrap: anywhere; }
+    a.button { display: inline-block; background: var(--fg); color: var(--bg); padding: 7px 14px; border-radius: 6px; text-decoration: none; }
   </style>
 </head>
 <body>
   <header>
+    {% block nav %}
     <strong>Job Indexer</strong>
-    <a href="/" {% if page == 'overview' %}class="on"{% endif %}>Overview</a>
-    <a href="/coverage" {% if page == 'coverage' %}class="on"{% endif %}>Field coverage</a>
-    <a href="/runs" {% if page == 'runs' %}class="on"{% endif %}>Runs</a>
-    <a href="/alerts" {% if page == 'alerts' %}class="on"{% endif %}>Alerts</a>
+    <a href="/dashboard/" {% if page == 'overview' %}class="on"{% endif %}>Overview</a>
+    <a href="/dashboard/coverage" {% if page == 'coverage' %}class="on"{% endif %}>Field coverage</a>
+    <a href="/dashboard/runs" {% if page == 'runs' %}class="on"{% endif %}>Runs</a>
+    <a href="/dashboard/alerts" {% if page == 'alerts' %}class="on"{% endif %}>Alerts</a>
+    <a href="/">Search</a>
     <a href="/docs">API</a>
+    {% endblock %}
   </header>
   <main>{% block content %}{% endblock %}</main>
 </body>

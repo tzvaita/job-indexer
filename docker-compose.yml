@@ -20,6 +20,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://indexer:${POSTGRES_PASSWORD:-indexer}@db:5432/indexer
       INDEXER_USER_AGENT: ${INDEXER_USER_AGENT:-JobIndexerBot/0.1 (+contact-pending)}
+      INDEXER_ADMIN_TOKEN: ${INDEXER_ADMIN_TOKEN:-}  # empty: POST /v1/sources disabled
     ports:
       - "127.0.0.1:${INDEXER_PORT:-8001}:8000"
     depends_on:

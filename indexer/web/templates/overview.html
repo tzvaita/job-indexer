@@ -5,10 +5,10 @@
 <div class="tiles">
   <div class="tile"><div class="n">{{ o.open_postings | num }}</div><div class="l">Open postings</div></div>
   <div class="tile"><div class="n">{{ o.sources | num }}</div><div class="l">Active sources</div></div>
-  <a class="tile" href="/runs"><div class="n">{{ o.runs_24h | num }}</div><div class="l">Runs in 24h</div></a>
-  <a class="tile" href="/runs?status=failed"><div class="n">{{ o.failure_rate | pct(1) }}</div><div class="l">Failure rate, 24h{% if o.runs_24h %} ({{ o.failed_24h }} of {{ o.runs_24h }}){% endif %}</div></a>
+  <a class="tile" href="/dashboard/runs"><div class="n">{{ o.runs_24h | num }}</div><div class="l">Runs in 24h</div></a>
+  <a class="tile" href="/dashboard/runs?status=failed"><div class="n">{{ o.failure_rate | pct(1) }}</div><div class="l">Failure rate, 24h{% if o.runs_24h %} ({{ o.failed_24h }} of {{ o.runs_24h }}){% endif %}</div></a>
   <a class="tile" href="#stale"><div class="n">{{ o.stale | length }}</div><div class="l">Stale sources</div></a>
-  <a class="tile" href="/alerts"><div class="n">{{ o.open_alerts | num }}</div><div class="l">Open alerts</div></a>
+  <a class="tile" href="/dashboard/alerts"><div class="n">{{ o.open_alerts | num }}</div><div class="l">Open alerts</div></a>
 </div>
 
 <h2>Platforms</h2>
@@ -24,7 +24,7 @@
 <h3 class="small muted" style="margin:18px 0 6px">{{ label }} · {{ tiles | length }}</h3>
 <div class="grid">
   {% for t in tiles %}
-  <a class="pf {{ t.status }}" href="/platforms/{{ t.slug }}">
+  <a class="pf {{ t.status }}" href="/dashboard/platforms/{{ t.slug }}">
     <div class="t">{{ t.name }}</div>
     <div class="s">{{ t.status }}{% if t.sources %} · {{ t.sources }} sources · {{ t.open_postings | num }} open{% endif %}</div>
   </a>
@@ -40,7 +40,7 @@
   <tbody>
   {% for s in o.stale %}
   <tr>
-    <td><a href="/runs?source={{ s.id }}">{{ s.platform }}:{{ s.identifier }}</a></td>
+    <td><a href="/dashboard/runs?source={{ s.id }}">{{ s.platform }}:{{ s.identifier }}</a></td>
     <td>{{ s.company_name or '' }}</td>
     <td>{% if s.last_success_at %}{{ s.last_success_at | ago }} <span class="muted small">{{ s.last_success_at | utc }}</span>{% else %}<span class="badge warn">never</span>{% endif %}</td>
     <td class="n">{{ s.refresh_interval_s | interval }}</td>

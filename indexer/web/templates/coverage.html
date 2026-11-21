@@ -14,7 +14,7 @@
   <tbody>
   {% for row in rows %}
   <tr>
-    <td class="nowrap"><a href="/platforms/{{ row.slug }}">{{ row.name }}</a></td>
+    <td class="nowrap"><a href="/dashboard/platforms/{{ row.slug }}">{{ row.name }}</a></td>
     <td class="n">{{ row.total | num }}</td>
     {% for cell in row.cells %}{{ cov_cell(cell, row.slug) }}{% endfor %}
   </tr>

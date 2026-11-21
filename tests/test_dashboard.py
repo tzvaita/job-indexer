@@ -177,10 +177,10 @@ def test_overview_counts(populated: dict[str, int]) -> None:
     assert sum(len(tiles) for _, _, tiles in o.groups) == 78
     assert o.status_counts == {"building": 2, "planned": 76}
 
-    html = TestClient(_app()).get("/").text
+    html = TestClient(_app()).get("/dashboard/").text
     assert "33.3%" in html
     assert html.count('class="pf ') == 78
-    assert 'href="/platforms/workday"' in html
+    assert 'href="/dashboard/platforms/workday"' in html
 
 
 def test_coverage_heatmap(populated: dict[str, int]) -> None:
@@ -194,22 +194,22 @@ def test_coverage_heatmap(populated: dict[str, int]) -> None:
     assert cells["title"].judgement == "good"
     assert cells["employment_type"].judgement == "na"  # Greenhouse does not provide it
 
-    html = TestClient(_app()).get("/coverage").text
-    assert 'href="/platforms/greenhouse?missing=salary#samples">50%' in html
-    assert 'href="/platforms/greenhouse?missing=location#samples">83%' in html
+    html = TestClient(_app()).get("/dashboard/coverage").text
+    assert 'href="/dashboard/platforms/greenhouse?missing=salary#samples">50%' in html
+    assert 'href="/dashboard/platforms/greenhouse?missing=location#samples">83%' in html
     assert 'class="cov bad"' in html
 
 
 def test_platform_page_shows_missing_fields_and_run_drop(populated: dict[str, int]) -> None:
     client = TestClient(_app())
 
-    html = client.get("/platforms/greenhouse?missing=salary").text
+    html = client.get("/dashboard/platforms/greenhouse?missing=salary").text
     assert "3 open postings missing salary" in html
     assert html.count('class="miss-warn"') >= 3  # salary is provided by Greenhouse
     assert "▼ 25.0 pts" in html  # alpha's salary coverage 100% → 75%
     assert "FetchError" in html
 
-    html = client.get("/platforms/greenhouse?missing=location").text
+    html = client.get("/dashboard/platforms/greenhouse?missing=location").text
     assert "1 open posting missing location" in html
     assert 'class="miss-bad"' in html
     assert "Engineer b2" in html
@@ -223,18 +223,18 @@ def test_platform_page_shows_missing_fields_and_run_drop(populated: dict[str, in
     salary = next(rc for rc in page.run_coverage if rc.field.key == "salary")
     assert (salary.latest, salary.previous, salary.delta) == (0.75, 1.0, -0.25)
 
-    assert client.get("/platforms/ashby").status_code == 200  # planned, no sources
-    assert client.get("/platforms/nope").status_code == 404
-    assert client.get("/platforms/greenhouse?missing=nope").status_code == 400
+    assert client.get("/dashboard/platforms/ashby").status_code == 200  # planned, no sources
+    assert client.get("/dashboard/platforms/nope").status_code == 404
+    assert client.get("/dashboard/platforms/greenhouse?missing=nope").status_code == 400
 
 
 def test_runs_page_filters_and_pages(populated: dict[str, int]) -> None:
     client = TestClient(_app())
-    html = client.get("/runs").text
+    html = client.get("/dashboard/runs").text
     assert html.count("<tr>") == 1 + 3  # header + 3 runs
-    failed = client.get("/runs?status=failed").text
+    failed = client.get("/dashboard/runs?status=failed").text
     assert "HTTP 503" in failed and failed.count("<tr>") == 2
-    only_alpha = client.get(f"/runs?source={populated['alpha']}").text
+    only_alpha = client.get(f"/dashboard/runs?source={populated['alpha']}").text
     assert only_alpha.count("<tr>") == 3
 
     with session_scope() as session:
@@ -249,7 +249,7 @@ def test_runs_page_filters_and_pages(populated: dict[str, int]) -> None:
 
 def test_empty_database_pages_render(db: str) -> None:
     client = TestClient(_app())
-    for path in ("/", "/coverage", "/runs"):
+    for path in ("/dashboard/", "/dashboard/coverage", "/dashboard/runs"):
         assert client.get(path).status_code == 200, path
 
 
@@ -281,10 +281,10 @@ def test_alerts_page_and_overview_count(populated: dict[str, int]) -> None:
     client = TestClient(_app())
     with session_scope() as session:
         assert dashboard.overview(session).open_alerts == 1
-    html = client.get("/alerts").text
+    html = client.get("/dashboard/alerts").text
     assert "listing drop" in html and "repeated failures" not in html
     assert f'<td class="n">{a}</td>' in html
-    resolved = client.get("/alerts?status=resolved").text
+    resolved = client.get("/dashboard/alerts?status=resolved").text
     assert "fixed upstream" in resolved and "listing drop" not in resolved
-    assert client.get("/alerts?status=bogus").status_code == 400
-    assert 'href="/alerts"><div class="n">1</div>' in client.get("/").text
+    assert client.get("/dashboard/alerts?status=bogus").status_code == 400
+    assert 'href="/dashboard/alerts"><div class="n">1</div>' in client.get("/dashboard/").text

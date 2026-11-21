@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 from indexer.db import get_session
 from indexer.web import dashboard
 
-router = APIRouter(include_in_schema=False)
+router = APIRouter(prefix="/dashboard", include_in_schema=False)
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 DbSession = Annotated[Session, Depends(get_session)]
 
@@ -75,13 +75,32 @@ def _bytes(value: int | None) -> str:
     return f"{value} B"
 
 
+def _salary(job: object) -> str:
+    lo, hi = getattr(job, "salary_min", None), getattr(job, "salary_max", None)
+    if lo is None and hi is None:
+        return ""
+    amounts = " – ".join(f"{v:,.0f}" for v in (lo, hi) if v is not None)
+    if lo is not None and hi is not None and lo == hi:
+        amounts = f"{lo:,.0f}"
+    currency = getattr(job, "salary_currency", None) or ""
+    period = getattr(job, "salary_period", None)
+    return f"{amounts} {currency}".strip() + (f" per {period}" if period else "")
+
+
 def _interval(seconds: int) -> str:
     hours = seconds / 3600
     return f"{hours:g}h" if hours >= 1 else f"{seconds // 60}m"
 
 
 templates.env.filters.update(
-    num=_num, pct=_pct, ago=_ago, utc=_utc, duration=_duration, bytes=_bytes, interval=_interval
+    num=_num,
+    pct=_pct,
+    ago=_ago,
+    utc=_utc,
+    duration=_duration,
+    bytes=_bytes,
+    interval=_interval,
+    salary=_salary,
 )
 templates.env.globals.update(FIELDS=dashboard.FIELDS)
 

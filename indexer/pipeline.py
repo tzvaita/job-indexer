@@ -34,6 +34,7 @@ from indexer.diff import (
     listing_hash,
     record_columns,
 )
+from indexer.jobs import sync_jobs
 from indexer.models import FetchFailure as FetchFailureRow
 from indexer.models import Posting, PostingChange, Run, Source
 from indexer.records import OPTIONAL_FIELDS, REQUIRED_FIELDS, JobRecord
@@ -288,25 +289,27 @@ def apply(
     resolve_alerts(session, "repeated_failures", source_id, note=f"run {run_id} succeeded")
 
     seen_ids: list[int] = []
+    added: list[Posting] = []
+    touched: list[int] = []  # changed or reopened; their jobs need refreshing
     for item in result.items:
         prev = existing.get(item.raw.external_id)
         columns = record_columns(item.record)
         chash = content_hash(columns)
         if prev is None:
-            session.add(
-                Posting(
-                    source_id=source_id,
-                    external_id=item.raw.external_id,
-                    status="open",
-                    first_seen_at=now,
-                    last_seen_at=now,
-                    last_checked_at=now,
-                    content_hash=chash,
-                    listing_hash=item.listing_hash,
-                    raw_payload=_pack(item.raw),
-                    **columns,
-                )
+            posting = Posting(
+                source_id=source_id,
+                external_id=item.raw.external_id,
+                status="open",
+                first_seen_at=now,
+                last_seen_at=now,
+                last_checked_at=now,
+                content_hash=chash,
+                listing_hash=item.listing_hash,
+                raw_payload=_pack(item.raw),
+                **columns,
             )
+            session.add(posting)
+            added.append(posting)
             result.new += 1
             continue
 
@@ -352,7 +355,11 @@ def apply(
         posting.content_hash = chash
         posting.listing_hash = item.listing_hash
         posting.raw_payload = _pack(item.raw)
+        touched.append(posting.id)
         result.changed += 1
+
+    session.flush()
+    sync_jobs(session, [p.id for p in added] + touched)
 
     # Postings that were listed but failed validation are still present on the platform.
     seen_ids += [existing[i].id for i in (b.external_id for b in result.invalid) if i in existing]

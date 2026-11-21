@@ -2,7 +2,7 @@
 
 Pulls job listings from applicant tracking systems and job board platforms into one searchable, continuously updated index. See `CLAUDE.md` for the plan and build order.
 
-**Status:** build steps 0 to 3 are done (step 0's CI has not run yet; see `docs/progress.md`). Greenhouse and Lever sources refresh on a schedule. Each run is recorded; new, changed and unchanged postings are detected, with a change row per changed field; postings missing from two clean runs in a row are closed. The dashboard shows the 78 platforms, field coverage, runs, sample records and alerts. Next is step 4: search and the API.
+**Status:** build steps 0 to 4 are done (step 0's CI has not run yet; see `docs/progress.md`). Greenhouse and Lever sources refresh on a schedule. Each run is recorded; new, changed and unchanged postings are detected, with a change row per changed field; postings missing from two clean runs in a row are closed. Jobs are searchable on a public page and through a documented API (`docs/api.md`). The dashboard shows the 78 platforms, field coverage, runs, sample records and alerts. Next is step 5: Group A1 connectors, then deploy.
 
 ## Run it
 
@@ -13,8 +13,9 @@ cp .env.example .env          # optional; defaults work
 docker compose up -d --build
 ```
 
-- Dashboard: http://localhost:8001/ (no login yet; do not expose it publicly)
-- API docs (OpenAPI): http://localhost:8001/docs
+- Job search: http://localhost:8001/
+- Dashboard: http://localhost:8001/dashboard/ (no login yet; do not expose it publicly)
+- API docs (OpenAPI): http://localhost:8001/docs; guide in `docs/api.md`
 - Health: http://localhost:8001/health
 
 Three containers: `db`, `app` (API and dashboard; runs database migrations when it starts) and `worker` (the scheduler and source refreshes). Postgres is published on `127.0.0.1:5433` and the app on `127.0.0.1:8001`. Change these with `INDEXER_DB_PORT` and `INDEXER_PORT`.
@@ -74,15 +75,21 @@ uv run indexer run --dry-run greenhouse:discord --json > discord.jsonl
 
 The summary at the end (sent to stderr) shows run status, request count, bytes and field coverage. Any required field below 100% is flagged.
 
+### Search
+
+`/` is a public job search (keywords, company, location, workplace) and `/jobs/{id}` shows one job with every place it is listed. Descriptions are shown as plain text; the employer's HTML is not rendered until there is a sanitiser.
+
+Search returns **jobs**. Each posting belongs to one job; until deduplication (step 6) that is one job per posting. The pipeline keeps jobs in step with their postings. After restoring a database or changing the search index, rebuild them with `uv run indexer reindex-jobs`.
+
 ### Dashboard
 
 | Page | Shows |
 | --- | --- |
-| `/` | Open postings, active sources, runs and failure rate in the last 24 hours, stale sources, and all 78 platforms by build status |
-| `/coverage` | Heatmap of platforms × fields: share of open postings with each field filled. Each cell links to the postings missing that field |
-| `/platforms/{slug}` | One platform: coverage now, on the latest run and on the run before; sources; recent runs; sample records with empty fields highlighted (`?missing=salary` filters) |
-| `/runs` | Every run, newest first, filterable by `status`, `platform` and `source` |
-| `/alerts` | Alerts by status. Read-only until the dashboard has a login; handle them with `indexer alerts` |
+| `/dashboard/` | Open postings, active sources, runs and failure rate in the last 24 hours, stale sources, and all 78 platforms by build status |
+| `/dashboard/coverage` | Heatmap of platforms × fields: share of open postings with each field filled. Each cell links to the postings missing that field |
+| `/dashboard/platforms/{slug}` | One platform: coverage now, on the latest run and on the run before; sources; recent runs; sample records with empty fields highlighted (`?missing=salary` filters) |
+| `/dashboard/runs` | Every run, newest first, filterable by `status`, `platform` and `source` |
+| `/dashboard/alerts` | Alerts by status. Read-only until the dashboard has a login; handle them with `indexer alerts` |
 
 Colour rules: a required field below 100% is red. An optional field is shaded blue by share when the platform provides it, amber when it provides it but none are filled, and grey when the platform does not provide it.
 
@@ -96,6 +103,7 @@ Colour rules: a required field below 100% is red. An optional field is shaded bl
 | `INDEXER_USER_AGENT` | `JobIndexerBot/0.1 (+contact-pending)` | Sent with every request. **Set a real contact before scheduled runs.** |
 | `INDEXER_REQUEST_TIMEOUT` | `30` | Seconds per request |
 | `INDEXER_WORKER_CONCURRENCY` | `4` | Source runs at once in the worker container |
+| `INDEXER_ADMIN_TOKEN` | empty | Bearer token for `POST /v1/sources`; empty disables it |
 
 ## Layout
 
@@ -108,12 +116,14 @@ indexer/
   models.py     SQLAlchemy tables
   pipeline.py   run loop: collect, then apply (diff and save)
   closures.py   closure rules and safety checks
+  jobs.py       canonical jobs and their search index, kept in step with postings
+  search.py     job search and paging, shared by the API and the search page
   scheduler.py  Procrastinate app: manager and refresh tasks
   alerts.py     raise and resolve alerts
   diff.py       content hashing and per-field change detection
   sources.py    platform and source upserts
   api/          /v1 routes
-  web/          dashboard: queries (dashboard.py), routes, templates
+  web/          dashboard (/dashboard: dashboard.py, routes.py), public search (public.py), templates
   catalogue.py  the 78 platforms, their groups and planned family
   cli.py        `indexer` command
 seeds/          one YAML of sources per platform

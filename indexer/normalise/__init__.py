@@ -1,3 +1,4 @@
+from indexer.normalise.company import company_key
 from indexer.normalise.employment import employment_type
 from indexer.normalise.location import clean_location, mentions_remote, unique_locations
 from indexer.normalise.salary import guess_period
@@ -6,6 +7,7 @@ from indexer.normalise.urls import canonical_url
 
 __all__ = [
     "canonical_url",
+    "company_key",
     "clean_location",
     "employment_type",
     "guess_period",

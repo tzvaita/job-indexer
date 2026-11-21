@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% if params.q %}{{ params.q }} · {% endif %}Job search{% endblock %}
+{% block nav %}<strong>Job Indexer</strong><a href="/" class="on">Search</a><a href="/docs">API</a>{% endblock %}
+{% block content %}
+<form class="search" method="get" action="/" role="search">
+  <input type="search" name="q" value="{{ params.q or '' }}" placeholder="Keywords, e.g. backend engineer" aria-label="Keywords">
+  <input name="company" value="{{ params.company or '' }}" placeholder="Company" aria-label="Company">
+  <input name="location" value="{{ params.location or '' }}" placeholder="Location" aria-label="Location">
+  <select name="remote" aria-label="Remote">
+    <option value="">Any workplace</option>
+    {% for v in ['remote', 'hybrid', 'onsite'] %}<option value="{{ v }}" {% if params.remote and params.remote.value == v %}selected{% endif %}>{{ v }}</option>{% endfor %}
+  </select>
+  <button type="submit">Search</button>
+</form>
+{% if error %}<div class="note">{{ error }}</div>{% endif %}
+{% if page.hits %}
+<ol class="results">
+  {% for hit in page.hits %}{% set j = hit.job %}
+  <li>
+    <a class="t" href="/jobs/{{ j.id }}">{{ j.title }}</a>
+    <div>{{ hit.company_name }} · {{ j.location }}{% if j.locations | length > 1 %} <span class="muted small">+{{ j.locations | length - 1 }} more</span>{% endif %}</div>
+    <div class="meta">
+      {% if j.remote %}<span>{{ j.remote }}</span>{% endif %}
+      {% if j.employment_type %}<span>{{ j.employment_type | replace('_', ' ') }}</span>{% endif %}
+      {% if j.salary_min is not none or j.salary_max is not none %}<span>{{ j | salary }}</span>{% endif %}
+      <span>{% if j.posted_at %}posted {{ j.posted_at.strftime('%-d %b %Y') }}{% else %}first seen {{ j.first_seen_at.strftime('%-d %b %Y') }}{% endif %}</span>
+      {% if hit.platform %}<span>via {{ hit.platform }}</span>{% endif %}
+      {% if hit.apply_url %}<a href="{{ hit.apply_url }}" rel="noreferrer nofollow">apply</a>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% if page.next_cursor %}<p><a href="/?{{ next_query }}">Next page →</a></p>{% endif %}
+{% elif not error %}
+<p class="muted">No open jobs match.</p>
+{% endif %}
+{% endblock %}

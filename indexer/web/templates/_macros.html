@@ -3,9 +3,9 @@
 <td class="cov {{ cell.judgement }}"{% if cell.judgement == 'scale' %} style="--p: {{ (share * 100) | round | int }}"{% endif %}
     title="{{ cell.field.label }}: {{ cell.filled | num }} of {{ cell.total | num }} open postings{% if cell.judgement == 'na' %} (platform does not provide this field){% endif %}">
   {%- if share is not none and share < 1 -%}
-  <a href="/platforms/{{ slug }}?missing={{ cell.field.key }}#samples">{{ share | pct }}</a>
+  <a href="/dashboard/platforms/{{ slug }}?missing={{ cell.field.key }}#samples">{{ share | pct }}</a>
   {%- else -%}
-  <a href="/platforms/{{ slug }}#samples">{{ share | pct }}</a>
+  <a href="/dashboard/platforms/{{ slug }}#samples">{{ share | pct }}</a>
   {%- endif -%}
 </td>
 {%- endmacro %}
@@ -21,5 +21,5 @@
 {%- endmacro %}
 
 {% macro run_status(run) -%}
-<span class="badge {{ run.status }}">{{ run.status }}</span>{% if run.status in ('ok', 'partial') and not run.complete %} <span class="badge warn" title="Not every page was read; this run cannot close postings">incomplete</span>{% endif %}{% if run.closures_held %} <a class="badge warn" href="/alerts" title="A safety check held this run's closures">closures held</a>{% endif %}
+<span class="badge {{ run.status }}">{{ run.status }}</span>{% if run.status in ('ok', 'partial') and not run.complete %} <span class="badge warn" title="Not every page was read; this run cannot close postings">incomplete</span>{% endif %}{% if run.closures_held %} <a class="badge warn" href="/dashboard/alerts" title="A safety check held this run's closures">closures held</a>{% endif %}
 {%- endmacro %}

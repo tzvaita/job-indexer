@@ -5,7 +5,7 @@
 <div class="filters">
   <span class="muted">Show</span>
   {% for f in filters %}
-  <a href="/alerts?status={{ f }}" {% if status == f %}class="on"{% endif %}>{{ f }}</a>
+  <a href="/dashboard/alerts?status={{ f }}" {% if status == f %}class="on"{% endif %}>{{ f }}</a>
   {% endfor %}
 </div>
 <div class="note">
@@ -22,9 +22,9 @@
     <td class="n">{{ a.id }}</td>
     <td class="nowrap">{{ a.type | replace('_', ' ') }}</td>
     <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
-    <td class="nowrap">{% if row.identifier %}<a href="/platforms/{{ row.platform }}">{{ row.platform }}</a>:<a href="/runs?source={{ a.source_id }}">{{ row.identifier }}</a>{% else %}<span class="muted">–</span>{% endif %}</td>
+    <td class="nowrap">{% if row.identifier %}<a href="/dashboard/platforms/{{ row.platform }}">{{ row.platform }}</a>:<a href="/dashboard/runs?source={{ a.source_id }}">{{ row.identifier }}</a>{% else %}<span class="muted">–</span>{% endif %}</td>
     <td class="n">{{ a.count }}</td>
-    <td>{% if a.run_id %}<a href="/runs?source={{ a.source_id }}">{{ a.run_id }}</a>{% endif %}</td>
+    <td>{% if a.run_id %}<a href="/dashboard/runs?source={{ a.source_id }}">{{ a.run_id }}</a>{% endif %}</td>
     <td class="small">
       {%- if a.type in ('zero_results', 'listing_drop') -%}
         {{ a.details.open_before }} open before, {{ a.details.listed }} listed, {{ a.details.missing }} missing; {{ a.details.would_close }} would close

@@ -7,7 +7,7 @@
 | Transport rung | 1 (plain HTTP) |
 | Rate limit | 2 requests/second per host (our own choice; Greenhouse publishes none for this API) |
 | Code | `indexer/connectors/greenhouse.py` |
-| Status | **Building**: refreshed every 12 hours by the worker; runs show on the dashboard (`/platforms/greenhouse`). Not yet two scheduled runs per source |
+| Status | **Building**: refreshed every 12 hours by the worker; runs show on the dashboard (`/dashboard/platforms/greenhouse`). Not yet two scheduled runs per source |
 
 ## Endpoints (verified live 2026-11-13)
 

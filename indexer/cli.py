@@ -1,5 +1,5 @@
 """Command line: `indexer add | run | run --dry-run | runs | seed | platforms | worker |
-schedule | alerts`."""
+schedule | alerts | reindex-jobs`."""
 
 from __future__ import annotations
 
@@ -249,6 +249,17 @@ def schedule() -> None:
 
     queued = asyncio.run(go())
     typer.echo(f"queued {len(queued)} source(s)" + (f": {queued}" if queued else ""))
+
+
+@app.command("reindex-jobs")
+def reindex_jobs() -> None:
+    """Create missing jobs and refresh every job's fields and search index."""
+    from indexer.db import session_scope
+    from indexer.jobs import reindex_all
+
+    with session_scope() as session:
+        n = reindex_all(session)
+    typer.echo(f"reindexed {n} posting(s)")
 
 
 alerts_app = typer.Typer(help="List and handle alerts.", no_args_is_help=False)

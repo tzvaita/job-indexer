@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from indexer.api import v1
 from indexer.db import get_session
+from indexer.web import public as public_routes
 from indexer.web import routes as web_routes
 
 app = FastAPI(
@@ -19,6 +20,7 @@ app = FastAPI(
 )
 app.include_router(v1.router)
 app.include_router(web_routes.router)
+app.include_router(public_routes.router)
 
 
 @app.get("/health", tags=["meta"])

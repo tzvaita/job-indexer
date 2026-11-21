@@ -41,9 +41,12 @@ def test_seed_and_serve(db: str) -> None:
         "platforms": 0,
         "sources": 0,
         "open_postings": 0,
+        "open_jobs": 0,
+        "companies": 0,
         "runs_24h": 0,
     }
-    assert client.get("/").status_code == 200
+    assert client.get("/dashboard/").status_code == 200
+    assert client.get("/").status_code == 200  # public search, empty
 
     seeds = [ROOT / "seeds" / "greenhouse.yaml", ROOT / "seeds" / "lever.yaml"]
     list(seed_database(seeds))
@@ -52,4 +55,10 @@ def test_seed_and_serve(db: str) -> None:
     assert len(platforms) == 78  # the whole catalogue, most still planned
     with_sources = [(p["slug"], p["sources"], p["build_status"]) for p in platforms if p["sources"]]
     assert with_sources == [("greenhouse", 5, "building"), ("lever", 6, "building")]
-    assert len(client.get("/v1/sources").json()) == 11
+    first = client.get("/v1/sources", params={"limit": 8}).json()
+    assert len(first["items"]) == 8 and first["next_cursor"]
+    rest = client.get("/v1/sources", params={"limit": 8, "cursor": first["next_cursor"]}).json()
+    assert len(rest["items"]) == 3 and rest["next_cursor"] is None
+    assert {s["id"] for s in first["items"]}.isdisjoint(s["id"] for s in rest["items"])
+    lever = client.get("/v1/sources", params={"platform": "lever"}).json()["items"]
+    assert len(lever) == 6 and lever[0]["last_run_status"] is None

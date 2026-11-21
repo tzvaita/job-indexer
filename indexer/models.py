@@ -1,7 +1,7 @@
 """SQLAlchemy tables. So far: platforms, sources, runs, postings, posting_changes,
-fetch_failures, alerts and host_rate_limits. The rest of the data model in CLAUDE.md
-section 5 is added in the steps that use it. Procrastinate's tables come from its own
-Alembic branch."""
+fetch_failures, alerts, host_rate_limits, companies and jobs. The rest of the data model
+in CLAUDE.md section 5 is added in the steps that use it. Procrastinate's tables come
+from its own Alembic branch."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -150,6 +150,9 @@ class Posting(Base):
     content_hash: Mapped[str] = mapped_column(String(64))  # over normalised fields
     listing_hash: Mapped[str | None] = mapped_column(String(64))  # over the raw listing item
     raw_payload: Mapped[bytes | None] = mapped_column(LargeBinary)  # zlib-compressed JSON
+    # The canonical opening this posting belongs to (jobs.py). One job per posting until
+    # deduplication (step 6) merges them.
+    job_id: Mapped[int | None] = mapped_column(ForeignKey("jobs.id"), index=True)
 
 
 class PostingChange(Base):
@@ -241,3 +244,65 @@ class HostRateLimit(Base):
 
     host: Mapped[str] = mapped_column(String(255), primary_key=True)
     next_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Company(Base):
+    """One employer. `key` is the normalised name (normalise/company.py)."""
+
+    __tablename__ = "companies"
+    __table_args__ = (
+        Index(
+            "ix_companies_key_trgm",
+            "key",
+            postgresql_using="gin",
+            postgresql_ops={"key": "public.gin_trgm_ops"},
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(Text)  # as first seen
+    key: Mapped[str] = mapped_column(Text, unique=True)
+    domain: Mapped[str | None] = mapped_column(String(255))  # careers domain; set in step 6
+    created_at: Mapped[datetime] = _now()
+
+
+class Job(Base):
+    """One canonical opening: what search returns. Fields come from its primary posting
+    (open first, then employer ATS over job board, then most recently seen)."""
+
+    __tablename__ = "jobs"
+    __table_args__ = (
+        CheckConstraint("status IN ('open', 'closed')", name="status"),
+        Index("ix_jobs_search", "search_vector", postgresql_using="gin"),
+        Index("ix_jobs_status_sort", "status", "sort_at", "id"),
+        Index(
+            "ix_jobs_location_trgm",
+            "location_search",
+            postgresql_using="gin",
+            postgresql_ops={"location_search": "public.gin_trgm_ops"},
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), index=True)
+    primary_posting_id: Mapped[int | None] = mapped_column(
+        ForeignKey("postings.id", use_alter=True, name="fk_jobs_primary_posting")
+    )
+    title: Mapped[str] = mapped_column(Text, server_default="")
+    location: Mapped[str] = mapped_column(Text, server_default="")
+    locations: Mapped[list[Any]] = mapped_column(server_default="[]")
+    location_search: Mapped[str] = mapped_column(Text, server_default="")  # lower-case, all
+    remote: Mapped[str | None] = mapped_column(String(8))
+    employment_type: Mapped[str | None] = mapped_column(String(16))
+    salary_min: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    salary_max: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    salary_currency: Mapped[str | None] = mapped_column(String(3))
+    salary_period: Mapped[str | None] = mapped_column(String(8))
+    posted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    first_seen_at: Mapped[datetime] = _now()
+    # Newest first in browse order: posted date, else first seen.
+    sort_at: Mapped[datetime] = _now()
+    status: Mapped[str] = mapped_column(String(8), server_default="open")
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    search_vector: Mapped[Any | None] = mapped_column(TSVECTOR)
+    updated_at: Mapped[datetime] = _now()

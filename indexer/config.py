@@ -21,6 +21,10 @@ class Settings:
     request_timeout: float = field(
         default_factory=lambda: float(os.environ.get("INDEXER_REQUEST_TIMEOUT", "30"))
     )
+    # Bearer token for write endpoints (POST /v1/sources). Unset: writes are disabled.
+    admin_token: str | None = field(
+        default_factory=lambda: os.environ.get("INDEXER_ADMIN_TOKEN") or None
+    )
 
 
 def get_settings() -> Settings:

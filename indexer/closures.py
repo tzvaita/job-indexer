@@ -25,6 +25,7 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from indexer.alerts import raise_alert, set_status
+from indexer.jobs import sync_jobs
 from indexer.models import Alert, Posting, PostingChange, Run
 
 CLOSE_AFTER_MISSED_RUNS = 2
@@ -104,6 +105,7 @@ def close_postings(session: Session, posting_ids: list[int], *, run_id: int, now
         )
         for pid in closed
     )
+    sync_jobs(session, closed)  # a job closes when its last open posting does
     return len(closed)
 
 

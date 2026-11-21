@@ -12,7 +12,7 @@
   {%- if j -%}{{ 'missing' if j != 'na' else '–' }}{%- else -%}{{ caller() }}{%- endif -%}
 </td>
 {%- endmacro %}
-<p class="small"><a href="/">Overview</a> ›</p>
+<p class="small"><a href="/dashboard/">Overview</a> ›</p>
 <h1>{{ pf.name }} <span class="badge {{ pf.build_status }}">{{ pf.build_status }}</span></h1>
 <dl class="facts">
   <dt>Slug</dt><dd><code>{{ pf.slug }}</code></dd>
@@ -73,7 +73,7 @@
     <td>{% if s.url %}<a href="{{ s.url }}" rel="noreferrer">{{ s.identifier }}</a>{% else %}{{ s.identifier }}{% endif %}{% if not s.active %} <span class="badge">inactive</span>{% endif %}</td>
     <td>{{ s.company_name or '' }}</td>
     <td class="n">{{ s.open_postings | num }}</td>
-    <td>{% if s.last_run %}<a href="/runs?source={{ s.id }}">{{ run_status(s.last_run) }}</a> <span class="small muted">{{ s.last_run.started_at | ago }}</span>{% else %}<span class="muted">never run</span>{% endif %}</td>
+    <td>{% if s.last_run %}<a href="/dashboard/runs?source={{ s.id }}">{{ run_status(s.last_run) }}</a> <span class="small muted">{{ s.last_run.started_at | ago }}</span>{% else %}<span class="muted">never run</span>{% endif %}</td>
     <td class="small">{{ s.last_success_at | ago }}</td>
     <td class="n">{% if s.consecutive_failures %}<span class="badge failed">{{ s.consecutive_failures }}</span>{% else %}0{% endif %}</td>
   </tr>
@@ -102,7 +102,7 @@
   {% endfor %}
   </tbody>
 </table></div>
-<p class="small"><a href="/runs?platform={{ pf.slug }}">All {{ pf.name }} runs →</a></p>
+<p class="small"><a href="/dashboard/runs?platform={{ pf.slug }}">All {{ pf.name }} runs →</a></p>
 {% else %}
 <p class="muted">No runs yet.</p>
 {% endif %}
@@ -110,9 +110,9 @@
 <h2 id="samples">Sample records</h2>
 <div class="filters">
   <span class="muted">Show open postings</span>
-  <a href="/platforms/{{ pf.slug }}#samples" {% if not p.missing_filter %}class="on"{% endif %}>all</a>
+  <a href="/dashboard/platforms/{{ pf.slug }}#samples" {% if not p.missing_filter %}class="on"{% endif %}>all</a>
   {% for f in FIELDS %}
-  <a href="/platforms/{{ pf.slug }}?missing={{ f.key }}#samples" {% if p.missing_filter and p.missing_filter.key == f.key %}class="on"{% endif %}>missing {{ f.label | lower }}</a>
+  <a href="/dashboard/platforms/{{ pf.slug }}?missing={{ f.key }}#samples" {% if p.missing_filter and p.missing_filter.key == f.key %}class="on"{% endif %}>missing {{ f.label | lower }}</a>
   {% endfor %}
 </div>
 <p class="small muted">
