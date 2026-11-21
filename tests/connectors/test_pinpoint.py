@@ -123,3 +123,12 @@ async def test_unknown_site_and_errors() -> None:
     async with ctx_for(None, status=503) as ctx:
         down = await dry_run(pinpoint, site("nccgroup"), ctx)
     assert down.status == "failed" and down.error_class == "IncompleteRun"
+
+
+async def test_board_of_placeholder_sample_jobs_is_not_a_real_board() -> None:
+    # Recorded live: an unused Pinpoint account showing Pinpoint's sample jobs in
+    # hipster ipsum ("Head of DEI - UK", "Customer Service Rep").
+    async with ctx_for("ringier_demo_board.json") as ctx:
+        result = await dry_run(pinpoint, site("ringier"), ctx)
+    assert result.status == "failed" and result.error_class == "SourceNotFound"
+    assert "placeholder" in result.error

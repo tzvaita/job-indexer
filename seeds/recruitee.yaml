@@ -152,3 +152,5 @@ sources:
   - identifier: "onejar1"  # 55 jobs
     company_name: "OneJar"
     url: "https://onejar1.recruitee.com"
+  - identifier: "snapmagic"  # also on another platform: deduplication example
+    company_name: "SnapMagic"

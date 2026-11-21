@@ -152,3 +152,9 @@ sources:
   - identifier: "listenlabs"  # 34 jobs
     company_name: "Listen Labs"
     url: "https://jobs.ashbyhq.com/listenlabs"
+  - identifier: "alector"  # also on another platform: deduplication example
+    company_name: "Alector"
+  - identifier: "snapmagic"  # also on another platform: deduplication example
+    company_name: "SnapMagic"
+  - identifier: "kalshi"  # also on another platform: deduplication example
+    company_name: "Kalshi"

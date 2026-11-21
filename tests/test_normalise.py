@@ -90,3 +90,12 @@ def test_rate_key_groups_subdomains() -> None:
     assert rate_key("boards-api.greenhouse.io") == "greenhouse.io"
     assert rate_key("join.com") == "join.com"
     assert rate_key("127.0.0.1:8000") == "127.0.0.1"
+
+
+def test_placeholder_text() -> None:
+    from indexer.normalise import looks_like_placeholder
+
+    assert looks_like_placeholder("Lorem ipsum dolor sit amet, consectetur adipiscing elit.")
+    assert looks_like_placeholder("Vape tattooed gentrify pug, chambray tilde taiyaki.")
+    assert not looks_like_placeholder("Our office has a Polaroid wall and kombucha on tap.")
+    assert not looks_like_placeholder("Build payment APIs in Python and Postgres.")

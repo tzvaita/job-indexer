@@ -222,3 +222,15 @@ async def test_lever_two_runs_and_workplace_change(db: str) -> None:
     r3 = await run(source_id)
     assert (r3.changed, r3.unchanged) == (1, 4)
     assert changes() == [(jobs[0]["id"], "remote", old, jobs[0]["workplaceType"])]
+
+
+async def test_placeholder_descriptions_are_invalid(db: str) -> None:
+    jobs = copy.deepcopy(load("greenhouse/discord_jobs.json")["jobs"][:2])
+    jobs[0]["content"] = (
+        "&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit.&lt;/p&gt;"
+    )
+    board = FakeGreenhouse(jobs)
+    source_id = add_source("greenhouse", "discord")
+    result = await board.run(source_id)
+    assert (result.status, result.new, len(result.invalid)) == ("ok", 1, 1)
+    assert result.invalid[0].errors == ["description: placeholder text"]

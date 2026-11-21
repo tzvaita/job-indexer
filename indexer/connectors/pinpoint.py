@@ -18,6 +18,7 @@ from indexer.normalise import (
     guess_period,
     html_to_text,
     jsonld,
+    looks_like_placeholder,
 )
 from indexer.records import JobRecord, RemoteStatus, Salary
 from indexer.transport import FetchContext, FetchError
@@ -75,6 +76,16 @@ class PinpointConnector(PublicFeedConnector):
         postings = body.get("data") if isinstance(body, dict) else None
         if not isinstance(postings, list):
             raise IncompleteRun("unexpected response shape: no data list")
+        filler = sum(
+            looks_like_placeholder(html_to_text(posting.get("description") or ""))
+            for posting in postings
+        )
+        if postings and filler * 2 >= len(postings):
+            # Pinpoint fills unused accounts with sample jobs ("Head of DEI - UK" in
+            # hipster ipsum). Such a board isn't a real employer's job list.
+            raise SourceNotFound(
+                f"Pinpoint site '{source.identifier}' shows only placeholder sample jobs"
+            )
         for posting in postings:
             posting_id = str(posting.get("id") or "")
             if not posting_id:

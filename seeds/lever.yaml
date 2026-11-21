@@ -14,3 +14,5 @@ sources:
     company_name: Outreach
   - identifier: jumpcloud    # 37
     company_name: JumpCloud
+  - identifier: "alector"  # also on another platform: deduplication example
+    company_name: "Alector"

@@ -33,3 +33,18 @@ def html_to_text(markup: str) -> str:
     lines = (_SPACES.sub(" ", line).strip() for line in text.split("\n"))
     text = "\n".join(lines)
     return _BLANK_LINES.sub("\n\n", text).strip()
+
+
+# Words from "lorem ipsum" and "hipster ipsum" filler. Real descriptions don't use three
+# of them; demo postings (Pinpoint's sample jobs on unused accounts) do.
+_FILLER = re.compile(
+    r"\b(lorem|ipsum|dolor sit|consectetur|adipiscing|gentrify|chambray|letterpress|"
+    r"snackwave|jianbing|affogato|mlkshk|taiyaki|marfa|kombucha|cronut|tote bag|"
+    r"keytar|schlitz|polaroid|normcore|meggings|banh mi|scenester)\b",
+    re.IGNORECASE,
+)
+
+
+def looks_like_placeholder(text: str) -> bool:
+    """True for filler text (lorem or hipster ipsum) standing in for a description."""
+    return len({m.group(0).lower() for m in _FILLER.finditer(text or "")}) >= 3

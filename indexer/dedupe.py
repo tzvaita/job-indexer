@@ -7,7 +7,9 @@ Signals, strongest first:
 2. Same company and same requisition ID, unique within each source, and titles that
    share at least one word (two ATSs at one company can number requisitions apart).
 3. Same company, same normalised title, an overlapping location, and description text
-   at least DESCRIPTION_SIMILARITY alike.
+   at least DESCRIPTION_SIMILARITY alike, unless both carry requisition IDs from the
+   same platform and they differ: one numbering scheme, two openings (NextRoll posts
+   one template per region on two Greenhouse boards).
 
 Never merged: two postings of one source (the platform's own ID keeps them apart),
 and postings that only share a title. Same title in two cities is two jobs.
@@ -26,7 +28,10 @@ from dataclasses import dataclass, field
 
 from indexer.normalise import company_key
 
-DESCRIPTION_SIMILARITY = 0.7  # Jaccard of 5-word shingles
+# Jaccard of 5-word shingles. 0.4 is the 95th percentile of the similarity between
+# *different* roles at the same company (2,576 live pairs, 2026-11-21): shared company
+# boilerplate alone rarely gets there. See docs/dedupe.md.
+DESCRIPTION_SIMILARITY = 0.4
 SHINGLE_WORDS = 5
 
 # Gender and diversity markers that some countries require in titles: "(m/w/d)",
@@ -40,28 +45,72 @@ _STOP = {"and", "the", "of", "for", "in", "at", "to", "a", "an", "with", "m", "w
 
 
 def _fold(text: str) -> str:
-    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    return " ".join(_NON_WORD.sub(" ", text.lower()).split())
+    """Lower case, accents dropped, punctuation to spaces. Letters of every script stay
+    (an ASCII-only fold would turn Cyrillic or Chinese titles into empty strings)."""
+    decomposed = unicodedata.normalize("NFKD", text.casefold())
+    bare = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    return " ".join(_NON_WORD.sub(" ", bare).replace("_", " ").split())
 
 
 def title_key(title: str) -> str:
     return _fold(_GENDER.sub(" ", title))
 
 
+# Words that name a site rather than a place: "New York Office", "Berlin HQ".
+_SITE_WORDS = {"office", "hq", "headquarters", "campus", "hub", "site"}
+_REMOTE_WORDS = {"remote", "fully", "anywhere", "work", "from", "home", "wfh", "virtual"}
+# Spellings of one country seen in postings.
+_COUNTRY = {
+    "usa": "united states",
+    "us": "united states",
+    "u s": "united states",
+    "united states of america": "united states",
+    "uk": "united kingdom",
+    "great britain": "united kingdom",
+    "deutschland": "germany",
+}  # fmt: skip  (full names only: "CA" could be Canada or California)
+
+
+def _place(text: str) -> str:
+    words = [w for w in _fold(text).split() if w not in _SITE_WORDS]
+    joined = " ".join(words)
+    return _COUNTRY.get(joined, joined)
+
+
 def location_keys(locations: Iterable[str]) -> frozenset[str]:
-    """The city part of each location ("Berlin, Germany" → "berlin"); remote roles keep
-    their country ("Remote (Canada)" → "remote canada") so remote US ≠ remote Canada."""
+    """Comparable places: the city part of each location ("Berlin, Germany" → "berlin",
+    "New York Office" → "new york"), and for remote roles "remote:" plus each country
+    or region named ("Remote (Canada)" → "remote:ca"; plain "Remote" → "remote:")."""
     keys = set()
     for location in locations:
-        folded = _fold(location or "")
-        if not folded:
+        if not (location or "").strip():
             continue
-        if folded.startswith("remote") or folded.endswith("remote"):
-            keys.add(folded)
+        folded = _fold(location)
+        if set(folded.split()) & {"remote", "anywhere", "wfh", "virtual"}:
+            parts = re.split(r"[,()/|\-]+", location)
+            regions = {_place(p) for p in parts} - {""}
+            regions = {r for r in regions if not set(r.split()) <= _REMOTE_WORDS}
+            keys |= {f"remote:{r}" for r in regions} or {"remote:"}
+            # "San Francisco, CA / Remote" is also a place
+            first = _place(parts[0])
+            if first and not set(first.split()) <= _REMOTE_WORDS:
+                keys.add(first)
             continue
-        city = _fold((location or "").split(",")[0])
-        keys.add(city or folded)
+        city = _place(location.split(",")[0]) or _place(location)
+        if city:
+            keys.add(city)
     return frozenset(keys)
+
+
+def places_overlap(a: frozenset[str], b: frozenset[str]) -> bool:
+    """Same place, or both remote with a shared country (or no country on one side)."""
+    if a & b:
+        return True
+    ra = {k[7:] for k in a if k.startswith("remote:")}
+    rb = {k[7:] for k in b if k.startswith("remote:")}
+    if not ra or not rb:
+        return False
+    return "" in ra or "" in rb or bool(ra & rb)
 
 
 def shingles(text: str) -> frozenset[int]:
@@ -89,11 +138,13 @@ class Candidate:
 
     key: object  # posting id, or a label in tests
     source: object  # source id: postings of one source are never merged
+    platform: str | None  # requisition IDs only conflict within one platform
     company: str  # company_key
     title: str  # title_key
     locations: frozenset[str]
     apply_url: str | None  # None when the URL isn't unique within its source
     requisition: str | None  # None when the ID isn't unique within its source
+    requisition_raw: str | None  # as given; for telling openings apart, not merging
     text: frozenset[int] = field(default_factory=frozenset, repr=False)
 
     @classmethod
@@ -102,6 +153,7 @@ class Candidate:
         key: object,
         source: object,
         *,
+        platform: str | None = None,
         company: str,
         title: str,
         locations: Iterable[str],
@@ -114,6 +166,7 @@ class Candidate:
         return cls(
             key=key,
             source=source,
+            platform=platform,
             company=company_key(company),
             title=title_key(title),
             locations=location_keys(locations),
@@ -121,6 +174,7 @@ class Candidate:
             requisition=(_fold(requisition_id) or None)
             if requisition_id and requisition_unique
             else None,
+            requisition_raw=_fold(requisition_id or "") or None,
             text=shingles(description_text),
         )
 
@@ -136,9 +190,17 @@ def match(a: Candidate, b: Candidate) -> str | None:
     if a.requisition and a.requisition == b.requisition and _share_a_word(a.title, b.title):
         return "requisition"
     if (
+        a.platform
+        and a.platform == b.platform
+        and a.requisition_raw
+        and b.requisition_raw
+        and a.requisition_raw != b.requisition_raw
+    ):
+        return None  # one numbering scheme, two requisitions: two openings
+    if (
         a.title
         and a.title == b.title
-        and a.locations & b.locations
+        and places_overlap(a.locations, b.locations)
         and similarity(a.text, b.text) >= DESCRIPTION_SIMILARITY
     ):
         return "content"
@@ -169,14 +231,21 @@ def cluster(candidates: list[Candidate]) -> list[list[Candidate]]:
             blocks.setdefault(("u", c.apply_url), []).append(i)
         if c.requisition:
             blocks.setdefault(("r", c.company, c.requisition), []).append(i)
-        for place in c.locations if c.title else ():  # rule 3 needs a shared place
+        places = {"remote" if p.startswith("remote:") else p for p in c.locations}
+        for place in places if c.title else ():  # rule 3 needs a shared place
             blocks.setdefault(("t", c.company, c.title, place), []).append(i)
+    # Sources already in each group: a chain of matches (A~B, B~C) must not put two
+    # postings of one source together.
+    sources = {i: {c.source} for i, c in enumerate(candidates)}
     for members in blocks.values():
         for x in range(len(members)):
             for y in range(x + 1, len(members)):
-                i, j = members[x], members[y]
-                if find(i) != find(j) and match(candidates[i], candidates[j]):
-                    parent[find(i)] = find(j)
+                ri, rj = find(members[x]), find(members[y])
+                if ri == rj or sources[ri] & sources[rj]:
+                    continue
+                if match(candidates[members[x]], candidates[members[y]]):
+                    parent[ri] = rj
+                    sources[rj] |= sources.pop(ri)
     groups: dict[int, list[Candidate]] = {}
     for i, c in enumerate(candidates):
         groups.setdefault(find(i), []).append(c)

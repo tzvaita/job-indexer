@@ -6,7 +6,8 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 - **Done:** steps 1 to 4; step 5's 16 Group A1 connectors (Workday partly). Step 0 is done except CI (see open items).
 - **Deferred:** step 5's deploy (Tenny, 2026-11-21).
-- **Next:** step 6, deduplication. Done when the labelled test set passes.
+- **Done:** step 6, deduplication: the labelled set passes (16/20 found, 0 false merges). See `docs/dedupe.md`.
+- **Next:** step 7, Group A2 (16 platforms: BambooHR, JazzHR, UltiPro, Eightfold, Oracle, SuccessFactors, CSOD, Phenom, Paycom, Paylocity, ADP, iCIMS, Jobvite, PageUp, Taleo, Avature).
 - **Git:** everything committed on `main`. No remote.
 - **Running:** `docker compose up -d` starts a worker that refreshes 676 sources every 12 hours. Rebuild app and worker together after code changes.
 
@@ -37,6 +38,7 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - [ ] Company names: "A/S" and similar slash forms split into separate words in `company_key`; revisit with the deduplication test set (step 6).
 - [ ] Workday: re-run `indexer seed-candidates` at the new rate to reach 50 sites; seed large employers once small ones run cleanly; watch for 429s (rung 2, `curl_cffi`, would need approval).
 - [ ] Deploy should rebuild app and worker together, always (a stale worker silently skipped new platforms here).
+- [ ] Spot-check the deduplication labels (200 pairs, by Claude) and, ideally, label a second set for a fair measure.
 - [ ] `docs/dependencies.md` is a draft (packages, services, the ats-scrapers employer lists); complete it at handoff.
 
 ## Decisions made with Tenny (2026-11-13)
@@ -177,13 +179,26 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Rate limits are now per domain** (`rate_key`): all of `{tenant}.wdN.myworkdayjobs.com` share one budget, likewise every `{company}.recruitee.com` etc. Workday runs at 0.25/s.
 - **Found and fixed: the worker was silently failing new platforms.** Its image predated the new connectors, so 54 scheduled refreshes raised "no connector" before a run row existed: nothing on the dashboard, no alert, and the sources' next run pushed 12 hours out. Now a run that can't start is recorded as a failed run (`NoConnector`) with backoff and alerts, and the 54 sources were requeued. **Lesson: rebuild the worker after every connector change** (`docker compose up -d --build`).
 
+### 2026-11-21: step 6
+
+- `indexer/dedupe.py`: apply URL, requisition and content rules; same-platform requisition veto; blocked clustering that never joins two postings of one source. `jobs.py` matches new and changed postings into shared jobs and splits ones that stop matching.
+- Labelled set of 200 real pairs (`tests/fixtures/dedupe/pairs.json.gz`) from 135 companies live on 2+ boards; labels by Claude, not yet reviewed by a person. 16/20 found, 0 false merges.
+- Live: Alector, SnapMagic, Kalshi and NextRoll added on two boards each; 15 jobs merged.
+- Dashboard `/dashboard/duplicates`: merged groups and near misses.
+- **Found and fixed while labelling: placeholder jobs in the index.** Unused Pinpoint accounts show Pinpoint's sample jobs in hipster ipsum ("Head of DEI - UK"). Three seeded boards (groupon, ringier, tileshop) were only that: their 15 postings were deleted, the sources deactivated and replaced by three real boards. Now any posting with filler text is invalid on every platform, and a Pinpoint board that is mostly filler fails as `SourceNotFound`.
+
+**Unverified:**
+- The labels (Tenny to spot-check `tests/fixtures/dedupe/pairs.json.gz`).
+- The matcher has been tuned on its own test set; a second labelled set would measure it fairly.
+- Job boards (group D), the main future source of duplicates.
+
 ## After a restart
 
 ```bash
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 225 passed
+uv run pytest -q              # should be 245 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

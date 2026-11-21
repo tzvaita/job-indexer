@@ -17,3 +17,9 @@ sources:
   - identifier: airbnb       # 214; apply links go to careers.airbnb.com
     company_name: Airbnb
     url: https://job-boards.greenhouse.io/airbnb
+  - identifier: "kalshi"  # also on another platform: deduplication example
+    company_name: "Kalshi"
+  - identifier: "nextroll"  # also on another platform: deduplication example
+    company_name: "NextRoll"
+  - identifier: "nextrollinc"  # also on another platform: deduplication example
+    company_name: "NextRoll"

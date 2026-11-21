@@ -37,6 +37,7 @@ from indexer.diff import (
 from indexer.jobs import sync_jobs
 from indexer.models import FetchFailure as FetchFailureRow
 from indexer.models import Posting, PostingChange, Run, Source
+from indexer.normalise import looks_like_placeholder
 from indexer.records import OPTIONAL_FIELDS, REQUIRED_FIELDS, JobRecord
 from indexer.sources import source_ref
 from indexer.transport import FetchContext, FetchError, FetchFailure
@@ -181,6 +182,9 @@ async def collect(
         except ValidationError as exc:
             errors = [f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors()]
             result.invalid.append(InvalidJob(raw.external_id, errors))
+            continue
+        if looks_like_placeholder(record.description_text):
+            result.invalid.append(InvalidJob(raw.external_id, ["description: placeholder text"]))
             continue
         result.items.append(Item(raw=raw, record=record, listing_hash=lhash))
 

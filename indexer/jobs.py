@@ -18,7 +18,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from indexer import dedupe
-from indexer.models import Company, Job, Posting
+from indexer.models import Company, Job, Platform, Posting, Source
 from indexer.normalise import company_key
 
 # Description characters that go into the search index; the rest adds little.
@@ -122,6 +122,7 @@ def sync_jobs(session: Session, posting_ids: Iterable[int], *, rematch: bool = T
 
 
 _POOL_COLUMNS = (
+    Platform.slug,
     Posting.id,
     Posting.source_id,
     Posting.job_id,
@@ -134,9 +135,17 @@ _POOL_COLUMNS = (
 )
 
 
+def _pool_query():  # noqa: ANN202
+    return (
+        select(*_POOL_COLUMNS)
+        .join(Source, Source.id == Posting.source_id)
+        .join(Platform, Platform.id == Source.platform_id)
+    )
+
+
 def _assign(session: Session, ids: list[int]) -> set[int]:
     """Cluster the given postings with their possible duplicates; returns jobs touched."""
-    touched = session.execute(select(*_POOL_COLUMNS).where(Posting.id.in_(ids))).all()
+    touched = session.execute(_pool_query().where(Posting.id.in_(ids))).all()
     companies = {company_key(r.company) for r in touched}
     company_ids = {
         k: ensure_company(session, next(r.company for r in touched if company_key(r.company) == k))
@@ -145,15 +154,13 @@ def _assign(session: Session, ids: list[int]) -> set[int]:
     # The pool: every posting of these companies (through their jobs) plus every posting
     # sharing an apply URL with a touched one.
     pool_rows = session.execute(
-        select(*_POOL_COLUMNS)
+        _pool_query()
         .join(Job, Job.id == Posting.job_id)
         .where(Job.company_id.in_(company_ids.values()))
     ).all()
     urls = {r.apply_url for r in touched if r.apply_url}
     if urls:
-        pool_rows += session.execute(
-            select(*_POOL_COLUMNS).where(Posting.apply_url.in_(urls))
-        ).all()
+        pool_rows += session.execute(_pool_query().where(Posting.apply_url.in_(urls))).all()
     rows = {r.id: r for r in [*pool_rows, *touched]}
     unique_url, unique_req = _unique_within_source(session, {r.source_id for r in rows.values()})
 
@@ -173,6 +180,7 @@ def _assign(session: Session, ids: list[int]) -> set[int]:
         dedupe.Candidate.build(
             r.id,
             r.source_id,
+            platform=r.slug,
             company=r.company,
             title=r.title,
             locations=[r.location, *(r.locations or [])],
