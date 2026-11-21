@@ -195,6 +195,9 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 ### 2026-11-21: step 7, Group A2 (in progress)
 
 - **BambooHR:** done except two scheduled runs. 50 companies seeded; six run twice (97 jobs, none invalid). `/careers/list` JSON plus a detail call per new/changed job. `locationType` codes inferred from data.
+- **JazzHR, iCIMS, Jobvite:** done except two scheduled runs. 50 sources each. JazzHR: list page + job pages (JSON-LD, else the page block; inactive accounts detected). iCIMS: paged search ("Page x of y") + job pages. Jobvite: ranged search pages with boundary re-reads + job pages (meta line when no JSON-LD).
+- **Shared:** a shorter spelling of a place ("Laurel, Maryland") now gives way to a fuller one ("Laurel, Maryland, United States") in `unique_locations`; postings whose location lists change record that once on their next run.
+- **PageUp:** connector and tests in; seeding in progress.
 
 ## After a restart
 
@@ -202,7 +205,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 252 passed
+uv run pytest -q              # should be 279 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

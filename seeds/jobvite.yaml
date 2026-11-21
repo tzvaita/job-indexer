@@ -1,0 +1,154 @@
+# Jobvite employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/jobvite.csv.
+platform: jobvite
+sources:
+  - identifier: "nutanix"  # 232 jobs
+    company_name: "Nutanix"
+    url: "https://jobs.jobvite.com/nutanix"
+  - identifier: "natixis"  # 9 jobs
+    company_name: "Natixis Investment Managers"
+    url: "https://jobs.jobvite.com/natixis"
+  - identifier: "coe22"  # 21 jobs
+    company_name: "The Church of Eleven22"
+    url: "https://jobs.jobvite.com/coe22"
+  - identifier: "vitaminworld"  # 207 jobs
+    company_name: "Vitamin World"
+    url: "https://jobs.jobvite.com/vitaminworld"
+  - identifier: "starwoodcapitalgroup"  # 5 jobs
+    company_name: "Starwood Capital Group"
+    url: "https://jobs.jobvite.com/starwoodcapitalgroup"
+  - identifier: "braviumconsulting"  # 8 jobs
+    company_name: "Bravium Consulting"
+    url: "https://jobs.jobvite.com/braviumconsulting"
+  - identifier: "greenopsfl"  # 17 jobs
+    company_name: "Jungle Boys Florida"
+    url: "https://jobs.jobvite.com/greenopsfl"
+  - identifier: "elire"  # 1 jobs
+    company_name: "Elire"
+    url: "https://jobs.jobvite.com/elire"
+  - identifier: "rrm"  # 1 jobs
+    company_name: "Recreation Resource Management"
+    url: "https://jobs.jobvite.com/rrm"
+  - identifier: "yeoandyeo"  # 6 jobs
+    company_name: "Yeo & Yeo"
+    url: "https://jobs.jobvite.com/yeoandyeo"
+  - identifier: "daytonymca"  # 120 jobs
+    company_name: "YMCA of Greater Dayton"
+    url: "https://jobs.jobvite.com/daytonymca"
+  - identifier: "attindas"  # 22 jobs
+    company_name: "Attindas"
+    url: "https://jobs.jobvite.com/attindas"
+  - identifier: "reveal"  # 10 jobs
+    company_name: "Reveal"
+    url: "https://jobs.jobvite.com/reveal"
+  - identifier: "openlending"  # 12 jobs
+    company_name: "Open Lending"
+    url: "https://jobs.jobvite.com/openlending"
+  - identifier: "cristaministries"  # 50 jobs
+    company_name: "CRISTA Ministries"
+    url: "https://jobs.jobvite.com/cristaministries"
+  - identifier: "ripcity"  # 5 jobs
+    company_name: "Rip City"
+    url: "https://jobs.jobvite.com/ripcity"
+  - identifier: "ayrwellness"  # 171 jobs
+    company_name: "Ayr Wellness"
+    url: "https://jobs.jobvite.com/ayrwellness"
+  - identifier: "commonground"  # 8 jobs
+    company_name: "Common Ground"
+    url: "https://jobs.jobvite.com/commonground"
+  - identifier: "strivecollegiate"  # 7 jobs
+    company_name: "STRIVE Collegiate Academy"
+    url: "https://jobs.jobvite.com/strivecollegiate"
+  - identifier: "ago"  # 7 jobs
+    company_name: "Art Gallery of Ontario"
+    url: "https://jobs.jobvite.com/ago"
+  - identifier: "uplight"  # 5 jobs
+    company_name: "Uplight"
+    url: "https://jobs.jobvite.com/uplight"
+  - identifier: "schneidergeospatial"  # 1 jobs
+    company_name: "Schneider Geospatial"
+    url: "https://jobs.jobvite.com/schneidergeospatial"
+  - identifier: "iqgroup"  # 10 jobs
+    company_name: "IQ Group Australia"
+    url: "https://jobs.jobvite.com/iqgroup"
+  - identifier: "anthology"  # 11 jobs
+    company_name: "Blackboard"
+    url: "https://jobs.jobvite.com/anthology"
+  - identifier: "xperi"  # 10 jobs
+    company_name: "TiVo"
+    url: "https://jobs.jobvite.com/xperi"
+  - identifier: "humble-bundle"  # 2 jobs
+    company_name: "Humble Bundle"
+    url: "https://jobs.jobvite.com/humble-bundle"
+  - identifier: "childserve"  # 122 jobs
+    company_name: "ChildServe"
+    url: "https://jobs.jobvite.com/childserve"
+  - identifier: "trinity-pm"  # 92 jobs
+    company_name: "Trinity Property Consultants"
+    url: "https://jobs.jobvite.com/trinity-pm"
+  - identifier: "morrisonkids"  # 18 jobs
+    company_name: "Morrison Child and Family Services"
+    url: "https://jobs.jobvite.com/morrisonkids"
+  - identifier: "parkwayseniorliving"  # 13 jobs
+    company_name: "The Parkway Senior Living"
+    url: "https://jobs.jobvite.com/parkwayseniorliving"
+  - identifier: "parkland"  # 122 jobs
+    company_name: "Parkland Corporation"
+    url: "https://jobs.jobvite.com/parkland"
+  - identifier: "helsinntherapeuticsus"  # 1 jobs
+    company_name: "Helsinn Therapeutics"
+    url: "https://jobs.jobvite.com/helsinntherapeuticsus"
+  - identifier: "lmps-holdings"  # 7 jobs
+    company_name: "LMPS Holdings, LLC"
+    url: "https://jobs.jobvite.com/lmps-holdings"
+  - identifier: "cmgfi"  # 9 jobs
+    company_name: "CMG Financial"
+    url: "https://jobs.jobvite.com/cmgfi"
+  - identifier: "theopusgroup"  # 21 jobs
+    company_name: "The Opus Group"
+    url: "https://jobs.jobvite.com/theopusgroup"
+  - identifier: "bigbrandtire"  # 120 jobs
+    company_name: "Big Brand Tire"
+    url: "https://jobs.jobvite.com/bigbrandtire"
+  - identifier: "cyberbatinc"  # 42 jobs
+    company_name: "Cyber B.A.T. Inc"
+    url: "https://jobs.jobvite.com/cyberbatinc"
+  - identifier: "cronosgroup"  # 9 jobs
+    company_name: "Cronos Group Inc."
+    url: "https://jobs.jobvite.com/cronosgroup"
+  - identifier: "jacobyandmeyerscareers"  # 23 jobs
+    company_name: "Jacoby & Meyers"
+    url: "https://jobs.jobvite.com/jacobyandmeyerscareers"
+  - identifier: "forescout"  # 28 jobs
+    company_name: "Forescout Technologies Inc."
+    url: "https://jobs.jobvite.com/forescout"
+  - identifier: "safecu"  # 7 jobs
+    company_name: "SAFE Credit Union"
+    url: "https://jobs.jobvite.com/safecu"
+  - identifier: "aculocity"  # 4 jobs
+    company_name: "Aculocity, LLC"
+    url: "https://jobs.jobvite.com/aculocity"
+  - identifier: "vinlux"  # 4 jobs
+    company_name: "VinLux"
+    url: "https://jobs.jobvite.com/vinlux"
+  - identifier: "shiftdigital"  # 20 jobs
+    company_name: "Shift Digital"
+    url: "https://jobs.jobvite.com/shiftdigital"
+  - identifier: "arnold"  # 2 jobs
+    company_name: "Arnold"
+    url: "https://jobs.jobvite.com/arnold"
+  - identifier: "highpoint-global"  # 4 jobs
+    company_name: "HighPoint"
+    url: "https://jobs.jobvite.com/highpoint-global"
+  - identifier: "autocar-parts-llc"  # 6 jobs
+    company_name: "Autocar Parts, LLC"
+    url: "https://jobs.jobvite.com/autocar-parts-llc"
+  - identifier: "cosettepharma"  # 19 jobs
+    company_name: "Cosette Pharmaceuticals Inc."
+    url: "https://jobs.jobvite.com/cosettepharma"
+  - identifier: "bowl"  # 13 jobs
+    company_name: "United States Bowling Congress"
+    url: "https://jobs.jobvite.com/bowl"
+  - identifier: "salsa"  # 92 jobs
+    company_name: "Salsa Jeans"
+    url: "https://jobs.jobvite.com/salsa"

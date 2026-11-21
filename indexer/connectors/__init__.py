@@ -9,8 +9,12 @@ from indexer.connectors.breezy import BreezyConnector
 from indexer.connectors.dayforce import DayforceConnector
 from indexer.connectors.gem import GemConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
+from indexer.connectors.icims import ICIMSConnector
+from indexer.connectors.jazzhr import JazzHRConnector
+from indexer.connectors.jobvite import JobviteConnector
 from indexer.connectors.join import JoinConnector
 from indexer.connectors.lever import LeverConnector
+from indexer.connectors.pageup import PageUpConnector
 from indexer.connectors.personio import PersonioConnector
 from indexer.connectors.pinpoint import PinpointConnector
 from indexer.connectors.recruitee import RecruiteeConnector
@@ -41,6 +45,10 @@ CONNECTORS: dict[str, Connector] = {
         DayforceConnector(),
         WorkdayConnector(),
         BambooHRConnector(),
+        JazzHRConnector(),
+        ICIMSConnector(),
+        JobviteConnector(),
+        PageUpConnector(),
     )
 }
 

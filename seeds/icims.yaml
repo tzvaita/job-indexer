@@ -1,0 +1,154 @@
+# iCIMS employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/icims.csv.
+platform: icims
+sources:
+  - identifier: "careers-chapmanbros"  # 5 jobs
+    company_name: "CHAPMAN BROS"
+    url: "https://careers-chapmanbros.icims.com/jobs"
+  - identifier: "ecg-llc"  # 3 jobs
+    company_name: "Llc"
+    url: "https://ecg-llc.icims.com/jobs"
+  - identifier: "careers-centralmarket"  # 19 jobs
+    company_name: "H-E-B, L.P."
+    url: "https://careers-centralmarket.icims.com/jobs"
+  - identifier: "careers-kearnybank"  # 27 jobs
+    company_name: "Kearny Bank"
+    url: "https://careers-kearnybank.icims.com/jobs"
+  - identifier: "careers-atriuminternal"  # 14 jobs
+    company_name: "atriuminternal"
+    url: "https://careers-atriuminternal.icims.com/jobs"
+  - identifier: "careers-ja-axa"  # 50 jobs
+    company_name: "ja-axa"
+    url: "https://careers-ja-axa.icims.com/jobs"
+  - identifier: "careers-ymcagreenville"  # 38 jobs
+    company_name: "YMCA of Greenville"
+    url: "https://careers-ymcagreenville.icims.com/jobs"
+  - identifier: "managementcareers-missionlinen"  # 90 jobs
+    company_name: "Mission Linen"
+    url: "https://managementcareers-missionlinen.icims.com/jobs"
+  - identifier: "careers-gocs"  # 59 jobs
+    company_name: "G.O Construction Services"
+    url: "https://careers-gocs.icims.com/jobs"
+  - identifier: "careers-rivet"  # 42 jobs
+    company_name: "Na 'Oiwi Kane"
+    url: "https://careers-rivet.icims.com/jobs"
+  - identifier: "careers-fairrite"  # 4 jobs
+    company_name: "Fair-Rite Products"
+    url: "https://careers-fairrite.icims.com/jobs"
+  - identifier: "careers-deanfluor"  # 22 jobs
+    company_name: "M.C. Dean, Inc"
+    url: "https://careers-deanfluor.icims.com/jobs"
+  - identifier: "careers-yptc"  # 30 jobs
+    company_name: "Your Part-Time Controller, LLC"
+    url: "https://careers-yptc.icims.com/jobs"
+  - identifier: "internationalcareers-waters"  # 173 jobs
+    company_name: "Waters Corporation"
+    url: "https://internationalcareers-waters.icims.com/jobs"
+  - identifier: "careers-anthonysplumbing"  # 3 jobs
+    company_name: "anthonysplumbing"
+    url: "https://careers-anthonysplumbing.icims.com/jobs"
+  - identifier: "careers-catawba-ymca"  # 44 jobs
+    company_name: "YMCA of Catawba Valley"
+    url: "https://careers-catawba-ymca.icims.com/jobs"
+  - identifier: "careersnavitas-eastpennmanufacturing"  # 5 jobs
+    company_name: "Eastpennmanufacturing"
+    url: "https://careersnavitas-eastpennmanufacturing.icims.com/jobs"
+  - identifier: "us-envoyair"  # 270 jobs
+    company_name: "Envoy Air Inc."
+    url: "https://us-envoyair.icims.com/jobs"
+  - identifier: "careers-cslships"  # 20 jobs
+    company_name: "The CSL Group Inc"
+    url: "https://careers-cslships.icims.com/jobs"
+  - identifier: "careers-henco"  # 6 jobs
+    company_name: "Apex Service Partners"
+    url: "https://careers-henco.icims.com/jobs"
+  - identifier: "careers-personifyhealth"  # 34 jobs
+    company_name: "Personify Health"
+    url: "https://careers-personifyhealth.icims.com/jobs"
+  - identifier: "careers-lynker"  # 48 jobs
+    company_name: "Lynker"
+    url: "https://careers-lynker.icims.com/jobs"
+  - identifier: "careers-robertsac"  # 3 jobs
+    company_name: "Apex Service Partners"
+    url: "https://careers-robertsac.icims.com/jobs"
+  - identifier: "careers-odysseyconsult"  # 229 jobs
+    company_name: "Odyssey Systems Consulting Group, Ltd."
+    url: "https://careers-odysseyconsult.icims.com/jobs"
+  - identifier: "interncareers-captrust"  # 5 jobs
+    company_name: "Captrust"
+    url: "https://interncareers-captrust.icims.com/jobs"
+  - identifier: "careers-spcco"  # 15 jobs
+    company_name: "Job Listings"
+    url: "https://careers-spcco.icims.com/jobs"
+  - identifier: "external-3-elementrellc"  # 6 jobs
+    company_name: "Element Resources"
+    url: "https://external-3-elementrellc.icims.com/jobs"
+  - identifier: "driver-tech-casella"  # 147 jobs
+    company_name: "Casella Waste Systems, Inc."
+    url: "https://driver-tech-casella.icims.com/jobs"
+  - identifier: "careers-frankgayresidential"  # 35 jobs
+    company_name: "Frank Gay Residential - Orlando"
+    url: "https://careers-frankgayresidential.icims.com/jobs"
+  - identifier: "careers-avon"  # 7 jobs
+    company_name: "avon"
+    url: "https://careers-avon.icims.com/jobs"
+  - identifier: "careers-sdgofconyers"  # 5 jobs
+    company_name: "Smile America Partners"
+    url: "https://careers-sdgofconyers.icims.com/jobs"
+  - identifier: "grayconstruction-gray"  # 97 jobs
+    company_name: "Gray"
+    url: "https://grayconstruction-gray.icims.com/jobs"
+  - identifier: "english-stonex"  # 119 jobs
+    company_name: "StoneX"
+    url: "https://english-stonex.icims.com/jobs"
+  - identifier: "careers-tivityhealth"  # 8 jobs
+    company_name: "Tivity Health, Inc."
+    url: "https://careers-tivityhealth.icims.com/jobs"
+  - identifier: "element-ext-ger"  # 8 jobs
+    company_name: "Element Materials Technology"
+    url: "https://element-ext-ger.icims.com/jobs"
+  - identifier: "careers-nl-kiwa"  # 20 jobs
+    company_name: "Kiwa"
+    url: "https://careers-nl-kiwa.icims.com/jobs"
+  - identifier: "careers-urs"  # 2 jobs
+    company_name: "Utah Retirement Systems"
+    url: "https://careers-urs.icims.com/jobs"
+  - identifier: "careers-bnh"  # 79 jobs
+    company_name: "BNH"
+    url: "https://careers-bnh.icims.com/jobs"
+  - identifier: "careers-electronic-therapy"  # 58 jobs
+    company_name: "E-Therapy"
+    url: "https://careers-electronic-therapy.icims.com/jobs"
+  - identifier: "peraton-perspecta"  # 1402 jobs
+    company_name: "Peraton"
+    url: "https://peraton-perspecta.icims.com/jobs"
+  - identifier: "careers-nwp"  # 79 jobs
+    company_name: "Northwest Permanente"
+    url: "https://careers-nwp.icims.com/jobs"
+  - identifier: "careers-williamscomfortair"  # 6 jobs
+    company_name: "Wrench Group"
+    url: "https://careers-williamscomfortair.icims.com/jobs"
+  - identifier: "careers-es-kiwa"  # 2 jobs
+    company_name: "Kiwa"
+    url: "https://careers-es-kiwa.icims.com/jobs"
+  - identifier: "careers-nybloodcenter"  # 46 jobs
+    company_name: "New York Blood Center Enterprises"
+    url: "https://careers-nybloodcenter.icims.com/jobs"
+  - identifier: "careers-legacyhospice"  # 16 jobs
+    company_name: "Legacy Hospice"
+    url: "https://careers-legacyhospice.icims.com/jobs"
+  - identifier: "careers-hearthhospice"  # 14 jobs
+    company_name: "Hearth Hospice"
+    url: "https://careers-hearthhospice.icims.com/jobs"
+  - identifier: "careers-shure"  # 36 jobs
+    company_name: "Shure Incorporated"
+    url: "https://careers-shure.icims.com/jobs"
+  - identifier: "careers-baldwinhvac"  # 3 jobs
+    company_name: "baldwinhvac"
+    url: "https://careers-baldwinhvac.icims.com/jobs"
+  - identifier: "faculty-childrensmercykc"  # 102 jobs
+    company_name: "Children's Mercy KC"
+    url: "https://faculty-childrensmercykc.icims.com/jobs"
+  - identifier: "careers-tecequipment"  # 55 jobs
+    company_name: "TEC Equipment, Inc."
+    url: "https://careers-tecequipment.icims.com/jobs"

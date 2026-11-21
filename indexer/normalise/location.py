@@ -16,7 +16,11 @@ def clean_location(value: str | None) -> str:
 
 
 def unique_locations(values: Iterable[str | None]) -> list[str]:
-    """Clean and de-duplicate (case-insensitive), keeping first-seen order."""
+    """Clean and de-duplicate (case-insensitive), keeping first-seen order.
+
+    A place that is a shorter spelling of another ("Laurel, Maryland" beside "Laurel,
+    Maryland, United States") gives way to the fuller one, which takes its position.
+    """
     seen: set[str] = set()
     result: list[str] = []
     for value in values:
@@ -25,7 +29,22 @@ def unique_locations(values: Iterable[str | None]) -> list[str]:
         if cleaned and key not in seen:
             seen.add(key)
             result.append(cleaned)
-    return result
+
+    def parts(place: str) -> list[str]:
+        return [p.strip().casefold() for p in place.split(",") if p.strip()]
+
+    merged: list[str] = []
+    for place in result:
+        mine = parts(place)
+        fuller = next(
+            (o for o in result if o != place and parts(o)[: len(mine)] == mine
+             and len(parts(o)) > len(mine)),
+            None,
+        )  # fmt: skip
+        chosen = fuller or place
+        if chosen not in merged:
+            merged.append(chosen)
+    return merged
 
 
 def mentions_remote(*texts: str | None) -> bool:

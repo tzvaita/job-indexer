@@ -1,0 +1,154 @@
+# JazzHR employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/jazzhr.csv.
+platform: jazzhr
+sources:
+  - identifier: "mazer"  # 2 jobs
+    company_name: "Mazer Appliance"
+    url: "https://mazer.applytojob.com/apply"
+  - identifier: "cityofleadville"  # 3 jobs
+    company_name: "City of Leadville"
+    url: "https://cityofleadville.applytojob.com/apply"
+  - identifier: "jacksonservicesinc"  # 1 jobs
+    company_name: "Jackson Services Inc."
+    url: "https://jacksonservicesinc.applytojob.com/apply"
+  - identifier: "validity"  # 7 jobs
+    company_name: "Validity"
+    url: "https://validity.applytojob.com/apply"
+  - identifier: "sovereigninsurancegroup"  # 2 jobs
+    company_name: "Sovereign Insurance Group"
+    url: "https://sovereigninsurancegroup.applytojob.com/apply"
+  - identifier: "plumbingproatlantaga"  # 2 jobs
+    company_name: "PlumbingPro - Atlanta GA"
+    url: "https://plumbingproatlantaga.applytojob.com/apply"
+  - identifier: "childrenshomehealthcare"  # 84 jobs
+    company_name: "Children's Home Healthcare"
+    url: "https://childrenshomehealthcare.applytojob.com/apply"
+  - identifier: "mandsc"  # 10 jobs
+    company_name: "M&S Consulting"
+    url: "https://mandsc.applytojob.com/apply"
+  - identifier: "phalenleadershipacademies"  # 22 jobs
+    company_name: "Phalen Leadership Academies"
+    url: "https://phalenleadershipacademies.applytojob.com/apply"
+  - identifier: "aoglobelifebrittmarieyarian"  # 330 jobs
+    company_name: "Globe Life AO"
+    url: "https://aoglobelifebrittmarieyarian.applytojob.com/apply"
+  - identifier: "whitemanostermanhanna"  # 1 jobs
+    company_name: "Whiteman Osterman & Hanna LLP"
+    url: "https://whitemanostermanhanna.applytojob.com/apply"
+  - identifier: "alpinefitpt"  # 2 jobs
+    company_name: "Alpine Fit Physical Therapy and Nutrition"
+    url: "https://alpinefitpt.applytojob.com/apply"
+  - identifier: "mahoneyenvironmentalsolutions"  # 18 jobs
+    company_name: "Mahoney Environmental Solutions, LLC"
+    url: "https://mahoneyenvironmentalsolutions.applytojob.com/apply"
+  - identifier: "graphicarts"  # 3 jobs
+    company_name: "Vulcan Metals Specialty Products Inc."
+    url: "https://graphicarts.applytojob.com/apply"
+  - identifier: "cmscontrolsohio"  # 2 jobs
+    company_name: "CMS Controls - Ohio"
+    url: "https://cmscontrolsohio.applytojob.com/apply"
+  - identifier: "easternlandmanagement"  # 2 jobs
+    company_name: "Eastern Land Management"
+    url: "https://easternlandmanagement.applytojob.com/apply"
+  - identifier: "dacapomusicacademy"  # 1 jobs
+    company_name: "Da Capo Music Academy"
+    url: "https://dacapomusicacademy.applytojob.com/apply"
+  - identifier: "speakslawfirm"  # 2 jobs
+    company_name: "Speaks Law Firm"
+    url: "https://speakslawfirm.applytojob.com/apply"
+  - identifier: "midlandchristianschool"  # 4 jobs
+    company_name: "Midland Christian School"
+    url: "https://midlandchristianschool.applytojob.com/apply"
+  - identifier: "opcsl"  # 2 jobs
+    company_name: "OPC Sugar Land I LLC"
+    url: "https://opcsl.applytojob.com/apply"
+  - identifier: "linderlakecorporation"  # 2 jobs
+    company_name: "Linderlake Corporation"
+    url: "https://linderlakecorporation.applytojob.com/apply"
+  - identifier: "buyerlink"  # 6 jobs
+    company_name: "Buyerlink"
+    url: "https://buyerlink.applytojob.com/apply"
+  - identifier: "tigerrunownersassociation"  # 1 jobs
+    company_name: "Tiger Run Owners Association"
+    url: "https://tigerrunownersassociation.applytojob.com/apply"
+  - identifier: "noondaycollection"  # 1 jobs
+    company_name: "noondaycollection"
+    url: "https://noondaycollection.applytojob.com/apply"
+  - identifier: "infosistema"  # 3 jobs
+    company_name: "Infosistema"
+    url: "https://infosistema.applytojob.com/apply"
+  - identifier: "kmrgllc"  # 18 jobs
+    company_name: "KMRG, LLC"
+    url: "https://kmrgllc.applytojob.com/apply"
+  - identifier: "modernvet"  # 8 jobs
+    company_name: "modernvet"
+    url: "https://modernvet.applytojob.com/apply"
+  - identifier: "omi"  # 5 jobs
+    company_name: "Omega Medical Imaging LLC"
+    url: "https://omi.applytojob.com/apply"
+  - identifier: "fitspr"  # 112 jobs
+    company_name: "Flexible & Integrated Technical Services, LLC"
+    url: "https://fitspr.applytojob.com/apply"
+  - identifier: "cosan"  # 5 jobs
+    company_name: "Cosan Group"
+    url: "https://cosan.applytojob.com/apply"
+  - identifier: "aeromechanicalinc"  # 1 jobs
+    company_name: "Aero Mechanical Inc"
+    url: "https://aeromechanicalinc.applytojob.com/apply"
+  - identifier: "foxconnggroup"  # 104 jobs
+    company_name: "Foxconn Industrial Internet"
+    url: "https://foxconnggroup.applytojob.com/apply"
+  - identifier: "translated"  # 20 jobs
+    company_name: "Translated"
+    url: "https://translated.applytojob.com/apply"
+  - identifier: "mercaso"  # 2 jobs
+    company_name: "Mercaso"
+    url: "https://mercaso.applytojob.com/apply"
+  - identifier: "bionicprostheticsandorthotics"  # 15 jobs
+    company_name: "Bionic Prosthetics and Orthotics"
+    url: "https://bionicprostheticsandorthotics.applytojob.com/apply"
+  - identifier: "studioplusllc"  # 14 jobs
+    company_name: "Studio Plus Architects Inc."
+    url: "https://studioplusllc.applytojob.com/apply"
+  - identifier: "vts3"  # 5 jobs
+    company_name: "VTS3"
+    url: "https://vts3.applytojob.com/apply"
+  - identifier: "henleypartners"  # 30 jobs
+    company_name: "Henley & Partners - The Firm of Global Citizens"
+    url: "https://henleypartners.applytojob.com/apply"
+  - identifier: "alwayscarehomecarellc"  # 1 jobs
+    company_name: "Always Care Home Care LLC"
+    url: "https://alwayscarehomecarellc.applytojob.com/apply"
+  - identifier: "coliconstruction"  # 5 jobs
+    company_name: "Coli Construction"
+    url: "https://coliconstruction.applytojob.com/apply"
+  - identifier: "currinoutdoor"  # 8 jobs
+    company_name: "Currin Outdoor Living"
+    url: "https://currinoutdoor.applytojob.com/apply"
+  - identifier: "rentcoequipment"  # 5 jobs
+    company_name: "Rentco Equipment Ltd."
+    url: "https://rentcoequipment.applytojob.com/apply"
+  - identifier: "icpgroup"  # 40 jobs
+    company_name: "ICP Group"
+    url: "https://icpgroup.applytojob.com/apply"
+  - identifier: "mckenneys"  # 46 jobs
+    company_name: "McKenney's Inc."
+    url: "https://mckenneys.applytojob.com/apply"
+  - identifier: "provident"  # 10 jobs
+    company_name: "Provident"
+    url: "https://provident.applytojob.com/apply"
+  - identifier: "hepnerpaganllp"  # 1 jobs
+    company_name: "Hepner & Pagan, LLP"
+    url: "https://hepnerpaganllp.applytojob.com/apply"
+  - identifier: "yourcorporaterecruitercom"  # 3 jobs
+    company_name: "YourCorporateRecruiter.com"
+    url: "https://yourcorporaterecruitercom.applytojob.com/apply"
+  - identifier: "collegenanniesaustin"  # 4 jobs
+    company_name: "Jovie of Houston and Austin"
+    url: "https://collegenanniesaustin.applytojob.com/apply"
+  - identifier: "bainbridgeinc"  # 2 jobs
+    company_name: "Bainbridge, Inc."
+    url: "https://bainbridgeinc.applytojob.com/apply"
+  - identifier: "anticapital"  # 3 jobs
+    company_name: "Anti Capital"
+    url: "https://anticapital.applytojob.com/apply"
