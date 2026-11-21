@@ -1,0 +1,154 @@
+# Teamtailor employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/teamtailor.csv.
+platform: teamtailor
+sources:
+  - identifier: "kryhealthcare"  # 3 jobs
+    company_name: "Kry Healthcare"
+    url: "https://kryhealthcare.teamtailor.com"
+  - identifier: "bokio"  # 3 jobs
+    company_name: "Bokio"
+    url: "https://bokio.teamtailor.com"
+  - identifier: "polestar"  # 10 jobs
+    company_name: "Polestar"
+    url: "https://polestar.teamtailor.com"
+  - identifier: "surplusmap"  # 4 jobs
+    company_name: "surplusmap"
+    url: "https://surplusmap.teamtailor.com"
+  - identifier: "eitrawmaterialsgmbh"  # 4 jobs
+    company_name: "EIT RawMaterials"
+    url: "https://eitrawmaterialsgmbh.teamtailor.com"
+  - identifier: "davidbakerarchitects"  # 1 jobs
+    company_name: "David Baker Architects"
+    url: "https://davidbakerarchitects.teamtailor.com"
+  - identifier: "fitflop-1706800191"  # 4 jobs
+    company_name: "FitFlop"
+    url: "https://fitflop-1706800191.teamtailor.com"
+  - identifier: "coppafeel-1715262109"  # 2 jobs
+    company_name: "CoppaFeel!"
+    url: "https://coppafeel-1715262109.teamtailor.com"
+  - identifier: "hrplus-1669824102"  # 35 jobs
+    company_name: "AGILINA"
+    url: "https://hrplus-1669824102.teamtailor.com"
+  - identifier: "teamcubate"  # 7 jobs
+    company_name: "Teamcubate ApS"
+    url: "https://teamcubate.teamtailor.com"
+  - identifier: "mormorspastabageri"  # 3 jobs
+    company_name: "Mormors Pastabageri"
+    url: "https://mormorspastabageri.teamtailor.com"
+  - identifier: "pinchonationnorway"  # 11 jobs
+    company_name: "Pincho Nation Norway"
+    url: "https://pinchonationnorway.teamtailor.com"
+  - identifier: "keyrususa"  # 4 jobs
+    company_name: "Keyrus USA"
+    url: "https://keyrususa.teamtailor.com"
+  - identifier: "sustainergies1"  # 8 jobs
+    company_name: "Sustainergies"
+    url: "https://sustainergies1.teamtailor.com"
+  - identifier: "kiekert"  # 1 jobs
+    company_name: "Kiekert"
+    url: "https://kiekert.teamtailor.com"
+  - identifier: "dfdscontinent"  # 24 jobs
+    company_name: "DFDS Netherlands"
+    url: "https://dfdscontinent.teamtailor.com"
+  - identifier: "corndel"  # 5 jobs
+    company_name: "Corndel"
+    url: "https://corndel.teamtailor.com"
+  - identifier: "hagatandlakeri"  # 1 jobs
+    company_name: "Haga Tandläkeri"
+    url: "https://hagatandlakeri.teamtailor.com"
+  - identifier: "headonrekruttering-1740643730"  # 17 jobs
+    company_name: "Headon Rekruttering"
+    url: "https://headonrekruttering-1740643730.teamtailor.com"
+  - identifier: "hectorrailgermany"  # 19 jobs
+    company_name: "Hector Rail GmbH"
+    url: "https://hectorrailgermany.teamtailor.com"
+  - identifier: "compart"  # 2 jobs
+    company_name: "Compart"
+    url: "https://compart.teamtailor.com"
+  - identifier: "storm8"  # 1 jobs
+    company_name: "Storm8"
+    url: "https://storm8.teamtailor.com"
+  - identifier: "sinclair"  # 33 jobs
+    company_name: "Sinclair"
+    url: "https://sinclair.teamtailor.com"
+  - identifier: "hirschgroup-ard"  # 1 jobs
+    company_name: "Hirsch Group"
+    url: "https://hirschgroup-ard.teamtailor.com"
+  - identifier: "mandsopticians"  # 30 jobs
+    company_name: "M&S Opticians"
+    url: "https://mandsopticians.teamtailor.com"
+  - identifier: "kjell"  # 23 jobs
+    company_name: "Kjell & Company"
+    url: "https://kjell.teamtailor.com"
+  - identifier: "opassistans"  # 5 jobs
+    company_name: "OP Assistans"
+    url: "https://opassistans.teamtailor.com"
+  - identifier: "suessa"  # 13 jobs
+    company_name: "Suessa"
+    url: "https://suessa.teamtailor.com"
+  - identifier: "wedlakebell"  # 6 jobs
+    company_name: "Wedlake Bell"
+    url: "https://wedlakebell.teamtailor.com"
+  - identifier: "gerantisservicesbv"  # 14 jobs
+    company_name: "Careers Gerantis"
+    url: "https://gerantisservicesbv.teamtailor.com"
+  - identifier: "adven"  # 5 jobs
+    company_name: "Adven Group"
+    url: "https://adven.teamtailor.com"
+  - identifier: "madhatterautorepair"  # 8 jobs
+    company_name: "Mad Hatter Auto Repair"
+    url: "https://madhatterautorepair.teamtailor.com"
+  - identifier: "knaufinsulationsystemsdivision"  # 9 jobs
+    company_name: "Knauf Insulation Systems Division"
+    url: "https://knaufinsulationsystemsdivision.teamtailor.com"
+  - identifier: "dfdsdenmark"  # 23 jobs
+    company_name: "DFDS Denmark"
+    url: "https://dfdsdenmark.teamtailor.com"
+  - identifier: "eondental"  # 2 jobs
+    company_name: "Eon Dental"
+    url: "https://eondental.teamtailor.com"
+  - identifier: "libraassistans"  # 44 jobs
+    company_name: "Hedera Assistans"
+    url: "https://libraassistans.teamtailor.com"
+  - identifier: "comberagmbh"  # 19 jobs
+    company_name: "Smollan GmbH"
+    url: "https://comberagmbh.teamtailor.com"
+  - identifier: "essec"  # 15 jobs
+    company_name: "ESSEC Business School"
+    url: "https://essec.teamtailor.com"
+  - identifier: "savills-spain"  # 54 jobs
+    company_name: "Savills Spain"
+    url: "https://savills-spain.teamtailor.com"
+  - identifier: "gallagher-1742430446"  # 82 jobs
+    company_name: "Gallagher Group"
+    url: "https://gallagher-1742430446.teamtailor.com"
+  - identifier: "dazedmedia"  # 1 jobs
+    company_name: "Dazed Media"
+    url: "https://dazedmedia.teamtailor.com"
+  - identifier: "viewgroupsverige"  # 6 jobs
+    company_name: "VIEW Group"
+    url: "https://viewgroupsverige.teamtailor.com"
+  - identifier: "certhonbv"  # 22 jobs
+    company_name: "Certhon"
+    url: "https://certhonbv.teamtailor.com"
+  - identifier: "vingsverige"  # 6 jobs
+    company_name: "Ving Sverige"
+    url: "https://vingsverige.teamtailor.com"
+  - identifier: "4cassociates"  # 9 jobs
+    company_name: "4C Associates"
+    url: "https://4cassociates.teamtailor.com"
+  - identifier: "netlifedesign"  # 2 jobs
+    company_name: "Netlife Design"
+    url: "https://netlifedesign.teamtailor.com"
+  - identifier: "upplandselektriker"  # 4 jobs
+    company_name: "Upplands el & Bemanning"
+    url: "https://upplandselektriker.teamtailor.com"
+  - identifier: "member24"  # 13 jobs
+    company_name: "Member 24"
+    url: "https://member24.teamtailor.com"
+  - identifier: "unikalss"  # 41 jobs
+    company_name: "Unika"
+    url: "https://unikalss.teamtailor.com"
+  - identifier: "electrify"  # 3 jobs
+    company_name: "Electrify"
+    url: "https://electrify.teamtailor.com"

@@ -158,6 +158,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Recruitee:** done except two scheduled runs. 50 companies seeded; five run twice (245 offers, none invalid, second runs unchanged). Fixed-term full-time offers are classed as temporary.
 - **Personio:** done except two scheduled runs. 50 companies seeded; six run twice (125 positions, none invalid). XML feed in the default language, English feed for empty ones, job pages (JSON-LD or the description blocks) when the feed is off. Added a shared JSON-LD reader (`indexer/normalise/jsonld.py`) that the job board connectors can use.
 - **Pipeline fix:** a posting whose detail arrives while its record stays the same now has its payload saved, so the detail is reused next run instead of fetched again (seen as repeated detail calls on Personio).
+- **Teamtailor:** done except two scheduled runs. 50 companies seeded; five run twice (256 jobs, 3 invalid for having no location). RSS feed, one request; no item cap seen.
 
 ## After a restart
 
@@ -165,7 +166,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 149 passed
+uv run pytest -q              # should be 158 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing
