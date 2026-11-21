@@ -1,0 +1,154 @@
+# Breezy HR employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/breezy.csv.
+platform: breezy
+sources:
+  - identifier: "green-bay-converting"  # 7 jobs
+    company_name: "Green Bay Converting"
+    url: "https://green-bay-converting.breezy.hr"
+  - identifier: "3-forks-services"  # 12 jobs
+    company_name: "3 Forks Services"
+    url: "https://3-forks-services.breezy.hr"
+  - identifier: "bederr"  # 1 jobs
+    company_name: "Bederr"
+    url: "https://bederr.breezy.hr"
+  - identifier: "vitality-hospice"  # 29 jobs
+    company_name: "Vitality Hospice"
+    url: "https://vitality-hospice.breezy.hr"
+  - identifier: "digital-public-library-of-america"  # 1 jobs
+    company_name: "Digital Public Library of America"
+    url: "https://digital-public-library-of-america.breezy.hr"
+  - identifier: "regionalfp"  # 4 jobs
+    company_name: "Guardian Fire Services"
+    url: "https://regionalfp.breezy.hr"
+  - identifier: "critical-software"  # 11 jobs
+    company_name: "Critical Software"
+    url: "https://critical-software.breezy.hr"
+  - identifier: "willful"  # 1 jobs
+    company_name: "Willful"
+    url: "https://willful.breezy.hr"
+  - identifier: "contigo-catering"  # 5 jobs
+    company_name: "Contigo Catering"
+    url: "https://contigo-catering.breezy.hr"
+  - identifier: "aimpoint-digital"  # 21 jobs
+    company_name: "Aimpoint Digital"
+    url: "https://aimpoint-digital.breezy.hr"
+  - identifier: "talentc"  # 23 jobs
+    company_name: "talentC"
+    url: "https://talentc.breezy.hr"
+  - identifier: "finstrat-management"  # 10 jobs
+    company_name: "FinStrat Management"
+    url: "https://finstrat-management.breezy.hr"
+  - identifier: "freehouse-partners"  # 1 jobs
+    company_name: "Freehouse Partners"
+    url: "https://freehouse-partners.breezy.hr"
+  - identifier: "quintessential-health"  # 1 jobs
+    company_name: "Quintessential Health"
+    url: "https://quintessential-health.breezy.hr"
+  - identifier: "fleetster"  # 5 jobs
+    company_name: "fleetster"
+    url: "https://fleetster.breezy.hr"
+  - identifier: "murphy-pohlad-asset-management-llc"  # 2 jobs
+    company_name: "Murphy Pohlad Asset Management LLC"
+    url: "https://murphy-pohlad-asset-management-llc.breezy.hr"
+  - identifier: "lithios-inc"  # 5 jobs
+    company_name: "Lithios Inc"
+    url: "https://lithios-inc.breezy.hr"
+  - identifier: "xl-batteries"  # 5 jobs
+    company_name: "XL Batteries"
+    url: "https://xl-batteries.breezy.hr"
+  - identifier: "cove"  # 37 jobs
+    company_name: "Cove Living Pte Ltd"
+    url: "https://cove.breezy.hr"
+  - identifier: "partner-retail-services"  # 5 jobs
+    company_name: "Partner Retail Services"
+    url: "https://partner-retail-services.breezy.hr"
+  - identifier: "webox-jobs"  # 25 jobs
+    company_name: "WeBox"
+    url: "https://webox-jobs.breezy.hr"
+  - identifier: "share"  # 8 jobs
+    company_name: "Share"
+    url: "https://share.breezy.hr"
+  - identifier: "auctria"  # 1 jobs
+    company_name: "Auctria"
+    url: "https://auctria.breezy.hr"
+  - identifier: "super-heat-fitness"  # 1 jobs
+    company_name: "Super Heat Fitness"
+    url: "https://super-heat-fitness.breezy.hr"
+  - identifier: "laulau"  # 14 jobs
+    company_name: "LAULAU"
+    url: "https://laulau.breezy.hr"
+  - identifier: "managed-mobile"  # 12 jobs
+    company_name: "Managed Mobile"
+    url: "https://managed-mobile.breezy.hr"
+  - identifier: "ten-fifteen"  # 1 jobs
+    company_name: "Ten Fifteen Beauty"
+    url: "https://ten-fifteen.breezy.hr"
+  - identifier: "lethub"  # 1 jobs
+    company_name: "LetHub"
+    url: "https://lethub.breezy.hr"
+  - identifier: "almentor"  # 11 jobs
+    company_name: "almentor"
+    url: "https://almentor.breezy.hr"
+  - identifier: "smallpartsinc"  # 4 jobs
+    company_name: "Small Parts"
+    url: "https://smallpartsinc.breezy.hr"
+  - identifier: "cox-pllc"  # 5 jobs
+    company_name: "Cox PLLC"
+    url: "https://cox-pllc.breezy.hr"
+  - identifier: "digidoc-inc-dba-public-sector-solutions-group"  # 1 jobs
+    company_name: "PS2G"
+    url: "https://digidoc-inc-dba-public-sector-solutions-group.breezy.hr"
+  - identifier: "fortis-care"  # 8 jobs
+    company_name: "Fortis Care"
+    url: "https://fortis-care.breezy.hr"
+  - identifier: "lite-e-commerce"  # 14 jobs
+    company_name: "Lite e-Commerce"
+    url: "https://lite-e-commerce.breezy.hr"
+  - identifier: "mk-think"  # 3 jobs
+    company_name: "MKThink"
+    url: "https://mk-think.breezy.hr"
+  - identifier: "crafted-staff"  # 61 jobs
+    company_name: "Crafted Staff"
+    url: "https://crafted-staff.breezy.hr"
+  - identifier: "property-leads"  # 2 jobs
+    company_name: "Property Leads"
+    url: "https://property-leads.breezy.hr"
+  - identifier: "little-voice"  # 1 jobs
+    company_name: "Little Voice"
+    url: "https://little-voice.breezy.hr"
+  - identifier: "concurrent-technologies-corporation"  # 25 jobs
+    company_name: "Concurrent Technologies Corporation"
+    url: "https://concurrent-technologies-corporation.breezy.hr"
+  - identifier: "univers"  # 63 jobs
+    company_name: "Univers"
+    url: "https://univers.breezy.hr"
+  - identifier: "zetier"  # 21 jobs
+    company_name: "Zetier"
+    url: "https://zetier.breezy.hr"
+  - identifier: "tnt-door-drawer"  # 1 jobs
+    company_name: "TNT Door & Drawer"
+    url: "https://tnt-door-drawer.breezy.hr"
+  - identifier: "christopher-o-keeffe-cpa-llc"  # 1 jobs
+    company_name: "Christopher O'Keeffe CPA LLC"
+    url: "https://christopher-o-keeffe-cpa-llc.breezy.hr"
+  - identifier: "eduevolve"  # 13 jobs
+    company_name: "Edunation Holdings"
+    url: "https://eduevolve.breezy.hr"
+  - identifier: "bloom-pour"  # 1 jobs
+    company_name: "Bloom & Pour"
+    url: "https://bloom-pour.breezy.hr"
+  - identifier: "crank"  # 1 jobs
+    company_name: "CRANK"
+    url: "https://crank.breezy.hr"
+  - identifier: "twinstate-technologies"  # 1 jobs
+    company_name: "Twinstate Technologies"
+    url: "https://twinstate-technologies.breezy.hr"
+  - identifier: "tuva"  # 7 jobs
+    company_name: "Tuva"
+    url: "https://tuva.breezy.hr"
+  - identifier: "gray-capital-llc"  # 2 jobs
+    company_name: "Gray Capital LLC"
+    url: "https://gray-capital-llc.breezy.hr"
+  - identifier: "cambridge-dental"  # 7 jobs
+    company_name: "Cambridge Dental Consulting Group"
+    url: "https://cambridge-dental.breezy.hr"

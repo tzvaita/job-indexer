@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from indexer.connectors.ashby import AshbyConnector
 from indexer.connectors.base import Connector, SourceRef
+from indexer.connectors.breezy import BreezyConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.lever import LeverConnector
 from indexer.connectors.personio import PersonioConnector
@@ -25,6 +26,7 @@ CONNECTORS: dict[str, Connector] = {
         PersonioConnector(),
         TeamtailorConnector(),
         PinpointConnector(),
+        BreezyConnector(),
     )
 }
 

@@ -61,3 +61,21 @@ def test_guess_period() -> None:
     assert guess_period("Annual base salary") is SalaryPeriod.YEAR
     assert guess_period("Base salary range") is None
     assert guess_period("hourly", "annual") is None  # conflicting: don't guess
+
+
+def test_parse_salary_text() -> None:
+    from decimal import Decimal
+
+    from indexer.normalise import parse_salary_text
+
+    s = parse_salary_text("$25 – $35 / hour", dollar_currency="USD")
+    assert (s.min, s.max, s.currency, s.period) == (Decimal(25), Decimal(35), "USD", "hour")
+    s = parse_salary_text("€38k - €55k per year")
+    assert (s.min, s.max, s.currency, s.period) == (Decimal(38000), Decimal(55000), "EUR", "year")
+    s = parse_salary_text("$22 – $28 / month")  # which dollar? unknown
+    assert (s.currency, s.period) == (None, "month")
+    assert parse_salary_text("CAD 70,000").min == Decimal(70000)
+    competitive = parse_salary_text("Competitive")
+    assert (competitive.min, competitive.raw) == (None, "Competitive")
+    assert parse_salary_text("1, 2 or 3 shifts, 40 hours").min is None  # too many numbers
+    assert parse_salary_text("") is None

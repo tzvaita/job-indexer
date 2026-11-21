@@ -160,6 +160,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Pipeline fix:** a posting whose detail arrives while its record stays the same now has its payload saved, so the detail is reused next run instead of fetched again (seen as repeated detail calls on Personio).
 - **Teamtailor:** done except two scheduled runs. 50 companies seeded; five run twice (256 jobs, 3 invalid for having no location). RSS feed, one request; no item cap seen.
 - **Pinpoint:** done except two scheduled runs. 50 companies seeded; five run twice (499 postings, none invalid). Posting dates come from each job page's JSON-LD (new/changed postings only). Shared normaliser: fixed-term now maps to temporary on every platform.
+- **Breezy HR:** done except two scheduled runs. 50 companies seeded; five run twice (215 positions, none invalid). Descriptions from job pages (JSON-LD, else the page's description block). Added a shared salary-text parser (`parse_salary_text`).
 
 ## After a restart
 
@@ -167,7 +168,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 166 passed
+uv run pytest -q              # should be 174 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing
