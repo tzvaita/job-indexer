@@ -319,7 +319,10 @@ def apply(
         seen_ids.append(prev.id)
         if chash == prev.content_hash and prev.status == "open":
             result.unchanged += 1
-            if prev.listing_hash != item.listing_hash:  # raw moved, normalised didn't
+            # Save the payload when the raw listing moved without changing the record, or
+            # when a detail arrived for a posting stored without one (it is reused next run).
+            gained_detail = item.raw.detail is not None and prev.stored_detail() is None
+            if prev.listing_hash != item.listing_hash or gained_detail:
                 session.execute(
                     update(Posting)
                     .where(Posting.id == prev.id)

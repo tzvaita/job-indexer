@@ -1,0 +1,154 @@
+# Personio employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/personio.csv.
+platform: personio
+sources:
+  - identifier: "altendorf"  # 5 jobs
+    company_name: "Altendorf GmbH"
+    url: "https://altendorf.jobs.personio.com"
+  - identifier: "amsilk"  # 2 jobs
+    company_name: "Amsilk"
+    url: "https://amsilk.jobs.personio.com"
+  - identifier: "ellyundstoffl-grandir"  # 7 jobs
+    company_name: "Ellyundstoffl Grandir"
+    url: "https://ellyundstoffl-grandir.jobs.personio.com"
+  - identifier: "lupp-partner"  # 12 jobs
+    company_name: "Lupp + Partner"
+    url: "https://lupp-partner.jobs.personio.com"
+  - identifier: "bglobaltech"  # 21 jobs
+    company_name: "Bglobaltech"
+    url: "https://bglobaltech.jobs.personio.com"
+  - identifier: "elawan-energy"  # 8 jobs
+    company_name: "Trabajos en Elawan Energy"
+    url: "https://elawan-energy.jobs.personio.com"
+  - identifier: "biomex"  # 2 jobs
+    company_name: "BIOMEX GmbH"
+    url: "https://biomex.jobs.personio.com"
+  - identifier: "elona-health"  # 8 jobs
+    company_name: "Elona Health GmbH"
+    url: "https://elona-health.jobs.personio.com"
+  - identifier: "fpt-robotik-gmbh-co-kg"  # 13 jobs
+    company_name: "fpt robotics"
+    url: "https://fpt-robotik-gmbh-co-kg.jobs.personio.com"
+  - identifier: "bergauer-ag"  # 5 jobs
+    company_name: "Bergauer"
+    url: "https://bergauer-ag.jobs.personio.com"
+  - identifier: "keelvar"  # 1 jobs
+    company_name: "Keelvar"
+    url: "https://keelvar.jobs.personio.com"
+  - identifier: "saxoventwindpunx"  # 3 jobs
+    company_name: "Saxovent"
+    url: "https://saxoventwindpunx.jobs.personio.com"
+  - identifier: "iseki-maschinen-gmbh"  # 8 jobs
+    company_name: "ISEKI-Maschinen GmbH"
+    url: "https://iseki-maschinen-gmbh.jobs.personio.com"
+  - identifier: "wks-technik"  # 18 jobs
+    company_name: "wks Group"
+    url: "https://wks-technik.jobs.personio.com"
+  - identifier: "gfnw-connect"  # 6 jobs
+    company_name: "Gfnw Connect"
+    url: "https://gfnw-connect.jobs.personio.com"
+  - identifier: "mgs"  # 1 jobs
+    company_name: "mgs"
+    url: "https://mgs.jobs.personio.com"
+  - identifier: "robomarkets-deutschland-gmbh"  # 2 jobs
+    company_name: "RoboMarkets Deutschland GmbH"
+    url: "https://robomarkets-deutschland-gmbh.jobs.personio.com"
+  - identifier: "tli-stbg-dobner-gmbh-co-kg"  # 4 jobs
+    company_name: "TLI Steuerberater"
+    url: "https://tli-stbg-dobner-gmbh-co-kg.jobs.personio.com"
+  - identifier: "ethypharmgermany"  # 1 jobs
+    company_name: "ETHYPHARM"
+    url: "https://ethypharmgermany.jobs.personio.com"
+  - identifier: "tri-train-rental-gmbh"  # 2 jobs
+    company_name: "TRI Train Rental GmbH"
+    url: "https://tri-train-rental-gmbh.jobs.personio.com"
+  - identifier: "syzygy-group"  # 9 jobs
+    company_name: "SYZYGY Gruppe"
+    url: "https://syzygy-group.jobs.personio.com"
+  - identifier: "habe"  # 16 jobs
+    company_name: "HA-BE Gehäusebau GmbH"
+    url: "https://habe.jobs.personio.com"
+  - identifier: "herchenbach"  # 10 jobs
+    company_name: "Herchenbach Industrial Buildings GmbH"
+    url: "https://herchenbach.jobs.personio.com"
+  - identifier: "engomo"  # 14 jobs
+    company_name: "engomo GmbH"
+    url: "https://engomo.jobs.personio.com"
+  - identifier: "besserzuhause"  # 7 jobs
+    company_name: "besserzuhause"
+    url: "https://besserzuhause.jobs.personio.com"
+  - identifier: "cyens-centre-of-excellence"  # 16 jobs
+    company_name: "Cyens Centre Of Excellence"
+    url: "https://cyens-centre-of-excellence.jobs.personio.com"
+  - identifier: "robin-cook"  # 4 jobs
+    company_name: "Robin Cook"
+    url: "https://robin-cook.jobs.personio.com"
+  - identifier: "hologate-gmbh"  # 6 jobs
+    company_name: "HOLOGATE"
+    url: "https://hologate-gmbh.jobs.personio.com"
+  - identifier: "afautomationfoerdertechnik"  # 14 jobs
+    company_name: "A+F Automation + Fördertechnik GmbH"
+    url: "https://afautomationfoerdertechnik.jobs.personio.com"
+  - identifier: "safetonet-family-store"  # 18 jobs
+    company_name: "SafeToNet Family Store GmbH"
+    url: "https://safetonet-family-store.jobs.personio.com"
+  - identifier: "tierschutzverein-fuer-berlin"  # 2 jobs
+    company_name: "Tierschutzverein für Berlin und Umgebung Corporation e. V."
+    url: "https://tierschutzverein-fuer-berlin.jobs.personio.com"
+  - identifier: "canal-control"  # 43 jobs
+    company_name: "Canal-Control + Clean Umweltschutzservice GmbH + Co.KG"
+    url: "https://canal-control.jobs.personio.com"
+  - identifier: "zentrum-fuer-neue-sozialpolitik"  # 3 jobs
+    company_name: "Zentrum für neue Sozialpolitik"
+    url: "https://zentrum-fuer-neue-sozialpolitik.jobs.personio.com"
+  - identifier: "meylemueller"  # 5 jobs
+    company_name: "Meyle+Müller"
+    url: "https://meylemueller.jobs.personio.com"
+  - identifier: "bfv"  # 5 jobs
+    company_name: "Bayerischer Fußball-Verband e.V."
+    url: "https://bfv.jobs.personio.com"
+  - identifier: "bekleidungshaus-bredl-gmbh"  # 4 jobs
+    company_name: "Bekleidungshaus Bredl GmbH"
+    url: "https://bekleidungshaus-bredl-gmbh.jobs.personio.com"
+  - identifier: "vapaus"  # 1 jobs
+    company_name: "Vapaus"
+    url: "https://vapaus.jobs.personio.com"
+  - identifier: "ymesg"  # 2 jobs
+    company_name: "Yamaha Motor eBike Systems GmbH"
+    url: "https://ymesg.jobs.personio.com"
+  - identifier: "muuuh-gmbh"  # 11 jobs
+    company_name: "MUUUH! GmbH"
+    url: "https://muuuh-gmbh.jobs.personio.com"
+  - identifier: "samhammer"  # 8 jobs
+    company_name: "Samhammer"
+    url: "https://samhammer.jobs.personio.com"
+  - identifier: "lytd"  # 2 jobs
+    company_name: "LYTD Fashion"
+    url: "https://lytd.jobs.personio.com"
+  - identifier: "uncle"  # 1 jobs
+    company_name: "uncle"
+    url: "https://uncle.jobs.personio.com"
+  - identifier: "mlh"  # 19 jobs
+    company_name: "mlh"
+    url: "https://mlh.jobs.personio.com"
+  - identifier: "insglueck"  # 9 jobs
+    company_name: "insglueck Gesellschaft für Markeninszenierung mbH"
+    url: "https://insglueck.jobs.personio.com"
+  - identifier: "barilla-deutschland-gmbh"  # 11 jobs
+    company_name: "Wasa - Celle"
+    url: "https://barilla-deutschland-gmbh.jobs.personio.com"
+  - identifier: "protix"  # 5 jobs
+    company_name: "Protix"
+    url: "https://protix.jobs.personio.com"
+  - identifier: "ambro-gmbh"  # 6 jobs
+    company_name: "Ambulanz Rosenheim GmbH"
+    url: "https://ambro-gmbh.jobs.personio.com"
+  - identifier: "r3robotics"  # 12 jobs
+    company_name: "R3 Robotics"
+    url: "https://r3robotics.jobs.personio.com"
+  - identifier: "implementations"  # 3 jobs
+    company_name: "implementations"
+    url: "https://implementations.jobs.personio.com"
+  - identifier: "bridgemaker-gmbh"  # 5 jobs
+    company_name: "Bridgemaker GmbH"
+    url: "https://bridgemaker-gmbh.jobs.personio.com"

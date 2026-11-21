@@ -1,0 +1,34 @@
+[
+ {
+  "id": 2052792,
+  "name": "Early Childhood Educator (m/f/d)",
+  "employment_type": "Festanstellung",
+  "seniority": "Berufseinstieg",
+  "keywords": "",
+  "description": "",
+  "office": "München",
+  "offices": [
+   "München"
+  ],
+  "schedule": "Voll- oder Teilzeit",
+  "category": "Elly & Stoffl Festangestellte (Pädagogik mit Anerkennung)",
+  "department": "Pädagogik (mit Anerkennung)",
+  "subcompany": "Elly & Stoffl GmbH"
+ },
+ {
+  "id": 2052815,
+  "name": "English Learning Guide (m/f/d)",
+  "employment_type": "Festanstellung",
+  "seniority": "Berufseinstieg",
+  "keywords": "",
+  "description": "",
+  "office": "München",
+  "offices": [
+   "München"
+  ],
+  "schedule": "Voll- oder Teilzeit",
+  "category": "Elly & Stoffl Festangestellte (Pädagogik ohne Anerkennung)",
+  "department": "Pädagogik (ohne Anerkennung)",
+  "subcompany": "Elly & Stoffl GmbH"
+ }
+]

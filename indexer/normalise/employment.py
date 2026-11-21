@@ -8,7 +8,10 @@ from indexer.records import EmploymentType
 
 # Checked in order; the first match wins.
 _RULES = [
-    (EmploymentType.INTERNSHIP, re.compile(r"intern|co-?op|trainee|apprentic|werkstudent", re.I)),
+    (
+        EmploymentType.INTERNSHIP,
+        re.compile(r"intern|co-?op|trainee|apprentic|werkstudent|working[\s_-]?student", re.I),
+    ),
     (EmploymentType.PART_TIME, re.compile(r"part[\s_-]?time|teilzeit", re.I)),
     (EmploymentType.CONTRACT, re.compile(r"contract|freelance|contractor", re.I)),
     (

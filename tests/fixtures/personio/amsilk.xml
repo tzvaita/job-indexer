@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<workzag-jobs>
+
+<position>
+    <id>435877</id>
+    <office>Neuried</office>
+    <department>Fiber BU</department>
+    <recruitingCategory>Festangestellte</recruitingCategory>
+    <name>Initiativbewerbung (m/w/d)</name>
+    <jobDescriptions>
+        <jobDescription>
+            <name>Werde Teil von AMSilk – einem Unternehmen mit höchster Innovationsdynamik für eine bessere Zukunft</name>
+            <value>
+                <![CDATA[Unsere Gesellschaft steht an einem entscheidenden Wendepunkt. Wir erleben eine noch nie dagewesene Notwendigkeit, unser Denken und Handeln zu ändern. Die verstärkte Integration nachhaltiger, nicht auf fossilen Rohstoffen basierender Produkte in unser alltägliches Leben ist dabei ein wichtiger Schritt in die Zukunft. AMSilk ist ein bedeutender Player auf dem Weg dieser Transformation. Unsere Vision ist es, intelligente biotechnologische Materialien bereitzustellen – aus erneuerbarem Rohstoff und vollständig biologisch abbaubar. <br> Unsere Organisation wächst und wir suchen daher nach neuen Teammitgliedern, die mit großem Engagement und Leidenschaft unsere Vision weiter mit uns verwirklichen.]]>
+            </value>
+        </jobDescription>
+        <jobDescription>
+            <name>Deine Aufgaben und Verantwortung bei AMSilk:</name>
+            <value>
+                <![CDATA[<p>Du strebst nach Biotechnologie und Nachhaltigkeit? <br><br>Wir sind auf der Suche nach Talenten, die sich weiterentwickeln und Teil dieses aufregenden Skalierungsprozesses sein wollen. Bewirb dich jetzt.</p>]]>
+            </value>
+        </jobDescription>
+        <jobDescription>
+            <name>Das bringst Du mit:</name>
+            <value>
+                <![CDATA[<p>Das Geheimnis hinter unserer Innovation sind unsere Mitarbeiterinnen und Mitarbeiter - Ihr Wohlbefinden und ihre persönliche Entwicklung liegen uns am Herzen.<br>Wir fördern ein multikulturelles Umfeld, in dem in Teams zusammenarbeitet wird, um unsere Kultur und unsere Fähigkeiten zu bereichern. Fairness und Integrität leiten unser Verhalten und wir zeigen Verständnis und Respekt im Umgang mit anderen. </p>]]>
+            </value>
+        </jobDescription>
+        <jobDescription>
+            <name>Du gewinnst uns für Dich, wenn Du:</name>
+            <value>
+                <![CDATA[<ul><li>Freude an Teamwork und Kooperation hast</li><li>Einen guten Sinn für Humor hast</li><li>Den nötigen Mut und die Kreativität besitzt, Neues anzustoßen</li><li>Einen lösungsorientierten und pragmatischen Arbeitsstil hast</li><li>Bereit bist, jeden Tag dazu zu lernen</li></ul>]]>
+            </value>
+        </jobDescription>
+        <jobDescription>
+            <name>Was Du von uns erwarten kannst:</name>
+            <value>
+                <![CDATA[<ul><li>Wir von AMSilk sind der festen Überzeugung, dass unseren Mitarbeitenden ein vollumfängliches Paket an Leistungen geboten werden sollte, das zu ihrem Wohlbefinden beiträgt. Daher bezuschussen wir die Nutzung öffentlicher Verkehrsmittel, Kinderbetreuung und Mittagessen und haben ein betriebliches Gesundheitsprogramm aufgesetzt</li><li>Wir bieten ein attraktives Tätigkeitsfeld in einem sehr dynamischen Umfeld und unterstützen unsere Mitarbeitenden dabei, ihre Fähigkeiten und ihr Fachwissen zu erweitern, um ihr berufliches Potenzial vollständig zu entfalten</li><li>AMSilk versteht sich als eine kollaborative Gemeinschaft, die Vielfalt wertschätzt und jeden Einzelnen dazu motiviert, durch Ideen und Handeln Innovationen voranzutreiben</li></ul>]]>
+            </value>
+        </jobDescription>
+    </jobDescriptions>
+    <employmentType>permanent</employmentType>
+    <seniority>entry-level</seniority>
+    <schedule>full-time</schedule>
+    <yearsOfExperience>lt-1</yearsOfExperience>
+    <keywords>Initiativ,Biotech,Nachhaltigkeit,Nassspinnverfahren,Textilindustrie,Startup</keywords>
+    <occupation>other</occupation>
+    <occupationCategory>other</occupationCategory>
+    <createdAt>2018-07-31T09:25:04+00:00</createdAt>
+</position>
+
+<position>
+    <id>1585005</id>
+    <office>Neuried</office>
+    <department>Protein Process Development</department>
+    <name>Internship or Master’s Thesis in Downstream Process Development (6 months)</name>
+    <jobDescriptions></jobDescriptions>
+    <employmentType>intern</employmentType>
+    <seniority>entry-level</seniority>
+    <schedule>full-time</schedule>
+    <occupation>biological_and_chemical_research</occupation>
+    <occupationCategory>r_and_d_and_science</occupationCategory>
+    <createdAt>2024-06-03T09:13:35+00:00</createdAt>
+</position>
+
+</workzag-jobs>
