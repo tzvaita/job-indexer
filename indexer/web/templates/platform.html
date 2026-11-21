@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cov_cell, legend, run_status %}
+{% block title %}{{ p.platform.name }} · Job Indexer{% endblock %}
+
+
+{% block content %}
+{% set pf = p.platform %}
+{% macro sample_cell(sample, key) -%}
+{%- set j = sample.missing.get(key) -%}
+<td class="{% if j == 'bad' %}miss-bad{% elif j in ('warn', 'scale') %}miss-warn{% elif j == 'na' %}miss-na{% endif %}"
+    {% if j %}title="{{ 'missing: required field' if j == 'bad' else ('missing: platform provides this field' if j in ('warn', 'scale') else 'not provided by this platform') }}"{% endif %}>
+  {%- if j -%}{{ 'missing' if j != 'na' else '–' }}{%- else -%}{{ caller() }}{%- endif -%}
+</td>
+{%- endmacro %}
+<p class="small"><a href="/">Overview</a> ›</p>
+<h1>{{ pf.name }} <span class="badge {{ pf.build_status }}">{{ pf.build_status }}</span></h1>
+<dl class="facts">
+  <dt>Slug</dt><dd><code>{{ pf.slug }}</code></dd>
+  <dt>Kind</dt><dd>{{ pf.kind }}{% if p.group %} · group {{ p.group }}{% endif %}</dd>
+  <dt>Family</dt><dd>{{ pf.family }}</dd>
+  {% if pf.transport %}<dt>Transport</dt><dd>{{ pf.transport.client }}{% if pf.transport.proxy %}, {{ pf.transport.proxy }} proxy{% endif %} · {{ pf.transport.rate_per_host }} requests/s per host</dd>{% endif %}
+  <dt>Provides</dt><dd>
+    {% for key, val in pf.provides.items() %}<span class="badge {{ 'good' if val else '' }}">{{ key }}</span> {% else %}<span class="muted">no connector yet</span>{% endfor %}
+  </dd>
+</dl>
+
+{% if not p.sources %}
+<div class="note">No sources yet.{% if pf.build_status == 'planned' %} This platform has no connector; it is in the build order in CLAUDE.md section 11.{% endif %}</div>
+{% else %}
+
+<h2>Field coverage</h2>
+{{ legend() }}
+<div class="scroll"><table>
+  <thead><tr>
+    <th></th>
+    {% for f in FIELDS %}<th class="n">{{ f.label }}{% if f.required %}<span class="muted">*</span>{% endif %}</th>{% endfor %}
+  </tr></thead>
+  <tbody>
+  <tr>
+    <td class="nowrap">Open postings{% if p.coverage %} <span class="muted small">({{ p.coverage.total | num }})</span>{% endif %}</td>
+    {% if p.coverage %}{% for cell in p.coverage.cells %}{{ cov_cell(cell, pf.slug) }}{% endfor %}
+    {% else %}<td colspan="{{ FIELDS | length }}" class="muted">no open postings</td>{% endif %}
+  </tr>
+  <tr>
+    <td class="nowrap">Latest run <span class="muted small">per source</span></td>
+    {% for rc in p.run_coverage %}<td class="n">{{ rc.latest | pct }}</td>{% endfor %}
+  </tr>
+  <tr>
+    <td class="nowrap">Previous run</td>
+    {% for rc in p.run_coverage %}<td class="n muted">{{ rc.previous | pct }}</td>{% endfor %}
+  </tr>
+  <tr>
+    <td class="nowrap">Change <span class="muted small">same sources</span></td>
+    {% for rc in p.run_coverage %}
+    <td class="n">
+      {%- if rc.delta is none -%}<span class="muted">–</span>
+      {%- elif rc.delta < -0.0005 -%}<span class="delta-down" title="Coverage dropped against the previous run">▼ {{ (-rc.delta * 100) | round(1) }} pts</span>
+      {%- elif rc.delta > 0.0005 -%}<span class="delta-up">▲ {{ (rc.delta * 100) | round(1) }} pts</span>
+      {%- else -%}<span class="muted">0</span>{%- endif -%}
+    </td>
+    {% endfor %}
+  </tr>
+  </tbody>
+</table></div>
+<p class="small muted">Run rows use each source's latest successful run and the one before it, weighted by postings seen. The change row compares only sources that have both runs.</p>
+
+<h2>Sources <span class="muted small">{{ p.sources | length }}</span></h2>
+<div class="scroll"><table>
+  <thead><tr><th>Source</th><th>Company</th><th class="n">Open</th><th>Last run</th><th>Last success</th><th class="n">Failures in a row</th></tr></thead>
+  <tbody>
+  {% for s in p.sources %}
+  <tr>
+    <td>{% if s.url %}<a href="{{ s.url }}" rel="noreferrer">{{ s.identifier }}</a>{% else %}{{ s.identifier }}{% endif %}{% if not s.active %} <span class="badge">inactive</span>{% endif %}</td>
+    <td>{{ s.company_name or '' }}</td>
+    <td class="n">{{ s.open_postings | num }}</td>
+    <td>{% if s.last_run %}<a href="/runs?source={{ s.id }}">{{ run_status(s.last_run) }}</a> <span class="small muted">{{ s.last_run.started_at | ago }}</span>{% else %}<span class="muted">never run</span>{% endif %}</td>
+    <td class="small">{{ s.last_success_at | ago }}</td>
+    <td class="n">{% if s.consecutive_failures %}<span class="badge failed">{{ s.consecutive_failures }}</span>{% else %}0{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<h2>Recent runs</h2>
+{% if p.runs %}
+<div class="scroll"><table>
+  <thead><tr><th class="n">Run</th><th>Started</th><th>Source</th><th>Status</th><th class="n">Seen</th><th class="n">New</th><th class="n">Changed</th><th class="n">Missing</th><th class="n">Requests</th><th>Error</th></tr></thead>
+  <tbody>
+  {% for run, ident in p.runs %}
+  <tr>
+    <td class="n">{{ run.id }}</td>
+    <td class="small nowrap">{{ run.started_at | utc }}</td>
+    <td>{{ ident }}</td>
+    <td>{{ run_status(run) }}</td>
+    <td class="n">{{ run.seen_count | num }}</td>
+    <td class="n">{{ run.new_count | num }}</td>
+    <td class="n">{{ run.changed_count | num }}</td>
+    <td class="n">{{ run.missing_count | num }}</td>
+    <td class="n">{{ run.requests | num }}</td>
+    <td class="small">{{ run.error_class or '' }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="small"><a href="/runs?platform={{ pf.slug }}">All {{ pf.name }} runs →</a></p>
+{% else %}
+<p class="muted">No runs yet.</p>
+{% endif %}
+
+<h2 id="samples">Sample records</h2>
+<div class="filters">
+  <span class="muted">Show open postings</span>
+  <a href="/platforms/{{ pf.slug }}#samples" {% if not p.missing_filter %}class="on"{% endif %}>all</a>
+  {% for f in FIELDS %}
+  <a href="/platforms/{{ pf.slug }}?missing={{ f.key }}#samples" {% if p.missing_filter and p.missing_filter.key == f.key %}class="on"{% endif %}>missing {{ f.label | lower }}</a>
+  {% endfor %}
+</div>
+<p class="small muted">
+  {{ p.sample_total | num }} open posting{{ '' if p.sample_total == 1 else 's' }}{% if p.missing_filter %} missing {{ p.missing_filter.label | lower }}{% endif %}{% if p.sample_total > p.samples | length %}; showing the {{ p.samples | length }} seen most recently{% endif %}.
+  Empty fields are highlighted:
+  <span class="badge bad">required</span> <span class="badge warn">provided by the platform</span> <span class="badge">not provided</span>
+</p>
+{% if p.samples %}
+<div class="scroll"><table>
+  <thead><tr>
+    <th>Title</th><th>Source</th><th>Location</th><th>Salary</th><th>Employment</th><th>Remote</th><th>Posted</th><th>Req ID</th><th>Apply</th><th class="n">Description</th>
+  </tr></thead>
+  <tbody>
+  {% for s in p.samples %}{% set j = s.posting %}
+  <tr>
+    {% call sample_cell(s, 'title') %}<a href="{{ j.source_url }}" rel="noreferrer">{{ j.title }}</a>{% endcall %}
+    <td class="small">{{ s.source_identifier }}</td>
+    {% call sample_cell(s, 'location') %}{{ j.location }}{% if j.locations | length > 1 %} <span class="muted small">+{{ j.locations | length - 1 }}</span>{% endif %}{% endcall %}
+    {% call sample_cell(s, 'salary') %}<span class="nowrap">{% if j.salary_min is not none or j.salary_max is not none %}{{ '{:,.0f}'.format(j.salary_min) if j.salary_min is not none else '?' }}–{{ '{:,.0f}'.format(j.salary_max) if j.salary_max is not none else '?' }} {{ j.salary_currency or '' }}{% if j.salary_period %}/{{ j.salary_period }}{% endif %}{% else %}{{ j.salary_raw }}{% endif %}</span>{% endcall %}
+    {% call sample_cell(s, 'employment_type') %}{{ j.employment_type }}{% endcall %}
+    {% call sample_cell(s, 'remote') %}{{ j.remote }}{% endcall %}
+    {% call sample_cell(s, 'posted_at') %}<span class="nowrap">{{ j.posted_at.strftime('%Y-%m-%d') if j.posted_at else '' }}</span>{% endcall %}
+    {% call sample_cell(s, 'requisition_id') %}<span class="small">{{ j.requisition_id }}</span>{% endcall %}
+    {% call sample_cell(s, 'apply_url') %}<a href="{{ j.apply_url }}" rel="noreferrer">apply</a>{% endcall %}
+    {% call sample_cell(s, 'description') %}<span class="small">{{ j.description_text | length | num }} chars</span>{% endcall %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p class="muted">None.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

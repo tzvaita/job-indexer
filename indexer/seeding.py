@@ -9,11 +9,13 @@ import yaml
 
 from indexer.connectors.base import SourceRef
 from indexer.db import session_scope
-from indexer.sources import upsert_platform, upsert_source
+from indexer.sources import sync_catalogue, upsert_platform, upsert_source
 
 
 def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]]]:
-    """Seed file shape:
+    """Add any missing catalogue platforms, then upsert each file's sources.
+
+    Seed file shape:
 
     platform: greenhouse
     sources:
@@ -21,6 +23,8 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
         company_name: Discord
         url: https://job-boards.greenhouse.io/discord   # optional
     """
+    with session_scope() as session:
+        sync_catalogue(session)
     for path in files:
         data = yaml.safe_load(path.read_text()) or {}
         platform = data["platform"]

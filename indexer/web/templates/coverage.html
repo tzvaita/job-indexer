@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cov_cell, legend %}
+{% block title %}Field coverage · Job Indexer{% endblock %}
+{% block content %}
+<h1>Field coverage</h1>
+<p class="small muted">Share of <strong>open</strong> postings with each field filled, per platform. Click a cell to see the postings missing that field.</p>
+{{ legend() }}
+{% if rows %}
+<div class="scroll"><table>
+  <thead><tr>
+    <th>Platform</th><th class="n">Open</th>
+    {% for f in FIELDS %}<th class="n" title="{{ 'required' if f.required else 'optional' }}">{{ f.label }}{% if f.required %}<span class="muted">*</span>{% endif %}</th>{% endfor %}
+  </tr></thead>
+  <tbody>
+  {% for row in rows %}
+  <tr>
+    <td class="nowrap"><a href="/platforms/{{ row.slug }}">{{ row.name }}</a></td>
+    <td class="n">{{ row.total | num }}</td>
+    {% for cell in row.cells %}{{ cov_cell(cell, row.slug) }}{% endfor %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="small muted">* required field.</p>
+{% else %}
+<p class="muted">No open postings yet. Run a source with <code>indexer run</code>.</p>
+{% endif %}
+{% endblock %}

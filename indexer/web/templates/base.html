@@ -5,28 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Job Indexer{% endblock %}</title>
   <style>
-    :root { --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #fff; }
+    :root {
+      --bg: #fafaf9; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --card: #fff;
+      --link: #1d4ed8;
+      --good: #15803d; --good-bg: #dcfce7;
+      --bad: #b91c1c;  --bad-bg: #fee2e2;
+      --warn: #a16207; --warn-bg: #fef3c7;
+      --info: #1d4ed8; --info-bg: #dbeafe;
+      --na: #a8a29e;   --na-bg: #f5f5f4;
+      --scale: #2563eb;
+    }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524; }
+      :root {
+        --bg: #1c1917; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --card: #292524;
+        --link: #93c5fd;
+        --good: #86efac; --good-bg: #14532d;
+        --bad: #fca5a5;  --bad-bg: #7f1d1d;
+        --warn: #fcd34d; --warn-bg: #713f12;
+        --info: #93c5fd; --info-bg: #1e3a8a;
+        --na: #78716c;   --na-bg: #292524;
+        --scale: #3b82f6;
+      }
     }
     * { box-sizing: border-box; }
     body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--fg); }
-    header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; }
-    header strong { font-size: 16px; }
+    a { color: var(--link); }
+    header { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+    header strong { font-size: 16px; margin-right: 8px; }
     header a { color: var(--muted); text-decoration: none; }
-    main { max-width: 1100px; margin: 0 auto; padding: 16px; }
-    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
-    .tile .n { font-size: 28px; font-variant-numeric: tabular-nums; }
+    header a.on { color: var(--fg); font-weight: 600; }
+    main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+    h1 { font-size: 22px; margin: 4px 0 12px; }
+    h2 { font-size: 17px; margin: 28px 0 8px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; color: inherit; text-decoration: none; display: block; }
+    .tile .n { font-size: 26px; font-variant-numeric: tabular-nums; }
     .tile .l { color: var(--muted); font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-    th { color: var(--muted); font-weight: 500; font-size: 13px; }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; font-size: 13px; white-space: nowrap; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .nowrap { white-space: nowrap; }
+    code { font-size: 13px; }
+    .badge { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 12px; line-height: 20px; white-space: nowrap; background: var(--na-bg); color: var(--muted); border: 1px solid var(--line); }
+    .badge.ok, .badge.live, .badge.good { background: var(--good-bg); color: var(--good); border-color: transparent; }
+    .badge.partial, .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+    .badge.failed, .badge.blocked, .badge.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+    .badge.running, .badge.building { background: var(--info-bg); color: var(--info); border-color: transparent; }
+    .note { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted); padding: 8px 12px; border-radius: 4px; margin: 12px 0; font-size: 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0; font-size: 14px; }
+    .filters a.on { font-weight: 600; color: var(--fg); text-decoration: none; }
+    /* coverage cells */
+    td.cov { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; padding: 0; }
+    td.cov a, td.cov span { display: block; padding: 6px 8px; color: inherit; text-decoration: none; }
+    td.cov.good { background: var(--good-bg); color: var(--good); }
+    td.cov.bad { background: var(--bad-bg); color: var(--bad); font-weight: 600; }
+    td.cov.warn { background: var(--warn-bg); color: var(--warn); }
+    td.cov.na { background: var(--na-bg); color: var(--na); }
+    td.cov.scale { background: color-mix(in srgb, var(--scale) calc(var(--p) * 0.6%), transparent); }
+    td.cov a:hover { outline: 2px solid var(--fg); outline-offset: -2px; }
+    /* sample record cells */
+    td.miss-bad { background: var(--bad-bg); color: var(--bad); }
+    td.miss-warn { background: var(--warn-bg); color: var(--warn); }
+    td.miss-na { color: var(--na); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 8px 0; }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; border: 1px solid var(--line); }
+    /* platform grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .pf { display: block; background: var(--card); border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; padding: 6px 10px; color: inherit; text-decoration: none; font-size: 14px; }
+    .pf .s { color: var(--muted); font-size: 12px; }
+    .pf.planned { border-left-color: var(--line); }
+    .pf.planned .t { color: var(--muted); }
+    .pf.building { border-left-color: var(--info); }
+    .pf.live { border-left-color: var(--good); }
+    .pf.blocked { border-left-color: var(--bad); }
+    a.pf:hover { border-color: var(--fg); }
+    .delta-down { color: var(--bad); font-weight: 600; }
+    .delta-up { color: var(--good); }
+    dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; font-size: 14px; }
+    dl.facts dt { color: var(--muted); }
+    dl.facts dd { margin: 0; }
   </style>
 </head>
 <body>
-  <header><strong>Job Indexer</strong><a href="/">Overview</a><a href="/docs">API</a></header>
+  <header>
+    <strong>Job Indexer</strong>
+    <a href="/" {% if page == 'overview' %}class="on"{% endif %}>Overview</a>
+    <a href="/coverage" {% if page == 'coverage' %}class="on"{% endif %}>Field coverage</a>
+    <a href="/runs" {% if page == 'runs' %}class="on"{% endif %}>Runs</a>
+    <a href="/docs">API</a>
+  </header>
   <main>{% block content %}{% endblock %}</main>
 </body>
 </html>

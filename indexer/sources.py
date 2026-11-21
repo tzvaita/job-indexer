@@ -4,17 +4,22 @@ from __future__ import annotations
 
 from dataclasses import asdict
 
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from indexer.connectors import get_connector
+from indexer.catalogue import CATALOGUE
+from indexer.connectors import CONNECTORS, get_connector
 from indexer.connectors.base import SourceRef
 from indexer.models import Platform, Source
 
 
 def upsert_platform(session: Session, slug: str) -> int:
-    """Create or refresh the platform row from its connector; returns the platform id."""
+    """Create or refresh the platform row from its connector; returns the platform id.
+
+    A catalogue row still at `planned` moves to `building`; any later status (live,
+    blocked) is set by a person and kept.
+    """
     connector = get_connector(slug)
     values = {
         "name": connector.name,
@@ -26,10 +31,45 @@ def upsert_platform(session: Session, slug: str) -> int:
     stmt = (
         insert(Platform)
         .values(slug=slug, build_status="building", **values)
-        .on_conflict_do_update(index_elements=["slug"], set_=values)
+        .on_conflict_do_update(
+            index_elements=["slug"],
+            set_={
+                **values,
+                "build_status": case(
+                    (Platform.build_status == "planned", "building"),
+                    else_=Platform.build_status,
+                ),
+            },
+        )
         .returning(Platform.id)
     )
     return session.execute(stmt).scalar_one()
+
+
+def sync_catalogue(session: Session) -> int:
+    """Make sure all 78 catalogue platforms have a row. Returns how many were added.
+
+    Platforms without a connector are inserted as `planned` and never overwritten here;
+    platforms with a connector are refreshed from it.
+    """
+    before = session.scalar(select(func.count()).select_from(Platform)) or 0
+    for entry in CATALOGUE:
+        if entry.slug in CONNECTORS:
+            upsert_platform(session, entry.slug)
+            continue
+        session.execute(
+            insert(Platform)
+            .values(
+                slug=entry.slug,
+                name=entry.name,
+                kind=entry.kind,
+                family=entry.family,
+                build_status="planned",
+            )
+            .on_conflict_do_nothing(index_elements=["slug"])
+        )
+    after = session.scalar(select(func.count()).select_from(Platform)) or 0
+    return after - before
 
 
 def upsert_source(

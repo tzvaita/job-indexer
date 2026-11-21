@@ -38,5 +38,7 @@ def test_seed_and_serve(db: str) -> None:
     list(seed_database(seeds))
     list(seed_database(seeds))  # idempotent
     platforms = client.get("/v1/platforms").json()
-    assert [(p["slug"], p["sources"]) for p in platforms] == [("greenhouse", 5), ("lever", 6)]
+    assert len(platforms) == 78  # the whole catalogue, most still planned
+    with_sources = [(p["slug"], p["sources"], p["build_status"]) for p in platforms if p["sources"]]
+    assert with_sources == [("greenhouse", 5, "building"), ("lever", 6, "building")]
     assert len(client.get("/v1/sources").json()) == 11

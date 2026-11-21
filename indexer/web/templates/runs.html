@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_macros.html" import run_status %}
+{% block title %}Runs · Job Indexer{% endblock %}
+{% block content %}
+{% macro q(status='keep', platform='keep', source='keep', before=none) -%}
+{%- set status = r.status if status == 'keep' else status -%}
+{%- set platform = r.platform if platform == 'keep' else platform -%}
+{%- set source = r.source_id if source == 'keep' else source -%}
+?{% if status %}status={{ status }}&amp;{% endif %}{% if platform %}platform={{ platform }}&amp;{% endif %}{% if source %}source={{ source }}&amp;{% endif %}{% if before %}before={{ before }}{% endif %}
+{%- endmacro %}
+<h1>Runs</h1>
+<div class="filters">
+  <span class="muted">Status</span>
+  <a href="{{ q(status=none) }}" {% if not r.status %}class="on"{% endif %}>all</a>
+  {% for s in ['ok', 'partial', 'failed', 'running'] %}
+  <a href="{{ q(status=s) }}" {% if r.status == s %}class="on"{% endif %}>{{ s }}</a>
+  {% endfor %}
+</div>
+<div class="filters">
+  <span class="muted">Platform</span>
+  <a href="{{ q(platform=none) }}" {% if not r.platform %}class="on"{% endif %}>all</a>
+  {% for slug in r.platforms %}
+  <a href="{{ q(platform=slug) }}" {% if r.platform == slug %}class="on"{% endif %}>{{ slug }}</a>
+  {% endfor %}
+  {% if r.source_id %}<span>· source {{ r.source_id }} <a href="{{ q(source=none) }}">clear</a></span>{% endif %}
+</div>
+
+{% if r.rows %}
+<div class="scroll"><table>
+  <thead><tr>
+    <th class="n">Run</th><th>Started</th><th>Source</th><th>Status</th>
+    <th class="n">Seen</th><th class="n">New</th><th class="n">Changed</th><th class="n">Unchanged</th><th class="n">Missing</th><th class="n">Closed</th>
+    <th class="n">Duration</th><th class="n">Rung</th><th class="n">Requests</th><th class="n">Bytes</th><th>Error</th>
+  </tr></thead>
+  <tbody>
+  {% for row in r.rows %}{% set run = row.run %}
+  <tr>
+    <td class="n">{{ run.id }}</td>
+    <td class="small nowrap" title="{{ run.started_at | utc }}">{{ run.started_at | utc }}</td>
+    <td class="nowrap"><a href="/platforms/{{ row.platform }}">{{ row.platform }}</a>:<a href="{{ q(source=run.source_id) }}">{{ row.identifier }}</a>{% if row.company_name %} <span class="muted small">{{ row.company_name }}</span>{% endif %}</td>
+    <td class="nowrap">{{ run_status(run) }}</td>
+    <td class="n">{{ run.seen_count | num }}</td>
+    <td class="n">{{ run.new_count | num }}</td>
+    <td class="n">{{ run.changed_count | num }}</td>
+    <td class="n">{{ row.unchanged | num }}</td>
+    <td class="n">{{ run.missing_count | num }}</td>
+    <td class="n">{{ run.closed_count | num }}</td>
+    <td class="n">{{ row.duration_s | duration }}</td>
+    <td class="n">{{ run.transport_rung }}</td>
+    <td class="n">{{ run.requests | num }}</td>
+    <td class="n">{{ run.bytes | bytes }}</td>
+    <td class="small">{% if run.error_class %}<strong>{{ run.error_class }}</strong> {{ (run.error_message or '')[:160] }}{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if r.next_before %}<p><a href="{{ q(before=r.next_before) }}">Older runs →</a></p>{% endif %}
+{% else %}
+<p class="muted">No runs match.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% macro cov_cell(cell, slug) -%}
+{%- set share = cell.share -%}
+<td class="cov {{ cell.judgement }}"{% if cell.judgement == 'scale' %} style="--p: {{ (share * 100) | round | int }}"{% endif %}
+    title="{{ cell.field.label }}: {{ cell.filled | num }} of {{ cell.total | num }} open postings{% if cell.judgement == 'na' %} (platform does not provide this field){% endif %}">
+  {%- if share is not none and share < 1 -%}
+  <a href="/platforms/{{ slug }}?missing={{ cell.field.key }}#samples">{{ share | pct }}</a>
+  {%- else -%}
+  <a href="/platforms/{{ slug }}#samples">{{ share | pct }}</a>
+  {%- endif -%}
+</td>
+{%- endmacro %}
+
+{% macro legend() -%}
+<div class="legend">
+  <span><i style="background:var(--good-bg)"></i>required, 100%</span>
+  <span><i style="background:var(--bad-bg)"></i>required, below 100%</span>
+  <span><i style="background:color-mix(in srgb, var(--scale) 45%, transparent)"></i>optional and provided: darker is fuller</span>
+  <span><i style="background:var(--warn-bg)"></i>provided but never filled</span>
+  <span><i style="background:var(--na-bg)"></i>platform does not provide it</span>
+</div>
+{%- endmacro %}
+
+{% macro run_status(run) -%}
+<span class="badge {{ run.status }}">{{ run.status }}</span>{% if run.status in ('ok', 'partial') and not run.complete %} <span class="badge warn" title="Not every page was read; this run cannot close postings">incomplete</span>{% endif %}
+{%- endmacro %}

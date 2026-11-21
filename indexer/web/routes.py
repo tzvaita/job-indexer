@@ -1,34 +1,139 @@
-"""Dashboard pages. Step 0 has the overview shell; step 2 fills it in."""
+"""Dashboard pages: overview, field coverage, platform, runs.
+
+Server-rendered with Jinja; no JavaScript yet. The dashboard has no login yet;
+it must get one before the demo is deployed (CLAUDE.md section 10).
+"""
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
-from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from indexer.api.v1 import compute_stats
 from indexer.db import get_session
-from indexer.models import Platform, Source
+from indexer.web import dashboard
 
 router = APIRouter(include_in_schema=False)
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
+DbSession = Annotated[Session, Depends(get_session)]
+
+
+# --- template filters ---------------------------------------------------------------
+
+
+def _num(value: int | float | None) -> str:
+    return "–" if value is None else f"{value:,}"
+
+
+def _pct(value: float | None, digits: int = 0) -> str:
+    if value is None:
+        return "–"
+    shown = f"{value * 100:.{digits}f}"
+    # Never round a gap away: 99.6% is not 100%, and 0.4% is not 0%.
+    if value < 1 and shown == f"{100:.{digits}f}":
+        return f">{99.9 if digits else 99}%"
+    if value > 0 and float(shown) == 0:
+        return f"<{0.1 if digits else 1}%"
+    return f"{shown}%"
+
+
+def _ago(value: datetime | None) -> str:
+    if value is None:
+        return "never"
+    seconds = (datetime.now(UTC) - value).total_seconds()
+    for unit, size in (("d", 86400), ("h", 3600), ("m", 60)):
+        if seconds >= size:
+            return f"{int(seconds // size)}{unit} ago"
+    return "just now"
+
+
+def _utc(value: datetime | None) -> str:
+    return "–" if value is None else value.astimezone(UTC).strftime("%Y-%m-%d %H:%M UTC")
+
+
+def _duration(seconds: float | None) -> str:
+    if seconds is None:
+        return "–"
+    if seconds < 60:
+        return f"{seconds:.1f}s"
+    return f"{int(seconds // 60)}m {int(seconds % 60)}s"
+
+
+def _bytes(value: int | None) -> str:
+    if value is None:
+        return "–"
+    size = float(value)
+    for unit in ("B", "KB", "MB", "GB"):
+        if size < 1024 or unit == "GB":
+            return f"{size:.0f} {unit}" if unit == "B" else f"{size:.1f} {unit}"
+        size /= 1024
+    return f"{value} B"
+
+
+def _interval(seconds: int) -> str:
+    hours = seconds / 3600
+    return f"{hours:g}h" if hours >= 1 else f"{seconds // 60}m"
+
+
+templates.env.filters.update(
+    num=_num, pct=_pct, ago=_ago, utc=_utc, duration=_duration, bytes=_bytes, interval=_interval
+)
+templates.env.globals.update(FIELDS=dashboard.FIELDS)
+
+
+# --- pages -------------------------------------------------------------------------
 
 
 @router.get("/", response_class=HTMLResponse)
-def overview(request: Request, session: Annotated[Session, Depends(get_session)]) -> HTMLResponse:
-    platforms = session.execute(
-        select(Platform.slug, Platform.name, Platform.build_status, func.count(Source.id))
-        .outerjoin(Source)
-        .group_by(Platform.id)
-        .order_by(Platform.slug)
-    ).all()
+def overview(request: Request, session: DbSession) -> HTMLResponse:
+    return templates.TemplateResponse(
+        request, "overview.html", {"o": dashboard.overview(session), "page": "overview"}
+    )
+
+
+@router.get("/coverage", response_class=HTMLResponse)
+def coverage(request: Request, session: DbSession) -> HTMLResponse:
     return templates.TemplateResponse(
         request,
-        "overview.html",
-        {"stats": compute_stats(session), "platforms": platforms},
+        "coverage.html",
+        {"rows": dashboard.coverage_matrix(session), "page": "coverage"},
     )
+
+
+@router.get("/platforms/{slug}", response_class=HTMLResponse)
+def platform(
+    request: Request,
+    session: DbSession,
+    slug: str,
+    missing: Annotated[str | None, Query()] = None,
+) -> HTMLResponse:
+    if missing and missing not in dashboard.FIELDS_BY_KEY:
+        raise HTTPException(400, f"unknown field {missing!r}")
+    page = dashboard.platform_page(session, slug, missing=missing)
+    if page is None:
+        raise HTTPException(404, f"no platform {slug!r}")
+    return templates.TemplateResponse(request, "platform.html", {"p": page, "page": "platform"})
+
+
+@router.get("/runs", response_class=HTMLResponse)
+def runs(
+    request: Request,
+    session: DbSession,
+    status: Annotated[str | None, Query()] = None,
+    platform: Annotated[str | None, Query()] = None,
+    source: Annotated[int | None, Query()] = None,
+    before: Annotated[int | None, Query()] = None,
+) -> HTMLResponse:
+    page = dashboard.runs_page(
+        session,
+        status=status or None,
+        platform=platform or None,
+        source_id=source,
+        before=before,
+    )
+    return templates.TemplateResponse(request, "runs.html", {"r": page, "page": "runs"})
