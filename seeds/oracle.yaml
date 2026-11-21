@@ -1,0 +1,154 @@
+# Oracle Recruiting employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/oracle.csv.
+platform: oracle
+sources:
+  - identifier: "eizj.fa.em2.oraclecloud.com/CX"  # 13 jobs
+    company_name: "Candidate Experience site (CX)"
+    url: "https://eizj.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX"
+  - identifier: "ejox.fa.ap1.oraclecloud.com/CX_7"  # 201 jobs
+    company_name: "Ejox (CX_7)"
+    url: "https://ejox.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_7"
+  - identifier: "emgi.fa.ca3.oraclecloud.com/cx_3001"  # 61 jobs
+    company_name: "Government of New Brunswick"
+    url: "https://emgi.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_3001"
+  - identifier: "fa-evdq-saasfaprod1.fa.ocs.oraclecloud.com/CX_2001"  # 79 jobs
+    company_name: "Fa Evdq Saasfaprod1"
+    url: "https://fa-evdq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001"
+  - identifier: "effx.fa.ca2.oraclecloud.com/alithyacareerscarrieres"  # 78 jobs
+    company_name: "Alithya"
+    url: "https://effx.fa.ca2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/alithyacareerscarrieres"
+  - identifier: "fa-exox-saasfaprod1.fa.ocs.oraclecloud.com/CX_1001"  # 38 jobs
+    company_name: "Mahou San Miguel"
+    url: "https://fa-exox-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001"
+  - identifier: "fa-ewfm-saasfaprod1.fa.ocs.oraclecloud.com/klepierre"  # 42 jobs
+    company_name: "Klépierre"
+    url: "https://fa-ewfm-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/klepierre"
+  - identifier: "fa-extj-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"  # 7 jobs
+    company_name: "Grupo Atresmedia"
+    url: "https://fa-extj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "fa-erar-saasfaprod1.fa.ocs.oraclecloud.com/watsonsmy"  # 2141 jobs
+    company_name: "Watsons Malaysia"
+    url: "https://fa-erar-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/watsonsmy"
+  - identifier: "eieb.fa.us6.oraclecloud.com/CX_1001"  # 16 jobs
+    company_name: "Candidate Experience site (CX_1001)"
+    url: "https://eieb.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001"
+  - identifier: "fa-ewci-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"  # 3 jobs
+    company_name: "Fa Ewci Saasfaprod1"
+    url: "https://fa-ewci-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "eihu.fa.us8.oraclecloud.com/CX"  # 1042 jobs
+    company_name: "SAIC"
+    url: "https://eihu.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX"
+  - identifier: "fa-eujk-saasfaprod1.fa.ocs.oraclecloud.com/CX_1001"  # 1 jobs
+    company_name: "Fa Eujk Saasfaprod1"
+    url: "https://fa-eujk-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001"
+  - identifier: "iablcp.fa.ocs.oraclecloud.com/TejasNetworks"  # 22 jobs
+    company_name: "Tejas Networks"
+    url: "https://iablcp.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/TejasNetworks"
+  - identifier: "hczw.fa.us2.oraclecloud.com/CX_1001"  # 201 jobs
+    company_name: "Hczw"
+    url: "https://hczw.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001"
+  - identifier: "bcps-ibohjb.fa.ocs.oraclecloud.com/cx_1"  # 104 jobs
+    company_name: "Baltimore County Public Schools"
+    url: "https://bcps-ibohjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_1"
+  - identifier: "ewvl.fa.us8.oraclecloud.com/CX_1"  # 8 jobs
+    company_name: "Ewvl"
+    url: "https://ewvl.fa.us8.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "fa-ewrh-saasfaprod1.fa.ocs.oraclecloud.com/RayaCareers"  # 86 jobs
+    company_name: "Raya"
+    url: "https://fa-ewrh-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/RayaCareers"
+  - identifier: "emfg.fa.em4.oraclecloud.com/CX_5001"  # 3 jobs
+    company_name: "AM/NS India"
+    url: "https://emfg.fa.em4.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_5001"
+  - identifier: "ejgl.fa.ap1.oraclecloud.com/uowpulse"  # 26 jobs
+    company_name: "Pulse"
+    url: "https://ejgl.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/uowpulse"
+  - identifier: "elgl.fa.ap1.oraclecloud.com/CX_2004"  # 69 jobs
+    company_name: "Sedgman"
+    url: "https://elgl.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2004"
+  - identifier: "ekzo.fa.em2.oraclecloud.com/CX"  # 15 jobs
+    company_name: "Corserv Careers Site"
+    url: "https://ekzo.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX"
+  - identifier: "edva.fa.us2.oraclecloud.com/cx_1"  # 67 jobs
+    company_name: "Archrock"
+    url: "https://edva.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_1"
+  - identifier: "ejta.fa.us6.oraclecloud.com/CX_2001"  # 288 jobs
+    company_name: "Fortive"
+    url: "https://ejta.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001"
+  - identifier: "edmn.fa.us2.oraclecloud.com/CX_1"  # 1214 jobs
+    company_name: "Caesars Entertainment"
+    url: "https://edmn.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "ekum.fa.em2.oraclecloud.com/CX_2019"  # 30 jobs
+    company_name: "NRC NORCAP Careers"
+    url: "https://ekum.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2019"
+  - identifier: "eiox.fa.em2.oraclecloud.com/CX_1"  # 5 jobs
+    company_name: "Sumitomo SHI FW Career"
+    url: "https://eiox.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "ibtsjb.fa.ocs.oraclecloud.com/cx_2"  # 18 jobs
+    company_name: "Moravian University"
+    url: "https://ibtsjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_2"
+  - identifier: "eexs.fa.us2.oraclecloud.com/alljobs"  # 748 jobs
+    company_name: "LCS"
+    url: "https://eexs.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/alljobs"
+  - identifier: "fa-eslq-saasfaprod1.fa.ocs.oraclecloud.com/CX_1001"  # 10 jobs
+    company_name: "Fa Eslq Saasfaprod1"
+    url: "https://fa-eslq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001"
+  - identifier: "trincore-ibvxjb.fa.ocs.oraclecloud.com/CX_1"  # 16 jobs
+    company_name: "Trincore Ibvxjb"
+    url: "https://trincore-ibvxjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "rjcorphcm-iacbiz.fa.ocs.oraclecloud.com/cx_4"  # 2 jobs
+    company_name: "Varun Beverages Limited (VBL)"
+    url: "https://rjcorphcm-iacbiz.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_4"
+  - identifier: "eiqg.fa.us2.oraclecloud.com/CX_1"  # 2343 jobs
+    company_name: "ABM US"
+    url: "https://eiqg.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "ibspjb.fa.ocs.oraclecloud.com/CX"  # 1182 jobs
+    company_name: "Terracon"
+    url: "https://ibspjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX"
+  - identifier: "fa-euuc-saasfaprod1.fa.ocs.oraclecloud.com/CX_2"  # 17 jobs
+    company_name: "Fa Euuc Saasfaprod1"
+    url: "https://fa-euuc-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2"
+  - identifier: "encd.fa.em3.oraclecloud.com/cx_6005"  # 13 jobs
+    company_name: "Careers at Heathrow"
+    url: "https://encd.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/cx_6005"
+  - identifier: "fa-ethm-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"  # 44 jobs
+    company_name: "AC Environnement"
+    url: "https://fa-ethm-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "eewl.fa.us6.oraclecloud.com/CX_1"  # 104 jobs
+    company_name: "Sundt Careers"
+    url: "https://eewl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "eify.fa.us6.oraclecloud.com/CX_1"  # 155 jobs
+    company_name: "APP Recruitment"
+    url: "https://eify.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "emit.fa.ca3.oraclecloud.com/CX_1004"  # 33 jobs
+    company_name: "A49"
+    url: "https://emit.fa.ca3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1004"
+  - identifier: "ehth.fa.em2.oraclecloud.com/CX_2001"  # 88 jobs
+    company_name: "Garrett Advancing Motion"
+    url: "https://ehth.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001"
+  - identifier: "ejig.fa.em2.oraclecloud.com/CX_1"  # 1 jobs
+    company_name: "Empleos ICBC"
+    url: "https://ejig.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "egln.fa.us2.oraclecloud.com/CX_1"  # 455 jobs
+    company_name: "Loma Linda"
+    url: "https://egln.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "hdcs.fa.ap1.oraclecloud.com/CX_9001"  # 66 jobs
+    company_name: "HBL People"
+    url: "https://hdcs.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_9001"
+  - identifier: "ehap.fa.us2.oraclecloud.com/CX_1"  # 49 jobs
+    company_name: "Camden"
+    url: "https://ehap.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "ibsjjb.fa.ocs.oraclecloud.com/CX_1"  # 9 jobs
+    company_name: "City of Key West"
+    url: "https://ibsjjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "fa-evhj-saasfaprod1.fa.ocs.oraclecloud.com/CX_1"  # 32 jobs
+    company_name: "McAllister Towing"
+    url: "https://fa-evhj-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"
+  - identifier: "fa-eurt-saasfaprod1.fa.ocs.oraclecloud.com/CX_2004"  # 1 jobs
+    company_name: "Heirs Energies"
+    url: "https://fa-eurt-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2004"
+  - identifier: "fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/uksbs"  # 26 jobs
+    company_name: "UK SBS"
+    url: "https://fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/uksbs"
+  - identifier: "estm.fa.em2.oraclecloud.com/CX_2003"  # 34 jobs
+    company_name: "Estm (CX_2003)"
+    url: "https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003"

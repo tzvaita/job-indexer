@@ -13,6 +13,8 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 ## Open items to confirm
 
+- **Custom-domain detection (CLAUDE.md section 6):** `detect` recognises platform hosts only. Sites on an employer's own domain (most SuccessFactors sites, some Eightfold and Phenom ones) can't be added by URL through `POST /v1/sources`; they're added by host with `indexer add`. Recognising them by page markup is not built.
+
 Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick them off here.
 
 **Blocking step 0 (needs Tenny):**
@@ -201,6 +203,8 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Taleo (Business Edition):** done except two scheduled runs. 50 sites. Search pages by `rowFrom` + job pages; sidebar fields read by keyword (place, pay, type, the employer's own requisition number). Sites that show no place anywhere are left invalid, not guessed. A live partial run (one job page failed) closed nothing and the next run filled it in.
 - **Paylocity:** done except two scheduled runs. 50 companies. `window.pageData` JSON on the careers page + job pages (JSON-LD, else the page's labelled sections).
 - **Shared:** `indexer seed-candidates` no longer stops on one candidate that raises.
+- **SAP SuccessFactors:** done except two scheduled runs. 64 sites. `/sitemal.xml` RSS feed per site. Feeds list a job once per locale; copies are collapsed only where the page language proves it (see the docs page). Legacy `career{N}.successfactors.com` pages not handled.
+- **Oracle Recruiting:** done except two scheduled runs. 50 sites. Public REST requisitions (200 a page) + details. Tolerates Oracle counting one job it never serves (1 per 1,000).
 
 ## After a restart
 
@@ -208,7 +212,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 279 passed
+uv run pytest -q              # should be 316 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

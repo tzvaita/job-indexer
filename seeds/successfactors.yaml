@@ -1,0 +1,136 @@
+# SAP SuccessFactors employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/successfactors.csv.
+platform: successfactors
+sources:
+  - identifier: "jobs.ferrari.com"
+    company_name: "Ferrari"
+  - identifier: "jobs.surteco.com"
+    company_name: "SURTECO"
+  - identifier: "careers.hscpoly.com"
+    company_name: "Hemlock Semiconductor"
+  - identifier: "careers.petermac.org"
+    company_name: "Peter MacCallum Cancer Centre"
+  - identifier: "karriere.bge.de"
+    company_name: "Bundesgesellschaft für Endlagerung"
+  - identifier: "jobs.deloitte.pt"
+    company_name: "Deloitte Portugal"
+  - identifier: "job.groupe-e.ch"
+    company_name: "Groupe E"
+  - identifier: "afdb.jobs2web.com"
+    company_name: "Careers at African Development Bank"
+    url: "https://afdb.jobs2web.com/"
+  - identifier: "empleos.personal.com.ar"
+    company_name: "Telecom Argentina"
+  - identifier: "jobs.buschvacuum.com"
+    company_name: "Busch Vacuum Solutions"
+  - identifier: "careers.etexgroup.com"
+    company_name: "Etex"
+  - identifier: "careers.bne.catholic.edu.au"
+    company_name: "Brisbane Catholic Education"
+  - identifier: "careers.apotex.com"
+    company_name: "Apotex"
+  - identifier: "careers.cpr.ca"
+    company_name: "CPKC"
+  - identifier: "careers.minterellison.com"
+    company_name: "MinterEllison"
+  - identifier: "careers.jbssa.com.au"  # 160 jobs
+    company_name: "Careers at JBS Australia"
+  - identifier: "apply.iav.com"  # 34 jobs
+    company_name: "Apply"
+  - identifier: "jobs.heinz-glas.com"  # 20 jobs
+    company_name: "Heinz Glas"
+  - identifier: "jobs.lactalisexperience.fr"  # 369 jobs
+    company_name: "Lactalis"
+  - identifier: "recrutamento.nos.pt"  # 19 jobs
+    company_name: "Recrutamento NOS"
+  - identifier: "jobs.tchibo.com"  # 213 jobs
+    company_name: "Tchibo"
+  - identifier: "seagatecareers.com"  # 304 jobs
+    company_name: "Seagatecareers"
+  - identifier: "trabajaenclaro.claro.com.pe"  # 1 jobs
+    company_name: "Trabajaenclaro"
+  - identifier: "jobs.worldline.com"  # 202 jobs
+    company_name: "Worldline"
+  - identifier: "petsathomegroup.jobs2web.com"  # 318 jobs
+    company_name: "Petsathomegroup"
+    url: "https://petsathomegroup.jobs2web.com/"
+  - identifier: "careers.kpmg.it"  # 225 jobs
+    company_name: "Kpmg"
+  - identifier: "jobs.weill.cornell.edu"  # 197 jobs
+    company_name: "Weill Cornell Medicine"
+  - identifier: "careers.geistlich.com"  # 5 jobs
+    company_name: "Geistlich"
+  - identifier: "careers.jesagroup.com"  # 2 jobs
+    company_name: "JESA Group"
+  - identifier: "careers.st-group.com"  # 83 jobs
+    company_name: "Scandinavian Tobacco Group"
+  - identifier: "careers-americas.hyundai.com"  # 254 jobs
+    company_name: "Hyundai"
+  - identifier: "sacombankcareer.com"  # 187 jobs
+    company_name: "Sacombank"
+  - identifier: "jobs.terna.it"  # 4 jobs
+    company_name: "Terna"
+  - identifier: "jobs.queenslandrail.com.au"  # 11 jobs
+    company_name: "Queensland Rail"
+  - identifier: "jobs.wintersteiger.com"  # 22 jobs
+    company_name: "Wintersteiger"
+  - identifier: "jobs.fft.de"  # 65 jobs
+    company_name: "Your career at FFT"
+  - identifier: "jobs.garda.com"  # 459 jobs
+    company_name: "Apply online for jobs at GardaWorld."
+  - identifier: "jobs.precisiondrilling.com"  # 34 jobs
+    company_name: "Precision Drilling Career Site"
+  - identifier: "jobs.dart.biz"  # 116 jobs
+    company_name: "Careers Dart Container Corporation"
+  - identifier: "careers.huntingtoningalls.com"  # 368 jobs
+    company_name: "HII - Build Your Career"
+  - identifier: "careers.westernmidstream.com"  # 42 jobs
+    company_name: "Westernmidstream"
+  - identifier: "jobs.libertyenergyandwater.com"  # 90 jobs
+    company_name: "Liberty Utilities (Canada) Corp."
+  - identifier: "jobs.thermofin.de"  # 23 jobs
+    company_name: "THERMOFIN"
+  - identifier: "careers.beachenergy.com.au"  # 1 jobs
+    company_name: "Beach Energy Ltd"
+  - identifier: "careers.yarratrams.com.au"  # 5 jobs
+    company_name: "Yarra Trams"
+  - identifier: "careers.groupeclarins.com"  # 83 jobs
+    company_name: "Clarins"
+  - identifier: "careers.protan.com"  # 8 jobs
+    company_name: "Careers - Protan"
+  - identifier: "careers.bankwithunited.com"  # 93 jobs
+    company_name: "United Bank"
+  - identifier: "careers.novocure.com"  # 47 jobs
+    company_name: "Careers - Novocure"
+  - identifier: "job.antwerpen.be"  # 5 jobs
+    company_name: "Antwerpen vacatures"
+  - identifier: "careers.ornua.com"  # 56 jobs
+    company_name: "Ornua Co-operative Limited"
+  - identifier: "careers.partnerre.com"  # 41 jobs
+    company_name: "PartnerRe Careers"
+  - identifier: "globalcareers.jobs.hr.cloud.sap"  # 50 jobs
+    company_name: "globalcareers"
+    url: "https://globalcareers.jobs.hr.cloud.sap/"
+  - identifier: "careers.powerco.de"  # 54 jobs
+    company_name: "Careers - PowerCo"
+  - identifier: "jobs.pan-american-energy.com"  # 23 jobs
+    company_name: "Somos Energía"
+  - identifier: "caixabankcareers.com"  # 167 jobs
+    company_name: "Caixabankcareers"
+  - identifier: "careers.sariba.com"  # 5 jobs
+    company_name: "Sariba"
+  - identifier: "jobs.skyguide.ch"  # 8 jobs
+    company_name: "skyguide | Jobs"
+  - identifier: "apply.checkers.com"  # 6307 jobs
+    company_name: "Apply"
+  - identifier: "recruitment.tenaris.com"  # 235 jobs
+    company_name: "Tenaris"
+  - identifier: "tuyendung.vpbank.com.vn"  # 761 jobs
+    company_name: "VPBank"
+  - identifier: "careers.emergentbiosolutions.com"  # 29 jobs
+    company_name: "Emergent Biosolutions"
+  - identifier: "careers.latecoere.aero"  # 38 jobs
+    company_name: "LATECOERE Careers"
+  - identifier: "ioc.jobs.hr.cloud.sap"  # 2 jobs
+    company_name: "ioc"
+    url: "https://ioc.jobs.hr.cloud.sap/"
