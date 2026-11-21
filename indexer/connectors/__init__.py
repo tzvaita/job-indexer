@@ -7,6 +7,7 @@ from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.lever import LeverConnector
 from indexer.connectors.personio import PersonioConnector
+from indexer.connectors.pinpoint import PinpointConnector
 from indexer.connectors.recruitee import RecruiteeConnector
 from indexer.connectors.smartrecruiters import SmartRecruitersConnector
 from indexer.connectors.teamtailor import TeamtailorConnector
@@ -23,6 +24,7 @@ CONNECTORS: dict[str, Connector] = {
         RecruiteeConnector(),
         PersonioConnector(),
         TeamtailorConnector(),
+        PinpointConnector(),
     )
 }
 

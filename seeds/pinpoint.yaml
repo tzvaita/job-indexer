@@ -1,0 +1,154 @@
+# Pinpoint employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/pinpoint.csv.
+platform: pinpoint
+sources:
+  - identifier: "formant"  # 3 jobs
+    company_name: "Formant"
+    url: "https://formant.pinpointhq.com"
+  - identifier: "nccgroup"  # 80 jobs
+    company_name: "NCC Group"
+    url: "https://nccgroup.pinpointhq.com"
+  - identifier: "leadingedgeaviation"  # 4 jobs
+    company_name: "Leading Edge Aviation"
+    url: "https://leadingedgeaviation.pinpointhq.com"
+  - identifier: "ringier"  # 5 jobs
+    company_name: "Ringier"
+    url: "https://ringier.pinpointhq.com"
+  - identifier: "suma"  # 3 jobs
+    company_name: "Suma Wholefoods"
+    url: "https://suma.pinpointhq.com"
+  - identifier: "maverick-games"  # 1 jobs
+    company_name: "Maverick Games"
+    url: "https://maverick-games.pinpointhq.com"
+  - identifier: "slifcoelectric"  # 19 jobs
+    company_name: "Slifco Electric"
+    url: "https://slifcoelectric.pinpointhq.com"
+  - identifier: "mejuri"  # 4 jobs
+    company_name: "Mejuri"
+    url: "https://mejuri.pinpointhq.com"
+  - identifier: "nscglobal"  # 4 jobs
+    company_name: "NSC"
+    url: "https://nscglobal.pinpointhq.com"
+  - identifier: "spiralyze"  # 48 jobs
+    company_name: "Spiralyze"
+    url: "https://spiralyze.pinpointhq.com"
+  - identifier: "emumba"  # 7 jobs
+    company_name: "Emumba"
+    url: "https://emumba.pinpointhq.com"
+  - identifier: "kodiak"  # 2 jobs
+    company_name: "Kodiak Robotics"
+    url: "https://kodiak.pinpointhq.com"
+  - identifier: "midkent"  # 9 jobs
+    company_name: "MidKent College"
+    url: "https://midkent.pinpointhq.com"
+  - identifier: "bhp"  # 5 jobs
+    company_name: "BHP, Chartered Accountants"
+    url: "https://bhp.pinpointhq.com"
+  - identifier: "alcumus"  # 78 jobs
+    company_name: "Veriforce"
+    url: "https://alcumus.pinpointhq.com"
+  - identifier: "vc3"  # 18 jobs
+    company_name: "VC3, Inc."
+    url: "https://vc3.pinpointhq.com"
+  - identifier: "ohpolly"  # 3 jobs
+    company_name: "Oh Polly"
+    url: "https://ohpolly.pinpointhq.com"
+  - identifier: "trcc"  # 5 jobs
+    company_name: "TRCC"
+    url: "https://trcc.pinpointhq.com"
+  - identifier: "arm"  # 4 jobs
+    company_name: "Arm, inc"
+    url: "https://arm.pinpointhq.com"
+  - identifier: "groupon"  # 5 jobs
+    company_name: "Groupon"
+    url: "https://groupon.pinpointhq.com"
+  - identifier: "nonprofithr"  # 5 jobs
+    company_name: "Nonprofit HR"
+    url: "https://nonprofithr.pinpointhq.com"
+  - identifier: "lendable"  # 5 jobs
+    company_name: "Lendable"
+    url: "https://lendable.pinpointhq.com"
+  - identifier: "horizonretail"  # 4 jobs
+    company_name: "Horizon Retail Construction"
+    url: "https://horizonretail.pinpointhq.com"
+  - identifier: "vena"  # 27 jobs
+    company_name: "Vena Solutions"
+    url: "https://vena.pinpointhq.com"
+  - identifier: "tileshop"  # 5 jobs
+    company_name: "Tile Shop"
+    url: "https://tileshop.pinpointhq.com"
+  - identifier: "brave"  # 5 jobs
+    company_name: "Brave Software"
+    url: "https://brave.pinpointhq.com"
+  - identifier: "mediassociates"  # 4 jobs
+    company_name: "Mediassociates"
+    url: "https://mediassociates.pinpointhq.com"
+  - identifier: "itvet"  # 2 jobs
+    company_name: "ITVET"
+    url: "https://itvet.pinpointhq.com"
+  - identifier: "gohealth"  # 5 jobs
+    company_name: "GoHealth"
+    url: "https://gohealth.pinpointhq.com"
+  - identifier: "developers-test"  # 5 jobs
+    company_name: "Developer Acme"
+    url: "https://developers-test.pinpointhq.com"
+  - identifier: "sobencc"  # 8 jobs
+    company_name: "Soben part of Accenture"
+    url: "https://sobencc.pinpointhq.com"
+  - identifier: "lswengineers"  # 9 jobs
+    company_name: "LSW Engineers"
+    url: "https://lswengineers.pinpointhq.com"
+  - identifier: "royal"  # 4 jobs
+    company_name: "The Royal Household"
+    url: "https://royal.pinpointhq.com"
+  - identifier: "cameronmackintosh"  # 6 jobs
+    company_name: "Cameron Mackintosh Ltd"
+    url: "https://cameronmackintosh.pinpointhq.com"
+  - identifier: "rxnt"  # 4 jobs
+    company_name: "RXNT"
+    url: "https://rxnt.pinpointhq.com"
+  - identifier: "soci"  # 3 jobs
+    company_name: "SOCi"
+    url: "https://soci.pinpointhq.com"
+  - identifier: "chetwood-bank"  # 7 jobs
+    company_name: "Chetwood Bank"
+    url: "https://chetwood-bank.pinpointhq.com"
+  - identifier: "multiplier-careers"  # 2 jobs
+    company_name: "Multiplier"
+    url: "https://multiplier-careers.pinpointhq.com"
+  - identifier: "weoneil"  # 42 jobs
+    company_name: "W.E. O'Neil Construction"
+    url: "https://weoneil.pinpointhq.com"
+  - identifier: "flashparking"  # 3 jobs
+    company_name: "Flash"
+    url: "https://flashparking.pinpointhq.com"
+  - identifier: "onepeloton"  # 3 jobs
+    company_name: "Peloton"
+    url: "https://onepeloton.pinpointhq.com"
+  - identifier: "trialimpact"  # 1 jobs
+    company_name: "Trial Impact Project"
+    url: "https://trialimpact.pinpointhq.com"
+  - identifier: "rivermountain"  # 5 jobs
+    company_name: "River Mountain Beverages"
+    url: "https://rivermountain.pinpointhq.com"
+  - identifier: "holtgrp"  # 289 jobs
+    company_name: "HOLT Group"
+    url: "https://holtgrp.pinpointhq.com"
+  - identifier: "halff"  # 5 jobs
+    company_name: "Halff Associates"
+    url: "https://halff.pinpointhq.com"
+  - identifier: "praxisgroup"  # 11 jobs
+    company_name: "Praxis Real Estate Management Ltd"
+    url: "https://praxisgroup.pinpointhq.com"
+  - identifier: "ascensusspecialties"  # 6 jobs
+    company_name: "Ascensus Specialties"
+    url: "https://ascensusspecialties.pinpointhq.com"
+  - identifier: "cielotalent"  # 5 jobs
+    company_name: "Cielo Talent"
+    url: "https://cielotalent.pinpointhq.com"
+  - identifier: "novonordisk"  # 5 jobs
+    company_name: "Novo Nordisk"
+    url: "https://novonordisk.pinpointhq.com"
+  - identifier: "thearchco"  # 2 jobs
+    company_name: "The Arch Company"
+    url: "https://thearchco.pinpointhq.com"

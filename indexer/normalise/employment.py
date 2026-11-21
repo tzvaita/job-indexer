@@ -13,6 +13,8 @@ _RULES = [
         re.compile(r"intern|co-?op|trainee|apprentic|werkstudent|working[\s_-]?student", re.I),
     ),
     (EmploymentType.PART_TIME, re.compile(r"part[\s_-]?time|teilzeit", re.I)),
+    # A fixed-term contract is temporary employment, not contracting work.
+    (EmploymentType.TEMPORARY, re.compile(r"fixed[\s_-]?term|befristet", re.I)),
     (EmploymentType.CONTRACT, re.compile(r"contract|freelance|contractor", re.I)),
     (
         EmploymentType.TEMPORARY,

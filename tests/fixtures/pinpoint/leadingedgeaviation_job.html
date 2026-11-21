@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<script nonce="467ce666c6bee05a20730bf7db1887af">var _rollbarConfig = {"accessToken":"0ab41f8274e04d638238b61af91c297a","captureUncaught":true,"payload":{"environment":"production","client":{"javascript":{"source_map_enabled":true,"code_version":"0ce7d3d35df595820ea0789ab78676dbbb878986","guess_uncaught_frames":true}}},"ignoredMessages":["SP401 - Unauthorized","SP403 - Forbidden"],"checkIgnore":function(isUncaught, args, payload) {
+  var message = args[0];
+  var ignoredMobileMessages = [
+    `Uncaught SyntaxError: Unexpected token ';'`,
+    `SyntaxError: Unexpected token ';'. Expected ')' to end a compound expression.`
+  ];
+  var userAgentContainsMobile = window && window.navigator && window.navigator.userAgent && window.navigator.userAgent.indexOf('Mobile') !== -1;
+  if(userAgentContainsMobile && ignoredMobileMessages.includes(message)) {
+    // ignore this message
+    return true;
+  }
+  var ignoredMessages = [
+    `ResizeObserver loop completed with undelivered notifications.`,
+    `Script error.`
+  ];
+  if(ignoredMessages.includes(message)) {
+    // ignore this message
+    return true;
+  }
+  // Ignore errors from browser autofill and password managers (Safari, LastPass, 1Password, etc.)
+  if(message && message.indexOf('_AutofillCallbackHandler') !== -1) {
+    return true;
+  }
+  // Ignore errors from browser extensions (chrome, firefox, safari, edge)
+  var frames = payload && payload.body && payload.body.trace && payload.body.trace.frames;
+  if(frames && frames.some(function(frame) {
+    var filename = frame.filename || '';
+    return filename.indexOf('chrome-extension://') !== -1 ||
+           filename.indexOf('moz-extension://') !== -1 ||
+           filename.indexOf('safari-extension://') !== -1 ||
+           filename.indexOf('ms-browser-extension://') !== -1;
+  })) {
+    return true;
+  }
+  // Ignore errors from per-customer inline <script> snippets on careers sites: a
+  // single anonymous frame whose filename is the page URL (no /packs/ bundle frame).
+  // These bespoke snippets aren't tracked centrally so Rollbar can't tell us which
+  // one broke - non-actionable noise. Errors from our bundled JS still report.
+  if(frames && frames.length === 1) {
+    var inlineFrame = frames[0];
+    var inlineFilename = inlineFrame.filename || '';
+    var requestUrl = (payload && payload.request && payload.request.url) || '';
+    var pageUrl = requestUrl.split('?')[0];
+    if(inlineFrame.method === '[anonymous]' && inlineFilename.indexOf('/packs/') === -1 && inlineFilename === pageUrl) {
+      return true;
+    }
+  }
+  // Same root cause via Turbolinks: when Turbolinks navigates, assignNewBody
+  // sets document.body to the next page's HTML, which re-evaluates customer
+  // inline <script> snippets. If a snippet redeclares an identifier that's
+  // still on the source page, the browser throws and Turbolinks rethrows it
+  // with a stack made entirely of turbolinks.js frames - so the single-frame
+  // filter above never matches. Identify by the message shape plus a
+  // turbolinks frame in the trace.
+  if(message && message.indexOf('has already been declared') !== -1 &&
+     frames && frames.some(function(frame) {
+       return (frame.filename || '').indexOf('turbolinks') !== -1;
+     })) {
+    return true;
+  }
+}
+};</script>
+<script nonce="467ce666c6bee05a20730bf7db1887af">!function(r){var e={};function o(n){if(e[n])return e[n].exports;var t=e[n]={i:n,l:!1,exports:{}};return r[n].call(t.exports,t,t.exports,o),t.l=!0,t.exports}o.m=r,o.c=e,o.d=function(r,e,n){o.o(r,e)||Object.defineProperty(r,e,{enumerable:!0,get:n})},o.r=function(r){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(r,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(r,"__esModule",{value:!0})},o.t=function(r,e){if(1&e&&(r=o(r)),8&e)return r;if(4&e&&"object"==typeof r&&r&&r.__esModule)return r;var n=Object.create(null);if(o.r(n),Object.defineProperty(n,"default",{enumerable:!0,value:r}),2&e&&"string"!=typeof r)for(var t in r)o.d(n,t,function(e){return r[e]}.bind(null,t));return n},o.n=function(r){var e=r&&r.__esModule?function(){return r.default}:function(){return r};return o.d(e,"a",e),e},o.o=function(r,e){return Object.prototype.hasOwnProperty.call(r,e)},o.p="",o(o.s=0)}([function(r,e,o){"use strict";var n=o(1),t=o(5);_rollbarConfig=_rollbarConfig||{},_rollbarConfig.rollbarJsUrl=_rollbarConfig.rollbarJsUrl||"https://cdn.rollbar.com/rollbarjs/refs/tags/v2.26.1/rollbar.min.js",_rollbarConfig.async=void 0===_rollbarConfig.async||_rollbarConfig.async;var a=n.setupShim(window,_rollbarConfig),l=t(_rollbarConfig);window.rollbar=n.Rollbar,a.loadFull(window,document,!_rollbarConfig.async,_rollbarConfig,l)},function(r,e,o){"use strict";var n=o(2),t=o(3);function a(r){return function(){try{return r.apply(this,arguments)}catch(r){try{console.error("[Rollbar]: Internal error",r)}catch(r){}}}}var l=0;function i(r,e){this.options=r,this._rollbarOldOnError=null;var o=l++;this.shimId=function(){return o},"undefined"!=typeof window&&window._rollbarShims&&(window._rollbarShims[o]={handler:e,messages:[]})}var s=o(4),d=function(r,e){return new i(r,e)},c=function(r){return new s(d,r)};function u(r){return a((function(){var e=this,o=Array.prototype.slice.call(arguments,0),n={shim:e,method:r,args:o,ts:new Date};window._rollbarShims[this.shimId()].messages.push(n)}))}i.prototype.loadFull=function(r,e,o,n,t){var l=!1,i=e.createElement("script"),s=e.getElementsByTagName("script")[0],d=s.parentNode;i.crossOrigin="",i.src=n.rollbarJsUrl,o||(i.async=!0),i.onload=i.onreadystatechange=a((function(){if(!(l||this.readyState&&"loaded"!==this.readyState&&"complete"!==this.readyState)){i.onload=i.onreadystatechange=null;try{d.removeChild(i)}catch(r){}l=!0,function(){var e;if(void 0===r._rollbarDidLoad){e=new Error("rollbar.js did not load");for(var o,n,a,l,i=0;o=r._rollbarShims[i++];)for(o=o.messages||[];n=o.shift();)for(a=n.args||[],i=0;i<a.length;++i)if("function"==typeof(l=a[i])){l(e);break}}"function"==typeof t&&t(e)}()}})),d.insertBefore(i,s)},i.prototype.wrap=function(r,e,o){try{var n;if(n="function"==typeof e?e:function(){return e||{}},"function"!=typeof r)return r;if(r._isWrap)return r;if(!r._rollbar_wrapped&&(r._rollbar_wrapped=function(){o&&"function"==typeof o&&o.apply(this,arguments);try{return r.apply(this,arguments)}catch(o){var e=o;throw e&&("string"==typeof e&&(e=new String(e)),e._rollbarContext=n()||{},e._rollbarContext._wrappedSource=r.toString(),window._rollbarWrappedError=e),e}},r._rollbar_wrapped._isWrap=!0,r.hasOwnProperty))for(var t in r)r.hasOwnProperty(t)&&(r._rollbar_wrapped[t]=r[t]);return r._rollbar_wrapped}catch(e){return r}};for(var p="log,debug,info,warn,warning,error,critical,global,configure,handleUncaughtException,handleAnonymousErrors,handleUnhandledRejection,captureEvent,captureDomContentLoaded,captureLoad".split(","),f=0;f<p.length;++f)i.prototype[p[f]]=u(p[f]);r.exports={setupShim:function(r,e){if(r){var o=e.globalAlias||"Rollbar";if("object"==typeof r[o])return r[o];r._rollbarShims={},r._rollbarWrappedError=null;var l=new c(e);return a((function(){e.captureUncaught&&(l._rollbarOldOnError=r.onerror,n.captureUncaughtExceptions(r,l,!0),e.wrapGlobalEventHandlers&&t(r,l,!0)),e.captureUnhandledRejections&&n.captureUnhandledRejections(r,l,!0);var a=e.autoInstrument;return!1!==e.enabled&&(void 0===a||!0===a||function(r){return!("object"!=typeof r||void 0!==r.page&&!r.page)}(a))&&r.addEventListener&&(r.addEventListener("load",l.captureLoad.bind(l)),r.addEventListener("DOMContentLoaded",l.captureDomContentLoaded.bind(l))),r[o]=l,l}))()}},Rollbar:c}},function(r,e,o){"use strict";function n(r,e,o,n){r._rollbarWrappedError&&(n[4]||(n[4]=r._rollbarWrappedError),n[5]||(n[5]=r._rollbarWrappedError._rollbarContext),r._rollbarWrappedError=null);var t=e.handleUncaughtException.apply(e,n);o&&o.apply(r,n),"anonymous"===t&&(e.anonymousErrorsPending+=1)}r.exports={captureUncaughtExceptions:function(r,e,o){if(r){var t;if("function"==typeof e._rollbarOldOnError)t=e._rollbarOldOnError;else if(r.onerror){for(t=r.onerror;t._rollbarOldOnError;)t=t._rollbarOldOnError;e._rollbarOldOnError=t}e.handleAnonymousErrors();var a=function(){var o=Array.prototype.slice.call(arguments,0);n(r,e,t,o)};o&&(a._rollbarOldOnError=t),r.onerror=a}},captureUnhandledRejections:function(r,e,o){if(r){"function"==typeof r._rollbarURH&&r._rollbarURH.belongsToShim&&r.removeEventListener("unhandledrejection",r._rollbarURH);var n=function(r){var o,n,t;try{o=r.reason}catch(r){o=void 0}try{n=r.promise}catch(r){n="[unhandledrejection] error getting `promise` from event"}try{t=r.detail,!o&&t&&(o=t.reason,n=t.promise)}catch(r){}o||(o="[unhandledrejection] error getting `reason` from event"),e&&e.handleUnhandledRejection&&e.handleUnhandledRejection(o,n)};n.belongsToShim=o,r._rollbarURH=n,r.addEventListener("unhandledrejection",n)}}}},function(r,e,o){"use strict";function n(r,e,o){if(e.hasOwnProperty&&e.hasOwnProperty("addEventListener")){for(var n=e.addEventListener;n._rollbarOldAdd&&n.belongsToShim;)n=n._rollbarOldAdd;var t=function(e,o,t){n.call(this,e,r.wrap(o),t)};t._rollbarOldAdd=n,t.belongsToShim=o,e.addEventListener=t;for(var a=e.removeEventListener;a._rollbarOldRemove&&a.belongsToShim;)a=a._rollbarOldRemove;var l=function(r,e,o){a.call(this,r,e&&e._rollbar_wrapped||e,o)};l._rollbarOldRemove=a,l.belongsToShim=o,e.removeEventListener=l}}r.exports=function(r,e,o){if(r){var t,a,l="EventTarget,Window,Node,ApplicationCache,AudioTrackList,ChannelMergerNode,CryptoOperation,EventSource,FileReader,HTMLUnknownElement,IDBDatabase,IDBRequest,IDBTransaction,KeyOperation,MediaController,MessagePort,ModalWindow,Notification,SVGElementInstance,Screen,TextTrack,TextTrackCue,TextTrackList,WebSocket,WebSocketWorker,Worker,XMLHttpRequest,XMLHttpRequestEventTarget,XMLHttpRequestUpload".split(",");for(t=0;t<l.length;++t)r[a=l[t]]&&r[a].prototype&&n(e,r[a].prototype,o)}}},function(r,e,o){"use strict";function n(r,e){this.impl=r(e,this),this.options=e,function(r){for(var e=function(r){return function(){var e=Array.prototype.slice.call(arguments,0);if(this.impl[r])return this.impl[r].apply(this.impl,e)}},o="log,debug,info,warn,warning,error,critical,global,configure,handleUncaughtException,handleAnonymousErrors,handleUnhandledRejection,_createItem,wrap,loadFull,shimId,captureEvent,captureDomContentLoaded,captureLoad".split(","),n=0;n<o.length;n++)r[o[n]]=e(o[n])}(n.prototype)}n.prototype._swapAndProcessMessages=function(r,e){var o,n,t;for(this.impl=r(this.options);o=e.shift();)n=o.method,t=o.args,this[n]&&"function"==typeof this[n]&&("captureDomContentLoaded"===n||"captureLoad"===n?this[n].apply(this,[t[0],o.ts]):this[n].apply(this,t));return this},r.exports=n},function(r,e,o){"use strict";r.exports=function(r){return function(e){if(!e&&!window._rollbarInitialized){for(var o,n,t=(r=r||{}).globalAlias||"Rollbar",a=window.rollbar,l=function(r){return new a(r)},i=0;o=window._rollbarShims[i++];)n||(n=o.handler),o.handler._swapAndProcessMessages(l,o.messages);window[t]=n,window._rollbarInitialized=!0}}}}]);</script>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <meta http-equiv="delegate-ch" content="sec-ch-width https://res.cloudinary.com; sec-ch-dpr https://res.cloudinary.com; sec-ch-viewport-width https://res.cloudinary.com;">
+  
+  <title>Multi Engine Flight Instructor - Alhama de Murcia - Alhama Campus | Leading Edge Aviation  Careers</title>
+  <meta name="description" content="Join Leading Edge Aviation  in Flight Training, Alhama Campus as a Multi Engine Flight Instructor - Alhama de Murcia">
+
+  <style>
+    :root {
+      --theme-primary-color: #455C51;
+      --theme-secondary-color: #F4F4F4;
+      --theme-highlight-color: #ED9D85;
+      --theme-primary-font-color: #FFFFFF;
+      --theme-secondary-font-color: #1C2121;
+      --theme-highlight-font-color: #FFFFFF;
+    }
+  </style>
+
+  <style>
+    @media (min-width: 1024px) {
+      .intercom-launcher, .intercom-messenger-frame, .intercom-app > [class*="intercom-with-namespace"]:not([name="intercom-banner-frame"]) {
+        left: 10px !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <style>
+    iframe[title="Pinpoint Status"] {
+      bottom: 20px !important;
+      transform: translateX(calc(100vw - 400px)) !important;
+      transition: none !important;
+    }
+  </style>
+
+  
+
+  <script nonce="467ce666c6bee05a20730bf7db1887af">
+//<![CDATA[
+
+    window.essentialCookiesOnly = false;
+
+    window.cookieConsentData = {"customContent":{"notice":"We use cookies to ensure you get the best experience on our website.","explanation":"We use cookies to ensure the basic functionalities of the website and to enhance your online experience. You can choose for each category to opt-in/out whenever you want. For more details relative to cookies and other sensitive data, please read the full <a href='/en/cookie-policy' target='_blank'>privacy policy</a>.","further_information":null},"customDomain":null,"includeGoogleAnalytics":false,"isChatbotEnabled":false,"youTubeCookieManagement":false,"translations":{"accept_all":"Accept all","close":"Close","cookie_preferences":"Cookie preferences","cookies":"Cookies","description":"Description","domain":"Domain","expiration":"Expiration","google_analytics_main":"Used to distinguish unique users by assigning a randomly generated number as a client identifier. Included in each page request in a site and used to calculate visitor, session, and campaign data for the site's analytics reports","google_analytics_secondary":"Used by Google Analytics 4 to persist session state. It stores a unique identifier for each user and ensures user activity is measured accurately over time","more_information":"More information","name":"Name","reject_all":"Reject all","save_settings":"Save settings","settings":"Settings","strictly_necessary_cookies":"Strictly necessary cookies","these_cookies_are_essential":"These cookies are essential for the proper functioning of our website. Without these cookies, the website may not work properly.","as_soon_as_browser_window_is_closed":"As soon as browser window is closed","allows_us_to_associate_file_uploads":"Allows us to associate file uploads to our file storage provider with your form submissions","allows_our_load_balancer":"Allows our load balancer to send your specific traffic to the same backend server","saves_your_decisions":"Saves your decisions about these cookies so we don't need to ask every time","analytics_and_performance_cookies":"Analytics and Performance cookies","these_cookies_remember_the_choices":"These cookies allow the website to remember the choices you have made in the past","internal_metrics_collector":"We use an internal metrics collector to understand interactions with our website over time","six_months":"Six months","two_years":"Two years","four_hours":"Four hours","youtube_visitor_information":"Measures bandwidth, used to optimize youtube video playback. Also used for tracking.","youtube_ysc":"Tracks views of embedded youtube videos, ties to a Google user.","youtube_pref":"Stores user preferences like autoplay and layout for embedded youtube videos. May be used for tracking."}};
+
+//]]>
+</script>
+  <script src="https://d2n5ied94mazop.cloudfront.net/packs/js/runtime-6eb95589fdb71d076e88.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+<script src="https://d2n5ied94mazop.cloudfront.net/packs/js/71515-033a3d790520bba98048.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+<script src="https://d2n5ied94mazop.cloudfront.net/packs/js/application-b8f05e282dc98c4e6c9e.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+<script src="https://d2n5ied94mazop.cloudfront.net/packs/js/38488-c4fec5e2c29e2c268e59.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+<script src="https://d2n5ied94mazop.cloudfront.net/packs/js/37859-8890448456f4e4b67fda.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+<script src="https://d2n5ied94mazop.cloudfront.net/packs/js/cloudinary-f3df7b540383d289cafa.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+<script src="https://d2n5ied94mazop.cloudfront.net/packs/js/cookieconsent-6294f79c6fd9c935e1a9.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+<script src="https://d2n5ied94mazop.cloudfront.net/packs/js/cdp-8aefda08a64b4a509d6e.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+<script src="https://d2n5ied94mazop.cloudfront.net/packs/js/gtm-data-layer-eb2c9b379b56da4a9fcf.js" data-turbolinks-track="reload" nonce="467ce666c6bee05a20730bf7db1887af" defer="defer"></script>
+  <link rel="stylesheet" media="screen" href="https://d2n5ied94mazop.cloudfront.net/packs/css/application-559debf7.css" data-turbolinks-track="reload" />
+<link rel="stylesheet" media="screen" href="https://d2n5ied94mazop.cloudfront.net/packs/css/cookieconsent-61546814.css" data-turbolinks-track="reload" />
+
+  <meta name="turbolinks-cache-control" content="no-preview">
+
+  <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="/ARrihpqoD804MkJo+e293DHFBNWBDT0liePUOtG9cJnOzZujCI8hdQUoRXBPI4Wg0WkMQa4ipAbWWww8IKxHA==" />
+  <meta name="csp-nonce" content="467ce666c6bee05a20730bf7db1887af" />
+
+  <link rel="shortcut icon" type="image/x-icon" href="https://d2n5ied94mazop.cloudfront.net/packs/static/logos/favicon-47ae2f1caf986330457b.png" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://kit.fontawesome.com/832bb86d52.js" crossorigin="anonymous" nonce="467ce666c6bee05a20730bf7db1887af"></script>
+
+  
+
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="https://leadingedgeaviation.pinpointhq.com/en/jobs.rss" />
+
+
+  
+  
+    <style type="text/css">
+      /* (Default Options) Custom Type to allow us to use both of our brand typefaces in heros etc */
+.pinpoint-block--hero .careers-hero-block__title {
+font-weight: 700;
+}
+.pinpoint-block--text .careers-block__h2 {
+font-weight: 700;
+font-size: 4rem;
+line-height: 1.1;
+margin-bottom: 20px;
+}
+.pinpoint-block--text .careers-block__trix {
+font-weight: 400;
+line-height: 1.6;
+}
+.pinpoint-block--cards .careers-card-block__h3 {
+font-weight: 700;
+line-height: 1.2;
+}
+.pinpoint-block--cards .careers-card-block__p {
+font-weight: 400;
+line-height: 1.6;
+}
+.pinpoint-block--jobs .careers-block__h2 {
+font-weight: 700;
+font-size: 4rem;
+line-height: 1.1;
+}
+
+/* (Default Options) Buttons */
+.external-button {
+border-radius: 10px;
+}
+
+/* (Default Options) Custom Footer */
+.external-footer {
+padding: 32px;
+}
+
+/* (Default Options) Image Gallery */
+.pinpoint-block--image-gallery img {
+border-radius: 10px;
+}
+.pinpoint-block--cards .careers-card-block__image {
+border-radius: 10px;
+}
+
+/* (Default Options) Testimonial Block */
+.pinpoint-block--testimonial img {
+border-radius: 185px;
+}
+.pinpoint-block--testimonial cite {
+font-weight: 700 !important;
+letter-spacing: 3px;
+}
+.pinpoint-block--testimonial .careers-testimonial-block {
+align-items: center;
+}
+
+/* (Default Options) External Panels - e.g. titles on JDs, Interview Scheduling, etc.) */
+.external-panel .external-panel__title {
+font-weight: 700;
+}
+
+/* (Default Options) Custom Hero Image Positioning */
+.careers-hero-block--image {
+background-position: center;
+}
+
+/* (Default Options) Hide the Logo Text */
+.careers-navigation-block__logo-text,
+.careers-hero-block__logo-text {
+display: none;
+}
+
+/* (Default Options) Make hero bigger because people like to see video and pictures */
+.careers-hero-block-container {
+padding-top: 80px !important;
+padding-bottom: 80px !important;
+}
+
+/*
+Fix to ensure that the darkened hero video takes up the right amount of vertical space
+*/
+/* (PVN) What follows is specific to our template careers site design */
+
+.careers-navigation-block__sub-nav-menu:hover {
+color: #fff !important;
+}
+
+#application-fieldset-profile > div > div:nth-child(2) > label > span {
+  font-size: 0;
+
+  &::before {
+    content: "To complete your application, please outline how your skills and experience match the essential criteria for this role. You may wish to refer directly to the key points in the job description.";
+    display: block;
+    font-size: 1.4rem;
+  }
+}
+    </style>
+
+
+    
+
+
+
+
+  
+
+  
+
+  <meta property="og:url" content="https://leadingedgeaviation.pinpointhq.com/en/postings/d05f69c9-4070-43b0-88e0-53310f2b872c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Multi Engine Flight Instructor - Alhama de Murcia">
+<meta property="og:description" content="Job Opening: Multi Engine Flight Instructor - Alhama de Murcia at Leading Edge Aviation  in Alhama Campus.">
+<meta property="og:image" content="https://pinpoint-production.s3.eu-west-2.amazonaws.com/cik5aub456s6heyyuvumfjbtdl8o?response-content-disposition=inline%3B%20filename%3D%22open_graph.png%22%3B%20filename%2A%3DUTF-8%27%27open_graph.png&amp;response-content-type=image%2Fpng&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=REDACTED_AWS_KEY_ID%2F20261121%2Feu-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20261121T135627Z&amp;X-Amz-Expires=300&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=af772c86c4c53e273582a57c3d4fb50588f53b3dc765cd1bf6033dcded9abbe8">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@pinpointhq">
+<meta name="twitter:image" content="https://pinpoint-production.s3.eu-west-2.amazonaws.com/cik5aub456s6heyyuvumfjbtdl8o?response-content-disposition=inline%3B%20filename%3D%22open_graph.png%22%3B%20filename%2A%3DUTF-8%27%27open_graph.png&amp;response-content-type=image%2Fpng&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=REDACTED_AWS_KEY_ID%2F20261121%2Feu-west-2%2Fs3%2Faws4_request&amp;X-Amz-Date=20261121T135627Z&amp;X-Amz-Expires=300&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Signature=af772c86c4c53e273582a57c3d4fb50588f53b3dc765cd1bf6033dcded9abbe8">
+
+  <script nonce="467ce666c6bee05a20730bf7db1887af">
+//<![CDATA[
+
+    window.railsEnv = "production";
+
+//]]>
+</script>
+  
+
+    <link href="https://leadingedgeaviation.pinpointhq.com/postings/d05f69c9-4070-43b0-88e0-53310f2b872c" rel="canonical" />
+</head>
+
+<body dir='auto' class="external-body theme-styled pinpoint-page pinpoint-page--home theme-default">
+
+  
+
+  
+
+  <style>
+    :root {
+      --theme-primary-color: #002147;
+      --theme-secondary-color: #F4F4F4;
+      --theme-highlight-color: #19bee6;
+      --theme-primary-font-color: #FFFFFF;
+      --theme-secondary-font-color: #1C2121;
+      --theme-highlight-font-color: #FFFFFF;
+      --theme-body-background-color: #FFFFFF;
+      --theme-nav-background-color: var(--theme-primary-color);
+      --theme-footer-background-color: var(--theme-secondary-color);
+    }
+  </style>
+
+
+  <style>
+    @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+      .theme-primary-color-ie-override {
+        color: #002147 !important;
+      }
+      .theme-primary-background-color-ie-override {
+        background-color: #002147 !important;
+      }
+      .theme-primary-border-color-ie-override {
+        border-color: #002147 !important;
+      }
+      .theme-secondary-color-ie-override {
+        color: #F4F4F4 !important;
+      }
+      .theme-secondary-background-color-ie-override {
+        background-color: #F4F4F4 !important;
+      }
+      .theme-secondary-border-color-ie-override {
+        border-color: #F4F4F4 !important;
+      }
+      .theme-highlight-color-ie-override {
+        color: #19bee6 !important;
+      }
+      .theme-highlight-background-color-ie-override {
+        background-color: #19bee6 !important;
+      }
+      .theme-highlight-border-color-ie-override {
+        border-color: #19bee6 !important;
+      }
+    }
+  </style>
+
+
+  <div class="external-content" id="external-content-body">
+
+    
+
+
+      <section class="pinpoint-block pinpoint-block--hero careers-hero-block careers-hero-block--align-center" style="background-color: #F4F4F4; color: #222222;">
+
+
+
+        <div class="external-content-wrap">
+
+          <div class="frow frow--centered frow--gutters">
+
+            <a href="https://leadingedgeaviation.com/careers-live">
+
+              <div class="careers-hero-block__logo">
+
+                <span class="careers-hero-block__logo-text">
+                  Careers at
+                </span>
+
+                <div class="hide-at-sm-block"><img alt="Leading Edge Aviation  - Home" style="width: 60.4px; height: 30.0px;" width="60" height="30" src="https://app.pinpointhq.com/rails/active_storage/representations/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCRDcvZUFRPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--e13a498ae3ba0d26a19e515cb8d38b7c9f7d5b1e/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCam9MY21WemFYcGxTU0lQTkRRd0xqQjROakF1TUFZNkJrVlUiLCJleHAiOm51bGwsInB1ciI6InZhcmlhdGlvbiJ9fQ==--a8aaf45d691ceff55bb4ecfcc9bec21f806890fa/Full%20Lockup%20Blue%20576x286.png" /></div><div class="hide-sm-block"><img alt="Leading Edge Aviation  - Home" style="width: 100.7px; height: 50.0px;" width="100" height="50" src="https://app.pinpointhq.com/rails/active_storage/representations/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCRDcvZUFRPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--e13a498ae3ba0d26a19e515cb8d38b7c9f7d5b1e/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaDdCam9MY21WemFYcGxTU0lRTkRRd0xqQjRNVEF3TGpBR09nWkZWQT09IiwiZXhwIjpudWxsLCJwdXIiOiJ2YXJpYXRpb24ifX0=--5fd990b5737f041b8b006e0f6f8b9bd3043c9631/Full%20Lockup%20Blue%20576x286.png" /></div>
+
+              </div>
+
+</a>
+          </div>
+
+        </div>
+
+
+      <div class="external-content-wrap careers-hero-block__content-wrap">
+
+        <div class="careers-hero-block__content">
+
+          <div class="col-1-1 col-sm-6-7 col-md-4-5 col-lg-3-5">
+
+            
+            
+
+          </div>
+
+            <div>
+              
+            </div>
+
+        </div>
+
+      </div>
+
+
+</section>
+
+
+    
+
+<script type="application/ld+json">{"@context":"http://schema.org","@type":"JobPosting","baseSalary":{"@type":"MonetaryAmount","currency":"EUR","value":{"@type":"QuantitativeValue","maxValue":55000.0,"minValue":38000.0,"unitText":"YEAR"}},"datePosted":"2025-08-22T12:41:09+01:00","description":"\u003ch1\u003eMulti Engine Flight Instructor - Alhama de Murcia\u003c/h1\u003e\u003cp\u003e\u003cstrong\u003eDepartment: \u003c/strong\u003eFlight Training\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eEmployment Type: \u003c/strong\u003ePermanent\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eLocation: \u003c/strong\u003eAlhama Campus\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eReporting To: \u003c/strong\u003eChief Flight Instructor\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eCompensation: \u003c/strong\u003e€38,000 - €55,000 / year\u003c/p\u003e\u003cbr\u003e\u003c/br\u003e\u003ch3\u003eDescription\u003c/h3\u003e\u003cdiv\u003eLeading Edge Aviation is recruiting for a Multi Engine Flight Instructor to join our team at our growing campus in Alhama de Murcia. We are looking for passionate and qualified individuals to deliver high-quality training to our motivated students. Working on our fleet of aircraft, you will deliver both integrated and modular EASA and UKCAA licence courses, providing expert instruction in either VFR of IFR flying, depending on your experience.  If you have the right expertise a passion to help shape the next generation of commercial pilots, we want to hear from you.  \u003c/div\u003e\u003cdiv\u003e \u003c/div\u003e\u003cdiv\u003eWe are as committed to your career progression as you are and have established in-house pathways to support you to develop your abilities as a Flight Instructor, including gaining instrument ratings and progression into management positions – your development is important to us! \u003c/div\u003e\u003cdiv\u003e \u003c/div\u003e\u003cdiv\u003eOur base in Alhama de Murcia benefits from great weather and lots of daylight. Throughout the summer this allows for maximum flying time, whilst a reduced schedule is operated throughout the winter months. This role is available on either a part-time or full-time basis. Please indicate your preference when applying.  \u003cbr\u003e \u003cbr\u003eWe are unable to offer visa sponsorship for this role. We welcome applications from candidates who have the right to live and work in Spain. \u003c/div\u003e\u003cdiv\u003e\n\u003cbr\u003eWe are unable to offer visa sponsorship for this role. We welcome applications from candidates who have the right to live and work in Spain.\u003c/div\u003e\u003cbr\u003e\u003c/br\u003e\u003ch3\u003eRole Duties\u003c/h3\u003e\u003cdiv\u003e\n\u003cstrong\u003eFlight Training\u003c/strong\u003e \u003c/div\u003e\u003cul\u003e\n\u003cli\u003eDeliver high quality, engaging standardised flight training  \u003c/li\u003e\n\u003cli\u003eEnsure that course standards, training requirements and objectives are taught properly and in a timely manner, following direction from the Head of Training (HoT) and Chief Flight Instructor (CFI) and their deputies \u003c/li\u003e\n\u003cli\u003eManage student progress appropriately and to report any deficiencies to the CFI; \u003c/li\u003e\n\u003cli\u003eComplete all non-flying assignments, including Duty Instructor and classroom briefings, and to effectively manage students through the course, reporting any issues in a timely manner; \u003c/li\u003e\n\u003cli\u003eIdentify any improvements to the practical instruction and/or Training Standards, actively working with those responsible to continuously improve safety and quality levels within the Academy; \u003c/li\u003e\n\u003cli\u003eMonitor the technical and internal status and cleanliness of all the aircraft/simulators used for training, reporting discrepancies and verifying that all equipment is airworthy and suitable for training or operating; \u003c/li\u003e\n\u003cli\u003eComply fully with the orders given in the Company FCOM and to ensure that their students understand and comply with those SOPs; \u003c/li\u003e\n\u003cli\u003eComplete all other reasonable duties as directed by the HoT and CFI. \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e \u003cstrong\u003eFlight Safety\u003c/strong\u003e \u003c/div\u003e\u003cul\u003e\n\u003cli\u003ePromote safe behaviour (amongst students, peers and staff) at all times on the ground and in the air, in full compliance of the Leading Edge Aviation’s Safety Policies; \u003c/li\u003e\n\u003cli\u003eEnsure all students throughout the academy are taught and maintain the principles and practices of Flight Safety; \u003c/li\u003e\n\u003cli\u003eActively participate in the company Safety Management System to include the filing of Air Safety Reports (ASRs), attend safety briefings, and to be vigilant for any perceived unsafe behaviour or actions; \u003c/li\u003e\n\u003cli\u003eAdhere at all times to any other safety standards that, from time to time, may be issued, whether at the home or at third-party airports. \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e \u003cstrong\u003eAdministration\u003c/strong\u003e \u003c/div\u003e\u003cul\u003e\n\u003cli\u003eAccurately maintain your own logbook as per Company/National Regulations. \u003c/li\u003e\n\u003cli\u003eComplete student training records appropriately and in a timely manner, checking student logbooks as required; \u003c/li\u003e\n\u003cli\u003eAttend all administrative, standardisation and Instructor development meetings and in-service training as programmed; \u003c/li\u003e\n\u003cli\u003ePlay a part in wider company life, such as attending open days and events when requested \u003c/li\u003e\n\u003cli\u003eDemonstrate and uphold the company’s core values in all actions, decisions, and interactions. \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\n\u003cstrong\u003eOUR CULTURE\u003c/strong\u003e \u003c/div\u003e\u003cdiv\u003e \u003c/div\u003e\u003cdiv\u003eAt Leading Edge Aviation, our Vision, Mission and Values guide everything that we do. The Multi Engine Flight Instructor is expected to maintain the highest levels of professionalism, compliance and integrity. This role requires flexibility and a collaborative mindset to contribute to our vision of excellence in everything that we do. \u003c/div\u003e\u003cbr\u003e\u003c/br\u003e\u003ch3\u003eCore Competencies\u003c/h3\u003e\u003cdiv\u003e\u003cstrong\u003ePrerequisite requirements:\u003c/strong\u003e\u003c/div\u003e\u003cul\u003e\n\u003cli\u003eEASA FCL (UK CAA FCL or UK CAA FCL900 desirable). \u003c/li\u003e\n\u003cli\u003eFI(A) rating, a \u0026amp; b. (FI(A) d, e, g desirable) \u003c/li\u003e\n\u003cli\u003eClass 1 medical from related authorities, valid for at least 6 months \u003c/li\u003e\n\u003cli\u003eMEP (Land) rating  \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\n\u003cstrong\u003eOther requirements:\u003c/strong\u003e \u003c/div\u003e\u003cul\u003e\n\u003cli\u003eA passion for aviation  \u003c/li\u003e\n\u003cli\u003eTo have and maintain the highest personal and professional standards \u003c/li\u003e\n\u003cli\u003eMaintain your licence, ratings and medical in line with company requirements and applicable aviation authority regulations \u003c/li\u003e\n\u003cli\u003eAbility to work independently and on your own initiative when appropriate \u003c/li\u003e\n\u003cli\u003eStrong report writing, systems and IT skills \u003c/li\u003e\n\u003cli\u003eA flexible approach, with the ability to work shifts as per the established rota \u003c/li\u003e\n\u003cli\u003eExcellent written and verbal communication skills with a positive and enthusiastic outlook. \u003c/li\u003e\n\u003cli\u003eDemonstrable alignment with the company’s core values in attitude, conduct, and work ethic. \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003eWe know a great pilot—or instructor—is more than a checklist. If you have the skills, passion, and commitment to develop future aviators, we’d like to hear from you, even if you don’t meet every listed requirement. \u003c/div\u003e\u003cbr\u003e\u003c/br\u003e\u003ch3\u003eWhat We Offer\u003c/h3\u003e\u003cul\u003e\n\u003cli\u003eSalary up to €55,000 per annum subject to qualifications, reviewed annually \u003c/li\u003e\n\u003cli\u003eCompetitive uncapped bonus scheme, subject to realistic and achievable targets. \u003c/li\u003e\n\u003cli\u003eAccommodation Allowance of €3000 per annum\u003c/li\u003e\n\u003cli\u003eCommitment to your career progression, including upskilling to next level of flight instructor. \u003c/li\u003e\n\u003cli\u003eGenerous holiday entitlement of 30 calendar days plus public holidays, rising with service\u003c/li\u003e\n\u003cli\u003eAirspace day for what matters to you.\u003c/li\u003e\n\u003cli\u003eEmployee referral scheme \u003c/li\u003e\n\u003cli\u003eRelocation assistance up to €1,500 \u003c/li\u003e\n\u003cli\u003eLoss of licence insurance \u003c/li\u003e\n\u003cli\u003eReimbursement of all rating and medical renewals and revalidations \u003c/li\u003e\n\u003cli\u003eFree on-site parking \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\u003cbr\u003e\u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e\u003c/div\u003e\u003cdiv\u003e\u003cbr\u003e\u003c/div\u003e","employmentType":"OTHER","hiringOrganization":{"@type":"Organization","name":"Leading Edge Aviation ","url":"https://leadingedgeaviation.com","sameAs":"https://leadingedgeaviation.com","logo":"https://app.pinpointhq.com/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBCRDcvZUFRPSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--e13a498ae3ba0d26a19e515cb8d38b7c9f7d5b1e/Full%20Lockup%20Blue%20576x286.png"},"identifier":{"@type":"PropertyValue","name":"Pinpoint Job Posting ID","value":"d05f69c9-4070-43b0-88e0-53310f2b872c"},"jobLocation":{"@type":"Place","name":"Alhama Campus","address":{"@type":"PostalAddress","streetAddress":"","addressCountry":"ES","addressLocality":"Murcia","addressRegion":"Alhama de Murcia","postalCode":""}},"title":"Multi Engine Flight Instructor - Alhama de Murcia","applicantLocationRequirements":{"@type":"Country","name":"Spain"}}</script>
+
+
+
+<div class="external-content-wrap external-2-col" id="job-posting">
+
+  <main class="external-2-col__main">
+
+    <section class="external-panel js-animated animate__fadeIn">
+
+  <div class="external-panel__inner">
+
+    <header class="external-panel__header">
+
+      <h1 class="external-panel__title external-panel__title--large text-start">
+        Multi Engine Flight Instructor - Alhama de Murcia
+      </h1>
+
+    </header>
+
+    
+    
+
+    <div class="external-panel__content external-panel__content--ruled">
+
+      <div class="external-panel__trix-content external-panel__trix-content--colored external-panel__trix-content--lead-in" id="external-jobs-show-description">
+        <script type="application/json" id="js-react-on-rails-context">{"railsEnv":"production","inMailer":false,"i18nLocale":"en","i18nDefaultLocale":"en","rorVersion":"13.0.2","rorPro":false,"href":"https://leadingedgeaviation.pinpointhq.com/en/postings/d05f69c9-4070-43b0-88e0-53310f2b872c","location":"/en/postings/d05f69c9-4070-43b0-88e0-53310f2b872c","scheme":"https","host":"leadingedgeaviation.pinpointhq.com","port":null,"pathname":"/en/postings/d05f69c9-4070-43b0-88e0-53310f2b872c","search":null,"httpAcceptLanguage":null,"serverSide":false}</script>
+<div id="External::Careerspage::Renderrichtrixcontent-react-component-542b1c28-52e0-4d59-b609-c4dfb9131429"></div>
+      <script type="application/json" class="js-react-on-rails-component" data-component-name="External::Careerspage::Renderrichtrixcontent" data-dom-id="External::Careerspage::Renderrichtrixcontent-react-component-542b1c28-52e0-4d59-b609-c4dfb9131429">{"htmlString":"\u003cdiv\u003e\n\u003c!--block--\u003eLeading Edge Aviation is recruiting for a Multi Engine Flight Instructor to join our team at our growing campus in Alhama de Murcia. We are looking for passionate and qualified individuals to deliver high-quality training to our motivated students. Working on our fleet of aircraft, you will deliver both integrated and modular EASA and UKCAA licence courses, providing expert instruction in either VFR of IFR flying, depending on your experience.  If you have the right expertise a passion to help shape the next generation of commercial pilots, we want to hear from you.  \u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003e \u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003eWe are as committed to your career progression as you are and have established in-house pathways to support you to develop your abilities as a Flight Instructor, including gaining instrument ratings and progression into management positions – your development is important to us! \u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003e \u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003eOur base in Alhama de Murcia benefits from great weather and lots of daylight. Throughout the summer this allows for maximum flying time, whilst a reduced schedule is operated throughout the winter months. This role is available on either a part-time or full-time basis. Please indicate your preference when applying.  \u003cbr\u003e \u003cbr\u003eWe are unable to offer visa sponsorship for this role. We welcome applications from candidates who have the right to live and work in Spain. \u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003e\u003cbr\u003eWe are unable to offer visa sponsorship for this role. We welcome applications from candidates who have the right to live and work in Spain.\u003c/div\u003e","featureFlags":{"job_templates":"enabled"},"companySettings":{"edit_offer_before_send":true,"facebook_advert":false,"bulk_download":false,"move_to_hired_on_offer_acceptance":true,"bulk_email_job_seekers":true,"workflow_automation":true,"job_requisition_management":true,"essential_cookies_only":false,"use_company_from_address":false,"semi_private_comments":false,"additional_statuses":false,"navigation_count_badges":true,"multiple_company_themes":false,"strict_ofccp_compliance":false,"grouped_jobs":true,"move_to_any_job":true,"remove_logo_from_email_template":false,"candidate_job_preferences":false,"automatically_reject_referrals":false,"indeed_feed_stages":false,"variable_sign_off_signatories":true,"react_select_on_external_jobs":false,"monitor_with_rum":false,"restricted_cronofy_oauth_scope":false,"application_national_identifiers":false,"allow_inactive_structures":false,"visible_other_applications":false,"allow_editing_job_requisition_fields":false,"multiple_job_postings":true,"max_applications":false,"group_interviews":false,"create_requisitions_for_existing_jobs":true,"team_rejection_notification":false,"send_pdf_copy_of_application":false,"disable_indeed_feed":false,"disable_linkedin_feed":false,"vonq_v2":true,"redirect_to_custom_subdomain":true,"add_cc_and_bcc_to_email":true,"allow_creating_company_teams":false,"manually_send_offers":false,"private_calendar_events":true,"candidate_details_in_offer_header":false,"show_date_in_offer_header":true,"show_job_seekers_in_all_candidates":false,"talent_pipeline":true,"anonymous_screening":true,"candidate_surveys":true,"task_management":true,"offer_management":true,"referral_management":true,"advanced_reporting":false,"allow_cover_letters":false,"location_city_state":false,"dei_reports":false,"accessible_date_and_phone":false,"internship_programme":false,"stage_visibilities":false,"onboarding_v2":true,"limit_onboarding_to_hired_candidates":false,"personal_details_auto_update":true,"group_assessments":false,"enforce_all_offer_fields_required":false,"custom_job_posting_locations":false,"offer_splitting":false,"download_pdf_application":true,"workflow_automation_v2":true,"disable_cookie_dialog":false,"linkedin_job_postings":false,"talent_pipeline_v2":true,"require_headcount":false,"onboarding_v1":false,"skills":true,"careers_site_builder_v2":false,"extra_monitoring_for_automations":false,"enable_cronofy_event_deletion_tracking":false,"allow_mydata_deletion":true,"edit_sent_offers":false,"scorecard_summary":true,"custom_field_option_labels":false,"position_management":false,"master_job_applications_view":false,"show_all_candidates_index":true,"structured_sections":true,"linkedin_rsc":true,"use_fallback_sign_off_workflows":false,"report_only_csp":false,"basic_consent_management":false,"conditional_custom_fields":true,"allow_bulk_pool":false,"enforce_all_offer_salary_field":false,"allowed_email_suffixes_only_for_internal_jobs":false,"careers_site_form_captchas":false,"premium_workflow_automations":false,"offer_retracted_notification":false,"approval_lists":false,"show_compensation_by_default":true,"recruitment_agencies":true,"can_skip_sign_off_stage":false,"redirect_to_copied_object":false,"redirect_moved_job_to_copied_object":false,"hide_discarded_eq_templates_in_reports":true,"external_recruiters":true,"recruitment_agency_location_matching":false,"onboarding_v2_turbocharger":false,"radius_search":false,"edit_sent_offers_all_fields":false,"manage_communication_preferences":true,"monitor_saml":false,"approval_workflow_logging":false,"alternative_saml_claim_identifier":false,"additional_permissions":false,"integration_plugins":false,"disable_public_hiring_profiles":false,"candidate_custom_fields":false,"indeed_theme_sourcename":false,"postmark_event_monitoring":false,"stage_dates_in_external_application":false,"onboarding_dashboard_stage_step_ownership":true,"onboarding_v2_enforce_job_visibilities":false,"reference_checking":false,"bulk_csv_editing":false,"filled_tab":false,"remove_email_footer":false,"reject_all_other_applications":false,"remove_comp_time_unit_on_offer":false,"sign_off_specificity_v2":false,"always_send_notifications":false,"onboarding_document_templates":true,"referrals_user_notification_defaults":false,"email_open_tracking":false,"email_link_tracking":false,"create_cached_job_and_stage_visibilities":false,"cached_job_and_stage_visibilities":false,"notify_interested_candidates":false,"hide_cv_download":false,"hide_individual_connect":false,"state_filters":true,"offer_packs":false,"disallow_personal_referee_emails":false,"google_analytics_enabled":false,"youtube_cookie_management":false,"restrict_job_visibility":true,"indeed_use_shared_client_id":true,"onboarding_v2_background_check_need_review_opt_out":true,"can_delete_scorecards":false,"reference_checking_review_forms":false,"indeed_disposition_sync":true,"job_posting_address":false,"onboarding_v2_reporting":true,"send_rescheduled_interview_cancellation_events":false,"notify_when_candidates_accept_interview_invites":false,"job_location_in_interview_titles":false,"editable_question_answers":false,"customisable_columns":true,"careers_site_chatbot":false,"careers_page_ai_auditor":false,"clientside_job_posting_filtering":false,"ai_custom_fields":true,"delay_essential_cookie_setting":false,"careers_site_chatbot_voice_prompts":false,"disable_willUpdateUrl":false,"multiple_video_interview_provider_support":true,"instant_impact_client":false,"autofill_offer_fields_from_job_fields":true,"new_workflow_automation_pricing":false,"google_translate_widget":false,"reference_checking_paused":false,"determine_interview_host":false,"experimental_parallel_report_generation":false,"indeed_job_postings_api":true,"willo_pinpoint_video_interviewing":false,"onboarding_process_step_deadlock_handlers":false,"automatic_assignment_to_onboarding_improvements":true,"interview_invite_restriction":false,"include_open_date_on_jobs_page":true,"waypoint_logging":false,"multiple_question_collections":false,"updated_requisitions_cards":false,"onboarding_v2_notification_candidate_messages":false,"approval_workflows_additional_information":true,"onboarding_v2_assigned_step_notifications":false,"onboarding_notify_candidate_on_team_member_stage_completion":false,"onboarding_v2_start_date_change_reasons":true,"display_team_member_stages_in_onboarding_candidate_portal":false,"show_api_keys_once":false,"whitelabelled_certn_centric_background_checks":false,"hybrid_interviews":true,"new_conferencing_provider_ux":false,"marine_cv_parsing":false,"stage_group_visibilities":false,"automatic_sftp_report_encryption":false,"use_planetscale_optimized_candidate_queries":false,"video_interview_willo_paused":false,"inferred_answers":false,"reference_checking_time_based":true,"upsell_reference_checking":false,"zinc_polling_process_onboarding_answers":false,"display_approval_status":true,"cv_redaction":true,"cv_parsing":true,"api_logging":true,"facebook_advert_exclude_instagram":false,"disable_referral_user_notifications":false,"allow_dei_fields_in_bulk_application_upload":false,"merge_attachments_to_pdf":false,"overriding_job_access":true,"candidate_assessment_workflow_automation_trigger":false,"refresh_csrf_token_before_application_submit":false,"pinpoint_checks_paused":false,"onboarding_candidate_viewer_role":false,"wism_cached_onboarding_application":false,"manually_added_candidates_required_questions":false,"use_chunked_report_filtering":false,"onboarding_comment_notification_routing":false,"restrict_onboarding_candidate_comment_visibility":false,"enforce_two_factor_authentication":false,"new_sign_in_page":true,"sign_in_quiet_mode":false,"onboarding_process_validator":false,"ai_notetaker":true,"skip_thanks_for_applying_email":false,"candidate_companion_reporting":false,"indeed_apply_address_questions":false,"notifications_scoped_to_candidate_owners":false,"optimised_comment_queries":false,"use_pluck_candidate_policy_queries":false,"show_all_candidates_count":false,"willo_video_interviewing_early_access":true,"nova_scoring":false,"scim_request_logging":false,"talent_pipeline_index_improvements":false,"editable_talent_pipeline_question_answers":false,"bulk_actions_select_all":false,"upsell_willo_video_interviewing":true,"edit_approved_offer_start_date":false,"activity_feed":true,"indeed_apply_use_job_posting_questions":false,"enable_job_table_view_sorting":true,"linkedin_premium_omit_poster_email":false,"optimised_pdf_export":false,"application_remover_role":false,"ai_notetaker_paused":false,"ai_notetaker_for_intake_notes":true,"ai_notetaker_for_in_person_interviews":false,"ai_careers_site_editor":false,"show_one_way_video_interview_pinpoint_credits_messaging":true,"show_reference_checks_pinpoint_credits_messaging":false,"show_background_checks_pinpoint_credits_messaging":false,"pinpoint_checks_beta":false,"display_certn_cancellation_reasons":true,"assessment_result_column":true,"prevent_duplicate_pinpoint_check_orders":false,"mcp_enabled":false,"requisition_creator_viewer":false,"one_way_video_interviews_beta":false,"hide_sensitive_answers_in_document_request_policy":false,"careers_site_terms_and_conditions":false,"external_api_custom_attribute_eager_loading":false,"editable_marine_cv_question_answers":false,"affinda_v2_models":false,"show_custom_fields_on_interview_page":false,"allow_external_job_postings_without_careers_site":false,"optimised_external_interview_scope":true,"workday_export_candidates":false,"update_job_visibility_workflow_automation_action":false,"onboarding_progress_cache":true,"scope_job_templates_by_structure":false,"nova_candidate_score_paused":false,"platform_copilot":false,"copilot_agents":true,"agent_routines":true,"copilot_access_offer":false,"copilot_redesign":true,"pin_onboarding":true,"pin_user_profile_lookup":false,"onboarding_form_builder":true,"upsell_nova_scoring":false,"uk_rtw_share_code_check":true,"onboarding_activity_drawer":true,"surface_organic_job_posting_errors":true,"use_candidate_visibility_facets":false,"write_candidate_visibility_facets":false,"use_optimised_candidate_filters":false,"exclude_deleted_jobs_from_stage_movements_report":false,"hide_communication_preference_sms_column":false,"advanced_agency_management":false,"agentfit":false,"prevent_copying_existing_requisitions":false,"email_template_videos":true,"manual_pinpoint_checks":true,"pinpoint_check_job_level_consent":false,"unified_candidate_search":false,"all_candidate_lists":false,"job_evaluations":false,"insights_hub_data_access":true,"insights_hub_advanced_funnel":true,"offer_expiry_date_optional":false,"stage_conditions":true,"hide_equality_monitoring_traits_on_application":false,"notetaker_consent_enabled":false,"require_job_application_deadline":false,"send_candidate_email_via_sendgrid":false,"candidate_gap_explanations":true,"platform_copilot_tour":true,"offer_document_templates":true,"candidate_workflow_automations":false,"prevent_hiring_manager_job_visibility":false,"talent_pipeline_manual_add_field_visibility":false,"custom_field_automation_conditions":false,"job_custom_field_filters":true,"uk_right_to_work_phase_2":true,"updated_order_status_logic":true,"ai_fields_management":true,"uk_credit_check":true,"microsoft_teams":true,"zip_recruiter_master_sync":false,"zip_recruiter_master_only":false,"custom_scheduling_labels":true,"chameleon_in_app_guidance":false,"use_application_visibility_es_filter":false,"new_dashboard":false,"create_company_tags":false,"company_tag_reads":false,"onboarding_ai_form_filler":false,"exclude_tagged_workers_from_data_retention":false,"ai_match_score":false,"show_theme_name_on_job_posting":false,"sms_interview_invites":false,"zip_recruiter_disposition_sync":false,"vgroup_marine_cv_preferences":false,"marine_cv_documents_table":false,"marine_cv_hide_answers_in_documents_table":false,"pinpoint_checks_improved_visibility":false,"action_items":false,"employee_dashboard_enabled":true,"agents":false,"scoring_agents":false,"affinda_self_serve_marine_cv":false,"hiring_manager_surveys":true,"onboarding_employment_gap_detection":false,"dbs_update_service":false,"configurable_time_to_fill":false,"capture_time_metric_entries":false,"unified_inbox":false,"platform_company_overview_v2":true,"conditional_requisition_fields":false,"pinpoint_checks_external_api":false,"openai_eu_data_residency":false,"post_hire_checks":false,"pin_application_cards":false,"winter_pins":false,"standard_dbs":false},"enabledLocaleKeys":["en"],"userRoles":null,"onboardingSettings":{"isOnboardingEnabled":false}}</script>
+      
+
+
+      </div>
+
+      <dl class="external-definition-list hide-at-sm-block" id="external-jobs-show-meta-mobile">
+
+
+          <dt class='pinpoint-job-sidebar--department'>Department</dt>
+          <dd class='pinpoint-job-sidebar--department'>Flight Training</dd>
+
+
+        <dt class='pinpoint-job-sidebar--employment_type'>Employment Type</dt>
+        <dd class='pinpoint-job-sidebar--employment_type'>Permanent</dd>
+
+          <dt class='pinpoint-job-sidebar--location'>Location</dt>
+          <dd class='pinpoint-job-sidebar--location'>Alhama Campus</dd>
+
+
+        <dt class='pinpoint-job-sidebar--workplace-type'>Workplace type</dt>
+        <dd class='pinpoint-job-sidebar--workplace-type'>Onsite</dd>
+
+
+          <dt class='pinpoint-job-sidebar--compensation'>Compensation</dt>
+          <dd class='pinpoint-job-sidebar--compensation'>€38,000 - €55,000 / year</dd>
+
+
+
+          <dt class='pinpoint-job-sidebar--reporting_to'>Reporting To</dt>
+          <dd class='pinpoint-job-sidebar--reporting_to'>Chief Flight Instructor</dd>
+
+
+
+      </dl>
+
+      <h2 class="external-panel__heading" id="responsibilities-heading">
+        Role Duties
+      </h2>
+
+      <div class="external-panel__trix-content external-panel__trix-content--colored" id="responsibilities-body">
+        <div id="External::Careerspage::Renderrichtrixcontent-react-component-00cd249d-2544-4607-a1a2-99fbaa2595b4"></div>
+      <script type="application/json" class="js-react-on-rails-component" data-component-name="External::Careerspage::Renderrichtrixcontent" data-dom-id="External::Careerspage::Renderrichtrixcontent-react-component-00cd249d-2544-4607-a1a2-99fbaa2595b4">{"htmlString":"\u003cdiv\u003e\n\u003c!--block--\u003e\u003cstrong\u003eFlight Training\u003c/strong\u003e \u003c/div\u003e\u003cul\u003e\n\u003cli\u003e\n\u003c!--block--\u003eDeliver high quality, engaging standardised flight training  \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eEnsure that course standards, training requirements and objectives are taught properly and in a timely manner, following direction from the Head of Training (HoT) and Chief Flight Instructor (CFI) and their deputies \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eManage student progress appropriately and to report any deficiencies to the CFI; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eComplete all non-flying assignments, including Duty Instructor and classroom briefings, and to effectively manage students through the course, reporting any issues in a timely manner; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eIdentify any improvements to the practical instruction and/or Training Standards, actively working with those responsible to continuously improve safety and quality levels within the Academy; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eMonitor the technical and internal status and cleanliness of all the aircraft/simulators used for training, reporting discrepancies and verifying that all equipment is airworthy and suitable for training or operating; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eComply fully with the orders given in the Company FCOM and to ensure that their students understand and comply with those SOPs; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eComplete all other reasonable duties as directed by the HoT and CFI. \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\n\u003c!--block--\u003e \u003cstrong\u003eFlight Safety\u003c/strong\u003e \u003c/div\u003e\u003cul\u003e\n\u003cli\u003e\n\u003c!--block--\u003ePromote safe behaviour (amongst students, peers and staff) at all times on the ground and in the air, in full compliance of the Leading Edge Aviation’s Safety Policies; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eEnsure all students throughout the academy are taught and maintain the principles and practices of Flight Safety; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eActively participate in the company Safety Management System to include the filing of Air Safety Reports (ASRs), attend safety briefings, and to be vigilant for any perceived unsafe behaviour or actions; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eAdhere at all times to any other safety standards that, from time to time, may be issued, whether at the home or at third-party airports. \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\n\u003c!--block--\u003e \u003cstrong\u003eAdministration\u003c/strong\u003e \u003c/div\u003e\u003cul\u003e\n\u003cli\u003e\n\u003c!--block--\u003eAccurately maintain your own logbook as per Company/National Regulations. \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eComplete student training records appropriately and in a timely manner, checking student logbooks as required; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eAttend all administrative, standardisation and Instructor development meetings and in-service training as programmed; \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003ePlay a part in wider company life, such as attending open days and events when requested \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eDemonstrate and uphold the company’s core values in all actions, decisions, and interactions. \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\n\u003c!--block--\u003e\u003cstrong\u003eOUR CULTURE\u003c/strong\u003e \u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003e \u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003eAt Leading Edge Aviation, our Vision, Mission and Values guide everything that we do. The Multi Engine Flight Instructor is expected to maintain the highest levels of professionalism, compliance and integrity. This role requires flexibility and a collaborative mindset to contribute to our vision of excellence in everything that we do. \u003c/div\u003e","featureFlags":{"job_templates":"enabled"},"companySettings":{"edit_offer_before_send":true,"facebook_advert":false,"bulk_download":false,"move_to_hired_on_offer_acceptance":true,"bulk_email_job_seekers":true,"workflow_automation":true,"job_requisition_management":true,"essential_cookies_only":false,"use_company_from_address":false,"semi_private_comments":false,"additional_statuses":false,"navigation_count_badges":true,"multiple_company_themes":false,"strict_ofccp_compliance":false,"grouped_jobs":true,"move_to_any_job":true,"remove_logo_from_email_template":false,"candidate_job_preferences":false,"automatically_reject_referrals":false,"indeed_feed_stages":false,"variable_sign_off_signatories":true,"react_select_on_external_jobs":false,"monitor_with_rum":false,"restricted_cronofy_oauth_scope":false,"application_national_identifiers":false,"allow_inactive_structures":false,"visible_other_applications":false,"allow_editing_job_requisition_fields":false,"multiple_job_postings":true,"max_applications":false,"group_interviews":false,"create_requisitions_for_existing_jobs":true,"team_rejection_notification":false,"send_pdf_copy_of_application":false,"disable_indeed_feed":false,"disable_linkedin_feed":false,"vonq_v2":true,"redirect_to_custom_subdomain":true,"add_cc_and_bcc_to_email":true,"allow_creating_company_teams":false,"manually_send_offers":false,"private_calendar_events":true,"candidate_details_in_offer_header":false,"show_date_in_offer_header":true,"show_job_seekers_in_all_candidates":false,"talent_pipeline":true,"anonymous_screening":true,"candidate_surveys":true,"task_management":true,"offer_management":true,"referral_management":true,"advanced_reporting":false,"allow_cover_letters":false,"location_city_state":false,"dei_reports":false,"accessible_date_and_phone":false,"internship_programme":false,"stage_visibilities":false,"onboarding_v2":true,"limit_onboarding_to_hired_candidates":false,"personal_details_auto_update":true,"group_assessments":false,"enforce_all_offer_fields_required":false,"custom_job_posting_locations":false,"offer_splitting":false,"download_pdf_application":true,"workflow_automation_v2":true,"disable_cookie_dialog":false,"linkedin_job_postings":false,"talent_pipeline_v2":true,"require_headcount":false,"onboarding_v1":false,"skills":true,"careers_site_builder_v2":false,"extra_monitoring_for_automations":false,"enable_cronofy_event_deletion_tracking":false,"allow_mydata_deletion":true,"edit_sent_offers":false,"scorecard_summary":true,"custom_field_option_labels":false,"position_management":false,"master_job_applications_view":false,"show_all_candidates_index":true,"structured_sections":true,"linkedin_rsc":true,"use_fallback_sign_off_workflows":false,"report_only_csp":false,"basic_consent_management":false,"conditional_custom_fields":true,"allow_bulk_pool":false,"enforce_all_offer_salary_field":false,"allowed_email_suffixes_only_for_internal_jobs":false,"careers_site_form_captchas":false,"premium_workflow_automations":false,"offer_retracted_notification":false,"approval_lists":false,"show_compensation_by_default":true,"recruitment_agencies":true,"can_skip_sign_off_stage":false,"redirect_to_copied_object":false,"redirect_moved_job_to_copied_object":false,"hide_discarded_eq_templates_in_reports":true,"external_recruiters":true,"recruitment_agency_location_matching":false,"onboarding_v2_turbocharger":false,"radius_search":false,"edit_sent_offers_all_fields":false,"manage_communication_preferences":true,"monitor_saml":false,"approval_workflow_logging":false,"alternative_saml_claim_identifier":false,"additional_permissions":false,"integration_plugins":false,"disable_public_hiring_profiles":false,"candidate_custom_fields":false,"indeed_theme_sourcename":false,"postmark_event_monitoring":false,"stage_dates_in_external_application":false,"onboarding_dashboard_stage_step_ownership":true,"onboarding_v2_enforce_job_visibilities":false,"reference_checking":false,"bulk_csv_editing":false,"filled_tab":false,"remove_email_footer":false,"reject_all_other_applications":false,"remove_comp_time_unit_on_offer":false,"sign_off_specificity_v2":false,"always_send_notifications":false,"onboarding_document_templates":true,"referrals_user_notification_defaults":false,"email_open_tracking":false,"email_link_tracking":false,"create_cached_job_and_stage_visibilities":false,"cached_job_and_stage_visibilities":false,"notify_interested_candidates":false,"hide_cv_download":false,"hide_individual_connect":false,"state_filters":true,"offer_packs":false,"disallow_personal_referee_emails":false,"google_analytics_enabled":false,"youtube_cookie_management":false,"restrict_job_visibility":true,"indeed_use_shared_client_id":true,"onboarding_v2_background_check_need_review_opt_out":true,"can_delete_scorecards":false,"reference_checking_review_forms":false,"indeed_disposition_sync":true,"job_posting_address":false,"onboarding_v2_reporting":true,"send_rescheduled_interview_cancellation_events":false,"notify_when_candidates_accept_interview_invites":false,"job_location_in_interview_titles":false,"editable_question_answers":false,"customisable_columns":true,"careers_site_chatbot":false,"careers_page_ai_auditor":false,"clientside_job_posting_filtering":false,"ai_custom_fields":true,"delay_essential_cookie_setting":false,"careers_site_chatbot_voice_prompts":false,"disable_willUpdateUrl":false,"multiple_video_interview_provider_support":true,"instant_impact_client":false,"autofill_offer_fields_from_job_fields":true,"new_workflow_automation_pricing":false,"google_translate_widget":false,"reference_checking_paused":false,"determine_interview_host":false,"experimental_parallel_report_generation":false,"indeed_job_postings_api":true,"willo_pinpoint_video_interviewing":false,"onboarding_process_step_deadlock_handlers":false,"automatic_assignment_to_onboarding_improvements":true,"interview_invite_restriction":false,"include_open_date_on_jobs_page":true,"waypoint_logging":false,"multiple_question_collections":false,"updated_requisitions_cards":false,"onboarding_v2_notification_candidate_messages":false,"approval_workflows_additional_information":true,"onboarding_v2_assigned_step_notifications":false,"onboarding_notify_candidate_on_team_member_stage_completion":false,"onboarding_v2_start_date_change_reasons":true,"display_team_member_stages_in_onboarding_candidate_portal":false,"show_api_keys_once":false,"whitelabelled_certn_centric_background_checks":false,"hybrid_interviews":true,"new_conferencing_provider_ux":false,"marine_cv_parsing":false,"stage_group_visibilities":false,"automatic_sftp_report_encryption":false,"use_planetscale_optimized_candidate_queries":false,"video_interview_willo_paused":false,"inferred_answers":false,"reference_checking_time_based":true,"upsell_reference_checking":false,"zinc_polling_process_onboarding_answers":false,"display_approval_status":true,"cv_redaction":true,"cv_parsing":true,"api_logging":true,"facebook_advert_exclude_instagram":false,"disable_referral_user_notifications":false,"allow_dei_fields_in_bulk_application_upload":false,"merge_attachments_to_pdf":false,"overriding_job_access":true,"candidate_assessment_workflow_automation_trigger":false,"refresh_csrf_token_before_application_submit":false,"pinpoint_checks_paused":false,"onboarding_candidate_viewer_role":false,"wism_cached_onboarding_application":false,"manually_added_candidates_required_questions":false,"use_chunked_report_filtering":false,"onboarding_comment_notification_routing":false,"restrict_onboarding_candidate_comment_visibility":false,"enforce_two_factor_authentication":false,"new_sign_in_page":true,"sign_in_quiet_mode":false,"onboarding_process_validator":false,"ai_notetaker":true,"skip_thanks_for_applying_email":false,"candidate_companion_reporting":false,"indeed_apply_address_questions":false,"notifications_scoped_to_candidate_owners":false,"optimised_comment_queries":false,"use_pluck_candidate_policy_queries":false,"show_all_candidates_count":false,"willo_video_interviewing_early_access":true,"nova_scoring":false,"scim_request_logging":false,"talent_pipeline_index_improvements":false,"editable_talent_pipeline_question_answers":false,"bulk_actions_select_all":false,"upsell_willo_video_interviewing":true,"edit_approved_offer_start_date":false,"activity_feed":true,"indeed_apply_use_job_posting_questions":false,"enable_job_table_view_sorting":true,"linkedin_premium_omit_poster_email":false,"optimised_pdf_export":false,"application_remover_role":false,"ai_notetaker_paused":false,"ai_notetaker_for_intake_notes":true,"ai_notetaker_for_in_person_interviews":false,"ai_careers_site_editor":false,"show_one_way_video_interview_pinpoint_credits_messaging":true,"show_reference_checks_pinpoint_credits_messaging":false,"show_background_checks_pinpoint_credits_messaging":false,"pinpoint_checks_beta":false,"display_certn_cancellation_reasons":true,"assessment_result_column":true,"prevent_duplicate_pinpoint_check_orders":false,"mcp_enabled":false,"requisition_creator_viewer":false,"one_way_video_interviews_beta":false,"hide_sensitive_answers_in_document_request_policy":false,"careers_site_terms_and_conditions":false,"external_api_custom_attribute_eager_loading":false,"editable_marine_cv_question_answers":false,"affinda_v2_models":false,"show_custom_fields_on_interview_page":false,"allow_external_job_postings_without_careers_site":false,"optimised_external_interview_scope":true,"workday_export_candidates":false,"update_job_visibility_workflow_automation_action":false,"onboarding_progress_cache":true,"scope_job_templates_by_structure":false,"nova_candidate_score_paused":false,"platform_copilot":false,"copilot_agents":true,"agent_routines":true,"copilot_access_offer":false,"copilot_redesign":true,"pin_onboarding":true,"pin_user_profile_lookup":false,"onboarding_form_builder":true,"upsell_nova_scoring":false,"uk_rtw_share_code_check":true,"onboarding_activity_drawer":true,"surface_organic_job_posting_errors":true,"use_candidate_visibility_facets":false,"write_candidate_visibility_facets":false,"use_optimised_candidate_filters":false,"exclude_deleted_jobs_from_stage_movements_report":false,"hide_communication_preference_sms_column":false,"advanced_agency_management":false,"agentfit":false,"prevent_copying_existing_requisitions":false,"email_template_videos":true,"manual_pinpoint_checks":true,"pinpoint_check_job_level_consent":false,"unified_candidate_search":false,"all_candidate_lists":false,"job_evaluations":false,"insights_hub_data_access":true,"insights_hub_advanced_funnel":true,"offer_expiry_date_optional":false,"stage_conditions":true,"hide_equality_monitoring_traits_on_application":false,"notetaker_consent_enabled":false,"require_job_application_deadline":false,"send_candidate_email_via_sendgrid":false,"candidate_gap_explanations":true,"platform_copilot_tour":true,"offer_document_templates":true,"candidate_workflow_automations":false,"prevent_hiring_manager_job_visibility":false,"talent_pipeline_manual_add_field_visibility":false,"custom_field_automation_conditions":false,"job_custom_field_filters":true,"uk_right_to_work_phase_2":true,"updated_order_status_logic":true,"ai_fields_management":true,"uk_credit_check":true,"microsoft_teams":true,"zip_recruiter_master_sync":false,"zip_recruiter_master_only":false,"custom_scheduling_labels":true,"chameleon_in_app_guidance":false,"use_application_visibility_es_filter":false,"new_dashboard":false,"create_company_tags":false,"company_tag_reads":false,"onboarding_ai_form_filler":false,"exclude_tagged_workers_from_data_retention":false,"ai_match_score":false,"show_theme_name_on_job_posting":false,"sms_interview_invites":false,"zip_recruiter_disposition_sync":false,"vgroup_marine_cv_preferences":false,"marine_cv_documents_table":false,"marine_cv_hide_answers_in_documents_table":false,"pinpoint_checks_improved_visibility":false,"action_items":false,"employee_dashboard_enabled":true,"agents":false,"scoring_agents":false,"affinda_self_serve_marine_cv":false,"hiring_manager_surveys":true,"onboarding_employment_gap_detection":false,"dbs_update_service":false,"configurable_time_to_fill":false,"capture_time_metric_entries":false,"unified_inbox":false,"platform_company_overview_v2":true,"conditional_requisition_fields":false,"pinpoint_checks_external_api":false,"openai_eu_data_residency":false,"post_hire_checks":false,"pin_application_cards":false,"winter_pins":false,"standard_dbs":false},"enabledLocaleKeys":["en"],"userRoles":null,"onboardingSettings":{"isOnboardingEnabled":false}}</script>
+      
+
+
+      </div>
+
+
+        <h2 class="external-panel__heading" id="skills-heading">
+          Core Competencies
+        </h2>
+        <div class="external-panel__trix-content external-panel__trix-content--colored" id="skills-body">
+          <div id="External::Careerspage::Renderrichtrixcontent-react-component-12bec87b-627b-4b45-9997-029db56efb42"></div>
+      <script type="application/json" class="js-react-on-rails-component" data-component-name="External::Careerspage::Renderrichtrixcontent" data-dom-id="External::Careerspage::Renderrichtrixcontent-react-component-12bec87b-627b-4b45-9997-029db56efb42">{"htmlString":"\u003cdiv\u003e\n\u003c!--block--\u003e\u003cstrong\u003ePrerequisite requirements:\u003c/strong\u003e\n\u003c/div\u003e\u003cul\u003e\n\u003cli\u003e\n\u003c!--block--\u003eEASA FCL (UK CAA FCL or UK CAA FCL900 desirable). \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eFI(A) rating, a \u0026amp; b. (FI(A) d, e, g desirable) \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eClass 1 medical from related authorities, valid for at least 6 months \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eMEP (Land) rating  \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\n\u003c!--block--\u003e\u003cstrong\u003eOther requirements:\u003c/strong\u003e \u003c/div\u003e\u003cul\u003e\n\u003cli\u003e\n\u003c!--block--\u003eA passion for aviation  \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eTo have and maintain the highest personal and professional standards \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eMaintain your licence, ratings and medical in line with company requirements and applicable aviation authority regulations \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eAbility to work independently and on your own initiative when appropriate \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eStrong report writing, systems and IT skills \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eA flexible approach, with the ability to work shifts as per the established rota \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eExcellent written and verbal communication skills with a positive and enthusiastic outlook. \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eDemonstrable alignment with the company’s core values in attitude, conduct, and work ethic. \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\n\u003c!--block--\u003eWe know a great pilot—or instructor—is more than a checklist. If you have the skills, passion, and commitment to develop future aviators, we’d like to hear from you, even if you don’t meet every listed requirement. \u003c/div\u003e","featureFlags":{"job_templates":"enabled"},"companySettings":{"edit_offer_before_send":true,"facebook_advert":false,"bulk_download":false,"move_to_hired_on_offer_acceptance":true,"bulk_email_job_seekers":true,"workflow_automation":true,"job_requisition_management":true,"essential_cookies_only":false,"use_company_from_address":false,"semi_private_comments":false,"additional_statuses":false,"navigation_count_badges":true,"multiple_company_themes":false,"strict_ofccp_compliance":false,"grouped_jobs":true,"move_to_any_job":true,"remove_logo_from_email_template":false,"candidate_job_preferences":false,"automatically_reject_referrals":false,"indeed_feed_stages":false,"variable_sign_off_signatories":true,"react_select_on_external_jobs":false,"monitor_with_rum":false,"restricted_cronofy_oauth_scope":false,"application_national_identifiers":false,"allow_inactive_structures":false,"visible_other_applications":false,"allow_editing_job_requisition_fields":false,"multiple_job_postings":true,"max_applications":false,"group_interviews":false,"create_requisitions_for_existing_jobs":true,"team_rejection_notification":false,"send_pdf_copy_of_application":false,"disable_indeed_feed":false,"disable_linkedin_feed":false,"vonq_v2":true,"redirect_to_custom_subdomain":true,"add_cc_and_bcc_to_email":true,"allow_creating_company_teams":false,"manually_send_offers":false,"private_calendar_events":true,"candidate_details_in_offer_header":false,"show_date_in_offer_header":true,"show_job_seekers_in_all_candidates":false,"talent_pipeline":true,"anonymous_screening":true,"candidate_surveys":true,"task_management":true,"offer_management":true,"referral_management":true,"advanced_reporting":false,"allow_cover_letters":false,"location_city_state":false,"dei_reports":false,"accessible_date_and_phone":false,"internship_programme":false,"stage_visibilities":false,"onboarding_v2":true,"limit_onboarding_to_hired_candidates":false,"personal_details_auto_update":true,"group_assessments":false,"enforce_all_offer_fields_required":false,"custom_job_posting_locations":false,"offer_splitting":false,"download_pdf_application":true,"workflow_automation_v2":true,"disable_cookie_dialog":false,"linkedin_job_postings":false,"talent_pipeline_v2":true,"require_headcount":false,"onboarding_v1":false,"skills":true,"careers_site_builder_v2":false,"extra_monitoring_for_automations":false,"enable_cronofy_event_deletion_tracking":false,"allow_mydata_deletion":true,"edit_sent_offers":false,"scorecard_summary":true,"custom_field_option_labels":false,"position_management":false,"master_job_applications_view":false,"show_all_candidates_index":true,"structured_sections":true,"linkedin_rsc":true,"use_fallback_sign_off_workflows":false,"report_only_csp":false,"basic_consent_management":false,"conditional_custom_fields":true,"allow_bulk_pool":false,"enforce_all_offer_salary_field":false,"allowed_email_suffixes_only_for_internal_jobs":false,"careers_site_form_captchas":false,"premium_workflow_automations":false,"offer_retracted_notification":false,"approval_lists":false,"show_compensation_by_default":true,"recruitment_agencies":true,"can_skip_sign_off_stage":false,"redirect_to_copied_object":false,"redirect_moved_job_to_copied_object":false,"hide_discarded_eq_templates_in_reports":true,"external_recruiters":true,"recruitment_agency_location_matching":false,"onboarding_v2_turbocharger":false,"radius_search":false,"edit_sent_offers_all_fields":false,"manage_communication_preferences":true,"monitor_saml":false,"approval_workflow_logging":false,"alternative_saml_claim_identifier":false,"additional_permissions":false,"integration_plugins":false,"disable_public_hiring_profiles":false,"candidate_custom_fields":false,"indeed_theme_sourcename":false,"postmark_event_monitoring":false,"stage_dates_in_external_application":false,"onboarding_dashboard_stage_step_ownership":true,"onboarding_v2_enforce_job_visibilities":false,"reference_checking":false,"bulk_csv_editing":false,"filled_tab":false,"remove_email_footer":false,"reject_all_other_applications":false,"remove_comp_time_unit_on_offer":false,"sign_off_specificity_v2":false,"always_send_notifications":false,"onboarding_document_templates":true,"referrals_user_notification_defaults":false,"email_open_tracking":false,"email_link_tracking":false,"create_cached_job_and_stage_visibilities":false,"cached_job_and_stage_visibilities":false,"notify_interested_candidates":false,"hide_cv_download":false,"hide_individual_connect":false,"state_filters":true,"offer_packs":false,"disallow_personal_referee_emails":false,"google_analytics_enabled":false,"youtube_cookie_management":false,"restrict_job_visibility":true,"indeed_use_shared_client_id":true,"onboarding_v2_background_check_need_review_opt_out":true,"can_delete_scorecards":false,"reference_checking_review_forms":false,"indeed_disposition_sync":true,"job_posting_address":false,"onboarding_v2_reporting":true,"send_rescheduled_interview_cancellation_events":false,"notify_when_candidates_accept_interview_invites":false,"job_location_in_interview_titles":false,"editable_question_answers":false,"customisable_columns":true,"careers_site_chatbot":false,"careers_page_ai_auditor":false,"clientside_job_posting_filtering":false,"ai_custom_fields":true,"delay_essential_cookie_setting":false,"careers_site_chatbot_voice_prompts":false,"disable_willUpdateUrl":false,"multiple_video_interview_provider_support":true,"instant_impact_client":false,"autofill_offer_fields_from_job_fields":true,"new_workflow_automation_pricing":false,"google_translate_widget":false,"reference_checking_paused":false,"determine_interview_host":false,"experimental_parallel_report_generation":false,"indeed_job_postings_api":true,"willo_pinpoint_video_interviewing":false,"onboarding_process_step_deadlock_handlers":false,"automatic_assignment_to_onboarding_improvements":true,"interview_invite_restriction":false,"include_open_date_on_jobs_page":true,"waypoint_logging":false,"multiple_question_collections":false,"updated_requisitions_cards":false,"onboarding_v2_notification_candidate_messages":false,"approval_workflows_additional_information":true,"onboarding_v2_assigned_step_notifications":false,"onboarding_notify_candidate_on_team_member_stage_completion":false,"onboarding_v2_start_date_change_reasons":true,"display_team_member_stages_in_onboarding_candidate_portal":false,"show_api_keys_once":false,"whitelabelled_certn_centric_background_checks":false,"hybrid_interviews":true,"new_conferencing_provider_ux":false,"marine_cv_parsing":false,"stage_group_visibilities":false,"automatic_sftp_report_encryption":false,"use_planetscale_optimized_candidate_queries":false,"video_interview_willo_paused":false,"inferred_answers":false,"reference_checking_time_based":true,"upsell_reference_checking":false,"zinc_polling_process_onboarding_answers":false,"display_approval_status":true,"cv_redaction":true,"cv_parsing":true,"api_logging":true,"facebook_advert_exclude_instagram":false,"disable_referral_user_notifications":false,"allow_dei_fields_in_bulk_application_upload":false,"merge_attachments_to_pdf":false,"overriding_job_access":true,"candidate_assessment_workflow_automation_trigger":false,"refresh_csrf_token_before_application_submit":false,"pinpoint_checks_paused":false,"onboarding_candidate_viewer_role":false,"wism_cached_onboarding_application":false,"manually_added_candidates_required_questions":false,"use_chunked_report_filtering":false,"onboarding_comment_notification_routing":false,"restrict_onboarding_candidate_comment_visibility":false,"enforce_two_factor_authentication":false,"new_sign_in_page":true,"sign_in_quiet_mode":false,"onboarding_process_validator":false,"ai_notetaker":true,"skip_thanks_for_applying_email":false,"candidate_companion_reporting":false,"indeed_apply_address_questions":false,"notifications_scoped_to_candidate_owners":false,"optimised_comment_queries":false,"use_pluck_candidate_policy_queries":false,"show_all_candidates_count":false,"willo_video_interviewing_early_access":true,"nova_scoring":false,"scim_request_logging":false,"talent_pipeline_index_improvements":false,"editable_talent_pipeline_question_answers":false,"bulk_actions_select_all":false,"upsell_willo_video_interviewing":true,"edit_approved_offer_start_date":false,"activity_feed":true,"indeed_apply_use_job_posting_questions":false,"enable_job_table_view_sorting":true,"linkedin_premium_omit_poster_email":false,"optimised_pdf_export":false,"application_remover_role":false,"ai_notetaker_paused":false,"ai_notetaker_for_intake_notes":true,"ai_notetaker_for_in_person_interviews":false,"ai_careers_site_editor":false,"show_one_way_video_interview_pinpoint_credits_messaging":true,"show_reference_checks_pinpoint_credits_messaging":false,"show_background_checks_pinpoint_credits_messaging":false,"pinpoint_checks_beta":false,"display_certn_cancellation_reasons":true,"assessment_result_column":true,"prevent_duplicate_pinpoint_check_orders":false,"mcp_enabled":false,"requisition_creator_viewer":false,"one_way_video_interviews_beta":false,"hide_sensitive_answers_in_document_request_policy":false,"careers_site_terms_and_conditions":false,"external_api_custom_attribute_eager_loading":false,"editable_marine_cv_question_answers":false,"affinda_v2_models":false,"show_custom_fields_on_interview_page":false,"allow_external_job_postings_without_careers_site":false,"optimised_external_interview_scope":true,"workday_export_candidates":false,"update_job_visibility_workflow_automation_action":false,"onboarding_progress_cache":true,"scope_job_templates_by_structure":false,"nova_candidate_score_paused":false,"platform_copilot":false,"copilot_agents":true,"agent_routines":true,"copilot_access_offer":false,"copilot_redesign":true,"pin_onboarding":true,"pin_user_profile_lookup":false,"onboarding_form_builder":true,"upsell_nova_scoring":false,"uk_rtw_share_code_check":true,"onboarding_activity_drawer":true,"surface_organic_job_posting_errors":true,"use_candidate_visibility_facets":false,"write_candidate_visibility_facets":false,"use_optimised_candidate_filters":false,"exclude_deleted_jobs_from_stage_movements_report":false,"hide_communication_preference_sms_column":false,"advanced_agency_management":false,"agentfit":false,"prevent_copying_existing_requisitions":false,"email_template_videos":true,"manual_pinpoint_checks":true,"pinpoint_check_job_level_consent":false,"unified_candidate_search":false,"all_candidate_lists":false,"job_evaluations":false,"insights_hub_data_access":true,"insights_hub_advanced_funnel":true,"offer_expiry_date_optional":false,"stage_conditions":true,"hide_equality_monitoring_traits_on_application":false,"notetaker_consent_enabled":false,"require_job_application_deadline":false,"send_candidate_email_via_sendgrid":false,"candidate_gap_explanations":true,"platform_copilot_tour":true,"offer_document_templates":true,"candidate_workflow_automations":false,"prevent_hiring_manager_job_visibility":false,"talent_pipeline_manual_add_field_visibility":false,"custom_field_automation_conditions":false,"job_custom_field_filters":true,"uk_right_to_work_phase_2":true,"updated_order_status_logic":true,"ai_fields_management":true,"uk_credit_check":true,"microsoft_teams":true,"zip_recruiter_master_sync":false,"zip_recruiter_master_only":false,"custom_scheduling_labels":true,"chameleon_in_app_guidance":false,"use_application_visibility_es_filter":false,"new_dashboard":false,"create_company_tags":false,"company_tag_reads":false,"onboarding_ai_form_filler":false,"exclude_tagged_workers_from_data_retention":false,"ai_match_score":false,"show_theme_name_on_job_posting":false,"sms_interview_invites":false,"zip_recruiter_disposition_sync":false,"vgroup_marine_cv_preferences":false,"marine_cv_documents_table":false,"marine_cv_hide_answers_in_documents_table":false,"pinpoint_checks_improved_visibility":false,"action_items":false,"employee_dashboard_enabled":true,"agents":false,"scoring_agents":false,"affinda_self_serve_marine_cv":false,"hiring_manager_surveys":true,"onboarding_employment_gap_detection":false,"dbs_update_service":false,"configurable_time_to_fill":false,"capture_time_metric_entries":false,"unified_inbox":false,"platform_company_overview_v2":true,"conditional_requisition_fields":false,"pinpoint_checks_external_api":false,"openai_eu_data_residency":false,"post_hire_checks":false,"pin_application_cards":false,"winter_pins":false,"standard_dbs":false},"enabledLocaleKeys":["en"],"userRoles":null,"onboardingSettings":{"isOnboardingEnabled":false}}</script>
+      
+
+
+        </div>
+
+
+
+        <h2 class="external-panel__heading" id="benefits-heading">
+          What We Offer
+        </h2>
+        <div class="external-panel__trix-content external-panel__trix-content--colored" id="benefits-body">
+          <div id="External::Careerspage::Renderrichtrixcontent-react-component-75666170-7e75-49fc-bdad-ae0ac108d05b"></div>
+      <script type="application/json" class="js-react-on-rails-component" data-component-name="External::Careerspage::Renderrichtrixcontent" data-dom-id="External::Careerspage::Renderrichtrixcontent-react-component-75666170-7e75-49fc-bdad-ae0ac108d05b">{"htmlString":"\u003cul\u003e\n\u003cli\u003e\n\u003c!--block--\u003eSalary up to €55,000 per annum subject to qualifications, reviewed annually \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eCompetitive uncapped bonus scheme, subject to realistic and achievable targets. \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eAccommodation Allowance of €3000 per annum\u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eCommitment to your career progression, including upskilling to next level of flight instructor. \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eGenerous holiday entitlement of 30 calendar days plus public holidays, rising with service\u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eAirspace day for what matters to you.\u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eEmployee referral scheme \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eRelocation assistance up to €1,500 \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eLoss of licence insurance \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eReimbursement of all rating and medical renewals and revalidations \u003c/li\u003e\n\u003cli\u003e\n\u003c!--block--\u003eFree on-site parking \u003c/li\u003e\n\u003c/ul\u003e\u003cdiv\u003e\n\u003c!--block--\u003e\u003cbr\u003e\n\u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003e\u003cbr\u003e\n\u003c/div\u003e\u003cdiv\u003e\n\u003c!--block--\u003e\u003cbr\u003e\n\u003c/div\u003e","featureFlags":{"job_templates":"enabled"},"companySettings":{"edit_offer_before_send":true,"facebook_advert":false,"bulk_download":false,"move_to_hired_on_offer_acceptance":true,"bulk_email_job_seekers":true,"workflow_automation":true,"job_requisition_management":true,"essential_cookies_only":false,"use_company_from_address":false,"semi_private_comments":false,"additional_statuses":false,"navigation_count_badges":true,"multiple_company_themes":false,"strict_ofccp_compliance":false,"grouped_jobs":true,"move_to_any_job":true,"remove_logo_from_email_template":false,"candidate_job_preferences":false,"automatically_reject_referrals":false,"indeed_feed_stages":false,"variable_sign_off_signatories":true,"react_select_on_external_jobs":false,"monitor_with_rum":false,"restricted_cronofy_oauth_scope":false,"application_national_identifiers":false,"allow_inactive_structures":false,"visible_other_applications":false,"allow_editing_job_requisition_fields":false,"multiple_job_postings":true,"max_applications":false,"group_interviews":false,"create_requisitions_for_existing_jobs":true,"team_rejection_notification":false,"send_pdf_copy_of_application":false,"disable_indeed_feed":false,"disable_linkedin_feed":false,"vonq_v2":true,"redirect_to_custom_subdomain":true,"add_cc_and_bcc_to_email":true,"allow_creating_company_teams":false,"manually_send_offers":false,"private_calendar_events":true,"candidate_details_in_offer_header":false,"show_date_in_offer_header":true,"show_job_seekers_in_all_candidates":false,"talent_pipeline":true,"anonymous_screening":true,"candidate_surveys":true,"task_management":true,"offer_management":true,"referral_management":true,"advanced_reporting":false,"allow_cover_letters":false,"location_city_state":false,"dei_reports":false,"accessible_date_and_phone":false,"internship_programme":false,"stage_visibilities":false,"onboarding_v2":true,"limit_onboarding_to_hired_candidates":false,"personal_details_auto_update":true,"group_assessments":false,"enforce_all_offer_fields_required":false,"custom_job_posting_locations":false,"offer_splitting":false,"download_pdf_application":true,"workflow_automation_v2":true,"disable_cookie_dialog":false,"linkedin_job_postings":false,"talent_pipeline_v2":true,"require_headcount":false,"onboarding_v1":false,"skills":true,"careers_site_builder_v2":false,"extra_monitoring_for_automations":false,"enable_cronofy_event_deletion_tracking":false,"allow_mydata_deletion":true,"edit_sent_offers":false,"scorecard_summary":true,"custom_field_option_labels":false,"position_management":false,"master_job_applications_view":false,"show_all_candidates_index":true,"structured_sections":true,"linkedin_rsc":true,"use_fallback_sign_off_workflows":false,"report_only_csp":false,"basic_consent_management":false,"conditional_custom_fields":true,"allow_bulk_pool":false,"enforce_all_offer_salary_field":false,"allowed_email_suffixes_only_for_internal_jobs":false,"careers_site_form_captchas":false,"premium_workflow_automations":false,"offer_retracted_notification":false,"approval_lists":false,"show_compensation_by_default":true,"recruitment_agencies":true,"can_skip_sign_off_stage":false,"redirect_to_copied_object":false,"redirect_moved_job_to_copied_object":false,"hide_discarded_eq_templates_in_reports":true,"external_recruiters":true,"recruitment_agency_location_matching":false,"onboarding_v2_turbocharger":false,"radius_search":false,"edit_sent_offers_all_fields":false,"manage_communication_preferences":true,"monitor_saml":false,"approval_workflow_logging":false,"alternative_saml_claim_identifier":false,"additional_permissions":false,"integration_plugins":false,"disable_public_hiring_profiles":false,"candidate_custom_fields":false,"indeed_theme_sourcename":false,"postmark_event_monitoring":false,"stage_dates_in_external_application":false,"onboarding_dashboard_stage_step_ownership":true,"onboarding_v2_enforce_job_visibilities":false,"reference_checking":false,"bulk_csv_editing":false,"filled_tab":false,"remove_email_footer":false,"reject_all_other_applications":false,"remove_comp_time_unit_on_offer":false,"sign_off_specificity_v2":false,"always_send_notifications":false,"onboarding_document_templates":true,"referrals_user_notification_defaults":false,"email_open_tracking":false,"email_link_tracking":false,"create_cached_job_and_stage_visibilities":false,"cached_job_and_stage_visibilities":false,"notify_interested_candidates":false,"hide_cv_download":false,"hide_individual_connect":false,"state_filters":true,"offer_packs":false,"disallow_personal_referee_emails":false,"google_analytics_enabled":false,"youtube_cookie_management":false,"restrict_job_visibility":true,"indeed_use_shared_client_id":true,"onboarding_v2_background_check_need_review_opt_out":true,"can_delete_scorecards":false,"reference_checking_review_forms":false,"indeed_disposition_sync":true,"job_posting_address":false,"onboarding_v2_reporting":true,"send_rescheduled_interview_cancellation_events":false,"notify_when_candidates_accept_interview_invites":false,"job_location_in_interview_titles":false,"editable_question_answers":false,"customisable_columns":true,"careers_site_chatbot":false,"careers_page_ai_auditor":false,"clientside_job_posting_filtering":false,"ai_custom_fields":true,"delay_essential_cookie_setting":false,"careers_site_chatbot_voice_prompts":false,"disable_willUpdateUrl":false,"multiple_video_interview_provider_support":true,"instant_impact_client":false,"autofill_offer_fields_from_job_fields":true,"new_workflow_automation_pricing":false,"google_translate_widget":false,"reference_checking_paused":false,"determine_interview_host":false,"experimental_parallel_report_generation":false,"indeed_job_postings_api":true,"willo_pinpoint_video_interviewing":false,"onboarding_process_step_deadlock_handlers":false,"automatic_assignment_to_onboarding_improvements":true,"interview_invite_restriction":false,"include_open_date_on_jobs_page":true,"waypoint_logging":false,"multiple_question_collections":false,"updated_requisitions_cards":false,"onboarding_v2_notification_candidate_messages":false,"approval_workflows_additional_information":true,"onboarding_v2_assigned_step_notifications":false,"onboarding_notify_candidate_on_team_member_stage_completion":false,"onboarding_v2_start_date_change_reasons":true,"display_team_member_stages_in_onboarding_candidate_portal":false,"show_api_keys_once":false,"whitelabelled_certn_centric_background_checks":false,"hybrid_interviews":true,"new_conferencing_provider_ux":false,"marine_cv_parsing":false,"stage_group_visibilities":false,"automatic_sftp_report_encryption":false,"use_planetscale_optimized_candidate_queries":false,"video_interview_willo_paused":false,"inferred_answers":false,"reference_checking_time_based":true,"upsell_reference_checking":false,"zinc_polling_process_onboarding_answers":false,"display_approval_status":true,"cv_redaction":true,"cv_parsing":true,"api_logging":true,"facebook_advert_exclude_instagram":false,"disable_referral_user_notifications":false,"allow_dei_fields_in_bulk_application_upload":false,"merge_attachments_to_pdf":false,"overriding_job_access":true,"candidate_assessment_workflow_automation_trigger":false,"refresh_csrf_token_before_application_submit":false,"pinpoint_checks_paused":false,"onboarding_candidate_viewer_role":false,"wism_cached_onboarding_application":false,"manually_added_candidates_required_questions":false,"use_chunked_report_filtering":false,"onboarding_comment_notification_routing":false,"restrict_onboarding_candidate_comment_visibility":false,"enforce_two_factor_authentication":false,"new_sign_in_page":true,"sign_in_quiet_mode":false,"onboarding_process_validator":false,"ai_notetaker":true,"skip_thanks_for_applying_email":false,"candidate_companion_reporting":false,"indeed_apply_address_questions":false,"notifications_scoped_to_candidate_owners":false,"optimised_comment_queries":false,"use_pluck_candidate_policy_queries":false,"show_all_candidates_count":false,"willo_video_interviewing_early_access":true,"nova_scoring":false,"scim_request_logging":false,"talent_pipeline_index_improvements":false,"editable_talent_pipeline_question_answers":false,"bulk_actions_select_all":false,"upsell_willo_video_interviewing":true,"edit_approved_offer_start_date":false,"activity_feed":true,"indeed_apply_use_job_posting_questions":false,"enable_job_table_view_sorting":true,"linkedin_premium_omit_poster_email":false,"optimised_pdf_export":false,"application_remover_role":false,"ai_notetaker_paused":false,"ai_notetaker_for_intake_notes":true,"ai_notetaker_for_in_person_interviews":false,"ai_careers_site_editor":false,"show_one_way_video_interview_pinpoint_credits_messaging":true,"show_reference_checks_pinpoint_credits_messaging":false,"show_background_checks_pinpoint_credits_messaging":false,"pinpoint_checks_beta":false,"display_certn_cancellation_reasons":true,"assessment_result_column":true,"prevent_duplicate_pinpoint_check_orders":false,"mcp_enabled":false,"requisition_creator_viewer":false,"one_way_video_interviews_beta":false,"hide_sensitive_answers_in_document_request_policy":false,"careers_site_terms_and_conditions":false,"external_api_custom_attribute_eager_loading":false,"editable_marine_cv_question_answers":false,"affinda_v2_models":false,"show_custom_fields_on_interview_page":false,"allow_external_job_postings_without_careers_site":false,"optimised_external_interview_scope":true,"workday_export_candidates":false,"update_job_visibility_workflow_automation_action":false,"onboarding_progress_cache":true,"scope_job_templates_by_structure":false,"nova_candidate_score_paused":false,"platform_copilot":false,"copilot_agents":true,"agent_routines":true,"copilot_access_offer":false,"copilot_redesign":true,"pin_onboarding":true,"pin_user_profile_lookup":false,"onboarding_form_builder":true,"upsell_nova_scoring":false,"uk_rtw_share_code_check":true,"onboarding_activity_drawer":true,"surface_organic_job_posting_errors":true,"use_candidate_visibility_facets":false,"write_candidate_visibility_facets":false,"use_optimised_candidate_filters":false,"exclude_deleted_jobs_from_stage_movements_report":false,"hide_communication_preference_sms_column":false,"advanced_agency_management":false,"agentfit":false,"prevent_copying_existing_requisitions":false,"email_template_videos":true,"manual_pinpoint_checks":true,"pinpoint_check_job_level_consent":false,"unified_candidate_search":false,"all_candidate_lists":false,"job_evaluations":false,"insights_hub_data_access":true,"insights_hub_advanced_funnel":true,"offer_expiry_date_optional":false,"stage_conditions":true,"hide_equality_monitoring_traits_on_application":false,"notetaker_consent_enabled":false,"require_job_application_deadline":false,"send_candidate_email_via_sendgrid":false,"candidate_gap_explanations":true,"platform_copilot_tour":true,"offer_document_templates":true,"candidate_workflow_automations":false,"prevent_hiring_manager_job_visibility":false,"talent_pipeline_manual_add_field_visibility":false,"custom_field_automation_conditions":false,"job_custom_field_filters":true,"uk_right_to_work_phase_2":true,"updated_order_status_logic":true,"ai_fields_management":true,"uk_credit_check":true,"microsoft_teams":true,"zip_recruiter_master_sync":false,"zip_recruiter_master_only":false,"custom_scheduling_labels":true,"chameleon_in_app_guidance":false,"use_application_visibility_es_filter":false,"new_dashboard":false,"create_company_tags":false,"company_tag_reads":false,"onboarding_ai_form_filler":false,"exclude_tagged_workers_from_data_retention":false,"ai_match_score":false,"show_theme_name_on_job_posting":false,"sms_interview_invites":false,"zip_recruiter_disposition_sync":false,"vgroup_marine_cv_preferences":false,"marine_cv_documents_table":false,"marine_cv_hide_answers_in_documents_table":false,"pinpoint_checks_improved_visibility":false,"action_items":false,"employee_dashboard_enabled":true,"agents":false,"scoring_agents":false,"affinda_self_serve_marine_cv":false,"hiring_manager_surveys":true,"onboarding_employment_gap_detection":false,"dbs_update_service":false,"configurable_time_to_fill":false,"capture_time_metric_entries":false,"unified_inbox":false,"platform_company_overview_v2":true,"conditional_requisition_fields":false,"pinpoint_checks_external_api":false,"openai_eu_data_residency":false,"post_hire_checks":false,"pin_application_cards":false,"winter_pins":false,"standard_dbs":false},"enabledLocaleKeys":["en"],"userRoles":null,"onboardingSettings":{"isOnboardingEnabled":false}}</script>
+      
+
+
+        </div>
+
+
+      <h2 class="external-panel__heading" id="about-heading">
+        About Leading Edge Aviation 
+      </h2>
+
+      <div class="external-panel__trix-content external-panel__trix-content--colored" id="about-body">
+        <div> Leading Edge Aviation is a firmly established pilot training academy with a fresh approach and an emphasis on holistic training. Offering the highest standards of regulatory technical training, students also benefit from a comprehensive professional and personal development curriculum to enhance non-technical skills. This is delivered through ‘The Whole Pilot®’ Approach, which focuses on developing diverse abilities that go beyond just technical proficiency. </div><div> </div><div>Based at London Oxford Airport and Alhama, Southern Spain with a commitment to holistic pilot development, Leading Edge Aviation offers a range of modular and integrated training programmes, including the innovative LEAP (Leading Edge Airline Preparation) course; a full-time integrated course with BSc degree (UK only) and a comprehensive graduate airline selection preparation workshop. Facilities at both locations support a comprehensive educational experience, combining modern aircraft and simulators, advanced learning technologies, and a vibrant student living environment.   </div>
+      </div>
+
+
+
+
+
+        <div class="frow frow--centered-column mar-t-8 mar-t-md-14" id="external-jobs-show-apply-now">
+          
+          <a class="external-button external-button--theme-highlight theme-highlight-background-color-ie-override theme-highlight-border-color-ie-override" href="/en/postings/d05f69c9-4070-43b0-88e0-53310f2b872c/applications/new">Apply Now</a>
+        </div>
+
+
+    </div>
+
+      <div class="external-panel__content external-panel__content--ruled" id="external-jobs-show-stages">
+
+  <div class="external-stage-carousel">
+
+    <div id="External::Jobs::Stagescarousel-react-component-8adfde9e-357e-4a70-8da0-3cccfcf178aa"></div>
+      <script type="application/json" class="js-react-on-rails-component" data-component-name="External::Jobs::Stagescarousel" data-dom-id="External::Jobs::Stagescarousel-react-component-8adfde9e-357e-4a70-8da0-3cccfcf178aa">{"stageName":"Stage","stages":[{"externalName":"Applied","description":"\u003cdiv\u003e\u003c!--block--\u003eThank you for your application and interest in Leading Edge Aviation. We will be back in touch soon.\u003c/div\u003e"},{"externalName":"Review","description":"\u003cdiv\u003e\u003c!--block--\u003eYour application is now being reviewed by a member of our team. If your skills, experience and values match the shortlisting criteria we will be in touch to arrange and interview.\u003c/div\u003e"},{"externalName":"Initial phone interview","description":"\u003cdiv\u003e\u003c!--block--\u003eAn initial phone/video call with the hiring manager. This will usually last about 30 minutes.\u003c/div\u003e"},{"externalName":"Interview","description":"\u003cdiv\u003e\u003c!--block--\u003eWe will arrange a time to meet with you to discuss your suitability for the role further and to give you a change to get to know us too.\u003c/div\u003e"},{"externalName":"Post-interview review","description":"\u003cdiv\u003e\u003c!--block--\u003eFollowing your interview, the team will meet to decide the next steps. We will be in touch with an outcome soon.\u003c/div\u003e"}],"jobId":390368,"title":"Our Hiring Process","isPreview":false,"featureFlags":{"job_templates":"enabled"},"companySettings":{"edit_offer_before_send":true,"facebook_advert":false,"bulk_download":false,"move_to_hired_on_offer_acceptance":true,"bulk_email_job_seekers":true,"workflow_automation":true,"job_requisition_management":true,"essential_cookies_only":false,"use_company_from_address":false,"semi_private_comments":false,"additional_statuses":false,"navigation_count_badges":true,"multiple_company_themes":false,"strict_ofccp_compliance":false,"grouped_jobs":true,"move_to_any_job":true,"remove_logo_from_email_template":false,"candidate_job_preferences":false,"automatically_reject_referrals":false,"indeed_feed_stages":false,"variable_sign_off_signatories":true,"react_select_on_external_jobs":false,"monitor_with_rum":false,"restricted_cronofy_oauth_scope":false,"application_national_identifiers":false,"allow_inactive_structures":false,"visible_other_applications":false,"allow_editing_job_requisition_fields":false,"multiple_job_postings":true,"max_applications":false,"group_interviews":false,"create_requisitions_for_existing_jobs":true,"team_rejection_notification":false,"send_pdf_copy_of_application":false,"disable_indeed_feed":false,"disable_linkedin_feed":false,"vonq_v2":true,"redirect_to_custom_subdomain":true,"add_cc_and_bcc_to_email":true,"allow_creating_company_teams":false,"manually_send_offers":false,"private_calendar_events":true,"candidate_details_in_offer_header":false,"show_date_in_offer_header":true,"show_job_seekers_in_all_candidates":false,"talent_pipeline":true,"anonymous_screening":true,"candidate_surveys":true,"task_management":true,"offer_management":true,"referral_management":true,"advanced_reporting":false,"allow_cover_letters":false,"location_city_state":false,"dei_reports":false,"accessible_date_and_phone":false,"internship_programme":false,"stage_visibilities":false,"onboarding_v2":true,"limit_onboarding_to_hired_candidates":false,"personal_details_auto_update":true,"group_assessments":false,"enforce_all_offer_fields_required":false,"custom_job_posting_locations":false,"offer_splitting":false,"download_pdf_application":true,"workflow_automation_v2":true,"disable_cookie_dialog":false,"linkedin_job_postings":false,"talent_pipeline_v2":true,"require_headcount":false,"onboarding_v1":false,"skills":true,"careers_site_builder_v2":false,"extra_monitoring_for_automations":false,"enable_cronofy_event_deletion_tracking":false,"allow_mydata_deletion":true,"edit_sent_offers":false,"scorecard_summary":true,"custom_field_option_labels":false,"position_management":false,"master_job_applications_view":false,"show_all_candidates_index":true,"structured_sections":true,"linkedin_rsc":true,"use_fallback_sign_off_workflows":false,"report_only_csp":false,"basic_consent_management":false,"conditional_custom_fields":true,"allow_bulk_pool":false,"enforce_all_offer_salary_field":false,"allowed_email_suffixes_only_for_internal_jobs":false,"careers_site_form_captchas":false,"premium_workflow_automations":false,"offer_retracted_notification":false,"approval_lists":false,"show_compensation_by_default":true,"recruitment_agencies":true,"can_skip_sign_off_stage":false,"redirect_to_copied_object":false,"redirect_moved_job_to_copied_object":false,"hide_discarded_eq_templates_in_reports":true,"external_recruiters":true,"recruitment_agency_location_matching":false,"onboarding_v2_turbocharger":false,"radius_search":false,"edit_sent_offers_all_fields":false,"manage_communication_preferences":true,"monitor_saml":false,"approval_workflow_logging":false,"alternative_saml_claim_identifier":false,"additional_permissions":false,"integration_plugins":false,"disable_public_hiring_profiles":false,"candidate_custom_fields":false,"indeed_theme_sourcename":false,"postmark_event_monitoring":false,"stage_dates_in_external_application":false,"onboarding_dashboard_stage_step_ownership":true,"onboarding_v2_enforce_job_visibilities":false,"reference_checking":false,"bulk_csv_editing":false,"filled_tab":false,"remove_email_footer":false,"reject_all_other_applications":false,"remove_comp_time_unit_on_offer":false,"sign_off_specificity_v2":false,"always_send_notifications":false,"onboarding_document_templates":true,"referrals_user_notification_defaults":false,"email_open_tracking":false,"email_link_tracking":false,"create_cached_job_and_stage_visibilities":false,"cached_job_and_stage_visibilities":false,"notify_interested_candidates":false,"hide_cv_download":false,"hide_individual_connect":false,"state_filters":true,"offer_packs":false,"disallow_personal_referee_emails":false,"google_analytics_enabled":false,"youtube_cookie_management":false,"restrict_job_visibility":true,"indeed_use_shared_client_id":true,"onboarding_v2_background_check_need_review_opt_out":true,"can_delete_scorecards":false,"reference_checking_review_forms":false,"indeed_disposition_sync":true,"job_posting_address":false,"onboarding_v2_reporting":true,"send_rescheduled_interview_cancellation_events":false,"notify_when_candidates_accept_interview_invites":false,"job_location_in_interview_titles":false,"editable_question_answers":false,"customisable_columns":true,"careers_site_chatbot":false,"careers_page_ai_auditor":false,"clientside_job_posting_filtering":false,"ai_custom_fields":true,"delay_essential_cookie_setting":false,"careers_site_chatbot_voice_prompts":false,"disable_willUpdateUrl":false,"multiple_video_interview_provider_support":true,"instant_impact_client":false,"autofill_offer_fields_from_job_fields":true,"new_workflow_automation_pricing":false,"google_translate_widget":false,"reference_checking_paused":false,"determine_interview_host":false,"experimental_parallel_report_generation":false,"indeed_job_postings_api":true,"willo_pinpoint_video_interviewing":false,"onboarding_process_step_deadlock_handlers":false,"automatic_assignment_to_onboarding_improvements":true,"interview_invite_restriction":false,"include_open_date_on_jobs_page":true,"waypoint_logging":false,"multiple_question_collections":false,"updated_requisitions_cards":false,"onboarding_v2_notification_candidate_messages":false,"approval_workflows_additional_information":true,"onboarding_v2_assigned_step_notifications":false,"onboarding_notify_candidate_on_team_member_stage_completion":false,"onboarding_v2_start_date_change_reasons":true,"display_team_member_stages_in_onboarding_candidate_portal":false,"show_api_keys_once":false,"whitelabelled_certn_centric_background_checks":false,"hybrid_interviews":true,"new_conferencing_provider_ux":false,"marine_cv_parsing":false,"stage_group_visibilities":false,"automatic_sftp_report_encryption":false,"use_planetscale_optimized_candidate_queries":false,"video_interview_willo_paused":false,"inferred_answers":false,"reference_checking_time_based":true,"upsell_reference_checking":false,"zinc_polling_process_onboarding_answers":false,"display_approval_status":true,"cv_redaction":true,"cv_parsing":true,"api_logging":true,"facebook_advert_exclude_instagram":false,"disable_referral_user_notifications":false,"allow_dei_fields_in_bulk_application_upload":false,"merge_attachments_to_pdf":false,"overriding_job_access":true,"candidate_assessment_workflow_automation_trigger":false,"refresh_csrf_token_before_application_submit":false,"pinpoint_checks_paused":false,"onboarding_candidate_viewer_role":false,"wism_cached_onboarding_application":false,"manually_added_candidates_required_questions":false,"use_chunked_report_filtering":false,"onboarding_comment_notification_routing":false,"restrict_onboarding_candidate_comment_visibility":false,"enforce_two_factor_authentication":false,"new_sign_in_page":true,"sign_in_quiet_mode":false,"onboarding_process_validator":false,"ai_notetaker":true,"skip_thanks_for_applying_email":false,"candidate_companion_reporting":false,"indeed_apply_address_questions":false,"notifications_scoped_to_candidate_owners":false,"optimised_comment_queries":false,"use_pluck_candidate_policy_queries":false,"show_all_candidates_count":false,"willo_video_interviewing_early_access":true,"nova_scoring":false,"scim_request_logging":false,"talent_pipeline_index_improvements":false,"editable_talent_pipeline_question_answers":false,"bulk_actions_select_all":false,"upsell_willo_video_interviewing":true,"edit_approved_offer_start_date":false,"activity_feed":true,"indeed_apply_use_job_posting_questions":false,"enable_job_table_view_sorting":true,"linkedin_premium_omit_poster_email":false,"optimised_pdf_export":false,"application_remover_role":false,"ai_notetaker_paused":false,"ai_notetaker_for_intake_notes":true,"ai_notetaker_for_in_person_interviews":false,"ai_careers_site_editor":false,"show_one_way_video_interview_pinpoint_credits_messaging":true,"show_reference_checks_pinpoint_credits_messaging":false,"show_background_checks_pinpoint_credits_messaging":false,"pinpoint_checks_beta":false,"display_certn_cancellation_reasons":true,"assessment_result_column":true,"prevent_duplicate_pinpoint_check_orders":false,"mcp_enabled":false,"requisition_creator_viewer":false,"one_way_video_interviews_beta":false,"hide_sensitive_answers_in_document_request_policy":false,"careers_site_terms_and_conditions":false,"external_api_custom_attribute_eager_loading":false,"editable_marine_cv_question_answers":false,"affinda_v2_models":false,"show_custom_fields_on_interview_page":false,"allow_external_job_postings_without_careers_site":false,"optimised_external_interview_scope":true,"workday_export_candidates":false,"update_job_visibility_workflow_automation_action":false,"onboarding_progress_cache":true,"scope_job_templates_by_structure":false,"nova_candidate_score_paused":false,"platform_copilot":false,"copilot_agents":true,"agent_routines":true,"copilot_access_offer":false,"copilot_redesign":true,"pin_onboarding":true,"pin_user_profile_lookup":false,"onboarding_form_builder":true,"upsell_nova_scoring":false,"uk_rtw_share_code_check":true,"onboarding_activity_drawer":true,"surface_organic_job_posting_errors":true,"use_candidate_visibility_facets":false,"write_candidate_visibility_facets":false,"use_optimised_candidate_filters":false,"exclude_deleted_jobs_from_stage_movements_report":false,"hide_communication_preference_sms_column":false,"advanced_agency_management":false,"agentfit":false,"prevent_copying_existing_requisitions":false,"email_template_videos":true,"manual_pinpoint_checks":true,"pinpoint_check_job_level_consent":false,"unified_candidate_search":false,"all_candidate_lists":false,"job_evaluations":false,"insights_hub_data_access":true,"insights_hub_advanced_funnel":true,"offer_expiry_date_optional":false,"stage_conditions":true,"hide_equality_monitoring_traits_on_application":false,"notetaker_consent_enabled":false,"require_job_application_deadline":false,"send_candidate_email_via_sendgrid":false,"candidate_gap_explanations":true,"platform_copilot_tour":true,"offer_document_templates":true,"candidate_workflow_automations":false,"prevent_hiring_manager_job_visibility":false,"talent_pipeline_manual_add_field_visibility":false,"custom_field_automation_conditions":false,"job_custom_field_filters":true,"uk_right_to_work_phase_2":true,"updated_order_status_logic":true,"ai_fields_management":true,"uk_credit_check":true,"microsoft_teams":true,"zip_recruiter_master_sync":false,"zip_recruiter_master_only":false,"custom_scheduling_labels":true,"chameleon_in_app_guidance":false,"use_application_visibility_es_filter":false,"new_dashboard":false,"create_company_tags":false,"company_tag_reads":false,"onboarding_ai_form_filler":false,"exclude_tagged_workers_from_data_retention":false,"ai_match_score":false,"show_theme_name_on_job_posting":false,"sms_interview_invites":false,"zip_recruiter_disposition_sync":false,"vgroup_marine_cv_preferences":false,"marine_cv_documents_table":false,"marine_cv_hide_answers_in_documents_table":false,"pinpoint_checks_improved_visibility":false,"action_items":false,"employee_dashboard_enabled":true,"agents":false,"scoring_agents":false,"affinda_self_serve_marine_cv":false,"hiring_manager_surveys":true,"onboarding_employment_gap_detection":false,"dbs_update_service":false,"configurable_time_to_fill":false,"capture_time_metric_entries":false,"unified_inbox":false,"platform_company_overview_v2":true,"conditional_requisition_fields":false,"pinpoint_checks_external_api":false,"openai_eu_data_residency":false,"post_hire_checks":false,"pin_application_cards":false,"winter_pins":false,"standard_dbs":false},"enabledLocaleKeys":["en"],"userRoles":null,"onboardingSettings":{"isOnboardingEnabled":false}}</script>
+      
+
+
+  </div>
+
+
+    <div class="frow frow--centered-column mar-t-8 mar-md-t-1">
+
+      <a class="external-button external-button--theme-highlight-outline theme-highlight-color-ie-override theme-highlight-border-color-ie-override text-center" href="/en/jobs/390368/hiring-process">Find out more</a>
+
+    </div>
+
+
+</div>
+
+
+      <div class="external-panel__content external-panel__content--ruled" id="external-jobs-show-register-your-interest">
+
+  <div class="frow frow--centered-column">
+
+    <div class="col-md-4-5 col-lg-3-5">
+
+      <p class="external-panel__text text-center mar-t-0 mar-b-4">
+        Not quite right? Register your interest to be notified of any roles that come along that meet your criteria.
+      </p>
+
+    </div>
+
+    <a class="external-button external-button--theme-highlight theme-highlight-background-color-ie-override theme-highlight-border-color-ie-override" href="/en/themes/8088/register-your-interest/new">Register Your Interest</a>
+
+  </div>
+
+</div>
+
+
+  </div>
+
+</section>
+
+
+  </main>
+
+  <sidebar class="external-2-col__sidebar hide-sm-block" id="external-jobs-show-meta-desktop">
+
+  <section class="external-panel js-animated animate__fadeIn js-sticky" data-margin-top="-50" data-sticky-for="767" style="margin-right: 30px">
+
+    <div class="external-panel__inner external-panel__inner--theme-secondary theme-secondary-background-color-ie-override">
+
+      <div class="external-panel__content">
+
+        <div class="frow frow--gutters">
+
+
+            <div class="col-1-1 hide-sm-block">
+
+              <div class="col-tn-1-1">
+
+                
+
+                <a class="external-button external-button--full external-button--theme-highlight theme-highlight-background-color-ie-override theme-highlight-border-color-ie-override pad-h-1" href="/en/postings/d05f69c9-4070-43b0-88e0-53310f2b872c/applications/new">Apply Now</a>
+
+              </div>
+
+            </div>
+
+
+          <div class="col-1-1">
+
+            <dl class="external-definition-list mar-v-0">
+
+
+                <dt class="theme-highlight-color-ie-override pinpoint-job-sidebar--department">Department</dt>
+                <dd class='pinpoint-job-sidebar--department'>Flight Training</dd>
+
+
+              <dt class="theme-highlight-color-ie-override pinpoint-job-sidebar--employment_type">Employment Type</dt>
+              <dd class='pinpoint-job-sidebar--employment_type'>Permanent</dd>
+
+                <dt class="theme-highlight-color-ie-override pinpoint-job-sidebar--location">Location</dt>
+                <dd class='pinpoint-job-sidebar--location'>Alhama Campus</dd>
+
+
+              <dt class="theme-highlight-color-ie-override pinpoint-job-sidebar--workplace-type">Workplace type</dt>
+              <dd class='pinpoint-job-sidebar--workplace-type'>Onsite</dd>
+
+
+                <dt class="theme-highlight-color-ie-override pinpoint-job-sidebar--compensation">Compensation</dt>
+                <dd class='pinpoint-job-sidebar--compensation'>€38,000 - €55,000 / year</dd>
+
+
+
+                <dt class="theme-highlight-color-ie-override pinpoint-job-sidebar--reporting_to">Reporting To</dt>
+                <dd class='pinpoint-job-sidebar--reporting_to'>Chief Flight Instructor</dd>
+
+
+
+
+            </dl>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <section class="external-panel__inner mar-t-4 pinpoint-job-sidebar--view_all_opportunities_at">
+
+      <a class="external-panel__link theme-highlight-color-ie-override" href="/en#js-careers-jobs-block">View all opportunities at Leading Edge Aviation </a>
+
+    </section>
+
+  </section>
+
+</sidebar>
+
+
+</div>
+
+<div id="Shared::Mobileactionsbar-react-component-8c5b775a-19de-48f7-baa8-13ecd8edd64c"></div>
+      <script type="application/json" class="js-react-on-rails-component" data-component-name="Shared::Mobileactionsbar" data-dom-id="Shared::Mobileactionsbar-react-component-8c5b775a-19de-48f7-baa8-13ecd8edd64c">{"visibleBelow":768,"links":[{"text":"Apply Now","path":"/en/postings/d05f69c9-4070-43b0-88e0-53310f2b872c/applications/new","className":"external-button external-button--compact external-button--full external-button--theme-highlight"}],"featureFlags":{"job_templates":"enabled"},"companySettings":{"edit_offer_before_send":true,"facebook_advert":false,"bulk_download":false,"move_to_hired_on_offer_acceptance":true,"bulk_email_job_seekers":true,"workflow_automation":true,"job_requisition_management":true,"essential_cookies_only":false,"use_company_from_address":false,"semi_private_comments":false,"additional_statuses":false,"navigation_count_badges":true,"multiple_company_themes":false,"strict_ofccp_compliance":false,"grouped_jobs":true,"move_to_any_job":true,"remove_logo_from_email_template":false,"candidate_job_preferences":false,"automatically_reject_referrals":false,"indeed_feed_stages":false,"variable_sign_off_signatories":true,"react_select_on_external_jobs":false,"monitor_with_rum":false,"restricted_cronofy_oauth_scope":false,"application_national_identifiers":false,"allow_inactive_structures":false,"visible_other_applications":false,"allow_editing_job_requisition_fields":false,"multiple_job_postings":true,"max_applications":false,"group_interviews":false,"create_requisitions_for_existing_jobs":true,"team_rejection_notification":false,"send_pdf_copy_of_application":false,"disable_indeed_feed":false,"disable_linkedin_feed":false,"vonq_v2":true,"redirect_to_custom_subdomain":true,"add_cc_and_bcc_to_email":true,"allow_creating_company_teams":false,"manually_send_offers":false,"private_calendar_events":true,"candidate_details_in_offer_header":false,"show_date_in_offer_header":true,"show_job_seekers_in_all_candidates":false,"talent_pipeline":true,"anonymous_screening":true,"candidate_surveys":true,"task_management":true,"offer_management":true,"referral_management":true,"advanced_reporting":false,"allow_cover_letters":false,"location_city_state":false,"dei_reports":false,"accessible_date_and_phone":false,"internship_programme":false,"stage_visibilities":false,"onboarding_v2":true,"limit_onboarding_to_hired_candidates":false,"personal_details_auto_update":true,"group_assessments":false,"enforce_all_offer_fields_required":false,"custom_job_posting_locations":false,"offer_splitting":false,"download_pdf_application":true,"workflow_automation_v2":true,"disable_cookie_dialog":false,"linkedin_job_postings":false,"talent_pipeline_v2":true,"require_headcount":false,"onboarding_v1":false,"skills":true,"careers_site_builder_v2":false,"extra_monitoring_for_automations":false,"enable_cronofy_event_deletion_tracking":false,"allow_mydata_deletion":true,"edit_sent_offers":false,"scorecard_summary":true,"custom_field_option_labels":false,"position_management":false,"master_job_applications_view":false,"show_all_candidates_index":true,"structured_sections":true,"linkedin_rsc":true,"use_fallback_sign_off_workflows":false,"report_only_csp":false,"basic_consent_management":false,"conditional_custom_fields":true,"allow_bulk_pool":false,"enforce_all_offer_salary_field":false,"allowed_email_suffixes_only_for_internal_jobs":false,"careers_site_form_captchas":false,"premium_workflow_automations":false,"offer_retracted_notification":false,"approval_lists":false,"show_compensation_by_default":true,"recruitment_agencies":true,"can_skip_sign_off_stage":false,"redirect_to_copied_object":false,"redirect_moved_job_to_copied_object":false,"hide_discarded_eq_templates_in_reports":true,"external_recruiters":true,"recruitment_agency_location_matching":false,"onboarding_v2_turbocharger":false,"radius_search":false,"edit_sent_offers_all_fields":false,"manage_communication_preferences":true,"monitor_saml":false,"approval_workflow_logging":false,"alternative_saml_claim_identifier":false,"additional_permissions":false,"integration_plugins":false,"disable_public_hiring_profiles":false,"candidate_custom_fields":false,"indeed_theme_sourcename":false,"postmark_event_monitoring":false,"stage_dates_in_external_application":false,"onboarding_dashboard_stage_step_ownership":true,"onboarding_v2_enforce_job_visibilities":false,"reference_checking":false,"bulk_csv_editing":false,"filled_tab":false,"remove_email_footer":false,"reject_all_other_applications":false,"remove_comp_time_unit_on_offer":false,"sign_off_specificity_v2":false,"always_send_notifications":false,"onboarding_document_templates":true,"referrals_user_notification_defaults":false,"email_open_tracking":false,"email_link_tracking":false,"create_cached_job_and_stage_visibilities":false,"cached_job_and_stage_visibilities":false,"notify_interested_candidates":false,"hide_cv_download":false,"hide_individual_connect":false,"state_filters":true,"offer_packs":false,"disallow_personal_referee_emails":false,"google_analytics_enabled":false,"youtube_cookie_management":false,"restrict_job_visibility":true,"indeed_use_shared_client_id":true,"onboarding_v2_background_check_need_review_opt_out":true,"can_delete_scorecards":false,"reference_checking_review_forms":false,"indeed_disposition_sync":true,"job_posting_address":false,"onboarding_v2_reporting":true,"send_rescheduled_interview_cancellation_events":false,"notify_when_candidates_accept_interview_invites":false,"job_location_in_interview_titles":false,"editable_question_answers":false,"customisable_columns":true,"careers_site_chatbot":false,"careers_page_ai_auditor":false,"clientside_job_posting_filtering":false,"ai_custom_fields":true,"delay_essential_cookie_setting":false,"careers_site_chatbot_voice_prompts":false,"disable_willUpdateUrl":false,"multiple_video_interview_provider_support":true,"instant_impact_client":false,"autofill_offer_fields_from_job_fields":true,"new_workflow_automation_pricing":false,"google_translate_widget":false,"reference_checking_paused":false,"determine_interview_host":false,"experimental_parallel_report_generation":false,"indeed_job_postings_api":true,"willo_pinpoint_video_interviewing":false,"onboarding_process_step_deadlock_handlers":false,"automatic_assignment_to_onboarding_improvements":true,"interview_invite_restriction":false,"include_open_date_on_jobs_page":true,"waypoint_logging":false,"multiple_question_collections":false,"updated_requisitions_cards":false,"onboarding_v2_notification_candidate_messages":false,"approval_workflows_additional_information":true,"onboarding_v2_assigned_step_notifications":false,"onboarding_notify_candidate_on_team_member_stage_completion":false,"onboarding_v2_start_date_change_reasons":true,"display_team_member_stages_in_onboarding_candidate_portal":false,"show_api_keys_once":false,"whitelabelled_certn_centric_background_checks":false,"hybrid_interviews":true,"new_conferencing_provider_ux":false,"marine_cv_parsing":false,"stage_group_visibilities":false,"automatic_sftp_report_encryption":false,"use_planetscale_optimized_candidate_queries":false,"video_interview_willo_paused":false,"inferred_answers":false,"reference_checking_time_based":true,"upsell_reference_checking":false,"zinc_polling_process_onboarding_answers":false,"display_approval_status":true,"cv_redaction":true,"cv_parsing":true,"api_logging":true,"facebook_advert_exclude_instagram":false,"disable_referral_user_notifications":false,"allow_dei_fields_in_bulk_application_upload":false,"merge_attachments_to_pdf":false,"overriding_job_access":true,"candidate_assessment_workflow_automation_trigger":false,"refresh_csrf_token_before_application_submit":false,"pinpoint_checks_paused":false,"onboarding_candidate_viewer_role":false,"wism_cached_onboarding_application":false,"manually_added_candidates_required_questions":false,"use_chunked_report_filtering":false,"onboarding_comment_notification_routing":false,"restrict_onboarding_candidate_comment_visibility":false,"enforce_two_factor_authentication":false,"new_sign_in_page":true,"sign_in_quiet_mode":false,"onboarding_process_validator":false,"ai_notetaker":true,"skip_thanks_for_applying_email":false,"candidate_companion_reporting":false,"indeed_apply_address_questions":false,"notifications_scoped_to_candidate_owners":false,"optimised_comment_queries":false,"use_pluck_candidate_policy_queries":false,"show_all_candidates_count":false,"willo_video_interviewing_early_access":true,"nova_scoring":false,"scim_request_logging":false,"talent_pipeline_index_improvements":false,"editable_talent_pipeline_question_answers":false,"bulk_actions_select_all":false,"upsell_willo_video_interviewing":true,"edit_approved_offer_start_date":false,"activity_feed":true,"indeed_apply_use_job_posting_questions":false,"enable_job_table_view_sorting":true,"linkedin_premium_omit_poster_email":false,"optimised_pdf_export":false,"application_remover_role":false,"ai_notetaker_paused":false,"ai_notetaker_for_intake_notes":true,"ai_notetaker_for_in_person_interviews":false,"ai_careers_site_editor":false,"show_one_way_video_interview_pinpoint_credits_messaging":true,"show_reference_checks_pinpoint_credits_messaging":false,"show_background_checks_pinpoint_credits_messaging":false,"pinpoint_checks_beta":false,"display_certn_cancellation_reasons":true,"assessment_result_column":true,"prevent_duplicate_pinpoint_check_orders":false,"mcp_enabled":false,"requisition_creator_viewer":false,"one_way_video_interviews_beta":false,"hide_sensitive_answers_in_document_request_policy":false,"careers_site_terms_and_conditions":false,"external_api_custom_attribute_eager_loading":false,"editable_marine_cv_question_answers":false,"affinda_v2_models":false,"show_custom_fields_on_interview_page":false,"allow_external_job_postings_without_careers_site":false,"optimised_external_interview_scope":true,"workday_export_candidates":false,"update_job_visibility_workflow_automation_action":false,"onboarding_progress_cache":true,"scope_job_templates_by_structure":false,"nova_candidate_score_paused":false,"platform_copilot":false,"copilot_agents":true,"agent_routines":true,"copilot_access_offer":false,"copilot_redesign":true,"pin_onboarding":true,"pin_user_profile_lookup":false,"onboarding_form_builder":true,"upsell_nova_scoring":false,"uk_rtw_share_code_check":true,"onboarding_activity_drawer":true,"surface_organic_job_posting_errors":true,"use_candidate_visibility_facets":false,"write_candidate_visibility_facets":false,"use_optimised_candidate_filters":false,"exclude_deleted_jobs_from_stage_movements_report":false,"hide_communication_preference_sms_column":false,"advanced_agency_management":false,"agentfit":false,"prevent_copying_existing_requisitions":false,"email_template_videos":true,"manual_pinpoint_checks":true,"pinpoint_check_job_level_consent":false,"unified_candidate_search":false,"all_candidate_lists":false,"job_evaluations":false,"insights_hub_data_access":true,"insights_hub_advanced_funnel":true,"offer_expiry_date_optional":false,"stage_conditions":true,"hide_equality_monitoring_traits_on_application":false,"notetaker_consent_enabled":false,"require_job_application_deadline":false,"send_candidate_email_via_sendgrid":false,"candidate_gap_explanations":true,"platform_copilot_tour":true,"offer_document_templates":true,"candidate_workflow_automations":false,"prevent_hiring_manager_job_visibility":false,"talent_pipeline_manual_add_field_visibility":false,"custom_field_automation_conditions":false,"job_custom_field_filters":true,"uk_right_to_work_phase_2":true,"updated_order_status_logic":true,"ai_fields_management":true,"uk_credit_check":true,"microsoft_teams":true,"zip_recruiter_master_sync":false,"zip_recruiter_master_only":false,"custom_scheduling_labels":true,"chameleon_in_app_guidance":false,"use_application_visibility_es_filter":false,"new_dashboard":false,"create_company_tags":false,"company_tag_reads":false,"onboarding_ai_form_filler":false,"exclude_tagged_workers_from_data_retention":false,"ai_match_score":false,"show_theme_name_on_job_posting":false,"sms_interview_invites":false,"zip_recruiter_disposition_sync":false,"vgroup_marine_cv_preferences":false,"marine_cv_documents_table":false,"marine_cv_hide_answers_in_documents_table":false,"pinpoint_checks_improved_visibility":false,"action_items":false,"employee_dashboard_enabled":true,"agents":false,"scoring_agents":false,"affinda_self_serve_marine_cv":false,"hiring_manager_surveys":true,"onboarding_employment_gap_detection":false,"dbs_update_service":false,"configurable_time_to_fill":false,"capture_time_metric_entries":false,"unified_inbox":false,"platform_company_overview_v2":true,"conditional_requisition_fields":false,"pinpoint_checks_external_api":false,"openai_eu_data_residency":false,"post_hire_checks":false,"pin_application_cards":false,"winter_pins":false,"standard_dbs":false},"enabledLocaleKeys":["en"],"userRoles":null,"onboardingSettings":{"isOnboardingEnabled":false}}</script>
+      
+
+
+
+
+
+
+  </div>
+
+    <footer class="external-footer theme-secondary-background-color-ie-override" id="external-content-footer">
+
+  <div class="external-content-wrap">
+
+
+    <div class="external-footer__content">
+
+      <div class="frow frow--justify-between frow--items-sm-center frow--direction-column frow--row-sm frow--gutters-3x">
+
+        <div>
+
+          <div class="frow frow--items-sm-center frow--direction-column frow--row-sm frow--gutters-2x">
+
+
+              <a class="external-footer__link" target="_blank" href="https://leadingedgeaviation.com">
+
+                Leading Edge Aviation 
+
+</a>
+
+            <a class="external-footer__link" target="_blank" href="/en/themes/8088/privacy_policy">
+              Privacy Policy
+</a>
+
+              <a class='external-footer__link' data-cc="show-preferencesModal" aria-label="View cookie settings" tabindex="0" role="button">
+                Cookies
+              </a>
+
+            <div class="frow frow--gutters frow--items-center social-icons-wrapper">
+              <a class="external-footer__link" href="https://www.facebook.com/beleadingedge" target="_blank" title="Leading Edge Aviation &#39;s Facebook page." style="margin-right: 5px;"><img alt="Facebook" src="https://d2n5ied94mazop.cloudfront.net/packs/static/logos/external/facebook_logo-62066558f17467f26f06.svg" /></a>
+              
+              <a class="external-footer__link" href="https://www.linkedin.com/company/beleadingedge" target="_blank" title="Leading Edge Aviation &#39;s LinkedIn page." style="margin-right: 5px;"><img alt="LinkedIn" src="https://d2n5ied94mazop.cloudfront.net/packs/static/logos/external/linkedin_logo-172c7742971459a27d41.svg" /></a>
+              
+              <a class="external-footer__link" href="https://www.instagram.com/beleadingedge" target="_blank" title="Leading Edge Aviation &#39;s Instagram page." style="margin-right: 5px;"><img alt="Leading Edge Aviation  instagram" src="https://d2n5ied94mazop.cloudfront.net/packs/static/logos/external/instagram_logo-5139d56ff0927cddd11f.svg" /></a>
+              
+            </div>
+
+          </div>
+
+        </div>
+
+        <a class="frow frow--direction-column frow--items-sm-start external-footer__link" target="_blank" href="https://www.pinpointhq.com">
+          <span>Powered by</span>
+          <svg id="footer-logotype" width="80" height="21" viewBox="0 0 80 21" xmlns="http://www.w3.org/2000/svg">
+            <g>
+            <path id="Vector" d="M15.8914 3.70433C16.1744 3.69783 16.4492 3.6076 16.681 3.44504C16.9127 3.28248 17.0912 3.05488 17.1937 2.79099C17.2962 2.52709 17.3182 2.23874 17.257 1.96234C17.1957 1.68594 17.0539 1.43389 16.8495 1.23802C16.6451 1.04215 16.3872 0.911241 16.1085 0.86183C15.8297 0.812419 15.5425 0.846719 15.2833 0.960399C15.024 1.07408 14.8042 1.26205 14.6517 1.50055C14.4992 1.73906 14.4207 2.01742 14.4263 2.30047C14.4284 2.48943 14.4681 2.67608 14.5433 2.84948C14.6184 3.02287 14.7274 3.17953 14.8638 3.31028C15.0003 3.44102 15.1614 3.54322 15.3379 3.61088C15.5143 3.67855 15.7025 3.71032 15.8914 3.70433Z" />
+            <path id="Vector_2" d="M17.3239 14.0622V5.08398H13.198V5.12479L14.4509 6.18586C14.6427 6.33685 14.6631 6.39807 14.6631 6.67558V14.0622C14.6787 14.1521 14.6668 14.2446 14.6289 14.3276C14.591 14.4106 14.529 14.4803 14.4509 14.5274L13.198 15.4416V15.4824H18.8216V15.4416L17.5688 14.5274C17.4846 14.485 17.4158 14.4174 17.3719 14.334C17.328 14.2506 17.3113 14.1556 17.3239 14.0622Z" />
+            <path id="Vector_3" d="M59.0195 14.0622V5.08398H54.8691V5.12479L56.122 6.18586C56.3138 6.33685 56.3342 6.39807 56.3342 6.67558V14.0622C56.3498 14.1521 56.3379 14.2446 56.3 14.3276C56.2622 14.4106 56.2001 14.4803 56.122 14.5274L54.8691 15.4579V15.4987H60.4928V15.4579L59.244 14.5438C59.1602 14.4978 59.0932 14.4264 59.0529 14.3398C59.0125 14.2531 59.0008 14.1559 59.0195 14.0622Z" />
+            <path id="Vector_4" d="M57.5789 3.70433C57.8619 3.69783 58.1367 3.6076 58.3685 3.44504C58.6002 3.28248 58.7787 3.05488 58.8812 2.79099C58.9837 2.52709 59.0057 2.23874 58.9445 1.96234C58.8832 1.68594 58.7414 1.43389 58.537 1.23802C58.3326 1.04215 58.0747 0.911241 57.796 0.86183C57.5172 0.812419 57.23 0.846719 56.9708 0.960399C56.7115 1.07408 56.4917 1.26205 56.3392 1.50055C56.1867 1.73906 56.1082 2.01742 56.1138 2.30047C56.1164 2.48927 56.1566 2.67566 56.2319 2.8488C56.3072 3.02194 56.4162 3.17838 56.5525 3.30902C56.6889 3.43965 56.8498 3.54188 57.026 3.60974C57.2022 3.67761 57.3901 3.70976 57.5789 3.70433Z" />
+            <path id="Vector_5" d="M80.0001 5.49188V5.11235H77.176V1.61084H77.1352L73.1685 5.49188H74.5029V13.0458C74.5029 14.8088 75.3722 15.6781 76.9842 15.6781C77.6736 15.7216 78.3535 15.4999 78.8846 15.0583C79.4158 14.6167 79.7579 13.9887 79.8409 13.3029L79.8001 13.2825C79.6839 13.5795 79.4832 13.836 79.2228 14.0202C78.9624 14.2044 78.6538 14.3083 78.335 14.3191C77.5923 14.3191 77.1678 13.7682 77.1678 12.8132V5.49188H80.0001Z" />
+            <path id="Vector_6" d="M4.81559 13.654V0.594727H0V0.639618L1.6324 1.78638C1.71924 1.82476 1.78998 1.89222 1.83244 1.97714C1.87489 2.06205 1.88642 2.15912 1.86502 2.25161V13.858C1.88642 13.9505 1.87489 14.0476 1.83244 14.1325C1.78998 14.2174 1.71924 14.2849 1.6324 14.3232L0 15.47V15.5108H7.40295V15.47L5.04821 14.2457C4.81559 14.0621 4.81559 13.9723 4.81559 13.654Z" />
+            <path id="Vector_7" d="M6.83161 0.594727H5.7583C7.76208 0.594727 9.12105 2.35772 9.12105 5.15729C9.12105 8.14867 7.57843 9.82597 5.7583 9.82597H6.42759C9.73728 9.82597 12.2634 8.23437 12.2634 5.11648C12.2634 1.81903 9.78218 0.594727 6.83161 0.594727Z" />
+            <path id="Vector_8" d="M23.6169 14.0622V5.08398H19.4788V5.12479L20.7316 6.18586C20.9234 6.33685 20.9438 6.39807 20.9438 6.67558V14.0622C20.9594 14.1521 20.9475 14.2446 20.9097 14.3276C20.8718 14.4106 20.8097 14.4803 20.7316 14.5274L19.4788 15.4416V15.4824H25.1024V15.4416L23.8536 14.5438C23.768 14.4992 23.6989 14.4284 23.6563 14.3418C23.6137 14.2552 23.5999 14.1572 23.6169 14.0622Z" />
+            <path id="Vector_9" d="M29.9179 14.0622C29.9179 12.3645 29.9587 10.4138 29.9587 9.2466C29.9587 6.31644 28.8569 4.91665 26.8613 4.91665C26.4359 4.90095 26.0119 4.97332 25.6158 5.12923C25.2197 5.28513 24.8601 5.5212 24.5596 5.82264C26.8082 5.82264 27.2857 7.54891 27.2857 9.83835C27.2857 10.7729 27.2245 13.85 27.2245 14.0826C27.2306 14.1739 27.2094 14.2649 27.1636 14.3441C27.1178 14.4233 27.0495 14.4872 26.9674 14.5274L25.7798 15.4416V15.4824H31.4034V15.4416L30.1506 14.5274C30.0687 14.4832 30.0024 14.4148 29.9608 14.3315C29.9192 14.2483 29.9042 14.1542 29.9179 14.0622Z" />
+            <path id="Vector_10" d="M35.562 18.7881V5.10449H31.4238V5.1453L32.6767 6.20636C32.8685 6.35736 32.8889 6.41857 32.8889 6.69608V18.9146C32.9042 19.0051 32.8922 19.0981 32.8544 19.1817C32.8166 19.2653 32.7547 19.3357 32.6767 19.3839L31.4238 20.294V20.3389H37.6433V20.294L35.8803 19.2778C35.6069 19.1268 35.562 19.0656 35.562 18.7881Z" />
+            <path id="Vector_11" d="M38.8104 4.9327C38.3792 4.91884 37.95 4.99806 37.5521 5.16496C37.1542 5.33187 36.797 5.58253 36.5046 5.8999C38.892 5.8999 39.7368 7.70779 39.7368 10.189C39.7368 13.2457 38.6757 15.1924 36.5046 15.1924C37.0583 15.5401 37.7041 15.7122 38.3574 15.6862C40.8427 15.6862 42.6017 13.5028 42.6017 10.0421C42.6262 6.96913 41.1407 4.9327 38.8104 4.9327Z" />
+            <path id="Vector_12" d="M65.5044 14.0622V5.08398H61.3662V5.12479L62.6191 6.18586C62.8109 6.33685 62.8313 6.39807 62.8313 6.67558V14.0622C62.8469 14.1521 62.835 14.2446 62.7971 14.3276C62.7592 14.4106 62.6972 14.4803 62.6191 14.5274L61.3662 15.4416V15.4824H66.9898V15.4416L65.7411 14.5274C65.6588 14.4833 65.5921 14.4151 65.5498 14.3319C65.5074 14.2488 65.4916 14.1546 65.5044 14.0622Z" />
+            <path id="Vector_13" d="M71.8054 14.0622C71.8299 12.3645 71.8503 10.4138 71.8503 9.2466C71.8503 6.31644 70.7444 4.91665 68.7529 4.91665C68.3275 4.90095 67.9035 4.97332 67.5074 5.12923C67.1113 5.28513 66.7517 5.5212 66.4512 5.82264C68.6998 5.82264 69.1773 7.54891 69.1773 9.83835C69.1773 10.7729 69.112 13.85 69.112 14.0826C69.119 14.1735 69.0987 14.2645 69.0536 14.3437C69.0085 14.423 68.9407 14.487 68.859 14.5274L67.6714 15.4416V15.4824H73.295V15.4416L72.0421 14.5274C71.9599 14.4833 71.8932 14.4151 71.8509 14.3319C71.8085 14.2488 71.7927 14.1546 71.8054 14.0622Z" />
+            <path id="Vector_14" d="M47.1151 10.3036C47.1151 6.91229 47.7273 5.25132 48.723 4.96973C45.9194 5.16153 44.0789 7.01023 44.0789 10.3036C44.0789 13.597 45.9112 15.4457 48.723 15.6334C47.7191 15.3559 47.1151 13.699 47.1151 10.3036Z" />
+            <path id="Vector_15" d="M49.6619 4.96973C50.6576 5.25132 51.2698 6.91229 51.2698 10.3036C51.2698 13.699 50.6617 15.3559 49.6619 15.6334C52.4737 15.4457 54.302 13.5929 54.302 10.3036C54.302 7.01431 52.4655 5.16153 49.6619 4.96973Z" />
+            </g>
+          </svg>
+</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  </div>
+
+</footer>
+
+
+  
+
+
+
+
+
+
+
+    <script nonce="467ce666c6bee05a20730bf7db1887af">
+  // Update personal summary subtitle on the job application page
+  var summarySubtitle = document.querySelector("#application-fieldset-profile > div > div:nth-child(2) > label > span");
+  if (summarySubtitle) {
+    summarySubtitle.textContent = "Please provide a brief overview of your background and explain why you’re a strong match for this role and our company.";
+  }
+</script>
+
+
+
+</body>

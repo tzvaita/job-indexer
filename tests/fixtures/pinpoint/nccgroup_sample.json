@@ -1,0 +1,192 @@
+{
+ "data": [
+  {
+   "id": "518021",
+   "benefits": "<ul><li><!--block-->A good salary that matches the things you have already done and will do; &nbsp;</li><li><!--block-->Flexible working hours and flexibility in working from home or at the office, allowing you to optimally combine your private life with your work; &nbsp;</li><li><!--block-->A favorable pension scheme, 26 vacation days (+4 mandatory days off), and 8% holiday pay with a full-time contract; &nbsp;</li><li><!--block-->Plenty of development opportunities: you can gain and share knowledge through training, TechTalks, events, and our own Fox Academy; &nbsp;</li><li><!--block-->A laptop and business phone. If you use your own phone, you will receive a reimbursement of up to \u20ac25 per month; &nbsp;</li><li><!--block-->A remote work allowance (for hybrid working); &nbsp;</li><li><!--block-->A performance bonus and profit sharing because we value your effort; &nbsp;</li><li><!--block-->When we work in the office, we gather every day for a delicious lunch. &nbsp;</li></ul>",
+   "benefits_header": "Job Benefits",
+   "compensation": null,
+   "compensation_minimum": null,
+   "compensation_maximum": null,
+   "compensation_currency": null,
+   "compensation_frequency": null,
+   "compensation_visible": false,
+   "deadline_at": null,
+   "description": "<div><!--block-->As a Lead TechOps Engineer you will be responsible for maintaining the hybrid infrastructure that allow various divisions within the NCC Group to function and communicate securely, both internally and externally, on a daily basis.</div><div><!--block--><br>Working as a Lead of the Group Corporate TechOps team, responsibilities will include patching/securing; configuring; upgrading; maintaining the company\u2019s cloud, virtualisation, storage and server infrastructure along with designing; installing; configuring new systems &amp; equipment whilst liaising and planning with other highly skilled infrastructure, network and security specialists. Projects will vary depending on business and focus on security; policies; procedures; documentation; and being an approachable team player is key. You will work in a fast paced and fluid environment so responsiveness and the ability to manage varying workloads whilst maintaining high standards is important. On occasion, there maybe planned and unplanned out of hours work therefore, flexibility is key.&nbsp;<br><br></div><div><!--block-->In this role you will be a key member of a small and dynamic global team based primarily in the UK but also other regions, with opportunities to be exposed to new technologies and methods for ensuring reliable and secure IT operations.</div>",
+   "employment_type": "full_time",
+   "employment_type_text": "Full Time",
+   "key_responsibilities": "<ul><li><!--block-->To ensure IT infrastructure services function to Service Level Agreements (SLA's)</li><li><!--block-->To maintain (patch/troubleshoot/document) and monitor physical and virtual network/server/cloud infrastructure environments with a strong focus on security</li><li><!--block-->Install and test new solutions and enhancements to existing solutions in both test and production environments</li><li><!--block-->Diagnosis and resolution of issues in accordance with published SLA's and in a customer focused manner</li><li><!--block-->Appropriate management &amp; escalation of faults, failures and change requests to the relevant parties, ensuring timely and appropriate responses</li><li><!--block-->Be an escalation point for fault resolution for Service Desk Engineers and provide on-call 24/7 support as required</li><li><!--block-->Engage in project and capacity planning, implementation and rollout providing expert advice as appropriate</li><li><!--block-->To maintain up-to-date technical skills to perform the role in a dynamic agile business</li><li><!--block-->1:1s - Regular, structured check-ins focused on priorities, progress, challenges, wellbeing, and development; create space for open, two-way dialogue.</li><li><!--block-->Performance: Clear expectations, ongoing performance tracking, early intervention on issues, and fair, evidence-based reviews; recognise and differentiate performance.</li><li><!--block-->OKRs: Set clear, measurable goals aligned to organisational priorities; regularly review progress, adjust as needed, and focus on outcomes over activity.</li><li><!--block-->Coaching: Build capability through questioning, stretch opportunities, and tailored development support; encourage ownership and growth.</li><li><!--block-->Guidance: Provide clarity, direction, and context while enabling autonomy; support decision-making and remove barriers.</li><li><!--block-->Feedback: Frequent, timely, and actionable feedback; actively seek input from others to drive continuous improvement</li></ul>",
+   "key_responsibilities_header": "Key Responsibilities",
+   "reporting_to": "David Etchen",
+   "skills_knowledge_expertise": "<div><!--block-->&nbsp;<strong>Essential skills:</strong> \u00b7&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</div><ul><li><!--block-->Management experience in TechOps Engineering role&nbsp;</li><li><!--block-->Previous experience working in a TechOps Engineer role or similar technical IT role.</li><li><!--block-->Previous experience working in a 3rd line corporate enterprise cloud &amp; hybrid infrastructure experience working within a fast-paced agile environment</li><li><!--block-->Solid experience with varied aspects of corporate hybrid enterprise IT infrastructure &amp; networking \u2013 good TCP/IP networking &amp; routing knowledge</li><li><!--block-->Proven skillset to include Server 2012 to 2022; DHCP; DNS; vSphere; MS Azure/AD/Entra; M365 (EXO/Teams etc.); Group Policy; Firewalling</li><li><!--block-->Datacentre server (HP/Dell Servers/Blades) hardware support, build and configuration</li><li><!--block-->Demonstrably comfortable working on own initiative and as part of a larger team \u00b7 &nbsp;</li><li><!--block-->Demonstrable broad ranging troubleshooting</li><li><!--block-->Excellent documentation/diagramming skills</li><li><!--block-->Familiarity and acceptance of ITIL standards and associated change management disciplines</li><li><!--block-->Confident in applying security hardening to various infrastructure components &nbsp;</li></ul><div><!--block--><br><strong>Desirable but not essential:&nbsp;</strong></div><ul><li><!--block-->Networking skills to a CCNA level</li><li><!--block-->Linux technologies (OS/SQL/Web Servers/Proxies/Containerisation)</li><li><!--block-->AWS/GCP&nbsp;</li><li><!--block-->Automation skills (Ansible, Puppet, Chef etc.)</li><li><!--block-->Version Control (Git)</li><li><!--block-->SSL Certificate Authorities</li></ul>",
+   "skills_knowledge_expertise_header": "Skills, Knowledge & Expertise",
+   "title": "Lead IT Infrastructure Engineer",
+   "url": "https://nccgroup.pinpointhq.com/en/postings/77528efa-3a85-46e4-9035-d09705f6a5f9",
+   "path": "/en/postings/77528efa-3a85-46e4-9035-d09705f6a5f9",
+   "workplace_type": "hybrid",
+   "workplace_type_text": "Hybrid",
+   "job": {
+    "id": "524093",
+    "requisition_id": "R10215",
+    "department": {
+     "id": "72627",
+     "name": "IT"
+    },
+    "division": null,
+    "structure_custom_group_one": {
+     "id": "11425",
+     "name": "328 Information Technology Assurance Fox IT B.V.",
+     "title": "Cost Center"
+    }
+   },
+   "location": {
+    "id": "80285",
+    "city": "Rijswijk",
+    "name": "NLD Rijswijk",
+    "postal_code": "2288 GK",
+    "province": "South Holland",
+    "street_address": "The Den, Lange Kleiweg 40"
+   }
+  },
+  {
+   "id": "550508",
+   "benefits": "<div><!--block-->We have a high-performance culture which is balanced evenly with world-class well-being initiatives and benefits:&nbsp;</div><ul><li><!--block-->Flexible Working: Balance your work and personal life with our flexible working options.&nbsp;</li><li><!--block-->Generous Holiday Allowance: Enjoy 25 days of holiday, plus bank holidays, with the option to buy up to 5 additional days of annual leave.&nbsp;</li><li><!--block-->Medicash &amp; Critical Illness Scheme&nbsp;</li><li><!--block-->Financial &amp; Investment Benefits: Enjoy peace of mind with our Pension, Life Assurance, and Share Save Scheme.&nbsp;</li><li><!--block-->Community &amp; Volunteering Programmes: Make a difference in your community with our volunteering opportunities.&nbsp;</li><li><!--block-->Green Car Scheme: Drive green and save money with our eco-friendly car scheme.&nbsp;</li><li><!--block-->Cycle Scheme: Stay fit and healthy with our cycle-to-work scheme.&nbsp;</li><li><!--block-->Special Time Off: Take time off for those big moments in life, like getting married/entering into a civil partnership, becoming a grandparent, and welcoming home a new pet.&nbsp;</li><li><!--block-->Family Planning: Benefit from our generous maternity and paternity leave, as well as time off and support for those undergoing fertility treatments.&nbsp;</li></ul>",
+   "benefits_header": "Benefits",
+   "compensation": null,
+   "compensation_minimum": null,
+   "compensation_maximum": null,
+   "compensation_currency": null,
+   "compensation_frequency": null,
+   "compensation_visible": false,
+   "deadline_at": null,
+   "description": "<div><!--block-->Remote with occasional travel in West Midlands:&nbsp;<br><br>In the Security Engineer role, you will play a crucial role in ensuring our Operational Technology (OT) and Information Technology (IT) is secure and protected against cyber threats. Your expertise will help identify potential risks and vulnerabilities specific to OT and IT environments and develop effective mitigation strategies. By providing guidance and support, you will contribute to our vision of being a world-leading Information Technology and Digital function in the energy sector.&nbsp;</div>",
+   "employment_type": "fixed_term_contract",
+   "employment_type_text": "Fixed Term Contract",
+   "key_responsibilities": "<div><!--block--><strong>What you'll do</strong>&nbsp;<br><br></div><div><!--block-->As an employee in the Security Engineer role, your key roles and responsibilities will include:&nbsp;<br><br></div><ul><li><!--block-->Administer and maintain the End Point Security platform(s) (Tanium &amp; Sentinel One) across enterprise environments.&nbsp;</li><li><!--block-->Deploy, configure, and manage End Point Security including Tanium modules including Asset, Patch, Deploy, Threat Response, and Comply.&nbsp;</li><li><!--block-->Monitor system performance and ensure high availability and reliability of End Point security services.&nbsp;</li><li><!--block-->Develop and maintain dashboards, reports, and queries to support IT operations and security teams.&nbsp;</li><li><!--block-->Collaborate with cross-functional teams to integrate End Point security services with other security and IT tools.&nbsp;</li><li><!--block-->Perform regular audits and ensure compliance with internal and external security standards.&nbsp;</li><li><!--block-->Troubleshoot and resolve issues related to endpoint visibility, patching, and software deployment.&nbsp;</li><li><!--block-->Provide training and support to internal teams on End Point security services usage and best practices.&nbsp;</li><li><!--block-->Stay current with Tanium/Sentinel One updates, features, and industry trends.&nbsp;</li></ul>",
+   "key_responsibilities_header": "Key Responsibilities",
+   "reporting_to": "",
+   "skills_knowledge_expertise": "<ul><li><!--block--><strong>Tanium Certified Administrator (TCA)</strong> certification is <strong>preferable</strong>.&nbsp;</li><li><!--block-->Proven experience administering Tanium and other End Point security products in a medium to large enterprise environment.&nbsp;</li><li><!--block-->Strong understanding of endpoint management, cybersecurity principles, and IT operations.&nbsp;</li><li><!--block-->Experience with scripting languages (e.g., PowerShell, Python) for automation and reporting.&nbsp;</li><li><!--block-->Familiarity with Windows, Linux, and MacOS operating systems.&nbsp;</li><li><!--block-->Excellent problem-solving and communication skills.&nbsp;</li><li><!--block-->Ability to work independently and as part of a team.&nbsp;</li></ul><div><!--block--><br></div>",
+   "skills_knowledge_expertise_header": "Skills, Knowledge and Expertise",
+   "title": "Platform Security Engineer (Tanium/Sentinel)",
+   "url": "https://nccgroup.pinpointhq.com/en/postings/c8e14038-a315-4d76-abc2-7e966c43f44f",
+   "path": "/en/postings/c8e14038-a315-4d76-abc2-7e966c43f44f",
+   "workplace_type": "remote",
+   "workplace_type_text": "Fully remote",
+   "job": {
+    "id": "553928",
+    "requisition_id": "R10364",
+    "department": {
+     "id": "72852",
+     "name": "Cyber Services and Capabilities"
+    },
+    "division": null,
+    "structure_custom_group_one": {
+     "id": "11387",
+     "name": "148 Assurance UK Security Services Risk Management and Governance Direct (RMAG)",
+     "title": "Cost Center"
+    }
+   },
+   "location": {
+    "id": "79911",
+    "city": "Remote",
+    "name": "GBR Remote",
+    "postal_code": "99999",
+    "province": "Greater London",
+    "street_address": "Home office"
+   }
+  },
+  {
+   "id": "599894",
+   "benefits": null,
+   "benefits_header": "Job Benefits",
+   "compensation": null,
+   "compensation_minimum": null,
+   "compensation_maximum": null,
+   "compensation_currency": null,
+   "compensation_frequency": null,
+   "compensation_visible": false,
+   "deadline_at": null,
+   "description": "<div><!--block-->As an Application Support Analyst, you will play a crucial role in ensuring smooth operations and user satisfaction by providing timely and effective support for our global business applications. Your primary focus will be on Salesforce and Workday, but you may also work with other bespoke applications. <strong>&nbsp;</strong></div>",
+   "employment_type": "full_time",
+   "employment_type_text": "Full Time",
+   "key_responsibilities": "<ul><li><!--block-->&nbsp;User Support:&nbsp;<ul><li><!--block-->Work with tools provided to deliver user support for bespoke business applications.&nbsp;</li><li><!--block-->Respond to queries and challenges from end-users, ensuring timely resolution.&nbsp;</li><li><!--block-->Maintain a high level of customer service and adhere to agreed Service Level Agreements (SLAs)</li><li><!--block-->Compile ticket status reports for business stakeholders.&nbsp;</li></ul></li><li><!--block-->Knowledge Base Management: o&nbsp; &nbsp;<ul><li><!--block-->Create and maintain knowledge base articles in the helpdesk tool.&nbsp;</li><li><!--block-->These articles will aid in swift resolution of future support requests.&nbsp;</li><li><!--block-->Ensure alignment with the IT service model and delivery against agreed SLAs.</li></ul></li><li><!--block-->Issue Investigation and Documentation:&nbsp;<ul><li><!--block-->Investigate, analyse, and document reported defects. o &nbsp; This may involve using SQL select statements to query databases.&nbsp;</li><li><!--block-->Offer suggestions for resolution.&nbsp;</li><li><!--block-->Support the documentation of incident reports during major incidents.&nbsp;</li></ul></li><li><!--block-->&nbsp;Automation and Process Improvement: o &nbsp;<ul><li><!--block-->&nbsp;Identify opportunities to automate processes within the customer service function.&nbsp;</li><li><!--block-->Make appropriate suggestions to your line manager.&nbsp;</li><li><!--block-->Collaborate with technical teams and customers to resolve technical issues.&nbsp;</li></ul></li><li><!--block-->Escalation and Change Requests:&nbsp;<ul><li><!--block-->Escalate system change requests to the Product Support team for evaluation.&nbsp;</li><li><!--block-->Escalate data-related issues to the appropriate teams. \u00b7&nbsp;</li></ul></li><li><!--block-->Reporting and Data Distribution:&nbsp;<ul><li><!--block-->Use provided scheduler tools to create scheduled tasks for report distribution.&nbsp;</li><li><!--block-->Run audit reports for users and interrogate the database when necessary.</li></ul></li><li><!--block-->Travel and Other Duties:&nbsp;<ul><li><!--block-->Assist with system implementations and training.</li><li><!--block-->Undertake other duties as directed by the Line Manager. &nbsp;</li></ul></li></ul>",
+   "key_responsibilities_header": "Key Responsibilities",
+   "reporting_to": "",
+   "skills_knowledge_expertise": "<div><!--block--><strong><br>Minimum Requirements:<br></strong><br></div><div><!--block-->\u00b7&nbsp; &nbsp; &nbsp; &nbsp;Analytical mindset with the ability to resolve complex problems.</div><div><!--block-->\u00b7&nbsp; &nbsp; &nbsp; &nbsp;Takes accountability and ownership of technical issues</div><div><!--block-->\u00b7&nbsp; &nbsp; &nbsp; &nbsp;User-focused, with the ability to interact with users and champion their needs.</div><div><!--block-->\u00b7&nbsp; &nbsp; &nbsp; &nbsp;Effective communication of business change and processes.</div><div><!--block-->\u00b7&nbsp; &nbsp; &nbsp; &nbsp;Confidence in communicating complex technical issues to various audiences.</div><div><!--block-->\u00b7&nbsp; &nbsp; &nbsp; &nbsp;Strong interpersonal skills, with a proven ability to maintain positive relationships and effective communication with various teams around the business<br><strong><br>Desirable Requirements:</strong></div><ul><li><!--block-->SQL querying skills (desirable).</li><li><!--block-->Basic JavaScript expressions (desirable).</li><li><!--block-->Application bug diagnostics (desirable), including log analysis.</li></ul>",
+   "skills_knowledge_expertise_header": "Skills, Knowledge & Expertise",
+   "title": "Business Systems Support Analyst",
+   "url": "https://nccgroup.pinpointhq.com/en/postings/8f7e6975-44c0-4a46-894a-63e2b351edf6",
+   "path": "/en/postings/8f7e6975-44c0-4a46-894a-63e2b351edf6",
+   "workplace_type": "onsite",
+   "workplace_type_text": "Onsite",
+   "job": {
+    "id": "599701",
+    "requisition_id": "R10579",
+    "department": {
+     "id": "72627",
+     "name": "IT"
+    },
+    "division": null,
+    "structure_custom_group_one": {
+     "id": "12191",
+     "name": "60500 Information Technology Head Office Philippines",
+     "title": "Cost Center"
+    }
+   },
+   "location": {
+    "id": "79930",
+    "city": "Manila",
+    "name": "PHL Manila",
+    "postal_code": "1634",
+    "province": "Metro Manila",
+    "street_address": "5th Avenue, Bonifacio Global City, 37th floor, Seven/ NEO"
+   }
+  },
+  {
+   "id": "541681",
+   "benefits": "<ul><li><!--block-->A good salary that matches the things you have already done and will do; &nbsp;</li><li><!--block-->Flexible working hours and flexibility in working from home or at the office, allowing you to optimally combine your private life with your work; &nbsp;</li><li><!--block-->A favorable pension scheme, 26 vacation days (+4 mandatory days off), and 8% holiday pay with a full-time contract; &nbsp;</li><li><!--block-->Plenty of development opportunities: you can gain and share knowledge through training, TechTalks, events, and our own Fox Academy; &nbsp;</li><li><!--block-->A laptop and business phone. If you use your own phone, you will receive a reimbursement of up to \u20ac25 per month; &nbsp;</li><li><!--block-->A remote work allowance (for hybrid working); &nbsp;</li><li><!--block-->A performance bonus and profit sharing because we value your effort; &nbsp;</li><li><!--block-->When we work in the office, we gather every day for a delicious lunch. &nbsp;</li></ul><div><!--block--><br><br></div><div><!--block--><br></div>",
+   "benefits_header": "Job Benefits",
+   "compensation": null,
+   "compensation_minimum": null,
+   "compensation_maximum": null,
+   "compensation_currency": null,
+   "compensation_frequency": null,
+   "compensation_visible": false,
+   "deadline_at": null,
+   "description": "<div><!--block-->Do you enjoy turning complex security data into intelligent, automated defence? At Fox-IT (part of NCC Group), you\u2019ll help leading organisations across the Netherlands strengthen their security posture using Microsoft\u2019s security ecosystem.&nbsp;<br><br></div><div><!--block-->You\u2019ll design and deliver Sentinel-led detection and response, build smart SOAR automation, and shape XDR strategies that drive real impact. This is hands-on consultancy work in a collaborative environment that values innovation, knowledge sharing, and high-quality delivery.&nbsp;</div>",
+   "employment_type": "fixed_term_contract",
+   "employment_type_text": "Fixed Term Contract",
+   "key_responsibilities": "<div><!--block--><strong>Microsoft Sentinel engineering:</strong> <br>Design, deploy and optimise Sentinel environments, including data connectors, normalisation, analytics rules, UEBA, watchlists, workbooks, and cost-conscious ingestion strategies <br><br><strong>Automation &amp; SOAR:</strong>&nbsp;<br>Develop and implement pragmatic SOAR playbooks using Logic Apps and Power Automate to reduce manual effort and improve response times&nbsp;<br><br></div><div><!--block--><strong>XDR implementation:</strong> <br>Deploy and optimise Microsoft Defender XDR across endpoints, identity, email, and cloud. Align detections with MITRE ATT&amp;CK and relevant threat scenarios <br><br><strong>Threat hunting &amp; response:</strong>&nbsp;<br>Use KQL for proactive threat hunting, support incident triage, and continuously improve detection use cases in collaboration with SOC teams&nbsp;<br><br></div><div><!--block--><strong>Data protection &amp; compliance:</strong> <br>Advise on Microsoft Purview, Information Protection, and DLP, supporting clients from design through to implementation and rollout <br><strong><br>Client delivery:</strong>&nbsp;<br>Translate technical solutions into business value through roadmaps, reporting, and stakeholder communication&nbsp;</div><div><!--block--><strong><br>Knowledge sharing:</strong>&nbsp;<br>Support and mentor colleagues, contribute to reusable assets, and share best practices within Fox-IT&nbsp;</div><div><!--block--><strong><br>Business development:</strong>&nbsp;<br>Support pre-sales activities, including scoping, proposals, and advising clients on security strategy&nbsp;</div>",
+   "key_responsibilities_header": "Key Responsibilities",
+   "reporting_to": null,
+   "skills_knowledge_expertise": "<div><!--block--><strong>Strong experience delivering Microsoft Security solutions, including:</strong>&nbsp;</div><ul><li><!--block-->Microsoft Sentinel (essential)&nbsp;</li><li><!--block-->Microsoft Defender XDR&nbsp;</li><li><!--block-->SOAR (Logic Apps / Power Automate)&nbsp;</li><li><!--block-->Purview / DLP&nbsp;</li><li><!--block-->Solid skills in KQL, scripting (PowerShell), and version control (Git)&nbsp;</li><li><!--block-->Experience with cost optimisation in Azure (ingestion, retention, table selection)&nbsp;</li></ul><div><!--block--><strong><br>Proven Consulting Capability:</strong>&nbsp;</div><ul><li><!--block-->Client workshops&nbsp;</li><li><!--block-->Architecture design&nbsp;</li><li><!--block-->Stakeholder management&nbsp;</li><li><!--block-->Clear and structured reporting&nbsp;</li><li><!--block-->Understanding of security standards and frameworks (ISO 27001, NIST, GDPR) within a cloud context&nbsp;</li></ul><div><!--block--><strong>Language requirement: </strong>Professional fluency in Dutch and English (written and spoken)&nbsp;<br><br></div><div><!--block--><strong>Nice-to-have Skills: </strong>&nbsp;</div><ul><li><!--block-->Infrastructure as Code (ARM, Bicep, Terraform)&nbsp;</li><li><!--block-->Entra ID and Conditional Access&nbsp;</li><li><!--block-->Microsoft Defender for Cloud, Intune&nbsp;</li><li><!--block-->MITRE ATT&amp;CK mapping&nbsp;</li><li><!--block-->Incident response experience&nbsp;</li><li><!--block-->Certifications such as SC-200, SC-100, CISSP, CISM, ISO 27001&nbsp;</li></ul><div><!--block--><strong>Ways of Working:&nbsp;</strong></div><ul><li><!--block-->Focusing on Clients and Customers.&nbsp;</li><li><!--block-->Working as One NCC.&nbsp;</li><li><!--block-->Always Learning.&nbsp;</li><li><!--block-->Being Inclusive and Respectful.&nbsp;</li><li><!--block-->Delivering Brilliantly.&nbsp;</li></ul>",
+   "skills_knowledge_expertise_header": "Skills, Knowledge & Expertise",
+   "title": "Senior Security Engineer",
+   "url": "https://nccgroup.pinpointhq.com/en/postings/a31ca1ae-02c9-425d-8f66-6ec0dd670dc8",
+   "path": "/en/postings/a31ca1ae-02c9-425d-8f66-6ec0dd670dc8",
+   "workplace_type": "hybrid",
+   "workplace_type_text": "Hybrid",
+   "job": {
+    "id": "545877",
+    "requisition_id": "R10317",
+    "department": {
+     "id": "72852",
+     "name": "Cyber Services and Capabilities"
+    },
+    "division": null,
+    "structure_custom_group_one": {
+     "id": "11469",
+     "name": "870 Technical Assurance Fox IT B.V. Executive Consultants",
+     "title": "Cost Center"
+    }
+   },
+   "location": {
+    "id": "80285",
+    "city": "Rijswijk",
+    "name": "NLD Rijswijk",
+    "postal_code": "2288 GK",
+    "province": "South Holland",
+    "street_address": "The Den, Lange Kleiweg 40"
+   }
+  }
+ ]
+}
