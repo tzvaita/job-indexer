@@ -2,7 +2,7 @@
 
 Pulls job listings from applicant tracking systems and job board platforms into one searchable, continuously updated index. See `CLAUDE.md` for the plan and build order.
 
-**Status:** build steps 0 to 4 are done (step 0's CI has not run yet; see `docs/progress.md`). Greenhouse and Lever sources refresh on a schedule. Each run is recorded; new, changed and unchanged postings are detected, with a change row per changed field; postings missing from two clean runs in a row are closed. Jobs are searchable on a public page and through a documented API (`docs/api.md`). The dashboard shows the 78 platforms, field coverage, runs, sample records and alerts. Next is step 5: Group A1 connectors, then deploy.
+**Status:** build steps 0 to 4 are done (step 0's CI has not run yet; see `docs/progress.md`). All 16 Group A1 platforms have connectors (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, Personio, Teamtailor, Pinpoint, Breezy HR, Rippling, JOIN.com, Gem, Trakstar, Dayforce, Workday; Workday only partly, see its page), with about 50 seeded sources each, refreshed on a schedule. Each run is recorded; new, changed and unchanged postings are detected, with a change row per changed field; postings missing from two clean runs in a row are closed. Jobs are searchable on a public page and through a documented API (`docs/api.md`). The dashboard shows the 78 platforms, field coverage, runs, sample records and alerts. Next is the rest of step 5: deploy a public demo (needs the open items in `docs/progress.md`).
 
 ## Run it
 
