@@ -1,0 +1,19 @@
+# Greenhouse employers. Each was checked live on 2026-11-13 (job count in brackets).
+# Seed about 50 once runs are stable (CLAUDE.md section 11).
+platform: greenhouse
+sources:
+  - identifier: discord      # 25
+    company_name: Discord
+    url: https://job-boards.greenhouse.io/discord
+  - identifier: stripe       # 785; apply links go to stripe.com
+    company_name: Stripe
+    url: https://job-boards.greenhouse.io/stripe
+  - identifier: gitlab       # 253
+    company_name: GitLab
+    url: https://job-boards.greenhouse.io/gitlab
+  - identifier: figma        # 143
+    company_name: Figma
+    url: https://job-boards.greenhouse.io/figma
+  - identifier: airbnb       # 214; apply links go to careers.airbnb.com
+    company_name: Airbnb
+    url: https://job-boards.greenhouse.io/airbnb

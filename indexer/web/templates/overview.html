@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Overview · Job Indexer{% endblock %}
+{% block content %}
+<div class="tiles">
+  <div class="tile"><div class="n">{{ stats.open_postings }}</div><div class="l">Open postings</div></div>
+  <div class="tile"><div class="n">{{ stats.sources }}</div><div class="l">Sources</div></div>
+  <div class="tile"><div class="n">{{ stats.platforms }}</div><div class="l">Platforms</div></div>
+  <div class="tile"><div class="n">{{ stats.runs_24h }}</div><div class="l">Runs in 24h</div></div>
+</div>
+
+<h2>Platforms</h2>
+{% if platforms %}
+<table>
+  <thead><tr><th>Platform</th><th>Status</th><th>Sources</th></tr></thead>
+  <tbody>
+  {% for slug, name, status, n in platforms %}
+    <tr><td>{{ name }} <span class="muted">{{ slug }}</span></td><td>{{ status }}</td><td>{{ n }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No platforms yet. Run <code>indexer seed</code>.</p>
+{% endif %}
+{% endblock %}

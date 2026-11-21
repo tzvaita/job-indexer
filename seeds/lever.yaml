@@ -1,0 +1,16 @@
+# Lever employers. Each was checked live on 2026-11-13 (job count in brackets).
+# Lever's API has no company name, so company_name here is what records show.
+platform: lever
+sources:
+  - identifier: palantir     # 301
+    company_name: Palantir
+  - identifier: spotify      # 85
+    company_name: Spotify
+  - identifier: zoox         # 237
+    company_name: Zoox
+  - identifier: matchgroup   # 68
+    company_name: Match Group
+  - identifier: outreach     # 16
+    company_name: Outreach
+  - identifier: jumpcloud    # 37
+    company_name: JumpCloud

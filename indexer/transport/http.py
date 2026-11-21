@@ -1,0 +1,148 @@
+"""Shared fetch layer. Every connector request goes through FetchContext.
+
+It applies the user agent, per-host rate limits and retries, and records each
+failed attempt. Persisting failures to `fetch_failures` and sharing rate limits
+across workers come in step 3; for now both live in this object.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import random
+import time
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Any
+from urllib.parse import urlsplit
+
+import httpx
+
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+MAX_RETRY_AFTER = 60.0
+
+
+class FetchError(Exception):
+    """A request failed after all attempts (or with a status that is not retried)."""
+
+    def __init__(self, url: str, status: int | None, message: str):
+        super().__init__(f"{message} ({status or 'no response'}) for {url}")
+        self.url = url
+        self.status = status
+        self.message = message
+
+
+@dataclass
+class FetchFailure:
+    url: str
+    status: int | None
+    error: str
+    attempt: int
+    at: datetime
+
+
+class HostRateLimiter:
+    """In-process per-host limiter. Replaced by a Postgres-backed one in step 3."""
+
+    def __init__(self, rate_per_host: float):
+        self.interval = 1.0 / rate_per_host if rate_per_host > 0 else 0.0
+        self._next: dict[str, float] = {}
+        self._lock = asyncio.Lock()
+
+    async def acquire(self, host: str) -> None:
+        if not self.interval:
+            return
+        async with self._lock:
+            now = time.monotonic()
+            slot = max(now, self._next.get(host, now))
+            self._next[host] = slot + self.interval
+        if slot > now:
+            await asyncio.sleep(slot - now)
+
+
+@dataclass
+class FetchContext:
+    user_agent: str
+    rate_per_host: float = 2.0
+    timeout: float = 30.0
+    max_attempts: int = 3
+    backoff_base: float = 1.0
+    transport: httpx.AsyncBaseTransport | None = None  # tests inject a MockTransport
+    transport_rung: int = 1
+
+    requests: int = 0
+    bytes: int = 0
+    failures: list[FetchFailure] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        self._limiter = HostRateLimiter(self.rate_per_host)
+        self._client: httpx.AsyncClient | None = None
+
+    async def __aenter__(self) -> FetchContext:
+        self._client = httpx.AsyncClient(
+            headers={"User-Agent": self.user_agent, "Accept": "application/json, */*"},
+            timeout=self.timeout,
+            follow_redirects=True,
+            transport=self.transport,
+        )
+        return self
+
+    async def __aexit__(self, *exc: object) -> None:
+        if self._client is not None:
+            await self._client.aclose()
+
+    async def get(self, url: str, params: dict[str, Any] | None = None) -> httpx.Response:
+        """GET with rate limiting and retries. Raises FetchError on final failure."""
+        assert self._client is not None, "use FetchContext as an async context manager"
+        host = urlsplit(url).netloc
+        last_status: int | None = None
+        last_error = ""
+        for attempt in range(1, self.max_attempts + 1):
+            await self._limiter.acquire(host)
+            self.requests += 1
+            retry_after: float | None = None
+            try:
+                response = await self._client.get(url, params=params)
+            except httpx.HTTPError as exc:
+                last_status, last_error = None, f"{type(exc).__name__}: {exc}"
+            else:
+                self.bytes += len(response.content)
+                if response.is_success:
+                    return response
+                last_status = response.status_code
+                last_error = f"HTTP {response.status_code}"
+                if response.status_code not in RETRY_STATUSES:
+                    self._record(str(response.url), last_status, last_error, attempt)
+                    raise FetchError(url, last_status, last_error)
+                retry_after = _parse_retry_after(response.headers.get("Retry-After"))
+            self._record(url, last_status, last_error, attempt)
+            if attempt < self.max_attempts:
+                delay = (
+                    retry_after
+                    if retry_after is not None
+                    else (
+                        self.backoff_base * 2 ** (attempt - 1)
+                        + random.uniform(0, self.backoff_base)
+                    )
+                )
+                await asyncio.sleep(delay)
+        raise FetchError(url, last_status, last_error)
+
+    async def get_json(self, url: str, params: dict[str, Any] | None = None) -> Any:
+        response = await self.get(url, params=params)
+        try:
+            return response.json()
+        except ValueError as exc:
+            self._record(url, response.status_code, "invalid JSON", 1)
+            raise FetchError(url, response.status_code, "invalid JSON") from exc
+
+    def _record(self, url: str, status: int | None, error: str, attempt: int) -> None:
+        self.failures.append(FetchFailure(url, status, error, attempt, datetime.now(UTC)))
+
+
+def _parse_retry_after(value: str | None) -> float | None:
+    if not value:
+        return None
+    try:
+        return min(float(value), MAX_RETRY_AFTER)
+    except ValueError:
+        return None

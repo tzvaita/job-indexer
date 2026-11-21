@@ -1,0 +1,30 @@
+"""Connector registry."""
+
+from __future__ import annotations
+
+from indexer.connectors.base import Connector, SourceRef
+from indexer.connectors.greenhouse import GreenhouseConnector
+from indexer.connectors.lever import LeverConnector
+
+CONNECTORS: dict[str, Connector] = {
+    c.platform: c for c in (GreenhouseConnector(), LeverConnector())
+}
+
+
+def get_connector(platform: str) -> Connector:
+    try:
+        return CONNECTORS[platform]
+    except KeyError:
+        raise KeyError(f"no connector for platform '{platform}'") from None
+
+
+def detect_source(url: str) -> SourceRef | None:
+    """Ask each connector whether it recognises the URL.
+
+    Custom-domain fingerprinting comes later.
+    """
+    for connector in CONNECTORS.values():
+        ref = connector.detect(url)
+        if ref is not None:
+            return ref
+    return None

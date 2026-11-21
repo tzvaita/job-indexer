@@ -1,0 +1,165 @@
+"""SQLAlchemy tables. So far: platforms, sources, runs, postings, posting_changes.
+The rest of the data model in CLAUDE.md section 5 is added in the steps that use it."""
+
+from __future__ import annotations
+
+from datetime import datetime
+from decimal import Decimal
+from typing import Any
+
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    LargeBinary,
+    Numeric,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+class Base(DeclarativeBase):
+    type_annotation_map = {dict[str, Any]: JSONB, list[Any]: JSONB}
+
+
+def _now() -> Any:
+    return mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class Platform(Base):
+    __tablename__ = "platforms"
+    __table_args__ = (
+        CheckConstraint("kind IN ('ats', 'board')", name="kind"),
+        CheckConstraint(
+            "build_status IN ('planned', 'building', 'live', 'blocked')", name="build_status"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slug: Mapped[str] = mapped_column(String(64), unique=True)
+    name: Mapped[str] = mapped_column(String(128))
+    kind: Mapped[str] = mapped_column(String(8))
+    family: Mapped[str] = mapped_column(String(32))
+    provides: Mapped[dict[str, Any]] = mapped_column(server_default="{}")
+    transport: Mapped[dict[str, Any]] = mapped_column(server_default="{}")
+    build_status: Mapped[str] = mapped_column(String(16), server_default="planned")
+    created_at: Mapped[datetime] = _now()
+
+    sources: Mapped[list[Source]] = relationship(back_populates="platform")
+
+
+class Source(Base):
+    __tablename__ = "sources"
+    __table_args__ = (
+        UniqueConstraint("platform_id", "identifier"),
+        Index("ix_sources_next_run_at", "next_run_at", postgresql_where="active"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    platform_id: Mapped[int] = mapped_column(ForeignKey("platforms.id"))
+    identifier: Mapped[str] = mapped_column(String(255))
+    url: Mapped[str | None] = mapped_column(Text)
+    company_name: Mapped[str | None] = mapped_column(String(255))
+    active: Mapped[bool] = mapped_column(Boolean, server_default="true")
+    refresh_interval_s: Mapped[int] = mapped_column(Integer, server_default=str(12 * 3600))
+    next_run_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    consecutive_failures: Mapped[int] = mapped_column(Integer, server_default="0")
+    transport_override: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = _now()
+
+    platform: Mapped[Platform] = relationship(back_populates="sources")
+
+
+class Run(Base):
+    __tablename__ = "runs"
+    __table_args__ = (
+        CheckConstraint("status IN ('running', 'ok', 'partial', 'failed')", name="status"),
+        Index("ix_runs_source_started", "source_id", "started_at"),
+        Index("ix_runs_started_at", "started_at"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("sources.id"))
+    started_at: Mapped[datetime] = _now()
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    status: Mapped[str] = mapped_column(String(16), server_default="running")
+    complete: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    seen_count: Mapped[int] = mapped_column(Integer, server_default="0")
+    new_count: Mapped[int] = mapped_column(Integer, server_default="0")
+    changed_count: Mapped[int] = mapped_column(Integer, server_default="0")
+    # Open postings absent from this run. Closure rules (step 3) act on them.
+    missing_count: Mapped[int] = mapped_column(Integer, server_default="0")
+    closed_count: Mapped[int] = mapped_column(Integer, server_default="0")
+    field_coverage: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    error_class: Mapped[str | None] = mapped_column(String(128))
+    error_message: Mapped[str | None] = mapped_column(Text)
+    transport_rung: Mapped[int] = mapped_column(Integer, server_default="1")
+    requests: Mapped[int] = mapped_column(Integer, server_default="0")
+    bytes: Mapped[int] = mapped_column(BigInteger, server_default="0")
+
+
+class Posting(Base):
+    __tablename__ = "postings"
+    __table_args__ = (
+        UniqueConstraint("source_id", "external_id"),
+        CheckConstraint("status IN ('open', 'closed')", name="status"),
+        Index("ix_postings_source_status", "source_id", "status"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("sources.id"))
+    external_id: Mapped[str] = mapped_column(String(255))
+    source_url: Mapped[str] = mapped_column(Text)
+    apply_url: Mapped[str] = mapped_column(Text)
+
+    title: Mapped[str] = mapped_column(Text)
+    company: Mapped[str] = mapped_column(Text)
+    description_html: Mapped[str] = mapped_column(Text)
+    description_text: Mapped[str] = mapped_column(Text)
+    location: Mapped[str] = mapped_column(Text)
+    locations: Mapped[list[Any]] = mapped_column(server_default="[]")
+    salary_min: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    salary_max: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    salary_currency: Mapped[str | None] = mapped_column(String(3))
+    salary_period: Mapped[str | None] = mapped_column(String(8))
+    salary_raw: Mapped[str | None] = mapped_column(Text)
+    employment_type: Mapped[str | None] = mapped_column(String(16))
+    remote: Mapped[str | None] = mapped_column(String(8))  # remote | hybrid | onsite
+    posted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    requisition_id: Mapped[str | None] = mapped_column(String(255))
+
+    first_seen_at: Mapped[datetime] = _now()
+    last_seen_at: Mapped[datetime] = _now()
+    last_checked_at: Mapped[datetime] = _now()
+    status: Mapped[str] = mapped_column(String(8), server_default="open")
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    missed_runs: Mapped[int] = mapped_column(Integer, server_default="0")
+    content_hash: Mapped[str] = mapped_column(String(64))  # over normalised fields
+    listing_hash: Mapped[str | None] = mapped_column(String(64))  # over the raw listing item
+    raw_payload: Mapped[bytes | None] = mapped_column(LargeBinary)  # zlib-compressed JSON
+
+
+class PostingChange(Base):
+    """One field of one posting changing in one run."""
+
+    __tablename__ = "posting_changes"
+    __table_args__ = (
+        Index("ix_posting_changes_posting", "posting_id", "changed_at"),
+        Index("ix_posting_changes_changed_at", "changed_at"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    posting_id: Mapped[int] = mapped_column(ForeignKey("postings.id", ondelete="CASCADE"))
+    run_id: Mapped[int] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"))
+    changed_at: Mapped[datetime] = _now()
+    field: Mapped[str] = mapped_column(String(32))
+    old_value: Mapped[Any | None] = mapped_column(JSONB)
+    new_value: Mapped[Any | None] = mapped_column(JSONB)

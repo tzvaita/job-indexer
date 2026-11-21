@@ -1,0 +1,192 @@
+{
+ "jobs": [
+  {
+   "absolute_url": "https://stripe.com/jobs/search?gh_jid=8181024",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_required",
+   "internal_job_id": 3540178,
+   "location": {
+    "name": "Chicago, Seattle, NYC, San Francisco, Remote "
+   },
+   "metadata": null,
+   "id": 8181024,
+   "updated_at": "2026-10-29T10:42:09-04:00",
+   "requisition_id": "See Opening ID",
+   "title": "Account Executive Product - Fraud & Risk ",
+   "company_name": "Stripe",
+   "first_published": "2026-09-09T12:47:02-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;h2&gt;&lt;strong&gt;Who we are&lt;/strong&gt;&lt;/h2&gt;\n&lt;h3&gt;&lt;strong&gt;About Stripe&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world\u2019s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone&#39;s reach while doing the most important work of your career.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;About the team&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Product Sales is a team of deep functional and technical specialists who both lead and advise on deals for the most strategically important products in Stripe\u2019s portfolio. Stripe is investing in building out its Fraud &amp;amp; Risk Product Sales team and as an Account Executive you will be a critical part of the team driving the growth of this product.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What you\u2019ll do&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;As an Account Executive, Product focusing on Fraud &amp;amp; Risk products, you will use your sales and product expertise to help drive product market fit &amp;amp; growth of Stripe\u2019s fraud fighting products and solutions. You will collaborate with product, engineering and marketing teams to develop deep product and industry knowledge and drive strategic deals. You will be instrumental in leading in depth product discussions with existing and prospect users globally \u2013 and building and executing against our go to market strategy.&lt;/p&gt;\n&lt;p&gt;You are an adept salesperson, capable of engaging in business-level and technical conversations at multiple levels of the organization, including CEOs, CTOs, and Chief Risk Officers. You are used to building value in competitive situations and enjoy working on products that require deep product understanding. You\u2019re as comfortable working with clients as with internal stakeholders (including executives). You\u2019re excited to become an expert and to share your knowledge. You\u2019re an organized self-starter, an excellent communicator who is highly analytical and has a track record for improving the processes and organizations around you.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Responsibilities&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Drive new business and revenue growth by selling Radar, Managed Risk, Dispute Resolution, and more, to a variety of businesses&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Lead complex new and expansion deals related to Stripe\u2019s Fraud &amp;amp; Risk product offerings, capabilities, and tailored solutions&lt;/li&gt;\n&lt;li&gt;Deeply understand the sales process and what competitors offer in terms of fraud fighting capabilities, with a strong emphasis to overcoming competition to win all deals&lt;/li&gt;\n&lt;li&gt;Synthesize and relay customer feedback and findings to inform Stripe\u2019s product roadmap&lt;/li&gt;\n&lt;li&gt;Engage with Product, Marketing and Account teams to help amplify our growth trajectory globally&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Who you are&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;We\u2019re looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Requirements&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;10+ years of customer facing experience at a leading technology or payments company and a track record of top performance, working specifically on enterprise or strategic accounts&lt;/li&gt;\n&lt;li&gt;Display a deep passion for fraud prevention and develop deep expertise&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;A proven ability to build strong collaborative working relationships with business partners internally and externally&lt;/li&gt;\n&lt;li&gt;The ability to deal effectively with ambiguity and thrive in an unstructured, fast-moving environment&lt;/li&gt;\n&lt;li&gt;Experience building trusted advisor relationships with senior business leaders&lt;/li&gt;\n&lt;li&gt;Self-starter capable of operating independently to drive meaningful business results&lt;/li&gt;\n&lt;li&gt;Ability to understand complex technical requirements and craft solutions across multiple stakeholders&lt;/li&gt;\n&lt;li&gt;Proven experience to lead complex negotiations involving bespoke commercial agreements&lt;br&gt;&lt;br&gt;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Preferred Qualifications&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;5+ years of experience specifically selling fraud solutions for payments to enterprise customers&lt;/li&gt;\n&lt;/ul&gt;",
+   "departments": [
+    {
+     "id": 78930,
+     "name": "1640 Product Sales - Payments",
+     "child_ids": [],
+     "parent_id": 401043
+    }
+   ],
+   "offices": [
+    {
+     "id": 61414,
+     "name": "US-Chicago",
+     "location": "Chicago, Illinois, United States",
+     "child_ids": [],
+     "parent_id": 65234
+    },
+    {
+     "id": 61413,
+     "name": "US-NYC",
+     "location": "New York, New York, United States",
+     "child_ids": [],
+     "parent_id": 65234
+    },
+    {
+     "id": 80440,
+     "name": "US-Remote",
+     "location": null,
+     "child_ids": [],
+     "parent_id": 65234
+    },
+    {
+     "id": 16654,
+     "name": "US-Seattle",
+     "location": "Seattle, Washington, United States",
+     "child_ids": [],
+     "parent_id": 65234
+    },
+    {
+     "id": 65238,
+     "name": "US-SF-HQ",
+     "location": "San Francisco, California, United States",
+     "child_ids": [],
+     "parent_id": 65234
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8181024/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://stripe.com/jobs/search?gh_jid=8241294",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_required",
+   "internal_job_id": 3565975,
+   "location": {
+    "name": "Dublin"
+   },
+   "metadata": null,
+   "id": 8241294,
+   "updated_at": "2026-10-29T10:42:09-04:00",
+   "requisition_id": "See Opening ID",
+   "title": "Account Executive, SaaS Platforms Grower",
+   "company_name": "Stripe",
+   "first_published": "2026-10-23T12:25:41-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;h2 id=&quot;who-we-are&quot;&gt;Who we are&lt;/h2&gt;\n&lt;h3 id=&quot;about-stripe&quot;&gt;About Stripe&lt;/h3&gt;\n&lt;p&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies\u2014from the world\u2019s largest enterprises to the most ambitious startups\u2014use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone\u2019s reach while doing the most important work of your career.&lt;/p&gt;\n&lt;h3 id=&quot;about-the-team&quot;&gt;About the team&lt;/h3&gt;\n&lt;p&gt;The Startup SaaS Platform team works with European startups in one of Stripe\u2019s must-win segments. At Stripe, SaaS platforms are companies that use Stripe to embed payments and make financial services a core part of their product. Their partnership with Stripe is vital to their business success. Examples include Shopify, Mindbody, and Lightspeed.&lt;/p&gt;\n&lt;p&gt;SaaS platforms are a global priority for Stripe. Our team identifies and develops Stripe\u2019s future strategic accounts in Europe. We identify and partner with high-potential companies, helping them leverage Stripe\u2019s solutions to better support their users, scale globally, and create new revenue streams through monetisation of payments and financial services.&lt;/p&gt;\n&lt;h2 id=&quot;what-youll-do&quot;&gt;What you&#39;ll do&lt;/h2&gt;\n&lt;p&gt;As a Grower Account Executive on the Startup SaaS Platforms team, you\u2019ll drive Stripe\u2019s future growth through account expansion and client retention.&lt;/p&gt;\n&lt;p&gt;You\u2019ll advise businesses on how to optimise their operations using Stripe solutions. You\u2019ll help users understand how Stripe\u2019s modern financial infrastructure supports their growth ambitions and provides a competitive edge for their business or product.&lt;/p&gt;\n&lt;h3 id=&quot;responsibilities&quot;&gt;Responsibilities&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Directly manage and cultivate a named list of existing user accounts, while crafting account plans to expand business and retain clients&lt;/li&gt;\n&lt;li&gt;Understand users\u2019 pain points and Stripe\u2019s value for SaaS platform clients, proposing tailored solutions that support their long-term growth&lt;/li&gt;\n&lt;li&gt;Guide clients through complex evaluations of Stripe solutions for SaaS platforms, working with cross-functional teams across Product, Risk, and Operations to move new projects through activation and adoption&lt;/li&gt;\n&lt;li&gt;Develop and execute strategic programs that deepen product adoption and maximise effective utilisation across the current user base&lt;/li&gt;\n&lt;li&gt;Foster executive relationships with stakeholders at existing clients to drive retention and identify expansion opportunities&lt;/li&gt;\n&lt;li&gt;Work with cross-functional teams on shared initiatives that drive internal efficiency and broader business impact&lt;/li&gt;\n&lt;li&gt;Contribute to Stripe\u2019s go-to-market priority to expand the user base and optimise the renewals motion&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2 id=&quot;who-you-are&quot;&gt;Who you are&lt;/h2&gt;\n&lt;ul&gt;\n&lt;li&gt;You\u2019re a curious, well-rounded strategic seller who builds strong relationships with Stripe\u2019s clients in this key segment. You\u2019re comfortable owning your territory and balancing a mix of high-value, strategic deals with smaller, high-velocity deal cycles.&lt;/li&gt;\n&lt;li&gt;You\u2019re solution-oriented and adaptable, with an interest in developing yourself and getting things done. You enjoy highly technical sales cycles and working with a diverse group of internal stakeholders.&lt;/li&gt;\n&lt;li&gt;We\u2019re looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3 id=&quot;minimum-requirements&quot;&gt;Minimum requirements&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;4+ years of experience in a client-facing or closing sales role&lt;/li&gt;\n&lt;li&gt;Ability to understand complex technical ecosystems and manage complex sales cycles&lt;/li&gt;\n&lt;li&gt;Experience managing projects with input from cross-functional teams&lt;/li&gt;\n&lt;li&gt;Ability to build relationships with technical customers, work with a wide range of internal and external stakeholders, contribute to team success, and share knowledge&lt;/li&gt;\n&lt;li&gt;Motivation to operate in a highly ambiguous and fluid environment.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3 id=&quot;preferred-qualifications&quot;&gt;Preferred qualifications&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Prior experience in a sales or customer-facing role at a high-growth technology company&lt;/li&gt;\n&lt;li&gt;Comfort interpreting and discussing API-first solutions&lt;/li&gt;\n&lt;/ul&gt;",
+   "departments": [
+    {
+     "id": 81431,
+     "name": "1185 Account Executives (EMEA)",
+     "child_ids": [],
+     "parent_id": 81962
+    }
+   ],
+   "offices": [
+    {
+     "id": 80465,
+     "name": "GB-London",
+     "location": "London, England, United Kingdom",
+     "child_ids": [],
+     "parent_id": 87009
+    },
+    {
+     "id": 87011,
+     "name": "Ireland Locations",
+     "location": null,
+     "child_ids": [
+      80459,
+      80460
+     ],
+     "parent_id": 17446
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8241294/ai_opt_out"
+  },
+  {
+   "absolute_url": "https://stripe.com/jobs/search?gh_jid=8172487",
+   "data_compliance": [
+    {
+     "type": "gdpr",
+     "requires_consent": false,
+     "requires_processing_consent": false,
+     "requires_retention_consent": false,
+     "retention_period": null,
+     "demographic_data_consent_applies": false
+    }
+   ],
+   "education": "education_required",
+   "internal_job_id": 3537052,
+   "location": {
+    "name": "Dublin"
+   },
+   "metadata": null,
+   "id": 8172487,
+   "updated_at": "2026-10-29T10:42:09-04:00",
+   "requisition_id": "See Opening ID",
+   "title": "Abuse Investigator",
+   "company_name": "Stripe",
+   "first_published": "2026-09-03T13:30:34-04:00",
+   "language": "en",
+   "application_deadline": null,
+   "content": "&lt;h2&gt;&lt;strong&gt;Who we are &lt;/strong&gt;&lt;/h2&gt;\n&lt;h3&gt;&lt;strong&gt;About Stripe&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world\u2019s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone&#39;s reach while doing the most important work of your career.&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;About the team&lt;/strong&gt;&lt;/h3&gt;\n&lt;p&gt;Abuse Operations is the front-line incident response and remediation function handling active product abuse and fraud impacting Stripe and its merchants. This multi-disciplinary group, spanning Incident Managers, Investigators, Forward Deployed Security Engineers, and Data Scientists, neutralizes active attacks, gathers requirements for operational tooling, and leads incidents. The team&amp;nbsp; works directly with impacted merchants to resolve technical incidents and policy abuse rapidly. Operating primarily across Eastern, Pacific and Western European time zones, these team members regularly coordinate with global stakeholders across the world.&lt;/p&gt;\n&lt;h2&gt;&lt;strong&gt;What you\u2019ll do&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;You&#39;ll play a critical role in safeguarding our financial ecosystem by investigating high-risk accounts and identifying complex patterns of fraud during incidents. You will lead incident response for product abuse and fraud events, conducting deep-dive analyses to identify root causes. By collaborating cross-functionally, you will drive improvements that enhance our fraud detection and prevention strategies at scale. Your expertise will be essential in automating response processes through agentic approaches, allowing us to safeguard merchants and neutralize threats with speed and precision.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Responsibilities&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Investigate, mitigate, and remediate urgent fraud incidents (e.g., ATO, card testing), utilizing FT3-mapped detection and signals enrichment to reduce uncertainty and accelerate response.&lt;/li&gt;\n&lt;li&gt;As part of incidents, analyze high-risk accounts to identify fraudulent merchants, card testing, account takeovers, and other fraud vectors, classifying them using FT3 (Fraud Taxonomy 3.0) to standardize threat intelligence.&lt;/li&gt;\n&lt;li&gt;Lead incident root cause analyses to identify gaps in current systems and strategies, leveraging the FT3 framework, data-driven model to drive enhancements and process improvements for emerging fraud risks.&lt;/li&gt;\n&lt;li&gt;Streamline incident response capabilities, ensuring the tooling and processes are clear, accurate and efficient&lt;/li&gt;\n&lt;li&gt;Work cross-functionally with security, fraud and data science teams to build agentic solutions for responding to abuse incidents at scale&lt;/li&gt;\n&lt;li&gt;Effectively communicate cross-functionally with legal and policy teams to assess and mitigate risks, while demonstrating strong problem-solving under pressure.&lt;/li&gt;\n&lt;li&gt;Collaborate effectively with teammates, leading projects, mentoring others, and developing and championing quality standards within the team&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h2&gt;&lt;strong&gt;Who you are&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;We&#39;re looking for someone who meets the minimum requirements to be considered for the role. If you meet these requirements, you are encouraged to apply. The preferred qualifications are a bonus, not a requirement.&lt;/span&gt;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;Minimum requirements&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;5+ years of experience conducting incident response in security, product abuse or trust domains&lt;/li&gt;\n&lt;li&gt;5+ years experience analyzing large data sets to solve problems and/or building models with a behavioral approach to fraud detection&lt;/li&gt;\n&lt;li&gt;B.S. or M.S. Computer Science or related field, or equivalent experience&lt;/li&gt;\n&lt;li&gt;Expert knowledge of Python and SQL, and familiarity with other programming languages&lt;/li&gt;\n&lt;li&gt;Existing experience with log analysis (e.g. first or third party applications, system / data access, event logs), network security, digital forensics, and incident response investigations&lt;/li&gt;\n&lt;li&gt;Ability to communicate results clearly and focus on impact&lt;/li&gt;\n&lt;li&gt;Ability to think creatively and holistically about reducing risk in a complex environment&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Preferred qualifications&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;An adversarial mindset, understanding the goals, behaviors, and TTPs of threat actors.&lt;/li&gt;\n&lt;li&gt;Experience with engineering, data processing and analysis tools (e.g. Databricks, Trino, etc.)&lt;/li&gt;\n&lt;li&gt;Familiarity with common open-source frameworks for big data processing and/or data science (PySpark, Pandas, Sci-kit Learn, etc.)&lt;/li&gt;\n&lt;li&gt;Experience with tactical threat intelligence and/or hunting for sophisticated threat actors in an enterprise environment&lt;/li&gt;\n&lt;li&gt;Ability to proactively challenge the status quo by leveraging data and taking a user-centric approach to address complex product integrity challenges&lt;/li&gt;\n&lt;/ul&gt;",
+   "departments": [
+    {
+     "id": 81946,
+     "name": "8611 Security Analytics",
+     "child_ids": [],
+     "parent_id": 78876
+    }
+   ],
+   "offices": [
+    {
+     "id": 87011,
+     "name": "Ireland Locations",
+     "location": null,
+     "child_ids": [
+      80459,
+      80460
+     ],
+     "parent_id": 17446
+    }
+   ],
+   "ai_disclaimer": null,
+   "include_ai_disclaimer": false,
+   "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8172487/ai_opt_out"
+  }
+ ],
+ "meta": {
+  "total": 3
+ }
+}

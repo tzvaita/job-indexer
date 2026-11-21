@@ -1,0 +1,63 @@
+from __future__ import annotations
+
+import pytest
+
+from indexer.normalise import (
+    canonical_url,
+    guess_period,
+    html_to_text,
+    mentions_remote,
+    unescape_html,
+    unique_locations,
+)
+from indexer.records import SalaryPeriod
+
+
+def test_html_to_text_keeps_structure() -> None:
+    html = (
+        "<h2>About</h2><p>We build&nbsp;things.</p>"
+        "<ul><li>Python</li><li>SQL</li></ul><p>Line<br>break</p>"
+    )
+    assert html_to_text(html) == "About\nWe build things.\n\n• Python\n• SQL\nLine\nbreak"
+
+
+def test_html_to_text_drops_scripts_and_handles_empty() -> None:
+    assert html_to_text("<p>a</p><script>alert(1)</script><style>p{}</style>") == "a"
+    assert html_to_text("") == ""
+
+
+def test_unescape_html() -> None:
+    assert unescape_html("&lt;p&gt;Hi &amp;amp; bye&lt;/p&gt;") == "<p>Hi &amp; bye</p>"
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        (
+            "https://Stripe.com/jobs/search?gh_jid=1&utm_source=x&gh_src=abc#apply",
+            "https://stripe.com/jobs/search?gh_jid=1",
+        ),
+        ("https://example.com?b=2&a=1&fbclid=z", "https://example.com/?a=1&b=2"),
+        ("https://example.com/job?source=careers", "https://example.com/job?source=careers"),
+    ],
+)
+def test_canonical_url(url: str, expected: str) -> None:
+    assert canonical_url(url) == expected
+
+
+def test_mentions_remote() -> None:
+    assert mentions_remote("Remote (US)") is True
+    assert mentions_remote("London", "US-Remote") is True
+    assert mentions_remote("London") is False
+    assert mentions_remote("Remoteville") is False
+
+
+def test_unique_locations() -> None:
+    assert unique_locations([" London ", "london", None, "Paris,", ""]) == ["London", "Paris"]
+
+
+def test_guess_period() -> None:
+    assert guess_period("Hourly rate") is SalaryPeriod.HOUR
+    assert guess_period("Annual base salary") is SalaryPeriod.YEAR
+    assert guess_period("Base salary range") is None
+    assert guess_period("hourly", "annual") is None  # conflicting: don't guess
