@@ -6,6 +6,7 @@ import asyncio
 import time
 from datetime import UTC, datetime, timedelta
 
+import yaml
 from procrastinate import testing
 from sqlalchemy import select, update
 
@@ -124,9 +125,10 @@ def test_seed_spreads_new_sources_over_the_interval(db: str) -> None:
     now = datetime.now(UTC)
     with session_scope() as session:
         times = session.scalars(select(Source.next_run_at)).all()
-    assert len(times) == 6
+    n = len(yaml.safe_load((ROOT / "seeds" / "lever.yaml").read_text())["sources"])
+    assert len(times) == n
     assert all(now - timedelta(minutes=1) <= t <= now + timedelta(hours=12) for t in times)
-    assert len(set(times)) == 6
+    assert len(set(times)) == n
 
     # Seeding again leaves existing schedules alone.
     list(seed_database([ROOT / "seeds" / "lever.yaml"]))

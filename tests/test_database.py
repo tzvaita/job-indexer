@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import yaml
 from sqlalchemy import create_engine, inspect
 
 from tests.conftest import ROOT, alembic_config
@@ -49,16 +50,20 @@ def test_seed_and_serve(db: str) -> None:
     assert client.get("/").status_code == 200  # public search, empty
 
     seeds = [ROOT / "seeds" / "greenhouse.yaml", ROOT / "seeds" / "lever.yaml"]
+    n_gh, n_lever = (len(yaml.safe_load(f.read_text())["sources"]) for f in seeds)
     list(seed_database(seeds))
     list(seed_database(seeds))  # idempotent
     platforms = client.get("/v1/platforms").json()
     assert len(platforms) == 78  # the whole catalogue, most still planned
     with_sources = [(p["slug"], p["sources"], p["build_status"]) for p in platforms if p["sources"]]
-    assert with_sources == [("greenhouse", 5, "building"), ("lever", 6, "building")]
-    first = client.get("/v1/sources", params={"limit": 8}).json()
-    assert len(first["items"]) == 8 and first["next_cursor"]
-    rest = client.get("/v1/sources", params={"limit": 8, "cursor": first["next_cursor"]}).json()
+    assert with_sources == [("greenhouse", n_gh, "building"), ("lever", n_lever, "building")]
+    total = n_gh + n_lever
+    first = client.get("/v1/sources", params={"limit": total - 3}).json()
+    assert len(first["items"]) == total - 3 and first["next_cursor"]
+    rest = client.get(
+        "/v1/sources", params={"limit": total - 3, "cursor": first["next_cursor"]}
+    ).json()
     assert len(rest["items"]) == 3 and rest["next_cursor"] is None
     assert {s["id"] for s in first["items"]}.isdisjoint(s["id"] for s in rest["items"])
     lever = client.get("/v1/sources", params={"platform": "lever"}).json()["items"]
-    assert len(lever) == 6 and lever[0]["last_run_status"] is None
+    assert len(lever) == n_lever and lever[0]["last_run_status"] is None
