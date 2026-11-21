@@ -5,6 +5,7 @@ from __future__ import annotations
 from indexer.connectors.ashby import AshbyConnector
 from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.breezy import BreezyConnector
+from indexer.connectors.gem import GemConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.join import JoinConnector
 from indexer.connectors.lever import LeverConnector
@@ -31,6 +32,7 @@ CONNECTORS: dict[str, Connector] = {
         BreezyConnector(),
         RipplingConnector(),
         JoinConnector(),
+        GemConnector(),
     )
 }
 

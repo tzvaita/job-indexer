@@ -1,0 +1,90 @@
+[
+ {
+  "data": {
+   "oatsExternalJobPostings": {
+    "jobPostings": [
+     {
+      "id": "T2F0c0pvYlBvc3Q6Nzg0Nzk5Ng==",
+      "extId": "am9icG9zdDqcU2YrEu8UCmxePfuLm3J7",
+      "title": "SoC Design Verification Engineer",
+      "locations": [
+       {
+        "id": "30671",
+        "name": "Austin",
+        "city": "Austin",
+        "isoCountry": "USA",
+        "isRemote": true,
+        "extId": "bG9jOlvDWjkUObJvQh89NMDZBr0"
+       },
+       {
+        "id": "175488",
+        "name": "Remote",
+        "city": "",
+        "isoCountry": "USA",
+        "isRemote": true,
+        "extId": "bG9jOu_AMflPo6ORqdZdEidRqkQ"
+       }
+      ],
+      "job": {
+       "id": "T2F0c0pvYjo2NzU5ODg3",
+       "department": {
+        "id": "28276",
+        "name": "Engineering"
+       },
+       "locationType": "HYBRID",
+       "employmentType": "FULL_TIME"
+      }
+     },
+     {
+      "id": "T2F0c0pvYlBvc3Q6ODQ1MjA5NQ==",
+      "extId": "am9icG9zdDogHjcgRI1bBgSX0YetHpBl",
+      "title": "Field Applications Engineer",
+      "locations": [
+       {
+        "id": "175488",
+        "name": "Remote",
+        "city": "",
+        "isoCountry": "USA",
+        "isRemote": true,
+        "extId": "bG9jOu_AMflPo6ORqdZdEidRqkQ"
+       }
+      ],
+      "job": {
+       "id": "T2F0c0pvYjo3MTEyOTYx",
+       "department": {
+        "id": "28277",
+        "name": "Sales"
+       },
+       "locationType": "REMOTE",
+       "employmentType": "FULL_TIME"
+      }
+     },
+     {
+      "id": "T2F0c0pvYlBvc3Q6ODQ3ODYyMg==",
+      "extId": "am9icG9zdDqaRRQaeCAC1T6ARhosQhCn",
+      "title": "Pre Sales Solutions Architect",
+      "locations": [
+       {
+        "id": "175488",
+        "name": "Remote",
+        "city": "",
+        "isoCountry": "USA",
+        "isRemote": true,
+        "extId": "bG9jOu_AMflPo6ORqdZdEidRqkQ"
+       }
+      ],
+      "job": {
+       "id": "T2F0c0pvYjo3MTM5NDg5",
+       "department": {
+        "id": "28277",
+        "name": "Sales"
+       },
+       "locationType": "REMOTE",
+       "employmentType": "FULL_TIME"
+      }
+     }
+    ]
+   }
+  }
+ }
+]

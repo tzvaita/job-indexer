@@ -1,0 +1,154 @@
+# Gem.com employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/gem.csv.
+platform: gem
+sources:
+  - identifier: "fledge"  # 17 jobs
+    company_name: "Fledge"
+    url: "https://jobs.gem.com/fledge"
+  - identifier: "11x-ai"  # 11 jobs
+    company_name: "11X Ai"
+    url: "https://jobs.gem.com/11x-ai"
+  - identifier: "inspiresemi-com"  # 3 jobs
+    company_name: "Inspiresemi Com"
+    url: "https://jobs.gem.com/inspiresemi-com"
+  - identifier: "43north"  # 17 jobs
+    company_name: "43North"
+    url: "https://jobs.gem.com/43north"
+  - identifier: "suppliercanada-com"  # 1 jobs
+    company_name: "Suppliercanada Com"
+    url: "https://jobs.gem.com/suppliercanada-com"
+  - identifier: "seniorverse"  # 2 jobs
+    company_name: "Seniorverse"
+    url: "https://jobs.gem.com/seniorverse"
+  - identifier: "pally"  # 2 jobs
+    company_name: "Pally"
+    url: "https://jobs.gem.com/pally"
+  - identifier: "productboard-ats"  # 5 jobs
+    company_name: "Productboard Ats"
+    url: "https://jobs.gem.com/productboard-ats"
+  - identifier: "emerge-career"  # 4 jobs
+    company_name: "Emerge Career"
+    url: "https://jobs.gem.com/emerge-career"
+  - identifier: "shorebird-dev"  # 1 jobs
+    company_name: "Shorebird Dev"
+    url: "https://jobs.gem.com/shorebird-dev"
+  - identifier: "obin-ai"  # 21 jobs
+    company_name: "Obin Ai"
+    url: "https://jobs.gem.com/obin-ai"
+  - identifier: "avol"  # 4 jobs
+    company_name: "Avol"
+    url: "https://jobs.gem.com/avol"
+  - identifier: "fridayharbor-ai"  # 3 jobs
+    company_name: "Fridayharbor Ai"
+    url: "https://jobs.gem.com/fridayharbor-ai"
+  - identifier: "sunsethq-com"  # 1 jobs
+    company_name: "Sunsethq Com"
+    url: "https://jobs.gem.com/sunsethq-com"
+  - identifier: "ssg"  # 3 jobs
+    company_name: "Ssg"
+    url: "https://jobs.gem.com/ssg"
+  - identifier: "snout"  # 13 jobs
+    company_name: "Snout"
+    url: "https://jobs.gem.com/snout"
+  - identifier: "rain-aero"  # 3 jobs
+    company_name: "Rain Aero"
+    url: "https://jobs.gem.com/rain-aero"
+  - identifier: "bohler-"  # 148 jobs
+    company_name: "Bohler"
+    url: "https://jobs.gem.com/bohler-"
+  - identifier: "transluce"  # 10 jobs
+    company_name: "Transluce"
+    url: "https://jobs.gem.com/transluce"
+  - identifier: "betterbasket-ai"  # 1 jobs
+    company_name: "Betterbasket Ai"
+    url: "https://jobs.gem.com/betterbasket-ai"
+  - identifier: "smacktechnologies-com"  # 2 jobs
+    company_name: "Smacktechnologies Com"
+    url: "https://jobs.gem.com/smacktechnologies-com"
+  - identifier: "helm-health"  # 6 jobs
+    company_name: "Helm Health"
+    url: "https://jobs.gem.com/helm-health"
+  - identifier: "trojan-trading"  # 5 jobs
+    company_name: "Trojan Trading"
+    url: "https://jobs.gem.com/trojan-trading"
+  - identifier: "ultra"  # 13 jobs
+    company_name: "Ultra"
+    url: "https://jobs.gem.com/ultra"
+  - identifier: "farmers-business-network"  # 6 jobs
+    company_name: "Farmers Business Network"
+    url: "https://jobs.gem.com/farmers-business-network"
+  - identifier: "careers-readyon"  # 5 jobs
+    company_name: "Careers Readyon"
+    url: "https://jobs.gem.com/careers-readyon"
+  - identifier: "retailpath"  # 1 jobs
+    company_name: "Retailpath"
+    url: "https://jobs.gem.com/retailpath"
+  - identifier: "responsiv"  # 5 jobs
+    company_name: "Responsiv"
+    url: "https://jobs.gem.com/responsiv"
+  - identifier: "dragonfly-careers"  # 24 jobs
+    company_name: "Dragonfly Careers"
+    url: "https://jobs.gem.com/dragonfly-careers"
+  - identifier: "cloudanix-com"  # 11 jobs
+    company_name: "Cloudanix Com"
+    url: "https://jobs.gem.com/cloudanix-com"
+  - identifier: "blume-technologies"  # 3 jobs
+    company_name: "Blume Technologies"
+    url: "https://jobs.gem.com/blume-technologies"
+  - identifier: "redcar"  # 4 jobs
+    company_name: "Redcar"
+    url: "https://jobs.gem.com/redcar"
+  - identifier: "brewbird"  # 1 jobs
+    company_name: "Brewbird"
+    url: "https://jobs.gem.com/brewbird"
+  - identifier: "boost-robotics"  # 2 jobs
+    company_name: "Boost Robotics"
+    url: "https://jobs.gem.com/boost-robotics"
+  - identifier: "taro"  # 1 jobs
+    company_name: "Taro"
+    url: "https://jobs.gem.com/taro"
+  - identifier: "resprop"  # 68 jobs
+    company_name: "Resprop"
+    url: "https://jobs.gem.com/resprop"
+  - identifier: "bluejeanfinancial-com"  # 1 jobs
+    company_name: "Bluejeanfinancial Com"
+    url: "https://jobs.gem.com/bluejeanfinancial-com"
+  - identifier: "helix"  # 20 jobs
+    company_name: "Helix"
+    url: "https://jobs.gem.com/helix"
+  - identifier: "syndesus"  # 25 jobs
+    company_name: "Syndesus"
+    url: "https://jobs.gem.com/syndesus"
+  - identifier: "fountainplatform-com"  # 2 jobs
+    company_name: "Fountainplatform Com"
+    url: "https://jobs.gem.com/fountainplatform-com"
+  - identifier: "luzernrisk"  # 7 jobs
+    company_name: "Luzernrisk"
+    url: "https://jobs.gem.com/luzernrisk"
+  - identifier: "overwatch"  # 72 jobs
+    company_name: "Overwatch"
+    url: "https://jobs.gem.com/overwatch"
+  - identifier: "prohost-ai"  # 2 jobs
+    company_name: "Prohost Ai"
+    url: "https://jobs.gem.com/prohost-ai"
+  - identifier: "backops-ai"  # 20 jobs
+    company_name: "Backops Ai"
+    url: "https://jobs.gem.com/backops-ai"
+  - identifier: "ntop"  # 9 jobs
+    company_name: "Ntop"
+    url: "https://jobs.gem.com/ntop"
+  - identifier: "taxo-ai"  # 2 jobs
+    company_name: "Taxo Ai"
+    url: "https://jobs.gem.com/taxo-ai"
+  - identifier: "felix"  # 162 jobs
+    company_name: "Felix"
+    url: "https://jobs.gem.com/felix"
+  - identifier: "supio"  # 9 jobs
+    company_name: "Supio"
+    url: "https://jobs.gem.com/supio"
+  - identifier: "ironsite-ai"  # 22 jobs
+    company_name: "Ironsite Ai"
+    url: "https://jobs.gem.com/ironsite-ai"
+  - identifier: "plixai"  # 8 jobs
+    company_name: "Plixai"
+    url: "https://jobs.gem.com/plixai"

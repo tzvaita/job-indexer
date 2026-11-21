@@ -1,0 +1,33 @@
+[
+ {
+  "data": {
+   "oatsExternalJobPosting": {
+    "id": "T2F0c0pvYlBvc3Q6Nzg0Nzk5Ng==",
+    "title": "SoC Design Verification Engineer",
+    "descriptionHtml": "<h2><strong>About Us:</strong>&nbsp;&nbsp;</h2><div><br></div><div>At&nbsp;InspireSemi,&nbsp;we're&nbsp;not just building a chip;&nbsp;we're&nbsp;revolutionizing high-performance computing. Our groundbreaking architecture packs&nbsp;thousands of 64-bit CPU cores&nbsp;onto a single chip, all tightly integrated with a high-performance interconnect.&nbsp;We're&nbsp;driven by a mission to make high-performance computing more&nbsp;accessible and energy-efficient, with a developer-friendly programming model. Ready to make a real impact? Join our passionate team!&nbsp;&nbsp;</div><div><br></div><div><strong>Why Join&nbsp;InspireSemi?</strong>&nbsp;</div><div><br></div><ul><li class=\"\"><strong>Make an Impact:</strong>&nbsp;Your work will directly contribute to building a high-performance&nbsp;compute&nbsp;accelerator for scientific, AI, and other applications.&nbsp;</li><li class=\"\"><strong>Rewarding Compensation:</strong>&nbsp;We offer&nbsp;competitive salaries, benefits, and equity.&nbsp;</li><li class=\"\"><strong>Flexibility:</strong>&nbsp;Benefit from a&nbsp;hybrid work environment&nbsp;in our Austin offices, with exceptional candidates considered for&nbsp;fully remote&nbsp;work.&nbsp;</li><li class=\"\"><strong>Grow With Us:</strong>&nbsp;Contribute to the development and improvement of verification methodologies, tools, and automation scripts.&nbsp;</li></ul><div><br></div><div><strong>The Opportunity:</strong>&nbsp;&nbsp;</div><div><br></div><div>We are looking for a&nbsp;SoC Design Verification Engineer&nbsp;to&nbsp;support&nbsp;the complete verification of our innovative System-on-Chip (SoC). This critical role encompasses our&nbsp;RISC-V core, network, and 3rd-party peripheral IP integrations. You will&nbsp;be responsible for&nbsp;developing comprehensive verification plans, building testbenches, and ensuring the highest level of design quality and functional correctness before tape-out.&nbsp;</div><div><br></div><div><strong>What You'll Do:</strong>&nbsp;</div><div><br></div><ul><li class=\"\">Develop and execute&nbsp;verification plans&nbsp;for complex SoC digital designs.&nbsp;</li><li class=\"\">Create and maintain&nbsp;UVM/SystemVerilog&nbsp;based testbenches&nbsp;and environments.&nbsp;</li><li class=\"\">Write, debug, and execute&nbsp;constrained-random&nbsp;and directed test cases.&nbsp;</li><li class=\"\">Implement&nbsp;RISC-V ISA compliance tests.&nbsp;</li><li class=\"\">Perform functional coverage analysis and&nbsp;close coverage gaps.&nbsp;</li><li class=\"\">Perform regression runs,&nbsp;analyze failures, and drive bug closure.&nbsp;</li><li class=\"\">Connect simulations to real user interfaces, stimulus generators, and checkers.&nbsp;</li><li class=\"\">Collaborate closely with RTL design engineers, architects, and software teams.&nbsp;</li><li class=\"\">Contribute to the development and improvement of verification methodologies and automation scripts.&nbsp;</li><li class=\"\">Perform preliminary debug of discovered issues.&nbsp;</li></ul><div><br></div><div><strong>What You Bring:</strong>&nbsp;</div><div><br></div><ul><li class=\"\">A&nbsp;Bachelor's or&nbsp;Master's degree&nbsp;in Electrical, Electronics, or Computer Engineering (or related field).&nbsp;</li><li class=\"\">5+ years&nbsp;of hands-on experience in ASIC/SoC design verification.&nbsp;</li><li class=\"\">Strong&nbsp;proficiency&nbsp;in&nbsp;SystemVerilog, UVM, and simulation tools (e.g.,&nbsp;Xcelium).&nbsp;</li><li class=\"\">Solid understanding of&nbsp;digital design fundamentals, RTL design, and synthesis flow.&nbsp;</li><li class=\"\">Experience with&nbsp;functional coverage, assertions, and&nbsp;scoreboarding.&nbsp;</li><li class=\"\">Strong&nbsp;scripting and programming skills&nbsp;(Python, Perl, TCL, C/C++).&nbsp;</li><li class=\"\">Knowledge of common bus protocols (AXI, AHB, PCIe, DDR4/5, etc.).&nbsp;</li><li class=\"\">Working knowledge of version control and continuous integration tools (e.g.,&nbsp;Git, Jenkins, Jira, and&nbsp;Confluence).&nbsp;</li><li class=\"\">Solid debugging skills, analytical thinking, and attention to detail.&nbsp;</li></ul><div><br></div><div><strong>Bonus Points:</strong>&nbsp;</div><div><br></div><ul><li class=\"\">Experience with&nbsp;Formal&nbsp;verification&nbsp;(Conformal LEC).&nbsp;</li><li class=\"\">Hands-on experience with&nbsp;emulation systems&nbsp;(Zebu, Palladium) or&nbsp;FPGA prototypes.&nbsp;</li><li class=\"\">Experience with&nbsp;Cadence EDA tools.&nbsp;</li></ul><div>&nbsp;</div><div><br></div><div>If&nbsp;you're&nbsp;excited about pushing the boundaries of computing and working on truly innovative technology in a rewarding environment,&nbsp;we'd&nbsp;love to hear from you!&nbsp;</div><div><br></div>",
+    "extId": "am9icG9zdDqcU2YrEu8UCmxePfuLm3J7",
+    "firstPublishedTsSec": 1789415732,
+    "locations": [
+     {
+      "name": "Austin",
+      "city": "Austin",
+      "isoCountry": "USA",
+      "isRemote": true
+     },
+     {
+      "name": "Remote",
+      "city": "",
+      "isoCountry": "USA",
+      "isRemote": true
+     }
+    ],
+    "job": {
+     "locationType": "HYBRID",
+     "employmentType": "FULL_TIME",
+     "requisitionId": "R40"
+    },
+    "compensationHtml": null
+   }
+  }
+ }
+]

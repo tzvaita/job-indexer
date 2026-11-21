@@ -1,0 +1,98 @@
+[
+ {
+  "data": {
+   "oatsExternalJobPostings": {
+    "jobPostings": [
+     {
+      "id": "T2F0c0pvYlBvc3Q6MzU1NzQ4Ng==",
+      "extId": "am9icG9zdDpSL8m_a7bqt2aqL0A2fi2a",
+      "title": "Cellsense - Senior Mechanical Engineer",
+      "locations": [
+       {
+        "id": "32769",
+        "name": "NYC ",
+        "city": "New York",
+        "isoCountry": "USA",
+        "isRemote": false,
+        "extId": "bG9jOjx64dGj4Nn_ofTkX5gwijA"
+       },
+       {
+        "id": "32770",
+        "name": "Buffalo",
+        "city": "Buffalo",
+        "isoCountry": "USA",
+        "isRemote": false,
+        "extId": "bG9jOmmgMAZPMNdYpo-QQZHAvQQ"
+       }
+      ],
+      "job": {
+       "id": "T2F0c0pvYjoyNjg1Mjk0",
+       "department": {
+        "id": "58402",
+        "name": "CellSense"
+       },
+       "locationType": "IN_OFFICE",
+       "employmentType": "FULL_TIME"
+      }
+     },
+     {
+      "id": "T2F0c0pvYlBvc3Q6MzU1NzQ4Nw==",
+      "extId": "am9icG9zdDp2U8cvQ9550iTcLZCL3eZM",
+      "title": "Cellsense - Materials Scientist ",
+      "locations": [
+       {
+        "id": "32769",
+        "name": "NYC ",
+        "city": "New York",
+        "isoCountry": "USA",
+        "isRemote": false,
+        "extId": "bG9jOjx64dGj4Nn_ofTkX5gwijA"
+       },
+       {
+        "id": "32770",
+        "name": "Buffalo",
+        "city": "Buffalo",
+        "isoCountry": "USA",
+        "isRemote": false,
+        "extId": "bG9jOmmgMAZPMNdYpo-QQZHAvQQ"
+       }
+      ],
+      "job": {
+       "id": "T2F0c0pvYjoyNjg1Mjk3",
+       "department": {
+        "id": "58402",
+        "name": "CellSense"
+       },
+       "locationType": "IN_OFFICE",
+       "employmentType": "FULL_TIME"
+      }
+     },
+     {
+      "id": "T2F0c0pvYlBvc3Q6NDMyMTI5OA==",
+      "extId": "am9icG9zdDrKg9cdSlRM4Bma8D4atbab",
+      "title": "Floe - Founding Field Operations Lead ",
+      "locations": [
+       {
+        "id": "32770",
+        "name": "Buffalo",
+        "city": "Buffalo",
+        "isoCountry": "USA",
+        "isRemote": false,
+        "extId": "bG9jOmmgMAZPMNdYpo-QQZHAvQQ"
+       }
+      ],
+      "job": {
+       "id": "T2F0c0pvYjozNDM4NzU4",
+       "department": {
+        "id": "52217",
+        "name": "Floe"
+       },
+       "locationType": "HYBRID",
+       "employmentType": "FULL_TIME"
+      }
+     }
+    ]
+   }
+  }
+ }
+]
