@@ -34,7 +34,7 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - [ ] Connector checklists: two *scheduled* runs each for Greenhouse and Lever. The worker now schedules them; check the dashboard after a day.
 - [ ] Search result quality on real queries: ranking looks right on spot checks, but `ts_rank` scores bunch near 1.0 on long descriptions. Tune the weights or normalisation if ordering looks off.
 - [ ] Company names: "A/S" and similar slash forms split into separate words in `company_key`; revisit with the deduplication test set (step 6).
-- [ ] `docs/dependencies.md` doesn't exist yet: list procrastinate (and its psycopg-pool, python-dateutil, tzdata) there at handoff.
+- [ ] `docs/dependencies.md` is a draft (packages, services, the ats-scrapers employer lists); complete it at handoff.
 
 ## Decisions made with Tenny (2026-11-13)
 
@@ -146,13 +146,21 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - Ranking quality beyond spot checks.
 - The API under concurrent load.
 
+### 2026-11-21: step 5, connectors (in progress)
+
+Group A1 connectors, one commit each. Process per platform: probe the endpoint live, save trimmed fixtures, write the connector and tests, `indexer seed-candidates` to find ~50 boards with jobs from the ats-scrapers list, run a few through the database twice, write `docs/connectors/<platform>.md`.
+
+- **New command** `indexer seed-candidates PLATFORM CSV`: dry-runs candidates (listing only) in a fixed shuffled order and writes those with at least one job to `seeds/<platform>.yaml`, keeping existing entries.
+- **Changed run status rule:** a posting that fails validation no longer makes the run `partial`; it is counted in the new `runs.invalid_count` and shown on the runs page. Found on OpenAI's board (one posting with an empty title), which would otherwise never have been able to close anything. Partial now means only failed fetches, as CLAUDE.md defines it.
+- **Ashby:** done except two scheduled runs. 50 boards seeded; live runs of 5 boards (1,330 jobs, 1 invalid), second runs unchanged.
+
 ## After a restart
 
 ```bash
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 87 passed
+uv run pytest -q              # should be 102 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

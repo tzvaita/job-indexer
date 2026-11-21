@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Iterator
+import csv
+import json
+from collections.abc import Callable, Iterable, Iterator
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -42,3 +46,101 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
                 )
                 count += 1
         yield path, (1, count)
+
+
+@dataclass
+class CandidateResult:
+    identifier: str
+    company_name: str | None
+    url: str | None
+    status: str
+    listed: int
+    valid: int
+    invalid: int
+    error: str | None
+
+
+def read_candidates(path: Path) -> list[dict[str, str]]:
+    """Rows from an employer list CSV with columns name, slug, url (ats-scrapers format)."""
+    with path.open(newline="", encoding="utf-8") as fh:
+        return [row for row in csv.DictReader(fh) if (row.get("slug") or "").strip()]
+
+
+async def check_candidates(
+    platform: str,
+    rows: list[dict[str, str]],
+    *,
+    want: int,
+    max_tries: int,
+    make_ctx: Callable[[], Any],
+    on_result: Callable[[CandidateResult], None] | None = None,
+) -> list[CandidateResult]:
+    """Dry-run listing (no detail requests) for candidates until `want` have open jobs.
+
+    Each candidate costs the requests its job list needs, at the connector's rate limit.
+    """
+    from indexer.connectors import get_connector
+    from indexer.pipeline import dry_run
+
+    connector = get_connector(platform)
+    results: list[CandidateResult] = []
+    found = 0
+    for row in rows[:max_tries]:
+        if found >= want:
+            break
+        ref = connector.detect(row.get("url") or "") or SourceRef(
+            platform=platform, identifier=row["slug"].strip().lower()
+        )
+        ref = SourceRef(platform, ref.identifier, ref.url, (row.get("name") or "").strip() or None)
+        async with make_ctx() as ctx:
+            result = await dry_run(connector, ref, ctx, details=False)
+        item = CandidateResult(
+            identifier=ref.identifier,
+            company_name=ref.company_name,
+            url=ref.url,
+            status=result.status,
+            listed=result.listed,
+            valid=len(result.records),
+            invalid=len(result.invalid),
+            error=result.error_class,
+        )
+        results.append(item)
+        if item.status != "failed" and item.valid > 0:
+            found += 1
+        if on_result:
+            on_result(item)
+    return results
+
+
+def write_seed_file(
+    path: Path, platform: str, kept: list[CandidateResult], header: list[str]
+) -> int:
+    """Merge kept candidates into seeds/<platform>.yaml; existing entries stay first."""
+    existing: list[dict[str, Any]] = []
+    if path.exists():
+        existing = (yaml.safe_load(path.read_text()) or {}).get("sources") or []
+    have = {str(e["identifier"]).lower() for e in existing}
+    added = 0
+    lines = [f"# {h}" for h in header] + [f"platform: {platform}", "sources:"]
+    for e in existing:
+        lines.append(f"  - identifier: {_yaml_str(e['identifier'])}")
+        if e.get("company_name"):
+            lines.append(f"    company_name: {_yaml_str(e['company_name'])}")
+        if e.get("url"):
+            lines.append(f"    url: {_yaml_str(e['url'])}")
+    for c in kept:
+        if c.identifier in have:
+            continue
+        have.add(c.identifier)
+        added += 1
+        lines.append(f"  - identifier: {_yaml_str(c.identifier)}  # {c.valid} jobs")
+        if c.company_name:
+            lines.append(f"    company_name: {_yaml_str(c.company_name)}")
+        if c.url:
+            lines.append(f"    url: {_yaml_str(c.url)}")
+    path.write_text("\n".join(lines) + "\n")
+    return added
+
+
+def _yaml_str(value: Any) -> str:
+    return json.dumps(str(value), ensure_ascii=False)  # JSON strings are valid YAML

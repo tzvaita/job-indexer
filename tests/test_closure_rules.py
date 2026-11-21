@@ -233,3 +233,20 @@ async def test_coverage_drop_raises_alert(db: str) -> None:
     [alert] = alerts()
     assert alert.type == "coverage_drop"
     assert alert.details["fields"]["salary"] == {"previous": 1.0, "current": 0.0}
+
+
+async def test_an_invalid_posting_does_not_block_closures(db: str) -> None:
+    listing = jobs()
+    listing[5]["title"] = ""  # published without a title: fails validation
+    gone = listing[0]
+    board = FakeGreenhouse(listing)
+    source_id = add_source("greenhouse", "discord")
+    r1 = await board.run(source_id)
+    assert (r1.status, len(r1.invalid)) == ("ok", 1)
+    assert last_run().invalid_count == 1
+
+    board.jobs = [j for j in listing if j is not gone]
+    await board.run(source_id)
+    r3 = await board.run(source_id)
+    assert (r3.status, r3.closed) == ("ok", 1)
+    assert postings(source_id)[str(gone["id"])].status == "closed"

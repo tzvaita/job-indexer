@@ -175,7 +175,7 @@ def test_overview_counts(populated: dict[str, int]) -> None:
     assert o.failure_rate == pytest.approx(1 / 3)
     assert sorted(s.identifier for s in o.stale) == ["beta", "gamma"]
     assert sum(len(tiles) for _, _, tiles in o.groups) == 78
-    assert o.status_counts == {"building": 2, "planned": 76}
+    assert o.status_counts == {"building": len(CONNECTORS), "planned": 78 - len(CONNECTORS)}
 
     html = TestClient(_app()).get("/dashboard/").text
     assert "33.3%" in html

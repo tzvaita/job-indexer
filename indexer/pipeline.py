@@ -184,7 +184,10 @@ async def collect(
             continue
         result.items.append(Item(raw=raw, record=record, listing_hash=lhash))
 
-    if result.detail_failures or result.invalid:
+    # Partial means something could not be fetched (CLAUDE.md section 8). A posting that
+    # fails validation was still listed, so it counts as present and cannot cause a wrong
+    # closure; it is counted on the run (invalid_count) instead.
+    if result.detail_failures:
         result.status = "partial"
     _count_transport(result, ctx)
     return result
@@ -393,6 +396,7 @@ def apply(
     run.missing_count = result.missing
     run.closed_count, run.reopened_count = result.closed, result.reopened
     run.closures_held = result.closures_held is not None
+    run.invalid_count = len(result.invalid)
     run.field_coverage = result.coverage()
     _check_coverage(session, source_id, run_id, result)
 

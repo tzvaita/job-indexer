@@ -251,6 +251,62 @@ def schedule() -> None:
     typer.echo(f"queued {len(queued)} source(s)" + (f": {queued}" if queued else ""))
 
 
+@app.command("seed-candidates")
+def seed_candidates(
+    platform: Annotated[str, typer.Argument(help="Platform slug")],
+    csv_file: Annotated[Path, typer.Argument(help="Employer list: CSV with name,slug,url")],
+    want: Annotated[int, typer.Option(help="Stop after this many boards with jobs")] = 50,
+    max_tries: Annotated[int, typer.Option(help="Candidates to try at most")] = 150,
+    sample_seed: Annotated[int, typer.Option(help="Shuffle seed (repeatable picks)")] = 1,
+    first: Annotated[
+        list[str] | None, typer.Option(help="Identifiers to try first (repeat the option)")
+    ] = None,
+    source_note: Annotated[str, typer.Option(help="Where the list came from")] = "",
+) -> None:
+    """Dry-run candidate employers and write those with open jobs to seeds/<platform>.yaml."""
+    import random
+    from datetime import date
+
+    from indexer.seeding import check_candidates, read_candidates, write_seed_file
+
+    connector = get_connector(platform)
+    rows = read_candidates(csv_file)
+    random.Random(sample_seed).shuffle(rows)
+    if first:
+        wanted = {f.lower() for f in first}
+        rows = [r for r in rows if r["slug"].lower() in wanted] + [
+            r for r in rows if r["slug"].lower() not in wanted
+        ]
+
+    def show(c) -> None:  # noqa: ANN001
+        mark = "keep" if c.status != "failed" and c.valid else "skip"
+        extra = f" invalid={c.invalid}" if c.invalid else ""
+        typer.echo(f"{mark} {c.identifier:<40} {c.status:<8} jobs={c.valid}{extra} {c.error or ''}")
+
+    results = asyncio.run(
+        check_candidates(
+            platform,
+            rows,
+            want=want,
+            max_tries=max_tries,
+            make_ctx=lambda: _fetch_context(connector),
+            on_result=show,
+        )
+    )
+    kept = [c for c in results if c.status != "failed" and c.valid]
+    header = [
+        f"{connector.name} employers. Checked live on {date.today():%Y-%m-%d} with"
+        " `indexer seed-candidates`: each listed at least one job (count after #).",
+    ]
+    if source_note:
+        header.append(f"Candidates from {source_note}.")
+    added = write_seed_file(SEEDS_DIR / f"{platform}.yaml", platform, kept, header)
+    tried = len(results)
+    typer.echo(
+        f"{platform}: tried {tried}, {len(kept)} with jobs, {added} added to seeds/{platform}.yaml"
+    )
+
+
 @app.command("reindex-jobs")
 def reindex_jobs() -> None:
     """Create missing jobs and refresh every job's fields and search index."""

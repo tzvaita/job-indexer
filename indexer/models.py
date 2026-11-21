@@ -101,6 +101,8 @@ class Run(Base):
     missing_count: Mapped[int] = mapped_column(Integer, server_default="0")
     closed_count: Mapped[int] = mapped_column(Integer, server_default="0")
     reopened_count: Mapped[int] = mapped_column(Integer, server_default="0")
+    # Listed postings that failed validation (not saved; still count as present).
+    invalid_count: Mapped[int] = mapped_column(Integer, server_default="0")
     # A safety check (zero results, big drop) stopped this run from closing anything.
     closures_held: Mapped[bool] = mapped_column(Boolean, server_default="false")
     field_coverage: Mapped[dict[str, Any] | None] = mapped_column(JSONB)

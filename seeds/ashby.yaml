@@ -1,0 +1,154 @@
+# Ashby employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #).
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/ashby.csv.
+platform: ashby
+sources:
+  - identifier: "linear"  # 32 jobs
+    company_name: "Linear"
+    url: "https://jobs.ashbyhq.com/linear"
+  - identifier: "openai"  # 851 jobs
+    company_name: "OpenAI"
+    url: "https://jobs.ashbyhq.com/openai"
+  - identifier: "ramp"  # 187 jobs
+    company_name: "Ramp"
+    url: "https://jobs.ashbyhq.com/ramp"
+  - identifier: "supabase"  # 80 jobs
+    company_name: "Supabase"
+    url: "https://jobs.ashbyhq.com/supabase"
+  - identifier: "posthog"  # 9 jobs
+    company_name: "Posthog"
+    url: "https://jobs.ashbyhq.com/posthog"
+  - identifier: "notion"  # 170 jobs
+    company_name: "Notion"
+    url: "https://jobs.ashbyhq.com/notion"
+  - identifier: "vmax"  # 6 jobs
+    company_name: "Vmax AI Corp"
+    url: "https://jobs.ashbyhq.com/vmax"
+  - identifier: "infinitus"  # 10 jobs
+    company_name: "Infinitus Systems"
+    url: "https://jobs.ashbyhq.com/infinitus"
+  - identifier: "fr"  # 8 jobs
+    company_name: "Maya HTT (FR)"
+    url: "https://jobs.ashbyhq.com/fr"
+  - identifier: "amagistechcareers"  # 2 jobs
+    company_name: "AmagisTech"
+    url: "https://jobs.ashbyhq.com/amagistechcareers"
+  - identifier: "myriad-ai"  # 4 jobs
+    company_name: "Myriad AI"
+    url: "https://jobs.ashbyhq.com/myriad-ai"
+  - identifier: "aibidia"  # 2 jobs
+    company_name: "Aibidia"
+    url: "https://jobs.ashbyhq.com/aibidia"
+  - identifier: "snowball"  # 12 jobs
+    company_name: "Snowball"
+    url: "https://jobs.ashbyhq.com/snowball"
+  - identifier: "snd"  # 2 jobs
+    company_name: "Social News Desk"
+    url: "https://jobs.ashbyhq.com/snd"
+  - identifier: "equi"  # 3 jobs
+    company_name: "Equi"
+    url: "https://jobs.ashbyhq.com/equi"
+  - identifier: "faculty"  # 91 jobs
+    company_name: "Faculty"
+    url: "https://jobs.ashbyhq.com/faculty"
+  - identifier: "reinforce-labs-inc"  # 1 jobs
+    company_name: "Reinforce Labs, Inc."
+    url: "https://jobs.ashbyhq.com/reinforce-labs-inc"
+  - identifier: "mural"  # 12 jobs
+    company_name: "Mural"
+    url: "https://jobs.ashbyhq.com/mural"
+  - identifier: "capchase"  # 7 jobs
+    company_name: "Capchase"
+    url: "https://jobs.ashbyhq.com/capchase"
+  - identifier: "binti"  # 15 jobs
+    company_name: "Binti"
+    url: "https://jobs.ashbyhq.com/binti"
+  - identifier: "fonzi"  # 4 jobs
+    company_name: "Fonzi"
+    url: "https://jobs.ashbyhq.com/fonzi"
+  - identifier: "archil"  # 2 jobs
+    company_name: "Archil"
+    url: "https://jobs.ashbyhq.com/archil"
+  - identifier: "kueski"  # 5 jobs
+    company_name: "Kueski"
+    url: "https://jobs.ashbyhq.com/kueski"
+  - identifier: "neko-health"  # 112 jobs
+    company_name: "Neko Health"
+    url: "https://jobs.ashbyhq.com/neko-health"
+  - identifier: "verne robotics"  # 8 jobs
+    company_name: "Verne"
+    url: "https://jobs.ashbyhq.com/verne%20robotics"
+  - identifier: "simular"  # 22 jobs
+    company_name: "Simular"
+    url: "https://jobs.ashbyhq.com/simular"
+  - identifier: "rose rocket"  # 1 jobs
+    company_name: "Rose Rocket"
+    url: "https://jobs.ashbyhq.com/rose%20rocket"
+  - identifier: "reklamehealth"  # 7 jobs
+    company_name: "Reklame Health"
+    url: "https://jobs.ashbyhq.com/reklamehealth"
+  - identifier: "generalist"  # 39 jobs
+    company_name: "Generalist"
+    url: "https://jobs.ashbyhq.com/generalist"
+  - identifier: "pliant"  # 30 jobs
+    company_name: "Pliant"
+    url: "https://jobs.ashbyhq.com/pliant"
+  - identifier: "niural"  # 27 jobs
+    company_name: "Niural"
+    url: "https://jobs.ashbyhq.com/niural"
+  - identifier: "american-turbines"  # 13 jobs
+    company_name: "American Turbines"
+    url: "https://jobs.ashbyhq.com/american-turbines"
+  - identifier: "widgetfactory"  # 3 jobs
+    company_name: "idlexperts"
+    url: "https://jobs.ashbyhq.com/widgetfactory"
+  - identifier: "cartesia"  # 23 jobs
+    company_name: "Cartesia"
+    url: "https://jobs.ashbyhq.com/cartesia"
+  - identifier: "creem"  # 3 jobs
+    company_name: "Armitage Labs"
+    url: "https://jobs.ashbyhq.com/creem"
+  - identifier: "kinship"  # 9 jobs
+    company_name: "Kinship"
+    url: "https://jobs.ashbyhq.com/kinship"
+  - identifier: "secureframe"  # 10 jobs
+    company_name: "Secureframe"
+    url: "https://jobs.ashbyhq.com/secureframe"
+  - identifier: "delphina"  # 3 jobs
+    company_name: "Delphina"
+    url: "https://jobs.ashbyhq.com/delphina"
+  - identifier: "polygon-labs"  # 6 jobs
+    company_name: "Polygon Labs"
+    url: "https://jobs.ashbyhq.com/polygon-labs"
+  - identifier: "rivermont-schools"  # 26 jobs
+    company_name: "Rivermont Schools"
+    url: "https://jobs.ashbyhq.com/rivermont-schools"
+  - identifier: "summer-robotics"  # 1 jobs
+    company_name: "Summer Robotics"
+    url: "https://jobs.ashbyhq.com/summer-robotics"
+  - identifier: "oviva"  # 28 jobs
+    company_name: "Oviva"
+    url: "https://jobs.ashbyhq.com/oviva"
+  - identifier: "adaptive-innovations"  # 10 jobs
+    company_name: "Adaptive Innovations"
+    url: "https://jobs.ashbyhq.com/adaptive-innovations"
+  - identifier: "noda-ai"  # 27 jobs
+    company_name: "NODA AI"
+    url: "https://jobs.ashbyhq.com/noda-ai"
+  - identifier: "cursor"  # 89 jobs
+    company_name: "cursor"
+    url: "https://jobs.ashbyhq.com/cursor"
+  - identifier: "versemedical"  # 30 jobs
+    company_name: "Verse Medical"
+    url: "https://jobs.ashbyhq.com/versemedical"
+  - identifier: "sgnlai"  # 5 jobs
+    company_name: "SGNL.ai"
+    url: "https://jobs.ashbyhq.com/sgnlai"
+  - identifier: "pylon-labs"  # 12 jobs
+    company_name: "Pylon"
+    url: "https://jobs.ashbyhq.com/pylon-labs"
+  - identifier: "padlet"  # 20 jobs
+    company_name: "Padlet"
+    url: "https://jobs.ashbyhq.com/padlet"
+  - identifier: "listenlabs"  # 34 jobs
+    company_name: "Listen Labs"
+    url: "https://jobs.ashbyhq.com/listenlabs"
