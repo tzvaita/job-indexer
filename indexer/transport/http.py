@@ -100,6 +100,36 @@ class FetchContext:
 
     async def get(self, url: str, params: dict[str, Any] | None = None) -> httpx.Response:
         """GET with rate limiting and retries. Raises FetchError on final failure."""
+        return await self.request("GET", url, params=params)
+
+    async def post_json(
+        self,
+        url: str,
+        payload: Any,
+        *,
+        headers: dict[str, str] | None = None,
+    ) -> Any:
+        """POST a JSON body and decode the JSON answer (GraphQL, search APIs).
+
+        Retried like GET. Only use it for read-only queries that are safe to repeat.
+        """
+        response = await self.request("POST", url, json=payload, headers=headers)
+        try:
+            return response.json()
+        except ValueError as exc:
+            self._record(url, response.status_code, "invalid JSON", 1)
+            raise FetchError(url, response.status_code, "invalid JSON") from exc
+
+    async def request(
+        self,
+        method: str,
+        url: str,
+        *,
+        params: dict[str, Any] | None = None,
+        json: Any = None,
+        headers: dict[str, str] | None = None,
+    ) -> httpx.Response:
+        """One request with rate limiting and retries. Raises FetchError on final failure."""
         assert self._client is not None, "use FetchContext as an async context manager"
         host = urlsplit(url).netloc
         last_status: int | None = None
@@ -109,7 +139,9 @@ class FetchContext:
             self.requests += 1
             retry_after: float | None = None
             try:
-                response = await self._client.get(url, params=params)
+                response = await self._client.request(
+                    method, url, params=params, json=json, headers=headers
+                )
             except httpx.HTTPError as exc:
                 last_status, last_error = None, f"{type(exc).__name__}: {exc}"
             else:

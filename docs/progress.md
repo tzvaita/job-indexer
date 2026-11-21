@@ -162,6 +162,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Pinpoint:** done except two scheduled runs. 50 companies seeded; five run twice (499 postings, none invalid). Posting dates come from each job page's JSON-LD (new/changed postings only). Shared normaliser: fixed-term now maps to temporary on every platform.
 - **Breezy HR:** done except two scheduled runs. 50 companies seeded; five run twice (215 positions, none invalid). Descriptions from job pages (JSON-LD, else the page's description block). Added a shared salary-text parser (`parse_salary_text`).
 - **Rippling:** done except two scheduled runs. 50 boards seeded; five run twice (250 jobs, none invalid). List plus a detail call per new/changed job, all on api.rippling.com.
+- **JOIN.com:** done except two scheduled runs. 50 companies seeded; five run twice (68 jobs, none invalid). Company page for the id (domain-checked), JOIN's internal GraphQL list, job-page JSON-LD. Uses an internal API: terms of use matter more here. The shared fetch layer gained `post_json` (also needed for Gem and Workday).
 
 ## After a restart
 
@@ -169,7 +170,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 182 passed
+uv run pytest -q              # should be 190 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

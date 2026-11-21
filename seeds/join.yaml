@@ -1,0 +1,154 @@
+# JOIN.com employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/join_com.csv.
+platform: join
+sources:
+  - identifier: "mover"  # 1 jobs
+    company_name: "MOVER Film"
+    url: "https://join.com/companies/mover"
+  - identifier: "movesell"  # 3 jobs
+    company_name: "MOVESELL GmbH"
+    url: "https://join.com/companies/movesell"
+  - identifier: "troodon-torsysteme"  # 2 jobs
+    company_name: "Troodon-Torsysteme GmbH"
+    url: "https://join.com/companies/troodon-torsysteme"
+  - identifier: "autohaus-determannde"  # 1 jobs
+    company_name: "Autohaus Determann GmbH & Co. KG"
+    url: "https://join.com/companies/autohaus-determannde"
+  - identifier: "tomorrowbiostasis"  # 2 jobs
+    company_name: "Tomorrow Biostasis GmbH"
+    url: "https://join.com/companies/tomorrowbiostasis"
+  - identifier: "bohnzirlewagen"  # 3 jobs
+    company_name: "BOHNZIRLEWAGEN"
+    url: "https://join.com/companies/bohnzirlewagen"
+  - identifier: "pappers5"  # 3 jobs
+    company_name: "Alter Recrut"
+    url: "https://join.com/companies/pappers5"
+  - identifier: "raabe-sanitaer"  # 2 jobs
+    company_name: "Raabe Sanitär GmbH"
+    url: "https://join.com/companies/raabe-sanitaer"
+  - identifier: "greco-car"  # 1 jobs
+    company_name: "GRECO Carrosserie"
+    url: "https://join.com/companies/greco-car"
+  - identifier: "lr-kaeltede"  # 2 jobs
+    company_name: "L&R Kältetechnik GmbH & Co. KG"
+    url: "https://join.com/companies/lr-kaeltede"
+  - identifier: "get-it-easy"  # 1 jobs
+    company_name: "get-IT-easy e.K."
+    url: "https://join.com/companies/get-it-easy"
+  - identifier: "abp-communicationcom"  # 1 jobs
+    company_name: "FAIR IDEA EXHIBITS"
+    url: "https://join.com/companies/abp-communicationcom"
+  - identifier: "aawid"  # 13 jobs
+    company_name: "AAWID - Allgemeines Aus- und Weiterbildungsinstitut Deutschland GmbH"
+    url: "https://join.com/companies/aawid"
+  - identifier: "haus-sickte"  # 4 jobs
+    company_name: "Senioren- und Therapiezentrum Am Herrenhaus Sickte GmbH"
+    url: "https://join.com/companies/haus-sickte"
+  - identifier: "om-bergde"  # 2 jobs
+    company_name: "Online Marketing Berg GmbH"
+    url: "https://join.com/companies/om-bergde"
+  - identifier: "anthropos"  # 4 jobs
+    company_name: "Anthropos"
+    url: "https://join.com/companies/anthropos"
+  - identifier: "ghh-bonatrans"  # 3 jobs
+    company_name: "Gutehoffnungshütte Radsatz GmbH"
+    url: "https://join.com/companies/ghh-bonatrans"
+  - identifier: "lebenshilfe-judenburgat"  # 1 jobs
+    company_name: "Lebenshilfe Region Judenburg"
+    url: "https://join.com/companies/lebenshilfe-judenburgat"
+  - identifier: "tinymonster"  # 1 jobs
+    company_name: "Tiny Monster GmbH"
+    url: "https://join.com/companies/tinymonster"
+  - identifier: "nedcreatives"  # 2 jobs
+    company_name: "Ned Creatives"
+    url: "https://join.com/companies/nedcreatives"
+  - identifier: "luxurydreams"  # 2 jobs
+    company_name: "LUXURY DREAMS"
+    url: "https://join.com/companies/luxurydreams"
+  - identifier: "certuria"  # 1 jobs
+    company_name: "CERTURIA"
+    url: "https://join.com/companies/certuria"
+  - identifier: "lerdon"  # 2 jobs
+    company_name: "ETL | Lerdon Steuerberatungsgesellschaft mbH"
+    url: "https://join.com/companies/lerdon"
+  - identifier: "ib-roederde"  # 1 jobs
+    company_name: "Ingenieurbüro Ulrich Röder GmbH"
+    url: "https://join.com/companies/ib-roederde"
+  - identifier: "simunich"  # 2 jobs
+    company_name: "SIMunich GmbH"
+    url: "https://join.com/companies/simunich"
+  - identifier: "sogema"  # 2 jobs
+    company_name: "Sogema Software GmbH"
+    url: "https://join.com/companies/sogema"
+  - identifier: "exzellentejobs"  # 18 jobs
+    company_name: "Exzellente Jobs"
+    url: "https://join.com/companies/exzellentejobs"
+  - identifier: "everflow-excellence"  # 2 jobs
+    company_name: "Everflow Excellence GmbH"
+    url: "https://join.com/companies/everflow-excellence"
+  - identifier: "labor"  # 1 jobs
+    company_name: "Labor - Agentur für moderne Kommunikation GmbH"
+    url: "https://join.com/companies/labor"
+  - identifier: "beck-industries"  # 9 jobs
+    company_name: "BC Deutschland GmbH"
+    url: "https://join.com/companies/beck-industries"
+  - identifier: "lodige"  # 9 jobs
+    company_name: "Lödige Industries GmbH"
+    url: "https://join.com/companies/lodige"
+  - identifier: "felstechnik"  # 13 jobs
+    company_name: "Gasser Felstechnik AG"
+    url: "https://join.com/companies/felstechnik"
+  - identifier: "hexpol"  # 2 jobs
+    company_name: "HEXPOL TPE GmbH"
+    url: "https://join.com/companies/hexpol"
+  - identifier: "lumamedde"  # 1 jobs
+    company_name: "LumaMed"
+    url: "https://join.com/companies/lumamedde"
+  - identifier: "gescabs"  # 1 jobs
+    company_name: "GESCAB"
+    url: "https://join.com/companies/gescabs"
+  - identifier: "herzensweg-juliade"  # 1 jobs
+    company_name: "Julia Schüler"
+    url: "https://join.com/companies/herzensweg-juliade"
+  - identifier: "data-assessment"  # 2 jobs
+    company_name: "Data Assessment Solutions GmbH"
+    url: "https://join.com/companies/data-assessment"
+  - identifier: "trafficdesign"  # 5 jobs
+    company_name: "trafficdesign GmbH"
+    url: "https://join.com/companies/trafficdesign"
+  - identifier: "advimed-koblenz"  # 2 jobs
+    company_name: "ADVIMED Koblenz Steuerberatungsgesellschaft mbH"
+    url: "https://join.com/companies/advimed-koblenz"
+  - identifier: "taepfiltercom"  # 1 jobs
+    company_name: "tāep"
+    url: "https://join.com/companies/taepfiltercom"
+  - identifier: "wbich"  # 2 jobs
+    company_name: "WBI AG"
+    url: "https://join.com/companies/wbich"
+  - identifier: "drjasperde"  # 2 jobs
+    company_name: "Dental Team Stachus MVZ GmbH"
+    url: "https://join.com/companies/drjasperde"
+  - identifier: "restaurantepasapan"  # 4 jobs
+    company_name: "Balandrino Gastronómica S.L."
+    url: "https://join.com/companies/restaurantepasapan"
+  - identifier: "aleno"  # 1 jobs
+    company_name: "aleno Deutschland GmbH"
+    url: "https://join.com/companies/aleno"
+  - identifier: "eibacher-hof"  # 1 jobs
+    company_name: "Eibacher Hof GmbH"
+    url: "https://join.com/companies/eibacher-hof"
+  - identifier: "ksr-swissch"  # 1 jobs
+    company_name: "KSR Swiss GmbH"
+    url: "https://join.com/companies/ksr-swissch"
+  - identifier: "velayatravelcom"  # 1 jobs
+    company_name: "Velaya Travel"
+    url: "https://join.com/companies/velayatravelcom"
+  - identifier: "isatalent"  # 5 jobs
+    company_name: "Is@talent"
+    url: "https://join.com/companies/isatalent"
+  - identifier: "instantservice"  # 15 jobs
+    company_name: "Instant Service AG"
+    url: "https://join.com/companies/instantservice"
+  - identifier: "wundermobility"  # 1 jobs
+    company_name: "Wunder Mobility"
+    url: "https://join.com/companies/wundermobility"

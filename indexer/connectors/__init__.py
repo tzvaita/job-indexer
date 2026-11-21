@@ -6,6 +6,7 @@ from indexer.connectors.ashby import AshbyConnector
 from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.breezy import BreezyConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
+from indexer.connectors.join import JoinConnector
 from indexer.connectors.lever import LeverConnector
 from indexer.connectors.personio import PersonioConnector
 from indexer.connectors.pinpoint import PinpointConnector
@@ -29,6 +30,7 @@ CONNECTORS: dict[str, Connector] = {
         PinpointConnector(),
         BreezyConnector(),
         RipplingConnector(),
+        JoinConnector(),
     )
 }
 

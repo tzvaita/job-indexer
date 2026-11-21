@@ -1,0 +1,66 @@
+{
+ "data": {
+  "publicJobs": {
+   "items": [
+    {
+     "id": 14292340,
+     "idParam": "16930743-initiativbewerbung-m-w-d-gestalte-mit-uns-die-zukunft-von-movesell",
+     "title": "Initiativbewerbung (m/w/d) \u2013 Gestalte mit uns die Zukunft von MOVESELL",
+     "createdAt": "2025-06-07T05:34:57.101Z",
+     "workplaceType": "ONSITE",
+     "remoteType": null,
+     "city": {
+      "cityName": "Kiel",
+      "countryName": "Germany"
+     },
+     "category": {
+      "name": "Other"
+     },
+     "employmentType": {
+      "name": "Employee"
+     }
+    },
+    {
+     "id": 14292343,
+     "idParam": "16939516-sales-development-representative-werkstudent-in",
+     "title": "Sales Development Representative (Werkstudent:in)",
+     "createdAt": "2025-06-07T05:34:57.102Z",
+     "workplaceType": "ONSITE",
+     "remoteType": null,
+     "city": {
+      "cityName": "Kiel",
+      "countryName": "Germany"
+     },
+     "category": {
+      "name": "Pre-Sales"
+     },
+     "employmentType": {
+      "name": "Internship"
+     }
+    },
+    {
+     "id": 14292342,
+     "idParam": "16934611-sales-manager-in-vollzeit",
+     "title": "Sales Manager:in (Vollzeit)",
+     "createdAt": "2025-06-07T05:34:57.102Z",
+     "workplaceType": "ONSITE",
+     "remoteType": null,
+     "city": {
+      "cityName": "Kiel",
+      "countryName": "Germany"
+     },
+     "category": {
+      "name": "Sales"
+     },
+     "employmentType": {
+      "name": "Employee"
+     }
+    }
+   ],
+   "pageInfo": {
+    "pageCount": 1,
+    "rowCount": 3
+   }
+  }
+ }
+}
