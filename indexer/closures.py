@@ -105,7 +105,7 @@ def close_postings(session: Session, posting_ids: list[int], *, run_id: int, now
         )
         for pid in closed
     )
-    sync_jobs(session, closed)  # a job closes when its last open posting does
+    sync_jobs(session, closed, rematch=False)  # a job closes when its last posting does
     return len(closed)
 
 

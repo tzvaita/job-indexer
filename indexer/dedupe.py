@@ -1,0 +1,183 @@
+"""Deduplication: is this the same opening as that? (CLAUDE.md section 9)
+
+Signals, strongest first:
+1. Same application URL (tracking parameters already stripped), when that URL is
+   unique within each posting's own source. A generic "apply here" link shared by a
+   source's jobs says nothing.
+2. Same company and same requisition ID, unique within each source, and titles that
+   share at least one word (two ATSs at one company can number requisitions apart).
+3. Same company, same normalised title, an overlapping location, and description text
+   at least DESCRIPTION_SIMILARITY alike.
+
+Never merged: two postings of one source (the platform's own ID keeps them apart),
+and postings that only share a title. Same title in two cities is two jobs.
+
+Everything here is pure: the pipeline (jobs.py) and the labelled test set
+(tests/test_dedupe.py) use the same functions.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import unicodedata
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+
+from indexer.normalise import company_key
+
+DESCRIPTION_SIMILARITY = 0.7  # Jaccard of 5-word shingles
+SHINGLE_WORDS = 5
+
+# Gender and diversity markers that some countries require in titles: "(m/w/d)",
+# "(f/m/x)", "(all genders)". They don't distinguish openings.
+_GENDER = re.compile(
+    r"\(\s*(?:[mwfdx]\s*/\s*){1,3}[mwfdx]\s*\)|\(\s*all\s+genders?\s*\)|\(\s*w\s*/\s*m\s*/\s*d\s*\)",
+    re.IGNORECASE,
+)
+_NON_WORD = re.compile(r"[^\w]+")
+_STOP = {"and", "the", "of", "for", "in", "at", "to", "a", "an", "with", "m", "w", "d", "f", "x"}
+
+
+def _fold(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return " ".join(_NON_WORD.sub(" ", text.lower()).split())
+
+
+def title_key(title: str) -> str:
+    return _fold(_GENDER.sub(" ", title))
+
+
+def location_keys(locations: Iterable[str]) -> frozenset[str]:
+    """The city part of each location ("Berlin, Germany" → "berlin"); remote roles keep
+    their country ("Remote (Canada)" → "remote canada") so remote US ≠ remote Canada."""
+    keys = set()
+    for location in locations:
+        folded = _fold(location or "")
+        if not folded:
+            continue
+        if folded.startswith("remote") or folded.endswith("remote"):
+            keys.add(folded)
+            continue
+        city = _fold((location or "").split(",")[0])
+        keys.add(city or folded)
+    return frozenset(keys)
+
+
+def shingles(text: str) -> frozenset[int]:
+    words = _fold(text).split()
+    if len(words) < SHINGLE_WORDS:
+        return frozenset({_hash(" ".join(words))}) if words else frozenset()
+    return frozenset(
+        _hash(" ".join(words[i : i + SHINGLE_WORDS])) for i in range(len(words) - SHINGLE_WORDS + 1)
+    )
+
+
+def _hash(value: str) -> int:
+    return int.from_bytes(hashlib.blake2b(value.encode(), digest_size=8).digest(), "big")
+
+
+def similarity(a: frozenset[int], b: frozenset[int]) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+@dataclass(frozen=True)
+class Candidate:
+    """What the matcher knows about one posting."""
+
+    key: object  # posting id, or a label in tests
+    source: object  # source id: postings of one source are never merged
+    company: str  # company_key
+    title: str  # title_key
+    locations: frozenset[str]
+    apply_url: str | None  # None when the URL isn't unique within its source
+    requisition: str | None  # None when the ID isn't unique within its source
+    text: frozenset[int] = field(default_factory=frozenset, repr=False)
+
+    @classmethod
+    def build(
+        cls,
+        key: object,
+        source: object,
+        *,
+        company: str,
+        title: str,
+        locations: Iterable[str],
+        apply_url: str | None,
+        requisition_id: str | None,
+        description_text: str,
+        apply_url_unique: bool = True,
+        requisition_unique: bool = True,
+    ) -> Candidate:
+        return cls(
+            key=key,
+            source=source,
+            company=company_key(company),
+            title=title_key(title),
+            locations=location_keys(locations),
+            apply_url=(apply_url or None) if apply_url_unique else None,
+            requisition=(_fold(requisition_id) or None)
+            if requisition_id and requisition_unique
+            else None,
+            text=shingles(description_text),
+        )
+
+
+def match(a: Candidate, b: Candidate) -> str | None:
+    """The rule that makes a and b the same opening, or None."""
+    if a.source == b.source:
+        return None
+    if a.apply_url and a.apply_url == b.apply_url:
+        return "apply_url"
+    if a.company != b.company:
+        return None
+    if a.requisition and a.requisition == b.requisition and _share_a_word(a.title, b.title):
+        return "requisition"
+    if (
+        a.title
+        and a.title == b.title
+        and a.locations & b.locations
+        and similarity(a.text, b.text) >= DESCRIPTION_SIMILARITY
+    ):
+        return "content"
+    return None
+
+
+def _share_a_word(a: str, b: str) -> bool:
+    return bool((set(a.split()) - _STOP) & (set(b.split()) - _STOP))
+
+
+def cluster(candidates: list[Candidate]) -> list[list[Candidate]]:
+    """Group candidates into openings (union of every matching pair).
+
+    Pairs are only compared inside blocks that can match (same apply URL; same company
+    and requisition; same company, title and place), so this stays near-linear.
+    """
+    parent = list(range(len(candidates)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    blocks: dict[tuple, list[int]] = {}
+    for i, c in enumerate(candidates):
+        if c.apply_url:
+            blocks.setdefault(("u", c.apply_url), []).append(i)
+        if c.requisition:
+            blocks.setdefault(("r", c.company, c.requisition), []).append(i)
+        for place in c.locations if c.title else ():  # rule 3 needs a shared place
+            blocks.setdefault(("t", c.company, c.title, place), []).append(i)
+    for members in blocks.values():
+        for x in range(len(members)):
+            for y in range(x + 1, len(members)):
+                i, j = members[x], members[y]
+                if find(i) != find(j) and match(candidates[i], candidates[j]):
+                    parent[find(i)] = find(j)
+    groups: dict[int, list[Candidate]] = {}
+    for i, c in enumerate(candidates):
+        groups.setdefault(find(i), []).append(c)
+    return list(groups.values())

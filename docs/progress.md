@@ -4,10 +4,11 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 ## Current state
 
-- **Done:** steps 1 to 4 (search and API). Step 0 is done except CI (see open items).
-- **Next:** step 5, the other 14 Group A1 connectors (Ashby, SmartRecruiters, Workable, ...), then deploy a public demo. Deploying needs several open items first (see "Before step 5").
-- **Git:** steps 0–4 committed on `main`. No remote.
-- **Running:** `docker compose up -d` now starts a worker that refreshes all 11 sources every 12 hours.
+- **Done:** steps 1 to 4; step 5's 16 Group A1 connectors (Workday partly). Step 0 is done except CI (see open items).
+- **Deferred:** step 5's deploy (Tenny, 2026-11-21).
+- **Next:** step 6, deduplication. Done when the labelled test set passes.
+- **Git:** everything committed on `main`. No remote.
+- **Running:** `docker compose up -d` starts a worker that refreshes 676 sources every 12 hours. Rebuild app and worker together after code changes.
 
 ## Open items to confirm
 
@@ -49,6 +50,10 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 
 - **Queue:** Procrastinate approved (over an own Postgres loop, and over Celery + Redis).
 - **Open items** above are to be confirmed later; build continues meanwhile.
+
+## Decisions made with Tenny (2026-11-21, later)
+
+- **Deploy deferred.** Step 5's public demo waits until it's worth it; the build goes on locally with step 6 (deduplication) and the remaining platform groups. This changes CLAUDE.md's build order ("don't start a step until the previous one meets its done-when") with Tenny's approval. Hosting, login, user-agent contact and API keys stay on the open-items list.
 
 ## Decisions made while building
 

@@ -159,6 +159,14 @@ def alerts(
     )
 
 
+@router.get("/duplicates", response_class=HTMLResponse)
+def duplicates(request: Request, session: DbSession) -> HTMLResponse:
+    groups, misses = dashboard.duplicates_page(session)
+    return templates.TemplateResponse(
+        request, "duplicates.html", {"groups": groups, "misses": misses, "page": "duplicates"}
+    )
+
+
 @router.get("/runs", response_class=HTMLResponse)
 def runs(
     request: Request,

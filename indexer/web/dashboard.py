@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session, aliased
 
 from indexer.alerts import open_count
 from indexer.catalogue import BY_SLUG, GROUPS, Group
-from indexer.models import Alert, Platform, Posting, Run, Source
+from indexer.models import Alert, Company, Job, Platform, Posting, Run, Source
 
 # --- fields ----------------------------------------------------------------------
 
@@ -587,3 +587,86 @@ def alerts_page(session: Session, status: str = "unresolved", limit: int = 200) 
     elif status != "all":
         query = query.where(Alert.status == status)
     return [AlertRow(a, slug, ident) for a, slug, ident in session.execute(query).all()]
+
+
+# --- duplicates page -----------------------------------------------------------------
+
+
+@dataclass
+class MergedGroup:
+    job_id: int
+    title: str
+    company: str
+    postings: list[tuple[str, str, str, str]]  # platform, source, title, location
+
+
+@dataclass
+class NearMiss:
+    company: str
+    title: str
+    left: tuple[int, str, str, str]  # job id, platform:source, location, posting title
+    right: tuple[int, str, str, str]
+    reason: str
+
+
+def duplicates_page(session: Session, limit: int = 100) -> tuple[list[MergedGroup], list[NearMiss]]:
+    """Jobs with several postings, and same-company same-title pairs kept apart."""
+    from indexer import dedupe
+
+    merged_ids = session.scalars(
+        select(Posting.job_id)
+        .where(Posting.job_id.isnot(None))
+        .group_by(Posting.job_id)
+        .having(func.count() > 1)
+        .order_by(func.count().desc(), Posting.job_id)
+        .limit(limit)
+    ).all()
+    groups = []
+    for job_id in merged_ids:
+        rows = session.execute(
+            select(Job.title, Company.name, Platform.slug, Source.identifier, Posting.title,
+                   Posting.location)
+            .join(Company, Company.id == Job.company_id)
+            .join(Posting, Posting.job_id == Job.id)
+            .join(Source, Source.id == Posting.source_id)
+            .join(Platform, Platform.id == Source.platform_id)
+            .where(Job.id == job_id)
+        ).all()  # fmt: skip
+        if rows:
+            groups.append(MergedGroup(job_id, rows[0][0], rows[0][1], [tuple(r[2:]) for r in rows]))
+
+    # Near misses: same company and normalised title in different jobs and sources.
+    candidates = session.execute(
+        select(Posting.job_id, Posting.source_id, Posting.title, Posting.location,
+               Posting.locations, Company.name, Company.key, Platform.slug, Source.identifier)
+        .join(Job, Job.id == Posting.job_id)
+        .join(Company, Company.id == Job.company_id)
+        .join(Source, Source.id == Posting.source_id)
+        .join(Platform, Platform.id == Source.platform_id)
+        .where(Posting.status == "open")
+    ).all()  # fmt: skip
+    by_title: dict[tuple[str, str], list] = {}
+    for r in candidates:
+        by_title.setdefault((r.key, dedupe.title_key(r.title)), []).append(r)
+    misses = []
+    for rows in by_title.values():
+        if len({r.source_id for r in rows}) < 2:
+            continue
+        for i, a in enumerate(rows):
+            for b in rows[i + 1 :]:
+                if a.job_id == b.job_id or a.source_id == b.source_id:
+                    continue
+                places_a = dedupe.location_keys([a.location, *(a.locations or [])])
+                places_b = dedupe.location_keys([b.location, *(b.locations or [])])
+                reason = "different places" if not places_a & places_b else "descriptions differ"
+                misses.append(
+                    NearMiss(
+                        a.name, a.title,
+                        (a.job_id, f"{a.slug}:{a.identifier}", a.location, a.title),
+                        (b.job_id, f"{b.slug}:{b.identifier}", b.location, b.title),
+                        reason,
+                    )
+                )  # fmt: skip
+                if len(misses) >= limit:
+                    return groups, misses
+    return groups, misses

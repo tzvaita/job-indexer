@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Duplicates · Job Indexer{% endblock %}
+{% block content %}
+<h1>Duplicates</h1>
+<p class="small muted">Postings of one opening share a job (rules in <code>indexer/dedupe.py</code>). Near misses are open postings with the same company and title in different jobs: check them when tuning the matcher.</p>
+
+<h2>Merged <span class="muted small">{{ groups | length }}{% if groups | length >= 100 %}+{% endif %}</span></h2>
+{% if groups %}
+<div class="scroll"><table>
+  <thead><tr><th class="n">Job</th><th>Title</th><th>Company</th><th>Postings</th></tr></thead>
+  <tbody>
+  {% for g in groups %}
+  <tr>
+    <td class="n"><a href="/jobs/{{ g.job_id }}">{{ g.job_id }}</a></td>
+    <td>{{ g.title }}</td>
+    <td>{{ g.company }}</td>
+    <td class="small">{% for platform, source, title, location in g.postings %}<div>{{ platform }}:{{ source }} · {{ location }}{% if title != g.title %} · <span class="muted">"{{ title }}"</span>{% endif %}</div>{% endfor %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="muted">No merged jobs yet.</p>{% endif %}
+
+<h2>Near misses <span class="muted small">{{ misses | length }}{% if misses | length >= 100 %}+{% endif %}</span></h2>
+{% if misses %}
+<div class="scroll"><table>
+  <thead><tr><th>Company</th><th>Title</th><th>One</th><th>Other</th><th>Kept apart because</th></tr></thead>
+  <tbody>
+  {% for m in misses %}
+  <tr>
+    <td>{{ m.company }}</td>
+    <td>{{ m.title }}</td>
+    <td class="small"><a href="/jobs/{{ m.left[0] }}">{{ m.left[1] }}</a> · {{ m.left[2] }}</td>
+    <td class="small"><a href="/jobs/{{ m.right[0] }}">{{ m.right[1] }}</a> · {{ m.right[2] }}</td>
+    <td class="small">{{ m.reason }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="muted">None.</p>{% endif %}
+{% endblock %}
