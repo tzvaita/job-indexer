@@ -1,0 +1,130 @@
+{
+ "id": "744000162776609",
+ "name": "Devoteam Cyber Trust | Pentester | Academic & Scientific Publishing sector",
+ "uuid": "30b40107-d50b-4c08-b30c-bff199381d75",
+ "jobId": "0be4497b-1a9b-4387-ad94-18054428b2ff",
+ "jobAdId": "e4a39f81-7177-4da1-b7dd-6873ed902aec",
+ "defaultJobAd": true,
+ "refNumber": "REF10704G",
+ "company": {
+  "name": "Devoteam",
+  "identifier": "Devoteam"
+ },
+ "location": {
+  "city": "Lisboa",
+  "region": "Lisboa",
+  "country": "pt",
+  "address": "Avenida Dom Jo\u00e3o II",
+  "postalCode": "1990",
+  "remote": false,
+  "hybrid": true,
+  "latitude": "38.77369729999999",
+  "longitude": "-9.097501",
+  "fullLocation": "Lisboa, Lisboa, Portugal"
+ },
+ "customField": [
+  {
+   "fieldId": "63b9e2abdd202d15823c582d",
+   "fieldLabel": "Infinite Team",
+   "valueId": "PP-CYT",
+   "valueLabel": "Cyber Trust"
+  },
+  {
+   "fieldId": "COUNTRY",
+   "fieldLabel": "Country/Region",
+   "valueId": "pt",
+   "valueLabel": "Portugal"
+  },
+  {
+   "fieldId": "5bc9a4abb1f60b7aea922932",
+   "fieldLabel": "Devoteam Department",
+   "valueId": "DPT_PT_DCT_08_OS_DPT",
+   "valueLabel": "PT-DCT Professional Services"
+  },
+  {
+   "fieldId": "63b9e4174a16fe43f1f6e434",
+   "fieldLabel": "Operating Unit",
+   "valueId": "OE_PT_DCT",
+   "valueLabel": "PT - Cyber Trust (Managed Services)"
+  },
+  {
+   "fieldId": "5be1ad0bb1f60b7aea922daf",
+   "fieldLabel": "Job Area",
+   "valueId": "3548b467-39d6-4030-a8af-9256c62c92e0",
+   "valueLabel": "Offensive CyberSecurity Engineer"
+  },
+  {
+   "fieldId": "5b8f982e6d8bc52a560cb0ce",
+   "fieldLabel": "Job Family",
+   "valueId": "5427376",
+   "valueLabel": "Trust & Cybersecurity"
+  },
+  {
+   "fieldId": "5b8f982e6d8bc52a560cb0cd",
+   "fieldLabel": "Brands",
+   "valueId": "a139f4ef-1dcc-4ccf-ba64-141f476ecb27",
+   "valueLabel": "Devoteam Cyber Trust Portugal"
+  },
+  {
+   "fieldId": "5bc9adbcb1f60b7aea92293a",
+   "fieldLabel": "Contract type",
+   "valueId": "074cb382-873b-467b-921d-22cc0f8018f7",
+   "valueLabel": "Permanent contract"
+  }
+ ],
+ "releasedDate": "2026-11-20T16:26:04.846Z",
+ "creator": {
+  "name": "Sandra Jesus",
+  "avatarUrl": "https://c.smartrecruiters.com/sr-employee-image-prod-aws-dc5/61c96546c3873a0c6501de1e?r=s3-eu-central-1&_1687855895954"
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/Devoteam/744000162776609-devoteam-cyber-trust-pentester-academic-scientific-publishing-sector",
+ "applyUrl": "https://jobs.smartrecruiters.com/Devoteam/744000162776609-devoteam-cyber-trust-pentester-academic-scientific-publishing-sector?oga=true",
+ "referralUrl": "https://jobs.smartrecruiters.com/external-referrals/company/Devoteam/publication/30b40107-d50b-4c08-b30c-bff199381d75?dcr_ci=Devoteam",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p>Devoteam Cyber Trust is the Cybersecurity specialist arm of the Devoteam Group. With our 800+ experts located across EMEA, we aim to establish cybersecurity as an enabler of business success rather than a gatekeeper. We leverage an end-to-end approach to Cyber Resilience, Applied Security, and Managed Security services to secure the tech journey of large and medium-sized companies from all sectors and industries.</p><p>Since 2009, previously known as INTEGRITY, our team based in Portugal is specialised in providing cutting-edge Managed Security Services that combine its expertise and proprietary technology to consistently and effectively reduce the cyber risk of our clients.</p><p>The comprehensive service range includes Persistent Intrusion Testing, ISO 27001, PCI-DSS, GRC Consulting and Solutions, and Third-Party Risk Management. ISO 27001 (Information Security) and ISO 9001 (Quality) certified, PCI-QSA, and member of CREST and CIS - Centre for Internet Security, we provide services to a considerable number of clients, operating in more than 20 countries.</p>"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p><strong>About the Role</strong></p><p>We are looking for a skilled <strong>Penetration Tester</strong> to join a dynamic cybersecurity team. In this role, you will be responsible for identifying vulnerabilities across diverse environments, simulating real-world cyberattacks, and providing actionable remediation guidance to strengthen overall security posture.</p><p><strong>Key Responsibilities</strong></p><ul><li><p><strong>Penetration Testing:</strong> Conduct comprehensive penetration tests across web applications, mobile devices, laptops, internal network infrastructure and equipment, cloud environments, and Active Directory. This includes scoping activities and producing detailed technical and executive reports for each assessment.</p></li><li><p><strong>Vulnerability Management &amp; Retesting:</strong> Log identified vulnerabilities in the Vulnerability Management repository. Perform retesting to validate remediation efforts, gathering unequivocal evidence from an attacker's perspective and updating issue statuses accordingly.</p></li><li><p><strong>Vulnerability Triage &amp; Validation:</strong> Assess and validate vulnerability reports originating from responsible disclosure programs, bug bounties, or internal team requests to confirm their validity and potential impact.</p></li><li><p><strong>Red Teaming Support:</strong> Assist in red teaming exercises by identifying vulnerable systems, designing and executing attack scenarios, and authoring comprehensive red team reports.</p></li></ul><p>&#xa0;</p>"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": "<p><strong>Required Qualifications &amp; Skills</strong></p><ul><li><p>Hands-on experience performing penetration tests on <strong>Web Applications, Mobile, Active Directory, and Cloud</strong> environments.</p></li><li><p>Solid knowledge of <strong>network infrastructure penetration testing</strong>, including lateral movement, firewall compromise, Man-in-the-Middle (MITM) attacks, and data exfiltration techniques.</p></li><li><p>Proven experience writing clear, structured <strong>technical and executive penetration test reports</strong>.</p></li><li><p>Strong verbal and written proficiency in <strong>English</strong>.</p></li></ul><p><strong>Preferred Qualifications</strong></p><ul><li><p>At least <strong>1 year of professional experience</strong> in penetration testing (junior candidates are welcome to apply if they can demonstrate strong practical knowledge in exploiting <strong>OWASP Top 10</strong> vulnerabilities).</p></li><li><p>Relevant industry certifications such as <strong>OSCP</strong> or <strong>eWPTX / WAPTX</strong> are highly desirable</p></li></ul>"
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": "<p>The Devoteam Group works for equal opportunities, promoting its employees based on merit and actively fights against all forms of discrimination. We are convinced that diversity contributes to the creativity, dynamism and excellence of our organization. All of our vacancies are open to people with disabilities.</p><p>Join us in our mission to safeguard our clients' digital landscapes and empower them with comprehensive<br>\ncybersecurity expertise and solutions.</p>"
+   }
+  }
+ },
+ "active": true,
+ "visibility": "PUBLIC",
+ "industry": {
+  "id": "it_and_services",
+  "label": "Information Technology And Services"
+ },
+ "function": {
+  "id": "information_technology",
+  "label": "Information Technology"
+ },
+ "department": {
+  "id": 5427376,
+  "label": "Trust & Cybersecurity"
+ },
+ "experienceLevel": {
+  "id": "mid_senior_level",
+  "label": "Mid-Senior Level"
+ },
+ "typeOfEmployment": {
+  "id": "permanent",
+  "label": "Full-time"
+ },
+ "language": {
+  "code": "en",
+  "label": "English",
+  "labelNative": "English (US)"
+ }
+}

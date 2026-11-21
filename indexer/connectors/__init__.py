@@ -6,9 +6,16 @@ from indexer.connectors.ashby import AshbyConnector
 from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.lever import LeverConnector
+from indexer.connectors.smartrecruiters import SmartRecruitersConnector
 
 CONNECTORS: dict[str, Connector] = {
-    c.platform: c for c in (GreenhouseConnector(), LeverConnector(), AshbyConnector())
+    c.platform: c
+    for c in (
+        GreenhouseConnector(),
+        LeverConnector(),
+        AshbyConnector(),
+        SmartRecruitersConnector(),
+    )
 }
 
 

@@ -153,6 +153,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **New command** `indexer seed-candidates PLATFORM CSV`: dry-runs candidates (listing only) in a fixed shuffled order and writes those with at least one job to `seeds/<platform>.yaml`, keeping existing entries.
 - **Changed run status rule:** a posting that fails validation no longer makes the run `partial`; it is counted in the new `runs.invalid_count` and shown on the runs page. Found on OpenAI's board (one posting with an empty title), which would otherwise never have been able to close anything. Partial now means only failed fetches, as CLAUDE.md defines it.
 - **Ashby:** done except two scheduled runs. 50 boards seeded; live runs of 5 boards (1,330 jobs, 1 invalid), second runs unchanged.
+- **SmartRecruiters:** done except two scheduled runs. 50 companies seeded; live runs of 4 (180 valid postings), second runs unchanged with no detail requests. ASML posts link-out jobs with empty descriptions (counted invalid). `seed-candidates` now validates a 3-posting sample with details, because detail platforms can't validate from the list alone.
 
 ## After a restart
 
@@ -160,7 +161,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 102 passed
+uv run pytest -q              # should be 114 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

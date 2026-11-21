@@ -1,0 +1,130 @@
+{
+ "id": "744000161741902",
+ "name": "Creative Marketing Intern",
+ "uuid": "713f0879-18df-47bd-9a27-3cbf6ec3e2bd",
+ "jobId": "def27a25-1b69-4c63-834e-d5bef0212088",
+ "jobAdId": "6e3c820f-cbd4-4a07-a7d1-e15d36dd51c6",
+ "defaultJobAd": true,
+ "refNumber": "REF12883A",
+ "company": {
+  "name": "Devoteam",
+  "identifier": "Devoteam"
+ },
+ "location": {
+  "city": "Stockholm",
+  "region": "Stockholms l\u00e4n",
+  "country": "se",
+  "address": "Klara \u00d6stra kyrkogata 2B",
+  "postalCode": "111 52",
+  "remote": false,
+  "hybrid": false,
+  "latitude": "59.33073210000001",
+  "longitude": "18.063413",
+  "fullLocation": "Stockholm, Stockholms l\u00e4n, Sweden"
+ },
+ "customField": [
+  {
+   "fieldId": "63b9e2abdd202d15823c582d",
+   "fieldLabel": "Infinite Team",
+   "valueId": "PP-GOOGLE",
+   "valueLabel": "Google Cloud"
+  },
+  {
+   "fieldId": "COUNTRY",
+   "fieldLabel": "Country/Region",
+   "valueId": "se",
+   "valueLabel": "Sweden"
+  },
+  {
+   "fieldId": "5bc9a4abb1f60b7aea922932",
+   "fieldLabel": "Devoteam Department",
+   "valueId": "DPT_SE_DGC_01_OS_DPT",
+   "valueLabel": "SE-DGC Business support"
+  },
+  {
+   "fieldId": "63b9e4174a16fe43f1f6e434",
+   "fieldLabel": "Operating Unit",
+   "valueId": "OE-SE-GCL",
+   "valueLabel": "SE - G Cloud"
+  },
+  {
+   "fieldId": "5be1ad0bb1f60b7aea922daf",
+   "fieldLabel": "Job Area",
+   "valueId": "93a01dd9-a67c-4dbd-a198-d37b6e85e79b",
+   "valueLabel": "Pre-Sales"
+  },
+  {
+   "fieldId": "5b8f982e6d8bc52a560cb0ce",
+   "fieldLabel": "Job Family",
+   "valueId": "1139568",
+   "valueLabel": "Sales & Pre-Sales"
+  },
+  {
+   "fieldId": "5b8f982e6d8bc52a560cb0cd",
+   "fieldLabel": "Brands",
+   "valueId": "94a6c3a3-a4e3-4083-bd00-31ddf7147f3d",
+   "valueLabel": "Devoteam G Cloud Sweden"
+  },
+  {
+   "fieldId": "5bc9adbcb1f60b7aea92293a",
+   "fieldLabel": "Contract type",
+   "valueId": "a8412524-374d-4c50-bd03-0d4da6eca401",
+   "valueLabel": "Internship"
+  }
+ ],
+ "releasedDate": "2026-11-16T08:12:38.427Z",
+ "creator": {
+  "name": "",
+  "avatarUrl": ""
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/Devoteam/744000161741902-creative-marketing-intern",
+ "applyUrl": "https://jobs.smartrecruiters.com/Devoteam/744000161741902-creative-marketing-intern?oga=true",
+ "referralUrl": "https://jobs.smartrecruiters.com/external-referrals/company/Devoteam/publication/713f0879-18df-47bd-9a27-3cbf6ec3e2bd?dcr_ci=Devoteam",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p><strong>Show us what you've got.</strong></p><p>Devoteam | Stockholm | Mid-January \u2013 Mid-May 2027</p><p>We don't believe good marketing starts with a template.</p><p>It starts with curiosity, creativity and understanding people.</p><p>We believe marketing should make people feel something. Start conversations. Build relationships. Create experiences worth remembering.</p><p>And most importantly, help the business move forward.</p><p>We're looking for a Creative Marketing Intern who wants to make things, try things and show us what they're capable of.</p><p>You'll work directly with our Nordic CMO, alongside Audrey, Aleksandra and Michelle, and collaborate with our teams across the Nordics.</p><p>You'll be part of the marketing team supporting Devoteam's Cloud Platforms business, covering Google Cloud, Microsoft and AWS, while also contributing to our wider businesses and potentially projects for the international Devoteam Group.</p><p>This is an opportunity to have your work seen far beyond Stockholm.</p>"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p><strong>What you'll actually do</strong></p><ul><li>Create content for social media, websites, campaigns and events.</li><li>Design graphics, presentations, visual identities and marketing material.</li><li>Film, edit and produce videos, from quick social clips to more ambitious creative projects.</li><li>Help develop concepts for events, experiences and campaigns that people actually remember.</li><li>Work with our sales teams to create content and tools they can genuinely use.</li><li>Tell stories about our people, customers, partners and the work they do.</li><li>Experiment with creative technology, intelligence tools and automation.</li><li>Collaborate with colleagues across Sweden, Denmark, Norway, Finland and potentially our international marketing teams.</li><li>Bring ideas we haven't thought of yet.</li></ul><p><strong>How we think about marketing</strong></p><p>Here's a question we ask ourselves:</p><p><strong>Can a salesperson actually use this?</strong></p><p>Because a beautiful campaign that doesn't help anyone isn't enough.</p><p>We don't believe in marketing for the sake of marketing.</p><p>We don't want another generic webinar, another meaningless LinkedIn post or another campaign that looks exactly like everyone else's.</p><p>We want to create things that get people talking.</p><p>Things people remember.</p><p>Things that bring our customers, partners and teams closer together.</p><p>And we believe the best marketing is human.</p><p>Technology can make us faster and smarter. But creativity, empathy, good judgement and understanding people are what make the difference.</p>"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": "<p><strong>Who we're looking for</strong></p><p>Maybe you're studying marketing, communication, graphic design, film or digital media.</p><p>Maybe you're self-taught.</p><p>Maybe you've spent years making videos, designing things, experimenting with technology or creating content simply because you love doing it.</p><p>We're interested in what you can do, not just what you've studied.</p><p>We'd love someone with:</p><ul><li>A strong eye for design, composition and visual storytelling.</li><li>Video editing skills and an interest in motion, photography or animation.</li><li>Experience with tools like Figma, Adobe Creative Cloud, DaVinci Resolve, CapCut or similar.</li><li>Curiosity about tools like Gemini, Claude, ChatGPT and new creative workflows.</li><li>An understanding of social media and what makes content interesting.</li><li>The confidence to share ideas and the humility to learn from others.</li></ul><p>You don't need all these skills.</p><p>But you should enjoy creating things.</p><p>And if you've figured out a clever way to use technology to make something better, we'd love to see it.</p>"
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": "<p><strong>The culture you'll join</strong></p><p>We believe great ideas can come from anywhere.</p><p>From the CMO. From a designer. From someone who's been here for ten years. Or someone who's been here for ten days.</p><p>We value creativity, courage, curiosity and people who take ownership.</p><p>We trust people to do good work and give them room to figure out how.</p><p>We share knowledge, give honest feedback and help each other get better.</p><p>We don't expect everything to work the first time.</p><p>But we expect people to care about what they create, to learn and to keep improving.</p><p>And we believe work should be enjoyable. You should be able to laugh with your colleagues, challenge each other and feel proud of what you've built together.</p><p><strong>What's in it for you?</strong></p><p>You'll have direct access to Nordic marketing leadership and work closely with people who create campaigns, events and experiences across multiple countries and businesses.</p><p>You'll get to work on real projects with experienced colleagues who can help you develop your skills.</p><p>You'll have room to experiment, propose ideas and own pieces of work.</p><p>And you'll see how creativity connects with sales, technology, customers and business strategy.</p><p>Some projects will be local. Others could reach audiences across the Nordics or the wider Devoteam Group.</p><p>We want you to finish this internship with a stronger portfolio, new skills, good relationships and a few things you're genuinely proud to say you created.</p><p><strong>The details</strong></p><ul><li>Location: Stockholm, Sweden</li><li>Dates: Mid-January to mid-May 2027</li><li>Type: Unpaid, supervised internship</li><li>Team: Nordic Marketing, Devoteam Cloud Platforms</li><li>Supervision: Directly with the Nordic CMO, supported by Audrey, Aleksandra and Michelle</li><li>Placement: Intended for students undertaking an approved educational or equivalent internship programme</li></ul><p><strong>Interested?</strong></p><p>Send us your CV. But more importantly, show us something you've made.</p><p>A video. A design. A website. A personal project. An Instagram account. Something weird you experimented with.</p><p>We don't care if it was for a client, a school project or just for fun.</p><p>Tell us what you made, why you made it and what you'd do differently next time.</p><p>We want to see your imagination, your curiosity and your potential.</p><p><strong>Don't tell us you're creative. Show us.</strong></p>"
+   }
+  }
+ },
+ "active": true,
+ "visibility": "PUBLIC",
+ "industry": {
+  "id": "management_consulting",
+  "label": "Management Consulting"
+ },
+ "function": {
+  "id": "marketing",
+  "label": "Marketing"
+ },
+ "department": {
+  "id": 1139568,
+  "label": "Sales & Pre-Sales"
+ },
+ "experienceLevel": {
+  "id": "entry_level",
+  "label": "Entry Level"
+ },
+ "typeOfEmployment": {
+  "id": "intern",
+  "label": "Intern"
+ },
+ "language": {
+  "code": "en",
+  "label": "English",
+  "labelNative": "English (US)"
+ }
+}

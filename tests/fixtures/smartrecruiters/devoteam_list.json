@@ -1,0 +1,315 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 3,
+ "content": [
+  {
+   "id": "744000162776609",
+   "name": "Devoteam Cyber Trust | Pentester | Academic & Scientific Publishing sector",
+   "uuid": "30b40107-d50b-4c08-b30c-bff199381d75",
+   "jobAdId": "e4a39f81-7177-4da1-b7dd-6873ed902aec",
+   "defaultJobAd": true,
+   "refNumber": "REF10704G",
+   "company": {
+    "identifier": "Devoteam",
+    "name": "Devoteam"
+   },
+   "releasedDate": "2026-11-20T16:26:04.846Z",
+   "location": {
+    "city": "Lisboa",
+    "region": "Lisboa",
+    "country": "pt",
+    "address": "Avenida Dom Jo\u00e3o II",
+    "postalCode": "1990",
+    "remote": false,
+    "hybrid": true,
+    "latitude": "38.77369729999999",
+    "longitude": "-9.097501",
+    "fullLocation": "Lisboa, Lisboa, Portugal"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {
+    "id": "5427376",
+    "label": "Trust & Cybersecurity"
+   },
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "63b9e2abdd202d15823c582d",
+     "fieldLabel": "Infinite Team",
+     "valueId": "PP-CYT",
+     "valueLabel": "Cyber Trust"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "pt",
+     "valueLabel": "Portugal"
+    },
+    {
+     "fieldId": "5bc9a4abb1f60b7aea922932",
+     "fieldLabel": "Devoteam Department",
+     "valueId": "DPT_PT_DCT_08_OS_DPT",
+     "valueLabel": "PT-DCT Professional Services"
+    },
+    {
+     "fieldId": "63b9e4174a16fe43f1f6e434",
+     "fieldLabel": "Operating Unit",
+     "valueId": "OE_PT_DCT",
+     "valueLabel": "PT - Cyber Trust (Managed Services)"
+    },
+    {
+     "fieldId": "5be1ad0bb1f60b7aea922daf",
+     "fieldLabel": "Job Area",
+     "valueId": "3548b467-39d6-4030-a8af-9256c62c92e0",
+     "valueLabel": "Offensive CyberSecurity Engineer"
+    },
+    {
+     "fieldId": "5b8f982e6d8bc52a560cb0ce",
+     "fieldLabel": "Job Family",
+     "valueId": "5427376",
+     "valueLabel": "Trust & Cybersecurity"
+    },
+    {
+     "fieldId": "5b8f982e6d8bc52a560cb0cd",
+     "fieldLabel": "Brands",
+     "valueId": "a139f4ef-1dcc-4ccf-ba64-141f476ecb27",
+     "valueLabel": "Devoteam Cyber Trust Portugal"
+    },
+    {
+     "fieldId": "5bc9adbcb1f60b7aea92293a",
+     "fieldLabel": "Contract type",
+     "valueId": "074cb382-873b-467b-921d-22cc0f8018f7",
+     "valueLabel": "Permanent contract"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/devoteam/postings/744000162776609",
+   "creator": {
+    "name": "Sandra Jesus"
+   },
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000161469530",
+   "name": "Senior Mulesoft Developer",
+   "uuid": "dccdbb04-a2f5-484e-a907-d689899b9b7d",
+   "jobAdId": "45250295-92e7-4233-872e-ce8cc6c40b11",
+   "defaultJobAd": true,
+   "refNumber": "REF12880W",
+   "company": {
+    "identifier": "Devoteam",
+    "name": "Devoteam"
+   },
+   "releasedDate": "2026-11-13T11:56:39.629Z",
+   "location": {
+    "city": "Madrid",
+    "region": "MD",
+    "country": "es",
+    "address": "Calle de Mar\u00eda de Molina",
+    "remote": true,
+    "hybrid": false,
+    "latitude": "40.4376649",
+    "longitude": "-3.6846565",
+    "fullLocation": "Madrid, MD, Spain"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {
+    "id": "5427342",
+    "label": "Development"
+   },
+   "function": {
+    "id": "consulting",
+    "label": "Consulting"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "63b9e2abdd202d15823c582d",
+     "fieldLabel": "Infinite Team",
+     "valueId": "PP-SALESFORCE",
+     "valueLabel": "Salesforce"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "es",
+     "valueLabel": "Spain"
+    },
+    {
+     "fieldId": "5bc9a4abb1f60b7aea922932",
+     "fieldLabel": "Devoteam Department",
+     "valueId": "DPT_ES_SPL_04_OS_DPT",
+     "valueLabel": "ES-SPL Salesforce Integration Hub"
+    },
+    {
+     "fieldId": "63b9e4174a16fe43f1f6e434",
+     "fieldLabel": "Operating Unit",
+     "valueId": "OE-ES-SPL",
+     "valueLabel": "ES - S Platform"
+    },
+    {
+     "fieldId": "5be1ad0bb1f60b7aea922daf",
+     "fieldLabel": "Job Area",
+     "valueId": "954b534c-2d8b-4a78-a107-cb1e6f20a3f8",
+     "valueLabel": "Developer"
+    },
+    {
+     "fieldId": "5b8f982e6d8bc52a560cb0ce",
+     "fieldLabel": "Job Family",
+     "valueId": "5427342",
+     "valueLabel": "Development"
+    },
+    {
+     "fieldId": "5b8f982e6d8bc52a560cb0cd",
+     "fieldLabel": "Brands",
+     "valueId": "5933f74e-2fe4-44f7-b1b6-7d569d40d351",
+     "valueLabel": "Devoteam Spain"
+    },
+    {
+     "fieldId": "5bc9adbcb1f60b7aea92293a",
+     "fieldLabel": "Contract type",
+     "valueId": "074cb382-873b-467b-921d-22cc0f8018f7",
+     "valueLabel": "Permanent contract"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/devoteam/postings/744000161469530",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000161741902",
+   "name": "Creative Marketing Intern",
+   "uuid": "713f0879-18df-47bd-9a27-3cbf6ec3e2bd",
+   "jobAdId": "6e3c820f-cbd4-4a07-a7d1-e15d36dd51c6",
+   "defaultJobAd": true,
+   "refNumber": "REF12883A",
+   "company": {
+    "identifier": "Devoteam",
+    "name": "Devoteam"
+   },
+   "releasedDate": "2026-11-16T08:12:38.427Z",
+   "location": {
+    "city": "Stockholm",
+    "region": "Stockholms l\u00e4n",
+    "country": "se",
+    "address": "Klara \u00d6stra kyrkogata 2B",
+    "postalCode": "111 52",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "59.33073210000001",
+    "longitude": "18.063413",
+    "fullLocation": "Stockholm, Stockholms l\u00e4n, Sweden"
+   },
+   "industry": {
+    "id": "management_consulting",
+    "label": "Management Consulting"
+   },
+   "department": {
+    "id": "1139568",
+    "label": "Sales & Pre-Sales"
+   },
+   "function": {
+    "id": "marketing",
+    "label": "Marketing"
+   },
+   "typeOfEmployment": {
+    "id": "intern",
+    "label": "Intern"
+   },
+   "experienceLevel": {
+    "id": "entry_level",
+    "label": "Entry Level"
+   },
+   "customField": [
+    {
+     "fieldId": "63b9e2abdd202d15823c582d",
+     "fieldLabel": "Infinite Team",
+     "valueId": "PP-GOOGLE",
+     "valueLabel": "Google Cloud"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "se",
+     "valueLabel": "Sweden"
+    },
+    {
+     "fieldId": "5bc9a4abb1f60b7aea922932",
+     "fieldLabel": "Devoteam Department",
+     "valueId": "DPT_SE_DGC_01_OS_DPT",
+     "valueLabel": "SE-DGC Business support"
+    },
+    {
+     "fieldId": "63b9e4174a16fe43f1f6e434",
+     "fieldLabel": "Operating Unit",
+     "valueId": "OE-SE-GCL",
+     "valueLabel": "SE - G Cloud"
+    },
+    {
+     "fieldId": "5be1ad0bb1f60b7aea922daf",
+     "fieldLabel": "Job Area",
+     "valueId": "93a01dd9-a67c-4dbd-a198-d37b6e85e79b",
+     "valueLabel": "Pre-Sales"
+    },
+    {
+     "fieldId": "5b8f982e6d8bc52a560cb0ce",
+     "fieldLabel": "Job Family",
+     "valueId": "1139568",
+     "valueLabel": "Sales & Pre-Sales"
+    },
+    {
+     "fieldId": "5b8f982e6d8bc52a560cb0cd",
+     "fieldLabel": "Brands",
+     "valueId": "94a6c3a3-a4e3-4083-bd00-31ddf7147f3d",
+     "valueLabel": "Devoteam G Cloud Sweden"
+    },
+    {
+     "fieldId": "5bc9adbcb1f60b7aea92293a",
+     "fieldLabel": "Contract type",
+     "valueId": "a8412524-374d-4c50-bd03-0d4da6eca401",
+     "valueLabel": "Internship"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/devoteam/postings/744000161741902",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

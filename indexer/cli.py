@@ -267,7 +267,13 @@ def seed_candidates(
     import random
     from datetime import date
 
-    from indexer.seeding import check_candidates, read_candidates, write_seed_file
+    from indexer.seeding import (
+        SAMPLE_SIZE,
+        check_candidates,
+        keep,
+        read_candidates,
+        write_seed_file,
+    )
 
     connector = get_connector(platform)
     rows = read_candidates(csv_file)
@@ -279,9 +285,11 @@ def seed_candidates(
         ]
 
     def show(c) -> None:  # noqa: ANN001
-        mark = "keep" if c.status != "failed" and c.valid else "skip"
-        extra = f" invalid={c.invalid}" if c.invalid else ""
-        typer.echo(f"{mark} {c.identifier:<40} {c.status:<8} jobs={c.valid}{extra} {c.error or ''}")
+        mark = "keep" if keep(c) else "skip"
+        sample = f" sample valid {c.valid}/{c.valid + c.invalid}" if c.listed else ""
+        typer.echo(
+            f"{mark} {c.identifier:<40} {c.status:<8} jobs={c.listed}{sample} {c.error or ''}"
+        )
 
     results = asyncio.run(
         check_candidates(
@@ -293,10 +301,11 @@ def seed_candidates(
             on_result=show,
         )
     )
-    kept = [c for c in results if c.status != "failed" and c.valid]
+    kept = [c for c in results if keep(c)]
     header = [
         f"{connector.name} employers. Checked live on {date.today():%Y-%m-%d} with"
-        " `indexer seed-candidates`: each listed at least one job (count after #).",
+        " `indexer seed-candidates`: each listed at least one job (count after #)"
+        f" and a sample of {SAMPLE_SIZE} passed validation.",
     ]
     if source_note:
         header.append(f"Candidates from {source_note}.")

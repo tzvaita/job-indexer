@@ -1,0 +1,108 @@
+{
+ "id": "744000162617409",
+ "name": "Membership Sales Advisor, New York City",
+ "uuid": "596750f2-fb0d-4a78-9352-89382b545064",
+ "jobId": "02a1c263-a481-435e-8f97-f08bc07f5193",
+ "jobAdId": "7ea86efb-e969-4bf1-9ec9-7b7a0b737c74",
+ "defaultJobAd": true,
+ "refNumber": "REF1698B",
+ "company": {
+  "name": "Equinox",
+  "identifier": "Equinox"
+ },
+ "location": {
+  "city": "New York",
+  "region": "NY",
+  "country": "us",
+  "remote": false,
+  "hybrid": false,
+  "fullLocation": "New York, NY, United States"
+ },
+ "customField": [
+  {
+   "fieldId": "5d9f91b45d95674b7eff50f4",
+   "fieldLabel": "Location - Region",
+   "valueId": "8a6de07e-cc63-4576-b6b2-745fbf6683f4",
+   "valueLabel": "NYC"
+  },
+  {
+   "fieldId": "558d7f79e4b06067bdf6900e",
+   "fieldLabel": "Location",
+   "valueId": "9993a507-ac50-42c8-b9b1-5dec6595f47b",
+   "valueLabel": "NYC - Sponsor"
+  },
+  {
+   "fieldId": "COUNTRY",
+   "fieldLabel": "Country/Region",
+   "valueId": "us",
+   "valueLabel": "United States"
+  },
+  {
+   "fieldId": "58b7e4d3e4b09a6d37a0cdc3",
+   "fieldLabel": "Department",
+   "valueId": "660882",
+   "valueLabel": "Club - Sales"
+  },
+  {
+   "fieldId": "57476804e4b056dd66cc2bf8",
+   "fieldLabel": "Brands",
+   "valueId": "default",
+   "valueLabel": "Equinox"
+  }
+ ],
+ "releasedDate": "2026-11-19T23:08:47.536Z",
+ "creator": {
+  "name": "",
+  "avatarUrl": ""
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/Equinox/744000162617409-membership-sales-advisor-new-york-city",
+ "applyUrl": "https://jobs.smartrecruiters.com/Equinox/744000162617409-membership-sales-advisor-new-york-city?oga=true",
+ "referralUrl": "https://jobs.smartrecruiters.com/external-referrals/company/Equinox/publication/596750f2-fb0d-4a78-9352-89382b545064?dcr_ci=Equinox",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p><strong>WHO WE ARE</strong></p><p>Equinox is a category of one, setting the global standard for luxury health, wellness, and hospitality. Our spaces are intentionally elevated, our standards uncompromising, and our expectations high. We attract people who take pride in excellence, care deeply about quality, and want to be part of something that feels different the moment you walk through the door.<br>\n<br>\nWe are builders, operators, and innovators who believe great environments and meaningful human connection change lives. Diversity, belonging, and ownership aren\u2019t slogans here, they\u2019re how we work. At Equinox, colleagues don\u2019t just support the business; they shape the future of wellness. Because for us, it\u2019s not fitness. It\u2019s life.</p><p><strong>WHAT WE DO</strong></p><p>We create premium, immersive experiences where performance, hospitality, design, and human connection converge\u2014and every detail matters. This is not a traditional fitness environment. It is a place where high standards, accountability, and pride in craft define the work.<br>\n<br>\nFueled by an entrepreneurial mindset, we trust our people with real responsibility and real impact. Growth is earned through action, learning is hands\u2011on, and careers are built by those who want to operate at the highest level. At Equinox, we don\u2019t just offer opportunities\u2014we offer long\u2011term pathways for people who want to do meaningful work in an environment that expects more and delivers more.</p>"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p>As a full-time Membership Sales Advisor, you are an Equinox brand ambassador. You are passionate about health and fitness, exciting others by encouraging their potential.&#xa0;You are the expert on all the club\u2019s amenities, features,&#xa0;and programs.&#xa0;You\u2019re responsible for building lasting relationships with prospective and current members, ensuring they\u2019re maximizing their Equinox experience.&#xa0;</p><p><strong><u>JOB OVERVIEW:</u></strong></p><p>Full-time Membership Sales Advisors are responsible for achieving or exceeding individual sales goals, renewals and ancillary service goals by pre-planning the month with strategic outreach, in-club lead generation, and securing member referrals through events.&#xa0;You will work under the management of a General Manager&#xa0;and with&#xa0;the support of a Regional&#xa0;Sales&#xa0;Manager&#xa0;as well as your sales team. Membership Sales&#xa0;Advisors&#xa0;must display, have knowledge of and participate in all the club's services, programs, and products. Above all, Membership Sales&#xa0;Advisors&#xa0;have the ability to build rapport and lasting relationships with prospective and current members in order to build a strong referral base and retain members.&#xa0;</p><p><u><strong>RESPONSIBILITIES:</strong></u></p><ul><li>Responsible for selling club memberships&#xa0;and ancillary business packages&#xa0;</li><li>Prospect new business and clients&#xa0;</li><li>Host events and workshops for in-club lead generation&#xa0;</li><li>Achieve or exceed individual sales goals, renewals and ancillary service goals&#xa0;</li><li>Conduct pre-planning activities each month including strategic outreach, for securing member referrals \u202f&#xa0;</li><li>Build rapport and lasting relationships with prospective and current members&#xa0;</li><li>Membership Sales Advisors&#xa0;must&#xa0;have knowledge of&#xa0;and participate in all the club's services, programs, and products&#xa0;</li></ul>"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": "<ul><li>Previous sales experience preferred&#xa0;</li><li>Must&#xa0;have&#xa0;an&#xa0;entrepreneurial&#xa0;spirit&#xa0;</li><li>Confidence to perform on an incentive-based salary&#xa0;</li><li>Excellent verbal and written communication skills&#xa0;</li><li>Enthusiastic, energetic, personable and friendly disposition&#xa0;</li><li>Personal passion for health and fitness&#xa0;</li><li>Enjoy working within a team&#xa0;</li><li>Strong time management skills and practices&#xa0;</li><li>Ability to work a minimum of 40 hours per week, including weekends&#xa0;</li><li>MUST be able to work evenings, weekends and holidays \u202f&#xa0;</li><li>MUST be able to work the last 4 days of each month&#xa0;</li></ul><p><strong>Pay Transparency: $17.00&#xa0;Hourly. Variable bonus and commission plans allow for a potential&#xa0;total compensation of $80,000-$100,000 for reaching sales targets.</strong></p>"
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": "<p><strong>Additional benefits include:</strong>&#xa0;</p><ul><li>We offer competitive salary, benefits and industry leading commission opportunities for club employees</li><li>Complimentary Club membership</li><li>Perks and incentives with our products and services including Personal Training, Pilates, Spa and Shop</li></ul><p>This job description is intended to describe the general requirements for the position. It is not a complete statement of duties, responsibilities or requirements. Other duties not listed here may be assigned as necessary to ensure the proper operations of the department.</p><p><strong>Equinox is an equal opportunity employer. For more information regarding our career opportunities, please visit one of our clubs or our website at&#xa0;</strong><strong><em><a href=\"https://careers.equinox.com/\" rel=\"noopener noreferrer\">https://careers.equinox.com/</a></em></strong></p><p>All your information will be kept confidential according to EEO guidelines. Must have a legal right to work in the United States.&#xa0;</p>"
+   }
+  }
+ },
+ "active": true,
+ "visibility": "PUBLIC",
+ "industry": {
+  "id": "health_wellness_fitness",
+  "label": "Health, Wellness And Fitness"
+ },
+ "function": {
+  "id": "sales",
+  "label": "Sales"
+ },
+ "department": {
+  "id": 660882,
+  "label": "Club - Sales"
+ },
+ "experienceLevel": {
+  "id": "not_applicable",
+  "label": "Not Applicable"
+ },
+ "typeOfEmployment": {
+  "id": "permanent",
+  "label": "Full-time"
+ },
+ "language": {
+  "code": "en",
+  "label": "English",
+  "labelNative": "English (US)"
+ }
+}

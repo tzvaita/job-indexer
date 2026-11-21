@@ -1,0 +1,129 @@
+{
+ "id": "744000161469530",
+ "name": "Senior Mulesoft Developer",
+ "uuid": "dccdbb04-a2f5-484e-a907-d689899b9b7d",
+ "jobId": "64252ac0-027d-4e83-9e69-67616dba1851",
+ "jobAdId": "45250295-92e7-4233-872e-ce8cc6c40b11",
+ "defaultJobAd": true,
+ "refNumber": "REF12880W",
+ "company": {
+  "name": "Devoteam",
+  "identifier": "Devoteam"
+ },
+ "location": {
+  "city": "Madrid",
+  "region": "MD",
+  "country": "es",
+  "address": "Calle de Mar\u00eda de Molina",
+  "remote": true,
+  "hybrid": false,
+  "latitude": "40.4376649",
+  "longitude": "-3.6846565",
+  "fullLocation": "Madrid, MD, Spain"
+ },
+ "customField": [
+  {
+   "fieldId": "63b9e2abdd202d15823c582d",
+   "fieldLabel": "Infinite Team",
+   "valueId": "PP-SALESFORCE",
+   "valueLabel": "Salesforce"
+  },
+  {
+   "fieldId": "COUNTRY",
+   "fieldLabel": "Country/Region",
+   "valueId": "es",
+   "valueLabel": "Spain"
+  },
+  {
+   "fieldId": "5bc9a4abb1f60b7aea922932",
+   "fieldLabel": "Devoteam Department",
+   "valueId": "DPT_ES_SPL_04_OS_DPT",
+   "valueLabel": "ES-SPL Salesforce Integration Hub"
+  },
+  {
+   "fieldId": "63b9e4174a16fe43f1f6e434",
+   "fieldLabel": "Operating Unit",
+   "valueId": "OE-ES-SPL",
+   "valueLabel": "ES - S Platform"
+  },
+  {
+   "fieldId": "5be1ad0bb1f60b7aea922daf",
+   "fieldLabel": "Job Area",
+   "valueId": "954b534c-2d8b-4a78-a107-cb1e6f20a3f8",
+   "valueLabel": "Developer"
+  },
+  {
+   "fieldId": "5b8f982e6d8bc52a560cb0ce",
+   "fieldLabel": "Job Family",
+   "valueId": "5427342",
+   "valueLabel": "Development"
+  },
+  {
+   "fieldId": "5b8f982e6d8bc52a560cb0cd",
+   "fieldLabel": "Brands",
+   "valueId": "5933f74e-2fe4-44f7-b1b6-7d569d40d351",
+   "valueLabel": "Devoteam Spain"
+  },
+  {
+   "fieldId": "5bc9adbcb1f60b7aea92293a",
+   "fieldLabel": "Contract type",
+   "valueId": "074cb382-873b-467b-921d-22cc0f8018f7",
+   "valueLabel": "Permanent contract"
+  }
+ ],
+ "releasedDate": "2026-11-13T11:56:39.629Z",
+ "creator": {
+  "name": "",
+  "avatarUrl": ""
+ },
+ "postingUrl": "https://jobs.smartrecruiters.com/Devoteam/744000161469530-senior-mulesoft-developer",
+ "applyUrl": "https://jobs.smartrecruiters.com/Devoteam/744000161469530-senior-mulesoft-developer?oga=true",
+ "referralUrl": "https://jobs.smartrecruiters.com/external-referrals/company/Devoteam/publication/dccdbb04-a2f5-484e-a907-d689899b9b7d?dcr_ci=Devoteam",
+ "jobAd": {
+  "sections": {
+   "companyDescription": {
+    "title": "Company Description",
+    "text": "<p>Devoteam es una consultora europea l\u00edder enfocada en estrategia digital, plataformas tecnol\u00f3gicas, ciberseguridad y transformaci\u00f3n empresarial a trav\u00e9s de la tecnolog\u00eda.</p><p>La Tecnolog\u00eda est\u00e1 en nuestro ADN y creemos en ella como una palanca capaz de impulsar el cambio para mejorar, manteniendo un equilibrio que nos permite ofrecer a nuestra cartera de clientes herramientas tecnol\u00f3gicas de primer nivel pero siempre con la cercan\u00eda y profesionalidad de un equipo que act\u00faa como gu\u00eda durante el camino.</p><p>Devoteam lleva m\u00e1s de 30 a\u00f1os comprometidos con la tecnolog\u00eda al servicio de las personas. Con m\u00e1s de 10.000 personas en el grupo, en 20 pa\u00edses de Europa, Oriente Medio y \u00c1frica.</p>"
+   },
+   "jobDescription": {
+    "title": "Job Description",
+    "text": "<p>Buscamos incorporar un/a Senior MuleSoft Developer con experiencia s\u00f3lida en las distintas soluciones del ecosistema MuleSoft. Este rol formar\u00e1 parte de nuestros equipos de desarrollo, colaborando en la construcci\u00f3n de soluciones de integraci\u00f3n y datos de la m\u00e1s alta calidad funcional y t\u00e9cnica para nuestros clientes.</p><p>Si te apasiona dise\u00f1ar e implementar soluciones robustas, escalables y de alto rendimiento, y quieres trabajar en un entorno din\u00e1mico donde tu criterio t\u00e9cnico tiene peso real, este reto es para ti.</p><p><strong>Responsabilidades Principales</strong></p><ul><li>Dise\u00f1ar arquitecturas de integraci\u00f3n MuleSoft bajo el enfoque API-Led Connectivity, alineadas con los objetivos t\u00e9cnicos y de negocio de cada cliente.</li><li>Implementar soluciones t\u00e9cnicas de alta calidad, en cumplimiento de los requisitos funcionales y no funcionales definidos para cada proyecto.</li><li>Supervisar la integraci\u00f3n de APIs y flujos Mule, garantizando la correcta conectividad entre sistemas, as\u00ed como su seguridad, escalabilidad y rendimiento.</li><li>Participar activamente en equipos de desarrollo bajo metodolog\u00edas \u00e1giles (Scrum/Kanban), contribuyendo a la planificaci\u00f3n, estimaci\u00f3n y entrega continua.</li><li>Colaborar en procesos de calidad: peer-review de c\u00f3digo, documentaci\u00f3n t\u00e9cnica y definici\u00f3n de est\u00e1ndares y buenas pr\u00e1cticas de gobernanza en Anypoint Platform.</li><li>Apoyar y/o liderar el dise\u00f1o t\u00e9cnico de integraciones: contratos de API, mapeos de datos, estrategias de error handling y resiliencia.</li><li>Documentar APIs y activos reutilizables utilizando Anypoint Exchange y herramientas de dise\u00f1o de MuleSoft.</li><li>Interactuar con clientes de forma directa, recogiendo requisitos, comunicando avances y aportando soluciones orientadas al negocio.</li><li>Mantener y dar soporte a soluciones existentes: debugging, optimizaci\u00f3n de rendimiento y mejora de la observabilidad.</li></ul><p><strong>Requisitos M\u00ednimos</strong></p><ul><li>M\u00ednimo 3 a\u00f1os de experiencia en desarrollo de APIs e integraciones (implementaci\u00f3n, testing, hardening).</li><li>Dominio de MuleSoft Studio, DataWeave, MUnit, API Manager y Anypoint Exchange.</li><li>Experiencia en dise\u00f1o y gesti\u00f3n del ciclo de vida de APIs bajo el enfoque API-Led Connectivity.</li><li>Conocimiento de RAML y/o OAS (OpenAPI) para el dise\u00f1o y documentaci\u00f3n de APIs.</li><li>Experiencia en integraci\u00f3n con sistemas heterog\u00e9neos: REST, SOAP, JDBC, (S)FTP, JMS, CRMs y ERPs.</li><li>Conocimientos de seguridad aplicada: OAuth2, OpenID Connect, JWT, mTLS y uso de pol\u00edticas de seguridad en MuleSoft.</li><li>Manejo de Git, pipelines CI/CD, pr\u00e1cticas de calidad de c\u00f3digo y troubleshooting en runtime.</li><li>Integraciones asincronas, MuleSoft VM queues, colas de mensajer\u00eda(RabbitMQ, Azure Service Bus)...</li><li>Revisi\u00f3n de Observabilidad en Anypoint Monitoring, logs de CloudHub, uso de herramientas de observabilidad como Elastic, Azure Monitor, Datadog...</li><li>Capacidad de autogesti\u00f3n: organizaci\u00f3n eficaz de tareas, seguimiento proactivo y entrega sin supervisi\u00f3n constante.</li><li>Habilidades de comunicaci\u00f3n con cliente: escucha activa, presentaci\u00f3n de soluciones y gesti\u00f3n de expectativas.<ul><li>Experiencia en liderazgo t\u00e9cnico: capacidad para guiar y supervisar a otros miembros del equipo, realizar revisiones de c\u00f3digo, definir est\u00e1ndares t\u00e9cnicos y servir como referente para perfiles junior y mid.</li></ul></li><li><strong>Formaci\u00f3n:&#xa0;</strong>T\u00edtulo universitario en Ingenier\u00eda, Big Data, o un campo relacionado.</li><li><strong>Idiomas:&#xa0;</strong>B1 m\u00ednimo de ingl\u00e9s.</li></ul>"
+   },
+   "qualifications": {
+    "title": "Qualifications",
+    "text": ""
+   },
+   "additionalInformation": {
+    "title": "Additional Information",
+    "text": ""
+   }
+  }
+ },
+ "active": true,
+ "visibility": "PUBLIC",
+ "industry": {
+  "id": "it_and_services",
+  "label": "Information Technology And Services"
+ },
+ "function": {
+  "id": "consulting",
+  "label": "Consulting"
+ },
+ "department": {
+  "id": 5427342,
+  "label": "Development"
+ },
+ "experienceLevel": {
+  "id": "mid_senior_level",
+  "label": "Mid-Senior Level"
+ },
+ "typeOfEmployment": {
+  "id": "permanent",
+  "label": "Full-time"
+ },
+ "language": {
+  "code": "en",
+  "label": "English",
+  "labelNative": "English (US)"
+ }
+}

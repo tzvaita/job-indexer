@@ -1,0 +1,154 @@
+# SmartRecruiters employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/smartrecruiters.csv.
+platform: smartrecruiters
+sources:
+  - identifier: "devoteam"  # 987 jobs
+    company_name: "Devoteam"
+    url: "https://careers.smartrecruiters.com/devoteam"
+  - identifier: "mcdonaldscorporation"  # 3 jobs
+    company_name: "McDonald's Corporation"
+    url: "https://careers.smartrecruiters.com/mcdonaldscorporation"
+  - identifier: "equinox"  # 776 jobs
+    company_name: "Equinox"
+    url: "https://careers.smartrecruiters.com/equinox"
+  - identifier: "robertbosch"  # 7 jobs
+    company_name: "Bosch Group"
+    url: "https://careers.smartrecruiters.com/robertbosch"
+  - identifier: "bosch-homecomfort"  # 163 jobs
+    company_name: "Bosch-HomeComfort"
+    url: "https://careers.smartrecruiters.com/bosch-homecomfort"
+  - identifier: "velocityten"  # 1 jobs
+    company_name: "VelocityTEN"
+    url: "https://careers.smartrecruiters.com/velocityten"
+  - identifier: "gunpowderfallsbrewing"  # 2 jobs
+    company_name: "Gunpowder Falls Brewing"
+    url: "https://careers.smartrecruiters.com/gunpowderfallsbrewing"
+  - identifier: "sutherland1"  # 2 jobs
+    company_name: "Sutherland"
+    url: "https://careers.smartrecruiters.com/sutherland1"
+  - identifier: "instantecare"  # 1 jobs
+    company_name: "Instant eCare"
+    url: "https://careers.smartrecruiters.com/instantecare"
+  - identifier: "publicoutreach"  # 22 jobs
+    company_name: "Public Outreach"
+    url: "https://careers.smartrecruiters.com/publicoutreach"
+  - identifier: "skill-lync"  # 3 jobs
+    company_name: "Skill-lync"
+    url: "https://careers.smartrecruiters.com/skill-lync"
+  - identifier: "accenturefederalservices"  # 23 jobs
+    company_name: "Accenture Federal Services"
+    url: "https://careers.smartrecruiters.com/accenturefederalservices"
+  - identifier: "asml1"  # 17 jobs
+    company_name: "ASML"
+    url: "https://careers.smartrecruiters.com/asml1"
+  - identifier: "otis1"  # 1 jobs
+    company_name: "Otis"
+    url: "https://careers.smartrecruiters.com/otis1"
+  - identifier: "pirsonal"  # 7 jobs
+    company_name: "Pirsonal"
+    url: "https://careers.smartrecruiters.com/pirsonal"
+  - identifier: "theiideacompany"  # 3 jobs
+    company_name: "The Iidea Company"
+    url: "https://careers.smartrecruiters.com/theiideacompany"
+  - identifier: "iquothorg1"  # 6 jobs
+    company_name: "iQuoth.org"
+    url: "https://careers.smartrecruiters.com/iquothorg1"
+  - identifier: "prettyladypolefit"  # 2 jobs
+    company_name: "Pretty Lady Pole Fit"
+    url: "https://careers.smartrecruiters.com/prettyladypolefit"
+  - identifier: "dclicaction"  # 1 jobs
+    company_name: "Déclic Action"
+    url: "https://careers.smartrecruiters.com/dclicaction"
+  - identifier: "mccormackpartners"  # 25 jobs
+    company_name: "McCormack Partners"
+    url: "https://careers.smartrecruiters.com/mccormackpartners"
+  - identifier: "afry"  # 837 jobs
+    company_name: "AFRY"
+    url: "https://careers.smartrecruiters.com/afry"
+  - identifier: "changestate"  # 1 jobs
+    company_name: "Change State"
+    url: "https://careers.smartrecruiters.com/changestate"
+  - identifier: "talknmorecommunications"  # 26 jobs
+    company_name: "TalkNMore Communications"
+    url: "https://careers.smartrecruiters.com/talknmorecommunications"
+  - identifier: "jsheldllc"  # 104 jobs
+    company_name: "J.S. Held LLC"
+    url: "https://careers.smartrecruiters.com/jsheldllc"
+  - identifier: "businesstodaynetworkgmbh"  # 8 jobs
+    company_name: "Business.today Network GmbH"
+    url: "https://careers.smartrecruiters.com/businesstodaynetworkgmbh"
+  - identifier: "glosyscorp"  # 17 jobs
+    company_name: "Glosys Corp"
+    url: "https://careers.smartrecruiters.com/glosyscorp"
+  - identifier: "lawautomotiveinc"  # 1 jobs
+    company_name: "Law Automotive Inc."
+    url: "https://careers.smartrecruiters.com/lawautomotiveinc"
+  - identifier: "iteamllc"  # 1 jobs
+    company_name: "iTeam, LLC"
+    url: "https://careers.smartrecruiters.com/iteamllc"
+  - identifier: "wirelessxfactor"  # 10 jobs
+    company_name: "Lightspeed Human Capital Management Inc."
+    url: "https://careers.smartrecruiters.com/wirelessxfactor"
+  - identifier: "smartworkenergypartners"  # 2 jobs
+    company_name: "SmartWork Energy Partners"
+    url: "https://careers.smartrecruiters.com/smartworkenergypartners"
+  - identifier: "primroseschools"  # 1 jobs
+    company_name: "Primrose Schools"
+    url: "https://careers.smartrecruiters.com/primroseschools"
+  - identifier: "milestonerecruitment"  # 7 jobs
+    company_name: "Milestone Recruitment"
+    url: "https://careers.smartrecruiters.com/milestonerecruitment"
+  - identifier: "lo3energy"  # 2 jobs
+    company_name: "LO3 Energy"
+    url: "https://careers.smartrecruiters.com/lo3energy"
+  - identifier: "linuxbeansolutionpvtltd"  # 145 jobs
+    company_name: "LinuxBean Solution Pvt Ltd"
+    url: "https://careers.smartrecruiters.com/linuxbeansolutionpvtltd"
+  - identifier: "smithscleaningservices"  # 1 jobs
+    company_name: "Smith’s Cleaning Services"
+    url: "https://careers.smartrecruiters.com/smithscleaningservices"
+  - identifier: "getthreadedllc"  # 1 jobs
+    company_name: "GET THREADED LLC"
+    url: "https://careers.smartrecruiters.com/getthreadedllc"
+  - identifier: "automatedwellheadcompression"  # 1 jobs
+    company_name: "Automated Wellhead Compression"
+    url: "https://careers.smartrecruiters.com/automatedwellheadcompression"
+  - identifier: "appeniinc"  # 1 jobs
+    company_name: "Appeni, Inc"
+    url: "https://careers.smartrecruiters.com/appeniinc"
+  - identifier: "slickrocktanningspa"  # 3 jobs
+    company_name: "Slick Rock Tanning & Spa"
+    url: "https://careers.smartrecruiters.com/slickrocktanningspa"
+  - identifier: "mundconsultingag"  # 5 jobs
+    company_name: "mund consulting AG"
+    url: "https://careers.smartrecruiters.com/mundconsultingag"
+  - identifier: "litehiresglobal"  # 1 jobs
+    company_name: "Litehires Global"
+    url: "https://careers.smartrecruiters.com/litehiresglobal"
+  - identifier: "dbc"  # 2 jobs
+    company_name: "DBC"
+    url: "https://careers.smartrecruiters.com/dbc"
+  - identifier: "vitalogisticsllc"  # 1 jobs
+    company_name: "Vita Logistics LLC"
+    url: "https://careers.smartrecruiters.com/vitalogisticsllc"
+  - identifier: "legalandgeneral"  # 40 jobs
+    company_name: "LegalAndGeneral"
+    url: "https://careers.smartrecruiters.com/legalandgeneral"
+  - identifier: "bmuse"  # 2 jobs
+    company_name: "bMuse"
+    url: "https://careers.smartrecruiters.com/bmuse"
+  - identifier: "sibzsolutions"  # 11 jobs
+    company_name: "Sibz Solutions"
+    url: "https://careers.smartrecruiters.com/sibzsolutions"
+  - identifier: "financeapp"  # 1 jobs
+    company_name: "FinanceApp"
+    url: "https://careers.smartrecruiters.com/financeapp"
+  - identifier: "psinternationalinfoservicespvtltd"  # 3 jobs
+    company_name: "PS International Infoservices PvtLtd"
+    url: "https://careers.smartrecruiters.com/psinternationalinfoservicespvtltd"
+  - identifier: "b-reputation"  # 2 jobs
+    company_name: "B-Reputation"
+    url: "https://careers.smartrecruiters.com/b-reputation"
+  - identifier: "hashtagpokillc"  # 1 jobs
+    company_name: "Hashtag Poki, LLC"
+    url: "https://careers.smartrecruiters.com/hashtagpokillc"

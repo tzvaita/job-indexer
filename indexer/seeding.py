@@ -48,6 +48,13 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
         yield path, (1, count)
 
 
+SAMPLE_SIZE = 3  # postings per candidate that are normalised and validated
+
+
+def keep(c: CandidateResult) -> bool:
+    return c.status != "failed" and c.listed > 0 and c.valid > 0
+
+
 @dataclass
 class CandidateResult:
     identifier: str
@@ -75,9 +82,10 @@ async def check_candidates(
     make_ctx: Callable[[], Any],
     on_result: Callable[[CandidateResult], None] | None = None,
 ) -> list[CandidateResult]:
-    """Dry-run listing (no detail requests) for candidates until `want` have open jobs.
+    """Dry-run candidates until `want` of them list jobs that pass validation.
 
-    Each candidate costs the requests its job list needs, at the connector's rate limit.
+    Each candidate costs its listing requests plus detail requests for a sample of
+    SAMPLE_SIZE postings (validation needs the detail on some platforms).
     """
     from indexer.connectors import get_connector
     from indexer.pipeline import dry_run
@@ -93,19 +101,19 @@ async def check_candidates(
         )
         ref = SourceRef(platform, ref.identifier, ref.url, (row.get("name") or "").strip() or None)
         async with make_ctx() as ctx:
-            result = await dry_run(connector, ref, ctx, details=False)
+            result = await dry_run(connector, ref, ctx, limit=SAMPLE_SIZE)
         item = CandidateResult(
             identifier=ref.identifier,
             company_name=ref.company_name,
             url=ref.url,
             status=result.status,
             listed=result.listed,
-            valid=len(result.records),
+            valid=len(result.records),  # of the sample
             invalid=len(result.invalid),
             error=result.error_class,
         )
         results.append(item)
-        if item.status != "failed" and item.valid > 0:
+        if keep(item):
             found += 1
         if on_result:
             on_result(item)
@@ -133,7 +141,7 @@ def write_seed_file(
             continue
         have.add(c.identifier)
         added += 1
-        lines.append(f"  - identifier: {_yaml_str(c.identifier)}  # {c.valid} jobs")
+        lines.append(f"  - identifier: {_yaml_str(c.identifier)}  # {c.listed} jobs")
         if c.company_name:
             lines.append(f"    company_name: {_yaml_str(c.company_name)}")
         if c.url:
