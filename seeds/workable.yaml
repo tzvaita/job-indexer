@@ -1,0 +1,154 @@
+# Workable employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/workable.csv.
+platform: workable
+sources:
+  - identifier: "arboc"  # 3 jobs
+    company_name: "ARBOC"
+    url: "https://apply.workable.com/arboc"
+  - identifier: "blueground"  # 5 jobs
+    company_name: "Blueground"
+    url: "https://apply.workable.com/blueground"
+  - identifier: "cepal"  # 17 jobs
+    company_name: "Cepal Hellas Financial Services S.A."
+    url: "https://apply.workable.com/cepal"
+  - identifier: "north-park-university"  # 6 jobs
+    company_name: "North Park University"
+    url: "https://apply.workable.com/north-park-university"
+  - identifier: "creativechaos"  # 183 jobs
+    company_name: "Creative Chaos"
+    url: "https://apply.workable.com/creativechaos"
+  - identifier: "xodus-group"  # 2 jobs
+    company_name: "Xodus Group"
+    url: "https://apply.workable.com/xodus-group"
+  - identifier: "zoopla"  # 14 jobs
+    company_name: "Zoopla"
+    url: "https://apply.workable.com/zoopla"
+  - identifier: "thirdspacelearning"  # 2 jobs
+    company_name: "Third Space Learning"
+    url: "https://apply.workable.com/thirdspacelearning"
+  - identifier: "cmspi"  # 5 jobs
+    company_name: "CMSPI"
+    url: "https://apply.workable.com/cmspi"
+  - identifier: "crop-photo-at-evolphin"  # 4 jobs
+    company_name: "Crop.photo"
+    url: "https://apply.workable.com/crop-photo-at-evolphin"
+  - identifier: "apm-monaco"  # 154 jobs
+    company_name: "APM Monaco"
+    url: "https://apply.workable.com/apm-monaco"
+  - identifier: "goglobal"  # 38 jobs
+    company_name: "GoGlobal"
+    url: "https://apply.workable.com/goglobal"
+  - identifier: "allora"  # 8 jobs
+    company_name: "Allora"
+    url: "https://apply.workable.com/allora"
+  - identifier: "salescaptain"  # 5 jobs
+    company_name: "SalesCaptain"
+    url: "https://apply.workable.com/salescaptain"
+  - identifier: "kihomac"  # 36 jobs
+    company_name: "KIHOMAC"
+    url: "https://apply.workable.com/kihomac"
+  - identifier: "degy"  # 5 jobs
+    company_name: "Degy Booking International, Inc."
+    url: "https://apply.workable.com/degy"
+  - identifier: "viva"  # 39 jobs
+    company_name: "Viva.com"
+    url: "https://apply.workable.com/viva"
+  - identifier: "avomind"  # 272 jobs
+    company_name: "Avomind"
+    url: "https://apply.workable.com/avomind"
+  - identifier: "pixlrgroup"  # 11 jobs
+    company_name: "Pixlr Group"
+    url: "https://apply.workable.com/pixlrgroup"
+  - identifier: "arabicai"  # 35 jobs
+    company_name: "Arabic.AI"
+    url: "https://apply.workable.com/arabicai"
+  - identifier: "city-of-altoona"  # 3 jobs
+    company_name: "City of Altoona"
+    url: "https://apply.workable.com/city-of-altoona"
+  - identifier: "gomining"  # 36 jobs
+    company_name: "GoMining"
+    url: "https://apply.workable.com/gomining"
+  - identifier: "reeds"  # 127 jobs
+    company_name: "REEDS Jewelers"
+    url: "https://apply.workable.com/reeds"
+  - identifier: "lpp-greece"  # 62 jobs
+    company_name: "LPP Greece"
+    url: "https://apply.workable.com/lpp-greece"
+  - identifier: "ionate"  # 9 jobs
+    company_name: "IONATE"
+    url: "https://apply.workable.com/ionate"
+  - identifier: "mpsolutions"  # 72 jobs
+    company_name: "MP Solutions Ltd."
+    url: "https://apply.workable.com/mpsolutions"
+  - identifier: "autorentals"  # 2 jobs
+    company_name: "AutoRentals.com"
+    url: "https://apply.workable.com/autorentals"
+  - identifier: "assala-energy"  # 13 jobs
+    company_name: "Assala Energy"
+    url: "https://apply.workable.com/assala-energy"
+  - identifier: "qiddiya-investment-company-1"  # 281 jobs
+    company_name: "Qiddiya Investment Company"
+    url: "https://apply.workable.com/qiddiya-investment-company-1"
+  - identifier: "multimediallc"  # 3 jobs
+    company_name: "Multi Media LLC"
+    url: "https://apply.workable.com/multimediallc"
+  - identifier: "indice"  # 1 jobs
+    company_name: "Indice IT Consulting"
+    url: "https://apply.workable.com/indice"
+  - identifier: "elevation-capital-3"  # 20 jobs
+    company_name: "Elevation Capital"
+    url: "https://apply.workable.com/elevation-capital-3"
+  - identifier: "the-canadian-press"  # 3 jobs
+    company_name: "The Canadian Press"
+    url: "https://apply.workable.com/the-canadian-press"
+  - identifier: "spartech"  # 49 jobs
+    company_name: "Spartech"
+    url: "https://apply.workable.com/spartech"
+  - identifier: "squareone"  # 12 jobs
+    company_name: "Square One"
+    url: "https://apply.workable.com/squareone"
+  - identifier: "digital-control"  # 5 jobs
+    company_name: "Digital Control Inc."
+    url: "https://apply.workable.com/digital-control"
+  - identifier: "nhfca"  # 18 jobs
+    company_name: "National Health Foundation"
+    url: "https://apply.workable.com/nhfca"
+  - identifier: "dephy"  # 1 jobs
+    company_name: "Dephy, Inc."
+    url: "https://apply.workable.com/dephy"
+  - identifier: "jj-buckley"  # 1 jobs
+    company_name: "JJ Buckley"
+    url: "https://apply.workable.com/jj-buckley"
+  - identifier: "coredna"  # 1 jobs
+    company_name: "Coredna"
+    url: "https://apply.workable.com/coredna"
+  - identifier: "goldair-handling-s-dot-a"  # 20 jobs
+    company_name: "Goldair Handling"
+    url: "https://apply.workable.com/goldair-handling-s-dot-a"
+  - identifier: "phasecraft-1"  # 10 jobs
+    company_name: "Phasecraft"
+    url: "https://apply.workable.com/phasecraft-1"
+  - identifier: "povio"  # 5 jobs
+    company_name: "Povio"
+    url: "https://apply.workable.com/povio"
+  - identifier: "cosmos-sport-s-dot-a"  # 136 jobs
+    company_name: "Cosmos Sport S.A."
+    url: "https://apply.workable.com/cosmos-sport-s-dot-a"
+  - identifier: "united-cerebral-palsy-of-oregon-sw-washington"  # 2 jobs
+    company_name: "UCP Oregon"
+    url: "https://apply.workable.com/united-cerebral-palsy-of-oregon-sw-washington"
+  - identifier: "itecor"  # 17 jobs
+    company_name: "Itecor"
+    url: "https://apply.workable.com/itecor"
+  - identifier: "cxg"  # 559 jobs
+    company_name: "CXG"
+    url: "https://apply.workable.com/cxg"
+  - identifier: "algaecal"  # 16 jobs
+    company_name: "AlgaeCal"
+    url: "https://apply.workable.com/algaecal"
+  - identifier: "avis-greece"  # 13 jobs
+    company_name: "AVIS Greece"
+    url: "https://apply.workable.com/avis-greece"
+  - identifier: "a2e-technologies-1"  # 9 jobs
+    company_name: "A2e Technologies"
+    url: "https://apply.workable.com/a2e-technologies-1"

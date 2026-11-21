@@ -7,6 +7,7 @@ from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.lever import LeverConnector
 from indexer.connectors.smartrecruiters import SmartRecruitersConnector
+from indexer.connectors.workable import WorkableConnector
 
 CONNECTORS: dict[str, Connector] = {
     c.platform: c
@@ -15,6 +16,7 @@ CONNECTORS: dict[str, Connector] = {
         LeverConnector(),
         AshbyConnector(),
         SmartRecruitersConnector(),
+        WorkableConnector(),
     )
 }
 
