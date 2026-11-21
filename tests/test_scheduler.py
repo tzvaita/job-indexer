@@ -132,3 +132,17 @@ def test_seed_spreads_new_sources_over_the_interval(db: str) -> None:
     list(seed_database([ROOT / "seeds" / "lever.yaml"]))
     with session_scope() as session:
         assert sorted(session.scalars(select(Source.next_run_at)).all()) == sorted(times)
+
+
+async def test_missing_connector_is_a_recorded_failed_run(db: str, monkeypatch) -> None:
+    from indexer.connectors import CONNECTORS
+
+    source_id = add_source("greenhouse", "discord")
+    monkeypatch.delitem(CONNECTORS, "greenhouse")  # a worker built before the connector
+    await scheduler.refresh_source(source_id=source_id)
+    with session_scope() as session:
+        run = session.scalars(select(Run)).one()
+        assert (run.status, run.error_class) == ("failed", "NoConnector")
+        source = session.get(Source, source_id)
+        assert source.consecutive_failures == 1
+        assert source.next_run_at < datetime.now(UTC) + timedelta(minutes=16)  # backoff

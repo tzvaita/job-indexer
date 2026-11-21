@@ -34,6 +34,8 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - [ ] Connector checklists: two *scheduled* runs each for Greenhouse and Lever. The worker now schedules them; check the dashboard after a day.
 - [ ] Search result quality on real queries: ranking looks right on spot checks, but `ts_rank` scores bunch near 1.0 on long descriptions. Tune the weights or normalisation if ordering looks off.
 - [ ] Company names: "A/S" and similar slash forms split into separate words in `company_key`; revisit with the deduplication test set (step 6).
+- [ ] Workday: re-run `indexer seed-candidates` at the new rate to reach 50 sites; seed large employers once small ones run cleanly; watch for 429s (rung 2, `curl_cffi`, would need approval).
+- [ ] Deploy should rebuild app and worker together, always (a stale worker silently skipped new platforms here).
 - [ ] `docs/dependencies.md` is a draft (packages, services, the ats-scrapers employer lists); complete it at handoff.
 
 ## Decisions made with Tenny (2026-11-13)
@@ -166,6 +168,9 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Gem:** done except two scheduled runs. 50 boards seeded; five run twice (475 jobs, none invalid). Gem's internal GraphQL batch endpoint at 1 request/second; unknown boards look empty.
 - **Trakstar:** done except two scheduled runs. 50 accounts seeded; five run twice (1,069 openings, none invalid). Paged feed plus one job page per run to catch accounts that left Trakstar (untested against a real one). No posting date exists. The fetch layer gained `allow=` for reading error pages.
 - **Dayforce:** done except two scheduled runs. 50 sites seeded (identifier `tenant/board`); five run twice (692 jobs, none invalid). Rows per location merged by reference number. Hiring rates have no period; currency from country for six countries.
+- **Workday:** built; 15 sites seeded (not 50). Facet split for sites over the 2,000 cap is tested against Accenture's real facet layout but not run live. Cloudflare answered 429 after ~300 requests in 15 minutes across tenants; even at 0.25/s one tenant (ILB) gets 429 on every search and another (CSI) on some details. **Workday is not done:** rung 1 isn't enough for every tenant, and rung 2 (`curl_cffi`) needs Tenny's approval.
+- **Rate limits are now per domain** (`rate_key`): all of `{tenant}.wdN.myworkdayjobs.com` share one budget, likewise every `{company}.recruitee.com` etc. Workday runs at 0.25/s.
+- **Found and fixed: the worker was silently failing new platforms.** Its image predated the new connectors, so 54 scheduled refreshes raised "no connector" before a run row existed: nothing on the dashboard, no alert, and the sources' next run pushed 12 hours out. Now a run that can't start is recorded as a failed run (`NoConnector`) with backoff and alerts, and the 54 sources were requeued. **Lesson: rebuild the worker after every connector change** (`docker compose up -d --build`).
 
 ## After a restart
 
@@ -173,7 +178,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 213 passed
+uv run pytest -q              # should be 225 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

@@ -35,7 +35,7 @@ from indexer.connectors import get_connector
 from indexer.connectors.base import Connector
 from indexer.db import get_engine, session_scope
 from indexer.models import Platform, Run, Source
-from indexer.pipeline import record_failure, run_source
+from indexer.pipeline import record_failed_run, record_failure, run_source
 from indexer.transport import FetchContext
 from indexer.transport.ratelimit import PostgresRateLimiter
 
@@ -135,7 +135,14 @@ async def refresh_source(source_id: int) -> None:
     if slug is None:
         log.warning("source %s no longer exists", source_id)
         return
-    connector = get_connector(slug)
+    try:
+        connector = get_connector(slug)
+    except KeyError as exc:
+        # This build has no connector for the platform (e.g. a worker image older than
+        # the database's sources). Record it as a failed run so it is seen and retried.
+        run_id = record_failed_run(source_id, "NoConnector", str(exc))
+        log.error("run %s: %s (rebuild the worker?)", run_id, exc)
+        return
     async with make_fetch_context(connector) as ctx:
         result = await run_source(source_id, ctx)
     log.info(

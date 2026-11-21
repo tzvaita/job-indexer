@@ -18,6 +18,7 @@ from indexer.connectors.smartrecruiters import SmartRecruitersConnector
 from indexer.connectors.teamtailor import TeamtailorConnector
 from indexer.connectors.trakstar import TrakstarConnector
 from indexer.connectors.workable import WorkableConnector
+from indexer.connectors.workday import WorkdayConnector
 
 CONNECTORS: dict[str, Connector] = {
     c.platform: c
@@ -37,6 +38,7 @@ CONNECTORS: dict[str, Connector] = {
         GemConnector(),
         TrakstarConnector(),
         DayforceConnector(),
+        WorkdayConnector(),
     )
 }
 

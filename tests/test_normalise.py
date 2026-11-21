@@ -79,3 +79,14 @@ def test_parse_salary_text() -> None:
     assert (competitive.min, competitive.raw) == (None, "Competitive")
     assert parse_salary_text("1, 2 or 3 shifts, 40 hours").min is None  # too many numbers
     assert parse_salary_text("") is None
+
+
+def test_rate_key_groups_subdomains() -> None:
+    from indexer.transport.http import rate_key
+
+    assert rate_key("temenos.wd103.myworkdayjobs.com") == "myworkdayjobs.com"
+    assert rate_key("3m.wd1.myworkdayjobs.com") == "myworkdayjobs.com"
+    assert rate_key("ixonbv.recruitee.com") == "recruitee.com"
+    assert rate_key("boards-api.greenhouse.io") == "greenhouse.io"
+    assert rate_key("join.com") == "join.com"
+    assert rate_key("127.0.0.1:8000") == "127.0.0.1"

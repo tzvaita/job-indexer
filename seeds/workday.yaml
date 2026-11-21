@@ -1,0 +1,49 @@
+# Workday employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/workday.csv, screened to sites under 500 jobs.
+platform: workday
+sources:
+  - identifier: "bcassessment.wd10/bca"  # 4 jobs
+    company_name: "Bcassessment"
+    url: "https://bcassessment.wd10.myworkdayjobs.com/bca"
+  - identifier: "strayer.wd1/anz_tua_external1"  # 21 jobs
+    company_name: "Torrens University Australia"
+    url: "https://strayer.wd1.myworkdayjobs.com/anz_tua_external1"
+  - identifier: "csiweb.wd1/csi_careers"  # 34 jobs
+    company_name: "Csiweb"
+    url: "https://csiweb.wd1.myworkdayjobs.com/csi_careers"
+  - identifier: "american.wd1/au"  # 93 jobs
+    company_name: "American University"
+    url: "https://american.wd1.myworkdayjobs.com/au"
+  - identifier: "guggenheim.wd1/guggenheim_careers"  # 34 jobs
+    company_name: "Guggenheim Securities"
+    url: "https://guggenheim.wd1.myworkdayjobs.com/guggenheim_careers"
+  - identifier: "kodiakgas.wd12/kodiakgascareers"  # 118 jobs
+    company_name: "Kodiakgas"
+    url: "https://kodiakgas.wd12.myworkdayjobs.com/kodiakgascareers"
+  - identifier: "grosvenor.wd3/external_careers_site_grosvenor"  # 3 jobs
+    company_name: "Grosvenor"
+    url: "https://grosvenor.wd3.myworkdayjobs.com/external_careers_site_grosvenor"
+  - identifier: "econicpartners.wd501/econicpartnerscareers"  # 16 jobs
+    company_name: "Econicpartners"
+    url: "https://econicpartners.wd501.myworkdayjobs.com/econicpartnerscareers"
+  - identifier: "modsquad.wd5/modsquad"  # 2 jobs
+    company_name: "ModSquad"
+    url: "https://modsquad.wd5.myworkdayjobs.com/modsquad"
+  - identifier: "futurefund.wd105/future_fund"  # 2 jobs
+    company_name: "Futurefund"
+    url: "https://futurefund.wd105.myworkdayjobs.com/future_fund"
+  - identifier: "9dot.wd503/pie_careers"  # 11 jobs
+    company_name: "9Dot (PIE Careers)"
+    url: "https://9dot.wd503.myworkdayjobs.com/pie_careers"
+  - identifier: "openlane.wd115/openlane_careers"  # 143 jobs
+    company_name: "Openlane"
+    url: "https://openlane.wd115.myworkdayjobs.com/openlane_careers"
+  - identifier: "bentley.wd503/faculty"  # 31 jobs
+    company_name: "Bentley University"
+    url: "https://bentley.wd503.myworkdayjobs.com/faculty"
+  - identifier: "ilb.wd103/ilb_karriere"  # 10 jobs
+    company_name: "ILB"
+    url: "https://ilb.wd103.myworkdayjobs.com/ilb_karriere"
+  - identifier: "northeastern.wd1/gbr_nulondoncareers"  # 8 jobs
+    company_name: "Northeastern (GBR NULondonCareers)"
+    url: "https://northeastern.wd1.myworkdayjobs.com/gbr_nulondoncareers"

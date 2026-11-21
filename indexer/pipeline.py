@@ -220,7 +220,12 @@ async def run_source(source_id: int, ctx: FetchContext, *, details: bool = True)
         if source is None:
             raise LookupError(f"no source with id {source_id}")
         ref = source_ref(source)
+    try:
         connector = get_connector(ref.platform)
+    except KeyError as exc:
+        record_failed_run(source_id, "NoConnector", str(exc))
+        raise
+    with session_scope() as session:
         run = Run(source_id=source_id, status="running", transport_rung=connector.transport.rung)
         session.add(run)
         session.flush()
@@ -402,6 +407,29 @@ def apply(
     run.invalid_count = len(result.invalid)
     run.field_coverage = result.coverage()
     _check_coverage(session, source_id, run_id, result)
+
+
+def record_failed_run(source_id: int, error_class: str, message: str) -> int:
+    """A run that could not start (e.g. no connector for the platform in this build).
+
+    Recorded like any failed run, so it shows on the dashboard, backs off and alerts,
+    instead of vanishing with the queue job. Returns the run id.
+    """
+    now = datetime.now(UTC)
+    with session_scope() as session:
+        run = Run(
+            source_id=source_id,
+            status="failed",
+            complete=False,
+            started_at=now,
+            finished_at=now,
+            error_class=error_class,
+            error_message=message[:2000],
+        )
+        session.add(run)
+        session.flush()
+        record_failure(session, session.get(Source, source_id), run.id, now, error_class)
+        return run.id
 
 
 def record_failure(

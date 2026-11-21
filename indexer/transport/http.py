@@ -1,6 +1,6 @@
 """Shared fetch layer. Every connector request goes through FetchContext.
 
-It applies the user agent, per-host rate limits and retries, and records each
+It applies the user agent, per-domain rate limits (see `rate_key`) and retries, and records each
 failed attempt. The pipeline writes those attempts to `fetch_failures`.
 
 Rate limits: runs that write to the database use the Postgres-backed limiter in
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -41,6 +42,25 @@ class FetchFailure:
     error: str
     attempt: int
     at: datetime
+
+
+_IP = re.compile(r"^[\d.:\[\]]+$")
+
+
+def rate_key(host: str) -> str:
+    """The unit a rate limit applies to: the registrable domain, not the host.
+
+    Many platforms put every customer on its own subdomain behind one front end
+    (`{tenant}.wd1.myworkdayjobs.com`, `{company}.recruitee.com`), and bot protection
+    counts requests across all of them. So `a.wd1.myworkdayjobs.com` and
+    `b.wd5.myworkdayjobs.com` share one budget, `myworkdayjobs.com`. (Every platform so
+    far is on a two-label domain; a public-suffix list would be needed for `.co.uk`.)
+    """
+    host = host.lower().split(":")[0] if not host.startswith("[") else host.lower()
+    if _IP.match(host):
+        return host
+    labels = host.split(".")
+    return ".".join(labels[-2:]) if len(labels) > 2 else host
 
 
 class RateLimiter(Protocol):
@@ -142,7 +162,7 @@ class FetchContext:
     ) -> httpx.Response:
         """One request with rate limiting and retries. Raises FetchError on final failure."""
         assert self._client is not None, "use FetchContext as an async context manager"
-        host = urlsplit(url).netloc
+        host = rate_key(urlsplit(url).netloc)
         last_status: int | None = None
         last_error = ""
         for attempt in range(1, self.max_attempts + 1):

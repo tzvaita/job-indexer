@@ -1,0 +1,372 @@
+{
+ "total": 28,
+ "jobPostings": [
+  {
+   "title": "Sales Account Manager",
+   "externalPath": "/job/Johannesburg/Sales-Account-Manager_JR2458",
+   "locationsText": "Johannesburg",
+   "postedOn": "Posted Yesterday",
+   "bulletFields": [
+    "JR2458"
+   ]
+  },
+  {
+   "title": "Senior Customer Success Manager",
+   "externalPath": "/job/Kenya-Remote/Senior-Customer-Success-Manager_JR2497",
+   "locationsText": "Kenya Remote",
+   "postedOn": "Posted 2 Days Ago",
+   "bulletFields": [
+    "JR2497"
+   ]
+  },
+  {
+   "title": "Senior Customer Success Manager",
+   "externalPath": "/job/Dubai/Senior-Customer-Success-Manager_JR2493",
+   "locationsText": "Dubai",
+   "postedOn": "Posted 2 Days Ago",
+   "bulletFields": [
+    "JR2493"
+   ]
+  },
+  {
+   "title": "Lead Business Consultant",
+   "externalPath": "/job/Chennai-Perungudi/Lead-Business-Consultant_JR2413-1",
+   "locationsText": "Chennai Perungudi",
+   "postedOn": "Posted 3 Days Ago",
+   "bulletFields": [
+    "JR2413"
+   ]
+  },
+  {
+   "title": "Strategy Director",
+   "externalPath": "/job/Singapore/Strategy-Director_JR2263",
+   "locationsText": "Singapore",
+   "postedOn": "Posted 3 Days Ago",
+   "bulletFields": [
+    "JR2263"
+   ]
+  },
+  {
+   "title": "Director - Strategy Execution",
+   "externalPath": "/job/Singapore/Transformation-Director_JR2416",
+   "locationsText": "Singapore",
+   "postedOn": "Posted 3 Days Ago",
+   "bulletFields": [
+    "JR2416"
+   ]
+  },
+  {
+   "title": "Senior Commercial Revenue Lead",
+   "externalPath": "/job/Singapore/Senior-Commercial-Revenue-Lead_JR2408",
+   "locationsText": "Singapore",
+   "postedOn": "Posted 4 Days Ago",
+   "bulletFields": [
+    "JR2408"
+   ]
+  },
+  {
+   "title": "T24 Senior Technical Consultant",
+   "externalPath": "/job/Mexico-City/T24-Senior-Technical-Consultant_JR2472",
+   "locationsText": "3 Locations",
+   "postedOn": "Posted 5 Days Ago",
+   "bulletFields": [
+    "JR2472"
+   ]
+  },
+  {
+   "title": "Global Head of Pricing Strategy",
+   "externalPath": "/job/London/Global-Head-of-Pricing-Strategy_JR2454",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 5 Days Ago",
+   "bulletFields": [
+    "JR2454"
+   ]
+  },
+  {
+   "title": "Senior Sales Executive (New Business)",
+   "externalPath": "/job/Jakarta/Senior-Sales-Executive--New-Business-_JR2333",
+   "locationsText": "Jakarta",
+   "postedOn": "Posted 8 Days Ago",
+   "bulletFields": [
+    "JR2333"
+   ]
+  },
+  {
+   "title": "Head of HR Technology and AI",
+   "externalPath": "/job/London/Head-of-HR-Technology-and-AI_JR2463",
+   "locationsText": "London",
+   "postedOn": "Posted 9 Days Ago",
+   "bulletFields": [
+    "JR2463"
+   ]
+  },
+  {
+   "title": "North America - Regional Partner Sales Executive",
+   "externalPath": "/job/United-States-Remote/Regional-Partner-Sales-Executive_JR2178",
+   "locationsText": "United States Remote",
+   "postedOn": "Posted 11 Days Ago",
+   "bulletFields": [
+    "JR2178"
+   ]
+  },
+  {
+   "title": "Lead Technical Architect",
+   "externalPath": "/job/Hanoi/Lead-Technical-Architect_JR2412",
+   "locationsText": "Hanoi",
+   "postedOn": "Posted 11 Days Ago",
+   "bulletFields": [
+    "JR2412"
+   ]
+  },
+  {
+   "title": "Senior Sales Executive T1 & T2 Banks",
+   "externalPath": "/job/United-States-Remote/Senior-Sales-Executive_JR2034",
+   "locationsText": "United States Remote",
+   "postedOn": "Posted 12 Days Ago",
+   "bulletFields": [
+    "JR2034"
+   ]
+  },
+  {
+   "title": "New Logo Senior Sales Executive \u2013 U.S. Regional Banks",
+   "externalPath": "/job/United-States-Remote/Senior-Sales-Executive_JR1210-1",
+   "locationsText": "United States Remote",
+   "postedOn": "Posted 22 Days Ago",
+   "bulletFields": [
+    "JR1210"
+   ]
+  },
+  {
+   "title": "Strategic Bid Manager - Global",
+   "externalPath": "/job/London/Strategic-Bid-Manager---Global_JR2344",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 22 Days Ago",
+   "bulletFields": [
+    "JR2344"
+   ]
+  },
+  {
+   "title": "CPQ Transformation Manager",
+   "externalPath": "/job/London/CPQ-Transformation-Manager_JR2345",
+   "locationsText": "London",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "JR2345"
+   ]
+  },
+  {
+   "title": "Partner Operations Executive",
+   "externalPath": "/job/Cairo/Partner-Operations-Executive_JR2335",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "JR2335"
+   ]
+  },
+  {
+   "title": "Senior Sales Manager - Spain & Portugal",
+   "externalPath": "/job/Madrid/Senior-Sales-Manager---Spain---Portugal_JR2297",
+   "locationsText": "2 Locations",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "JR2297"
+   ]
+  },
+  {
+   "title": "Senior Sales Manager",
+   "externalPath": "/job/Sydney/Senior-Sales-Manager_JR2183",
+   "locationsText": "Sydney",
+   "postedOn": "Posted 30+ Days Ago",
+   "bulletFields": [
+    "JR2183"
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "facetParameter": "jobFamilyGroup",
+   "descriptor": "Job Category",
+   "values": [
+    {
+     "descriptor": "Sales",
+     "id": "f9ec8703af7e1001b07de25964fe0000",
+     "count": 18
+    },
+    {
+     "descriptor": "Software Engineering",
+     "id": "f9ec8703af7e1001b085091778500000",
+     "count": 3
+    },
+    {
+     "descriptor": "Strategy",
+     "id": "f9ec8703af7e1001b083e0bab81b0000",
+     "count": 2
+    },
+    {
+     "descriptor": "Finance",
+     "id": "f9ec8703af7e1001b07d58266e620000",
+     "count": 2
+    },
+    {
+     "descriptor": "Customer Success & Support",
+     "id": "f9ec8703af7e1001b07d1aa01a760000",
+     "count": 2
+    },
+    {
+     "descriptor": "People & Culture",
+     "id": "f9ec8703af7e1001b07dc499c2e80000",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "facetParameter": "workerSubType",
+   "descriptor": "Job Type",
+   "values": [
+    {
+     "descriptor": "Employee",
+     "id": "f9ec8703af7e1001b06a151586c60000",
+     "count": 24
+    },
+    {
+     "descriptor": "Fixed Term (Fixed Term)",
+     "id": "f9ec8703af7e1001b06a18b122df0000",
+     "count": 2
+    },
+    {
+     "descriptor": "External Employee",
+     "id": "f9ec8703af7e1001b06a12ade8990000",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "facetParameter": "timeType",
+   "descriptor": "Time Type",
+   "values": [
+    {
+     "descriptor": "Full time",
+     "id": "f9ec8703af7e1000be3ee92fb8940000",
+     "count": 28
+    }
+   ]
+  },
+  {
+   "facetParameter": "locationMainGroup",
+   "values": [
+    {
+     "facetParameter": "locations",
+     "descriptor": "Locations",
+     "values": [
+      {
+       "descriptor": "Athens",
+       "id": "f9ec8703af7e1001b1391786706b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "Bertrange",
+       "id": "f9ec8703af7e1001b13aaa1da1cd0000",
+       "count": 1
+      },
+      {
+       "descriptor": "Bucharest",
+       "id": "f9ec8703af7e1001b13a360b2e940000",
+       "count": 1
+      },
+      {
+       "descriptor": "Cairo",
+       "id": "f9ec8703af7e1001b139abb621460000",
+       "count": 1
+      },
+      {
+       "descriptor": "Chennai Perungudi",
+       "id": "f9ec8703af7e1001b1394c752d860000",
+       "count": 1
+      },
+      {
+       "descriptor": "Costa Rica Remote",
+       "id": "f9ec8703af7e1001b139ab1c228b0000",
+       "count": 1
+      },
+      {
+       "descriptor": "Dubai",
+       "id": "f9ec8703af7e1001b139c9c90a080000",
+       "count": 3
+      },
+      {
+       "descriptor": "Ecuador Remote",
+       "id": "f9ec8703af7e1001b139759658d60000",
+       "count": 1
+      },
+      {
+       "descriptor": "Hanoi",
+       "id": "f9ec8703af7e1001f956e2d456ee0000",
+       "count": 2
+      },
+      {
+       "descriptor": "Jakarta",
+       "id": "f9ec8703af7e1001b13b0adfb3ea0000",
+       "count": 1
+      },
+      {
+       "descriptor": "Johannesburg",
+       "id": "f9ec8703af7e1001b13999ac36230000",
+       "count": 2
+      },
+      {
+       "descriptor": "Kenya Remote",
+       "id": "f9ec8703af7e1001b139497421430000",
+       "count": 1
+      },
+      {
+       "descriptor": "London",
+       "id": "f9ec8703af7e1001b13a6239d5980000",
+       "count": 5
+      },
+      {
+       "descriptor": "Madrid",
+       "id": "f9ec8703af7e1001b13a24000b210000",
+       "count": 1
+      },
+      {
+       "descriptor": "Mexico City",
+       "id": "f9ec8703af7e1001f9560e8093420000",
+       "count": 1
+      },
+      {
+       "descriptor": "Poland Remote",
+       "id": "f9ec8703af7e1001b139074ba8510000",
+       "count": 1
+      },
+      {
+       "descriptor": "Selangor",
+       "id": "f9ec8703af7e1001f956c860016c0000",
+       "count": 1
+      },
+      {
+       "descriptor": "Singapore",
+       "id": "f9ec8703af7e1001b138cf65669b0000",
+       "count": 5
+      },
+      {
+       "descriptor": "Sydney",
+       "id": "f9ec8703af7e1001b139e4d7ff370000",
+       "count": 2
+      },
+      {
+       "descriptor": "United Kingdom Remote",
+       "id": "f9ec8703af7e1001b139f213c0070000",
+       "count": 1
+      },
+      {
+       "descriptor": "United States Remote",
+       "id": "f9ec8703af7e1001b139e87443f60000",
+       "count": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "userAuthenticated": false
+}
