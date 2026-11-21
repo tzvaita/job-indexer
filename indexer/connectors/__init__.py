@@ -10,6 +10,7 @@ from indexer.connectors.lever import LeverConnector
 from indexer.connectors.personio import PersonioConnector
 from indexer.connectors.pinpoint import PinpointConnector
 from indexer.connectors.recruitee import RecruiteeConnector
+from indexer.connectors.rippling import RipplingConnector
 from indexer.connectors.smartrecruiters import SmartRecruitersConnector
 from indexer.connectors.teamtailor import TeamtailorConnector
 from indexer.connectors.workable import WorkableConnector
@@ -27,6 +28,7 @@ CONNECTORS: dict[str, Connector] = {
         TeamtailorConnector(),
         PinpointConnector(),
         BreezyConnector(),
+        RipplingConnector(),
     )
 }
 

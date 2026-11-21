@@ -1,0 +1,154 @@
+# Rippling employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/rippling.csv.
+platform: rippling
+sources:
+  - identifier: "flexai"  # 5 jobs
+    company_name: "FlexAI"
+    url: "https://ats.rippling.com/flexai/jobs"
+  - identifier: "mwg"  # 5 jobs
+    company_name: "Mitchell Wine Group LLC"
+    url: "https://ats.rippling.com/mwg/jobs"
+  - identifier: "infra"  # 3 jobs
+    company_name: "INFRA"
+    url: "https://ats.rippling.com/infra/jobs"
+  - identifier: "wiredmessenger"  # 3 jobs
+    company_name: "Wired Messenger"
+    url: "https://ats.rippling.com/wiredmessenger/jobs"
+  - identifier: "leverageai"  # 2 jobs
+    company_name: "Leverage AI"
+    url: "https://ats.rippling.com/leverageai/jobs"
+  - identifier: "bamboo-health-careers"  # 14 jobs
+    company_name: "Bamboo Health"
+    url: "https://ats.rippling.com/bamboo-health-careers/jobs"
+  - identifier: "answering-service-care"  # 17 jobs
+    company_name: "Answering Service Care"
+    url: "https://ats.rippling.com/answering-service-care/jobs"
+  - identifier: "ehs-support-llc"  # 20 jobs
+    company_name: "EHS Support, LLC"
+    url: "https://ats.rippling.com/ehs-support-llc/jobs"
+  - identifier: "hoxton"  # 1 jobs
+    company_name: "Hoxton"
+    url: "https://ats.rippling.com/hoxton/jobs"
+  - identifier: "janus"  # 1 jobs
+    company_name: "Janus Health"
+    url: "https://ats.rippling.com/janus/jobs"
+  - identifier: "titandms"  # 5 jobs
+    company_name: "Titan Dealer Management Solutions"
+    url: "https://ats.rippling.com/titandms/jobs"
+  - identifier: "consulting-careers"  # 4 jobs
+    company_name: "Consulting"
+    url: "https://ats.rippling.com/consulting-careers/jobs"
+  - identifier: "dunmor-careers"  # 120 jobs
+    company_name: "Dunmor"
+    url: "https://ats.rippling.com/dunmor-careers/jobs"
+  - identifier: "absencesoft"  # 12 jobs
+    company_name: "AbsenceSoft"
+    url: "https://ats.rippling.com/absencesoft/jobs"
+  - identifier: "redblack"  # 2 jobs
+    company_name: "RedBlack"
+    url: "https://ats.rippling.com/redblack/jobs"
+  - identifier: "eastern-college"  # 3 jobs
+    company_name: "Eastern College"
+    url: "https://ats.rippling.com/eastern-college/jobs"
+  - identifier: "leap-group"  # 10 jobs
+    company_name: "Leap Group"
+    url: "https://ats.rippling.com/leap-group/jobs"
+  - identifier: "youth-haven-inc"  # 6 jobs
+    company_name: "Youth Haven Inc."
+    url: "https://ats.rippling.com/youth-haven-inc/jobs"
+  - identifier: "forbes-advisor"  # 58 jobs
+    company_name: "Forbes Advisor"
+    url: "https://ats.rippling.com/forbes-advisor/jobs"
+  - identifier: "threatdown"  # 6 jobs
+    company_name: "ThreatDown"
+    url: "https://ats.rippling.com/threatdown/jobs"
+  - identifier: "martin-company"  # 5 jobs
+    company_name: "Martin & Company"
+    url: "https://ats.rippling.com/martin-company/jobs"
+  - identifier: "gofishdigital"  # 20 jobs
+    company_name: "Go Fish"
+    url: "https://ats.rippling.com/gofishdigital/jobs"
+  - identifier: "refine-labs"  # 2 jobs
+    company_name: "Refine Labs"
+    url: "https://ats.rippling.com/refine-labs/jobs"
+  - identifier: "westwin-jobs"  # 6 jobs
+    company_name: "Westwin"
+    url: "https://ats.rippling.com/westwin-jobs/jobs"
+  - identifier: "bryson-gillette"  # 2 jobs
+    company_name: "Bryson Gillette"
+    url: "https://ats.rippling.com/bryson-gillette/jobs"
+  - identifier: "paper-careers"  # 1 jobs
+    company_name: "Paper Education America Inc."
+    url: "https://ats.rippling.com/paper-careers/jobs"
+  - identifier: "paradise-media-recruitment"  # 11 jobs
+    company_name: "Paradise Media Recruitment"
+    url: "https://ats.rippling.com/paradise-media-recruitment/jobs"
+  - identifier: "theguarantors-open-positions"  # 18 jobs
+    company_name: "Theguarantors"
+    url: "https://ats.rippling.com/theguarantors-open-positions/jobs"
+  - identifier: "4ag"  # 1 jobs
+    company_name: "4AG Robotics Inc."
+    url: "https://ats.rippling.com/4ag/jobs"
+  - identifier: "mona-lee-inc"  # 2 jobs
+    company_name: "Mona Lee Inc"
+    url: "https://ats.rippling.com/mona-lee-inc/jobs"
+  - identifier: "able-insurance-job-board"  # 14 jobs
+    company_name: "Able Insurance"
+    url: "https://ats.rippling.com/able-insurance-job-board/jobs"
+  - identifier: "pediatrica-health-group-inc"  # 26 jobs
+    company_name: "Pediatrica Health Group Inc."
+    url: "https://ats.rippling.com/pediatrica-health-group-inc/jobs"
+  - identifier: "kalamazoo-gospel-ministries"  # 5 jobs
+    company_name: "Kalamazoo Gospel Ministries"
+    url: "https://ats.rippling.com/kalamazoo-gospel-ministries/jobs"
+  - identifier: "stella-mental-health"  # 14 jobs
+    company_name: "Stella Mental Health"
+    url: "https://ats.rippling.com/stella-mental-health/jobs"
+  - identifier: "bender-companies"  # 12 jobs
+    company_name: "Bender Companies"
+    url: "https://ats.rippling.com/bender-companies/jobs"
+  - identifier: "sparx-careers"  # 2 jobs
+    company_name: "Sparx"
+    url: "https://ats.rippling.com/sparx-careers/jobs"
+  - identifier: "centricity-research"  # 15 jobs
+    company_name: "Centricity Research"
+    url: "https://ats.rippling.com/centricity-research/jobs"
+  - identifier: "rcx-sports"  # 14 jobs
+    company_name: "RCX Sports"
+    url: "https://ats.rippling.com/rcx-sports/jobs"
+  - identifier: "hypervision-surgical"  # 3 jobs
+    company_name: "Hypervision Surgical"
+    url: "https://ats.rippling.com/hypervision-surgical/jobs"
+  - identifier: "health-workforce-new-york"  # 1 jobs
+    company_name: "Health WorkForce New York"
+    url: "https://ats.rippling.com/health-workforce-new-york/jobs"
+  - identifier: "amp"  # 1 jobs
+    company_name: "Amp"
+    url: "https://ats.rippling.com/amp/jobs"
+  - identifier: "column"  # 1 jobs
+    company_name: "Column Software"
+    url: "https://ats.rippling.com/column/jobs"
+  - identifier: "grit-marketing"  # 6 jobs
+    company_name: "Grit Marketing"
+    url: "https://ats.rippling.com/grit-marketing/jobs"
+  - identifier: "advanced-energy-united-career-opportunities"  # 7 jobs
+    company_name: "Advanced Energy United"
+    url: "https://ats.rippling.com/advanced-energy-united-career-opportunities/jobs"
+  - identifier: "sunco-lighting"  # 9 jobs
+    company_name: "SUNCO"
+    url: "https://ats.rippling.com/sunco-lighting/jobs"
+  - identifier: "xyz"  # 1 jobs
+    company_name: "xyz"
+    url: "https://ats.rippling.com/xyz/jobs"
+  - identifier: "1nhealth"  # 1 jobs
+    company_name: "1Nhealth"
+    url: "https://ats.rippling.com/1nhealth/jobs"
+  - identifier: "mills-current-openings"  # 9 jobs
+    company_name: "Mills Properties"
+    url: "https://ats.rippling.com/mills-current-openings/jobs"
+  - identifier: "elevate-consulting"  # 3 jobs
+    company_name: "Elevate Consulting"
+    url: "https://ats.rippling.com/elevate-consulting/jobs"
+  - identifier: "ias-careers"  # 41 jobs
+    company_name: "Ias"
+    url: "https://ats.rippling.com/ias-careers/jobs"
