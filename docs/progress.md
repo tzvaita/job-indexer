@@ -4,9 +4,10 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 ## Current state
 
-- **Done:** step 1 (spine, Greenhouse, Lever) and step 2 (dashboard v1). Step 0 is done except CI (see open items).
-- **In progress:** step 3, refresh rules: scheduler, run statuses, fetch failures, closures, safety checks, alerts. Done when a simulated outage closes nothing and a removed job closes after two clean runs.
-- **Git:** steps 0–2 committed on `main`. No remote.
+- **Done:** steps 1, 2 and 3 (refresh rules). Step 0 is done except CI (see open items).
+- **Next:** step 4, search and API: keyword, company and location search with paged results.
+- **Git:** steps 0–3 committed on `main`. No remote.
+- **Running:** `docker compose up -d` now starts a worker that refreshes all 11 sources every 12 hours.
 
 ## Open items to confirm
 
@@ -28,7 +29,8 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - [ ] Dashboard in dark mode and at phone width: not looked at.
 - [ ] Greenhouse sources stripe, gitlab and airbnb have never been run.
 - [ ] Real 429/503 responses, EU-hosted Greenhouse and Lever, custom-domain career pages (from step 1, still unverified).
-- [ ] Connector checklists: two *scheduled* runs each for Greenhouse and Lever (possible once step 3's scheduler runs).
+- [ ] Connector checklists: two *scheduled* runs each for Greenhouse and Lever. The worker now schedules them; check the dashboard after a day.
+- [ ] `docs/dependencies.md` doesn't exist yet: list procrastinate (and its psycopg-pool, python-dateutil, tzdata) there at handoff.
 
 ## Decisions made with Tenny (2026-11-13)
 
@@ -36,6 +38,11 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - **Project root** is this folder, with no `job-indexer/` subfolder.
 - **CI** is GitHub Actions (`.github/workflows/ci.yml`). It has never run, because there is no remote.
 - **User agent** is `JobIndexerBot/0.1 (+contact-pending)` from `INDEXER_USER_AGENT`. Never use "Vaya" in it. Set a real contact (public repo URL or a dedicated public email) before step 5's scheduled runs.
+
+## Decisions made with Tenny (2026-11-21)
+
+- **Queue:** Procrastinate approved (over an own Postgres loop, and over Celery + Redis).
+- **Open items** above are to be confirmed later; build continues meanwhile.
 
 ## Decisions made while building
 
@@ -50,6 +57,15 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - **Dashboard has no login yet.** CLAUDE.md wants one before the demo goes live (step 5). Compose only publishes on 127.0.0.1.
 - **Stale source:** active, and no `ok` or `partial` run within twice its refresh interval (or none ever).
 - **Coverage against the previous run** compares only sources that have both runs, weighted by postings seen, so adding a source doesn't show up as a coverage change.
+- **Closures (step 3):** misses are counted only on ok, complete runs; failed runs in between don't reset the count, partial runs don't add to it. Exactly 40% missing is not held; more than 40% is. While closures are held, `missed_runs` keeps counting; `indexer alerts release` closes every open posting with a miss, and only if the alert is about the source's latest complete run.
+- **Backoff:** 15 minutes after the first failed run, doubling to a cap of 24 hours. An alert after 3 failures in a row; it resolves itself on the next success.
+- **Coverage alert:** a required field below 100% after 100%, or an optional field down more than 20 points, with at least 10 postings in both runs. Compared per source against its previous ok or partial run.
+- **Stalled runs:** `running` for over 2 hours is failed by the manager (`StalledRun`), counted as a failure and alerted. Procrastinate jobs whose worker stopped heartbeating are marked failed so their source lock frees.
+- **Manager lease:** when the manager queues a source it moves `next_run_at` one interval ahead, so a lost job comes due again; the finished run then sets the real time.
+- **One alert per type and source** while unresolved (unique index); repeats bump `count` and replace details.
+- **Dashboard alerts are read-only** until the dashboard has a login. Alerts are handled from the CLI.
+- **Migrations:** Procrastinate ships its own Alembic branch, loaded through `version_locations`. Upgrade with `alembic upgrade heads`. Its revisions can't be downgraded; ours carry the branch label `indexer` (`alembic downgrade indexer@base`). Autogenerate refuses while Procrastinate's branch is unapplied, so the step 3 migration was written by hand.
+- **Not built in step 3:** closure rule 3 (close early on a 404 detail page), rule 4 (JSON-LD `validThrough`, step 8), the block detector (section 7), `source_daily_stats`, and a check that each host's full refresh fits in the interval (section 8). The worker calls the database synchronously inside async tasks, which blocks other tasks briefly; fine at 4 concurrent runs.
 - **Local ports:** 5432 and 8000 are taken on Tenny's machine (local Postgres and another project's container). Compose publishes Postgres on 5433 and the app on 8001.
 
 ## Session log
@@ -89,13 +105,31 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - The coverage-drop display on real drops bigger than a point or two; tested with fixtures only.
 - Everything in the step 1 list below, except live changed postings.
 
+### 2026-11-21: step 3
+
+- Procrastinate added (approved). `indexer worker` runs a manager task every minute that queues due sources, fails stalled runs and stalled jobs; `refresh_source` runs one source with a per-source lock. Compose has a `worker` service.
+- Closure rules 1, 2, 5 and 6, the zero-result and 40%-drop safety checks with `indexer alerts release`, failure backoff, and `fetch_failures` rows for every failed request (`indexer/closures.py`, `indexer/pipeline.py`).
+- Alerts table and `indexer alerts` commands; alert types zero_results, listing_drop, coverage_drop, repeated_failures, stalled_run. Dashboard `/alerts` (read-only) and an open-alerts tile.
+- Per-host rate limit shared through Postgres (`host_rate_limits`) for the worker and `indexer run`.
+- Seeding spreads new sources' first runs over 12 hours.
+- **Done-when tests:** `test_simulated_outage_closes_nothing` and `test_removed_job_closes_after_two_clean_runs_and_reopens` in `tests/test_closure_rules.py`. 71 tests in all, ruff clean.
+- **Live:** the worker container ran stripe, gitlab and airbnb (never run before) on its own: all `ok`, 1,226 new postings, no fetch failures. The three ran at once and made 1,229 requests in 632 s, 1.94 per second, so the shared 2/s limit for `boards-api.greenhouse.io` held.
+
+**Unverified:**
+- A closure, a held drop or an alert from live data: so far only from fixtures. The first scheduled runs of the other 8 sources are due around 23:55 UTC today; their 60 missing postings from today's runs should close then if still absent.
+- Two workers at once (the limiter and claim queries are built for it; only one worker has run).
+- Stalled-job recovery after killing a worker mid-run.
+- The worker over a long period (memory, connection pool).
+
 ## After a restart
 
 ```bash
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 56 passed
-uv run indexer runs           # 24 runs: 16 from 2026-11-13, 8 from 2026-11-21
-# dashboard: http://localhost:8001/ (rebuild after code changes: docker compose up -d --build app)
+uv run pytest -q              # should be 71 passed
+uv run indexer runs           # recent runs, now scheduled by the worker
+uv run indexer alerts         # anything to look at
+docker compose logs -f worker # what the scheduler is doing
+# dashboard: http://localhost:8001/ (rebuild after code changes: docker compose up -d --build)
 ```

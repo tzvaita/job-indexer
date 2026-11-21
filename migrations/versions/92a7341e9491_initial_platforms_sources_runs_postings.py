@@ -13,7 +13,7 @@ from sqlalchemy.dialects import postgresql
 
 revision: str = "92a7341e9491"
 down_revision: str | None = None
-branch_labels: str | Sequence[str] | None = None
+branch_labels: str | Sequence[str] | None = ("indexer",)  # procrastinate has its own branch
 depends_on: str | Sequence[str] | None = None
 
 

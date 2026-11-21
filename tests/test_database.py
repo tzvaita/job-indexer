@@ -11,11 +11,22 @@ def test_migrations_upgrade_and_downgrade(schema_url: str) -> None:
     from alembic import command
 
     cfg = alembic_config()
-    command.upgrade(cfg, "head")
+    command.upgrade(cfg, "heads")
     tables = set(inspect(create_engine(schema_url)).get_table_names())
-    assert {"platforms", "sources", "runs", "postings", "posting_changes"} <= tables
-    command.downgrade(cfg, "base")
-    command.upgrade(cfg, "head")
+    assert {
+        "platforms",
+        "sources",
+        "runs",
+        "postings",
+        "posting_changes",
+        "fetch_failures",
+        "alerts",
+        "host_rate_limits",
+        "procrastinate_jobs",
+    } <= tables
+    # Procrastinate's migrations are irreversible; ours go down and up again.
+    command.downgrade(cfg, "indexer@base")
+    command.upgrade(cfg, "heads")
 
 
 def test_seed_and_serve(db: str) -> None:

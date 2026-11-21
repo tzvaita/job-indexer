@@ -257,3 +257,34 @@ def _app():
     from indexer.api.app import app
 
     return app
+
+
+def test_alerts_page_and_overview_count(populated: dict[str, int]) -> None:
+    from indexer.alerts import raise_alert, set_status
+
+    with session_scope() as session:
+        a = raise_alert(
+            session,
+            "listing_drop",
+            source_id=populated["alpha"],
+            details={"open_before": 10, "listed": 5, "missing": 5, "would_close": 5},
+        )
+        raise_alert(session, "listing_drop", source_id=populated["alpha"])  # bumps the same one
+        b = raise_alert(
+            session,
+            "repeated_failures",
+            source_id=populated["beta"],
+            details={"consecutive_failures": 3, "last_error": "FetchError"},
+        )
+        set_status(session, b, "resolved", "fixed upstream")
+
+    client = TestClient(_app())
+    with session_scope() as session:
+        assert dashboard.overview(session).open_alerts == 1
+    html = client.get("/alerts").text
+    assert "listing drop" in html and "repeated failures" not in html
+    assert f'<td class="n">{a}</td>' in html
+    resolved = client.get("/alerts?status=resolved").text
+    assert "fixed upstream" in resolved and "listing drop" not in resolved
+    assert client.get("/alerts?status=bogus").status_code == 400
+    assert 'href="/alerts"><div class="n">1</div>' in client.get("/").text

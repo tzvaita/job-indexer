@@ -120,6 +120,26 @@ def platform(
     return templates.TemplateResponse(request, "platform.html", {"p": page, "page": "platform"})
 
 
+@router.get("/alerts", response_class=HTMLResponse)
+def alerts(
+    request: Request,
+    session: DbSession,
+    status: Annotated[str, Query()] = "unresolved",
+) -> HTMLResponse:
+    if status not in dashboard.ALERT_FILTERS:
+        raise HTTPException(400, f"unknown status {status!r}")
+    return templates.TemplateResponse(
+        request,
+        "alerts.html",
+        {
+            "rows": dashboard.alerts_page(session, status),
+            "status": status,
+            "page": "alerts",
+            "filters": dashboard.ALERT_FILTERS,
+        },
+    )
+
+
 @router.get("/runs", response_class=HTMLResponse)
 def runs(
     request: Request,

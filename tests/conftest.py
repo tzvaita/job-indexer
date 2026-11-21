@@ -57,5 +57,5 @@ def db(schema_url: str) -> str:
     """A schema migrated to head."""
     from alembic import command
 
-    command.upgrade(alembic_config(), "head")
+    command.upgrade(alembic_config(), "heads")  # ours and procrastinate's branch
     return schema_url

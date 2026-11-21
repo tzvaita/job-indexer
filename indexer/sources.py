@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import random
 from dataclasses import asdict
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import case, func, select
 from sqlalchemy.dialects.postgresql import insert
@@ -72,20 +74,33 @@ def sync_catalogue(session: Session) -> int:
     return after - before
 
 
+DEFAULT_INTERVAL_S = 12 * 3600
+
+
+def jittered_first_run(interval_s: int = DEFAULT_INTERVAL_S) -> datetime:
+    """Spread sources added in bulk over one interval so they don't all run at once."""
+    return datetime.now(UTC) + timedelta(seconds=random.uniform(0, interval_s))
+
+
 def upsert_source(
     session: Session,
     ref: SourceRef,
     *,
     company_name: str | None = None,
     url: str | None = None,
+    first_run_at: datetime | None = None,
 ) -> int:
-    """Create the source, or update its company name and URL when given. Returns its id."""
+    """Create the source, or update its company name and URL when given. Returns its id.
+
+    `first_run_at` applies to a new source only; None means due at once.
+    """
     platform_id = upsert_platform(session, ref.platform)
     stmt = insert(Source).values(
         platform_id=platform_id,
         identifier=ref.identifier.lower(),
         company_name=company_name or ref.company_name,
         url=url or ref.url,
+        next_run_at=first_run_at,
     )
     stmt = stmt.on_conflict_do_update(
         index_elements=["platform_id", "identifier"],

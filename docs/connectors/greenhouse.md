@@ -7,7 +7,7 @@
 | Transport rung | 1 (plain HTTP) |
 | Rate limit | 2 requests/second per host (our own choice; Greenhouse publishes none for this API) |
 | Code | `indexer/connectors/greenhouse.py` |
-| Status | **Building**: database runs work from the CLI and show on the dashboard (`/platforms/greenhouse`); scheduling (step 3) not built |
+| Status | **Building**: refreshed every 12 hours by the worker; runs show on the dashboard (`/platforms/greenhouse`). Not yet two scheduled runs per source |
 
 ## Endpoints (verified live 2026-11-13)
 
@@ -59,5 +59,5 @@
 - [x] At least three sources from different employers in `seeds/greenhouse.yaml` (five)
 - [x] Recorded response fixtures and a test that checks normalised output
 - [x] A dry run that passes validation on all required fields (1,420 jobs across five boards)
-- [ ] Two successful *scheduled* runs visible on the dashboard. Three CLI runs each for discord and figma are recorded in `runs` and show on the dashboard, but they were started by hand. The scheduler is step 3.
+- [ ] Two successful *scheduled* runs visible on the dashboard. Three CLI runs each for discord and figma are recorded in `runs` and show on the dashboard, but they were started by hand. The worker now schedules them; check after a day.
 - [x] This page

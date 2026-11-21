@@ -1,8 +1,11 @@
 """Shared fetch layer. Every connector request goes through FetchContext.
 
 It applies the user agent, per-host rate limits and retries, and records each
-failed attempt. Persisting failures to `fetch_failures` and sharing rate limits
-across workers come in step 3; for now both live in this object.
+failed attempt. The pipeline writes those attempts to `fetch_failures`.
+
+Rate limits: runs that write to the database use the Postgres-backed limiter in
+ratelimit.py, so every worker and CLI process shares one budget per host. Dry runs
+and tests use the in-process HostRateLimiter.
 """
 
 from __future__ import annotations
@@ -12,7 +15,7 @@ import random
 import time
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import Any
+from typing import Any, Protocol
 from urllib.parse import urlsplit
 
 import httpx
@@ -40,8 +43,12 @@ class FetchFailure:
     at: datetime
 
 
+class RateLimiter(Protocol):
+    async def acquire(self, host: str) -> None: ...
+
+
 class HostRateLimiter:
-    """In-process per-host limiter. Replaced by a Postgres-backed one in step 3."""
+    """In-process per-host limiter, for dry runs and tests (one process only)."""
 
     def __init__(self, rate_per_host: float):
         self.interval = 1.0 / rate_per_host if rate_per_host > 0 else 0.0
@@ -68,13 +75,14 @@ class FetchContext:
     backoff_base: float = 1.0
     transport: httpx.AsyncBaseTransport | None = None  # tests inject a MockTransport
     transport_rung: int = 1
+    limiter: RateLimiter | None = None  # default: in-process, at rate_per_host
 
     requests: int = 0
     bytes: int = 0
     failures: list[FetchFailure] = field(default_factory=list)
 
     def __post_init__(self) -> None:
-        self._limiter = HostRateLimiter(self.rate_per_host)
+        self._limiter = self.limiter or HostRateLimiter(self.rate_per_host)
         self._client: httpx.AsyncClient | None = None
 
     async def __aenter__(self) -> FetchContext:

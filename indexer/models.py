@@ -1,5 +1,7 @@
-"""SQLAlchemy tables. So far: platforms, sources, runs, postings, posting_changes.
-The rest of the data model in CLAUDE.md section 5 is added in the steps that use it."""
+"""SQLAlchemy tables. So far: platforms, sources, runs, postings, posting_changes,
+fetch_failures, alerts and host_rate_limits. The rest of the data model in CLAUDE.md
+section 5 is added in the steps that use it. Procrastinate's tables come from its own
+Alembic branch."""
 
 from __future__ import annotations
 
@@ -98,6 +100,9 @@ class Run(Base):
     # Open postings absent from this run. Closure rules (step 3) act on them.
     missing_count: Mapped[int] = mapped_column(Integer, server_default="0")
     closed_count: Mapped[int] = mapped_column(Integer, server_default="0")
+    reopened_count: Mapped[int] = mapped_column(Integer, server_default="0")
+    # A safety check (zero results, big drop) stopped this run from closing anything.
+    closures_held: Mapped[bool] = mapped_column(Boolean, server_default="false")
     field_coverage: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     error_class: Mapped[str | None] = mapped_column(String(128))
     error_message: Mapped[str | None] = mapped_column(Text)
@@ -163,3 +168,76 @@ class PostingChange(Base):
     field: Mapped[str] = mapped_column(String(32))
     old_value: Mapped[Any | None] = mapped_column(JSONB)
     new_value: Mapped[Any | None] = mapped_column(JSONB)
+
+
+class FetchFailure(Base):
+    """One failed request (one attempt) in one run."""
+
+    __tablename__ = "fetch_failures"
+    __table_args__ = (
+        Index("ix_fetch_failures_run", "run_id"),
+        Index("ix_fetch_failures_at", "at"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("runs.id", ondelete="CASCADE"))
+    source_id: Mapped[int] = mapped_column(ForeignKey("sources.id"))
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    url: Mapped[str] = mapped_column(Text)
+    http_status: Mapped[int | None] = mapped_column(Integer)
+    error: Mapped[str] = mapped_column(Text)
+    attempt: Mapped[int] = mapped_column(Integer)
+
+
+ALERT_TYPES = (
+    "zero_results",  # a source that had jobs listed none
+    "listing_drop",  # open postings fell by more than the hold threshold in one run
+    "coverage_drop",  # a field's coverage fell against the previous run
+    "repeated_failures",  # several failed runs in a row
+    "stalled_run",  # a run stayed `running` far too long (worker died)
+)
+ALERT_STATUSES = ("open", "acknowledged", "resolved")
+
+
+class Alert(Base):
+    """One problem for a person to look at."""
+
+    __tablename__ = "alerts"
+    __table_args__ = (
+        CheckConstraint("type IN (" + ", ".join(f"'{t}'" for t in ALERT_TYPES) + ")", name="type"),
+        CheckConstraint(
+            "status IN (" + ", ".join(f"'{s}'" for s in ALERT_STATUSES) + ")", name="status"
+        ),
+        Index("ix_alerts_status", "status", "created_at"),
+        # At most one unresolved alert per type and source; repeats bump `count`.
+        Index(
+            "ux_alerts_unresolved",
+            "type",
+            "source_id",
+            unique=True,
+            postgresql_where="status <> 'resolved'",
+            postgresql_nulls_not_distinct=True,
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    type: Mapped[str] = mapped_column(String(32))
+    status: Mapped[str] = mapped_column(String(16), server_default="open")
+    source_id: Mapped[int | None] = mapped_column(ForeignKey("sources.id"))
+    platform_id: Mapped[int | None] = mapped_column(ForeignKey("platforms.id"))
+    run_id: Mapped[int | None] = mapped_column(ForeignKey("runs.id", ondelete="SET NULL"))
+    details: Mapped[dict[str, Any]] = mapped_column(server_default="{}")
+    count: Mapped[int] = mapped_column(Integer, server_default="1")
+    created_at: Mapped[datetime] = _now()
+    updated_at: Mapped[datetime] = _now()
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    note: Mapped[str | None] = mapped_column(Text)
+
+
+class HostRateLimit(Base):
+    """Next free request slot per host, shared by every worker (CLAUDE.md section 8)."""
+
+    __tablename__ = "host_rate_limits"
+
+    host: Mapped[str] = mapped_column(String(255), primary_key=True)
+    next_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

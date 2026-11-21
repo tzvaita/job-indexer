@@ -51,9 +51,9 @@
     .nowrap { white-space: nowrap; }
     code { font-size: 13px; }
     .badge { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 12px; line-height: 20px; white-space: nowrap; background: var(--na-bg); color: var(--muted); border: 1px solid var(--line); }
-    .badge.ok, .badge.live, .badge.good { background: var(--good-bg); color: var(--good); border-color: transparent; }
-    .badge.partial, .badge.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
-    .badge.failed, .badge.blocked, .badge.bad { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
+    .badge.ok, .badge.live, .badge.good, .badge.resolved { background: var(--good-bg); color: var(--good); border-color: transparent; }
+    .badge.partial, .badge.warn, .badge.acknowledged { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+    .badge.failed, .badge.blocked, .badge.bad, .badge.open { background: var(--bad-bg); color: var(--bad); border-color: transparent; }
     .badge.running, .badge.building { background: var(--info-bg); color: var(--info); border-color: transparent; }
     .note { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--muted); padding: 8px 12px; border-radius: 4px; margin: 12px 0; font-size: 14px; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0; font-size: 14px; }
@@ -96,6 +96,7 @@
     <a href="/" {% if page == 'overview' %}class="on"{% endif %}>Overview</a>
     <a href="/coverage" {% if page == 'coverage' %}class="on"{% endif %}>Field coverage</a>
     <a href="/runs" {% if page == 'runs' %}class="on"{% endif %}>Runs</a>
+    <a href="/alerts" {% if page == 'alerts' %}class="on"{% endif %}>Alerts</a>
     <a href="/docs">API</a>
   </header>
   <main>{% block content %}{% endblock %}</main>

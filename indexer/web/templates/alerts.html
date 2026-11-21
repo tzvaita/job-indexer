@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Alerts · Job Indexer{% endblock %}
+{% block content %}
+<h1>Alerts</h1>
+<div class="filters">
+  <span class="muted">Show</span>
+  {% for f in filters %}
+  <a href="/alerts?status={{ f }}" {% if status == f %}class="on"{% endif %}>{{ f }}</a>
+  {% endfor %}
+</div>
+<div class="note">
+  Read-only until the dashboard has a login. Handle alerts from the CLI:
+  <code>indexer alerts</code>, <code>indexer alerts ack ID</code>, <code>indexer alerts resolve ID</code>,
+  and <code>indexer alerts release ID</code> to apply closures a safety check held.
+</div>
+{% if rows %}
+<div class="scroll"><table>
+  <thead><tr><th class="n">ID</th><th>Type</th><th>Status</th><th>Source</th><th class="n">Times</th><th>Run</th><th>Details</th><th>Last raised</th></tr></thead>
+  <tbody>
+  {% for row in rows %}{% set a = row.alert %}
+  <tr>
+    <td class="n">{{ a.id }}</td>
+    <td class="nowrap">{{ a.type | replace('_', ' ') }}</td>
+    <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+    <td class="nowrap">{% if row.identifier %}<a href="/platforms/{{ row.platform }}">{{ row.platform }}</a>:<a href="/runs?source={{ a.source_id }}">{{ row.identifier }}</a>{% else %}<span class="muted">–</span>{% endif %}</td>
+    <td class="n">{{ a.count }}</td>
+    <td>{% if a.run_id %}<a href="/runs?source={{ a.source_id }}">{{ a.run_id }}</a>{% endif %}</td>
+    <td class="small">
+      {%- if a.type in ('zero_results', 'listing_drop') -%}
+        {{ a.details.open_before }} open before, {{ a.details.listed }} listed, {{ a.details.missing }} missing; {{ a.details.would_close }} would close
+      {%- elif a.type == 'repeated_failures' -%}
+        {{ a.details.consecutive_failures }} failed runs in a row; last error {{ a.details.last_error }}
+      {%- elif a.type == 'coverage_drop' -%}
+        {% for name, v in a.details.fields.items() %}{{ name }} {{ v.previous | pct }} → {{ v.current | pct }}{% if not loop.last %}, {% endif %}{% endfor %}
+      {%- else -%}
+        {{ a.details | tojson }}
+      {%- endif -%}
+      {% if a.note %}<div class="muted">Note: {{ a.note }}</div>{% endif %}
+    </td>
+    <td class="small nowrap">{{ a.updated_at | ago }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p class="muted">No alerts.</p>
+{% endif %}
+{% endblock %}

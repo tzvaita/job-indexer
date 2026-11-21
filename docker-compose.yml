@@ -25,6 +25,23 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:  # healthy once migrations ran and the API answers
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Runs the scheduler (a manager task every minute) and the source refreshes.
+  worker:
+    build: .
+    command: ["indexer", "worker", "--concurrency", "${INDEXER_WORKER_CONCURRENCY:-4}"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://indexer:${POSTGRES_PASSWORD:-indexer}@db:5432/indexer
+      INDEXER_USER_AGENT: ${INDEXER_USER_AGENT:-JobIndexerBot/0.1 (+contact-pending)}
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   pgdata:

@@ -9,7 +9,7 @@ import yaml
 
 from indexer.connectors.base import SourceRef
 from indexer.db import session_scope
-from indexer.sources import sync_catalogue, upsert_platform, upsert_source
+from indexer.sources import jittered_first_run, sync_catalogue, upsert_platform, upsert_source
 
 
 def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]]]:
@@ -34,7 +34,11 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
             for entry in data.get("sources") or []:
                 ref = SourceRef(platform=platform, identifier=str(entry["identifier"]))
                 upsert_source(
-                    session, ref, company_name=entry.get("company_name"), url=entry.get("url")
+                    session,
+                    ref,
+                    company_name=entry.get("company_name"),
+                    url=entry.get("url"),
+                    first_run_at=jittered_first_run(),  # new sources only; spread over 12h
                 )
                 count += 1
         yield path, (1, count)

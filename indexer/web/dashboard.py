@@ -9,8 +9,9 @@ from typing import Any, Literal
 from sqlalchemy import ColumnElement, and_, func, not_, or_, select
 from sqlalchemy.orm import Session, aliased
 
+from indexer.alerts import open_count
 from indexer.catalogue import BY_SLUG, GROUPS, Group
-from indexer.models import Platform, Posting, Run, Source
+from indexer.models import Alert, Platform, Posting, Run, Source
 
 # --- fields ----------------------------------------------------------------------
 
@@ -118,6 +119,7 @@ class Overview:
     runs_24h: int
     failed_24h: int
     stale: list[StaleSource]
+    open_alerts: int
     groups: list[tuple[Group, str, list[PlatformTile]]]
     status_counts: dict[str, int]
 
@@ -182,6 +184,7 @@ def overview(session: Session, now: datetime | None = None) -> Overview:
         runs_24h=runs_24h,
         failed_24h=failed_24h,
         stale=stale_sources(session, now),
+        open_alerts=open_count(session),
         groups=groups,
         status_counts=status_counts,
     )
@@ -556,3 +559,31 @@ def runs_page(
         source_id=source_id,
         platforms=list(platforms),
     )
+
+
+# --- alerts page -------------------------------------------------------------------
+
+
+@dataclass
+class AlertRow:
+    alert: Alert
+    platform: str | None
+    identifier: str | None
+
+
+ALERT_FILTERS = ("unresolved", "open", "acknowledged", "resolved", "all")
+
+
+def alerts_page(session: Session, status: str = "unresolved", limit: int = 200) -> list[AlertRow]:
+    query = (
+        select(Alert, Platform.slug, Source.identifier)
+        .outerjoin(Source, Alert.source_id == Source.id)
+        .outerjoin(Platform, Alert.platform_id == Platform.id)
+        .order_by(Alert.updated_at.desc(), Alert.id.desc())
+        .limit(limit)
+    )
+    if status == "unresolved":
+        query = query.where(Alert.status != "resolved")
+    elif status != "all":
+        query = query.where(Alert.status == status)
+    return [AlertRow(a, slug, ident) for a, slug, ident in session.execute(query).all()]

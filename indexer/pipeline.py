@@ -5,10 +5,9 @@ A run has two phases so no transaction stays open during network I/O:
 1. collect: read what we already hold for the source, list the platform, fetch
    detail only for new or changed listings, normalise and validate.
 2. apply: in one transaction, insert new postings, update changed ones with a
-   posting_changes row per field, move timestamps, and finish the run row.
-
-Closure rules (CLAUDE.md section 8) arrive in step 3. Until then missing postings
-are counted on the run and left open.
+   posting_changes row per field, move timestamps, apply closure rules (ok, complete
+   runs only; see closures.py), store fetch failures, schedule the next run and raise
+   alerts. A failed run changes nothing but the source's failure count and schedule.
 """
 
 from __future__ import annotations
@@ -23,6 +22,8 @@ from pydantic import ValidationError
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
+from indexer.alerts import FAILURES_BEFORE_ALERT, raise_alert, resolve_alerts
+from indexer.closures import apply_closures
 from indexer.connectors import get_connector
 from indexer.connectors.base import Connector, IncompleteRun, RawJob, SourceNotFound, SourceRef
 from indexer.db import session_scope
@@ -33,12 +34,21 @@ from indexer.diff import (
     listing_hash,
     record_columns,
 )
+from indexer.models import FetchFailure as FetchFailureRow
 from indexer.models import Posting, PostingChange, Run, Source
 from indexer.records import OPTIONAL_FIELDS, REQUIRED_FIELDS, JobRecord
 from indexer.sources import source_ref
-from indexer.transport import FetchContext, FetchError
+from indexer.transport import FetchContext, FetchError, FetchFailure
 
 RunStatus = Literal["ok", "partial", "failed"]
+
+# After a failed run, retry after 15 minutes, doubling per failure in a row, up to a day.
+FAILURE_BACKOFF_S = 15 * 60
+MAX_BACKOFF_S = 24 * 3600
+# Coverage alert: an optional field losing this many points against the previous run,
+# when both runs saw at least COVERAGE_MIN_POSTINGS postings (fewer is too noisy).
+COVERAGE_DROP = 0.20
+COVERAGE_MIN_POSTINGS = 10
 
 
 @dataclass
@@ -86,12 +96,16 @@ class RunResult:
     requests: int = 0
     bytes: int = 0
     transport_rung: int = 1
+    failures: list[FetchFailure] = field(default_factory=list)
     # Filled by apply().
     run_id: int | None = None
     new: int = 0
     changed: int = 0
     unchanged: int = 0
     missing: int = 0
+    closed: int = 0
+    reopened: int = 0
+    closures_held: str | None = None  # alert type that held this run's closures
 
     @property
     def records(self) -> list[JobRecord]:
@@ -189,6 +203,7 @@ async def dry_run(
 
 def _count_transport(result: RunResult, ctx: FetchContext) -> None:
     result.requests, result.bytes = ctx.requests, ctx.bytes
+    result.failures = list(ctx.failures)
 
 
 # --- full run --------------------------------------------------------------------
@@ -214,11 +229,16 @@ async def run_source(source_id: int, ctx: FetchContext, *, details: bool = True)
         with session_scope() as session:
             apply(session, source_id, run_id, result, existing)
     except Exception as exc:
+        # A bug, not a fetch error. Record the run as failed and back off, then re-raise.
         with session_scope() as session:
+            now = datetime.now(UTC)
             run = session.get(Run, run_id)
             run.status, run.complete = "failed", False
             run.error_class, run.error_message = type(exc).__name__, str(exc)[:2000]
-            run.finished_at = datetime.now(UTC)
+            run.finished_at = now
+            run.requests, run.bytes = ctx.requests, ctx.bytes
+            _save_fetch_failures(session, run_id, source_id, list(ctx.failures))
+            record_failure(session, session.get(Source, source_id), run_id, now, run.error_class)
         raise
     return result
 
@@ -258,12 +278,14 @@ def apply(
     run.error_class, run.error_message = result.error_class, result.error
     run.requests, run.bytes = result.requests, result.bytes
     run.transport_rung = result.transport_rung
-    source.next_run_at = now + timedelta(seconds=source.refresh_interval_s)
+    _save_fetch_failures(session, run_id, source_id, result.failures)
 
     if result.status == "failed":
-        source.consecutive_failures += 1
-        return  # a failed run changes nothing else
+        record_failure(session, source, run_id, now, result.error_class)
+        return  # a failed run changes no posting
     source.consecutive_failures = 0
+    source.next_run_at = now + timedelta(seconds=source.refresh_interval_s)
+    resolve_alerts(session, "repeated_failures", source_id, note=f"run {run_id} succeeded")
 
     seen_ids: list[int] = []
     for item in result.items:
@@ -312,7 +334,8 @@ def apply(
                     new_value=comparable(columns[name]),
                 )
             )
-        if posting.status != "open":  # reappeared after closing (closing arrives in step 3)
+        if posting.status != "open":  # reappeared after closing: reopen and log it
+            result.reopened += 1
             session.add(
                 PostingChange(
                     posting_id=posting.id,
@@ -340,23 +363,104 @@ def apply(
             .values(last_seen_at=now, last_checked_at=now, missed_runs=0)
         )
 
+    missing = [
+        e.id for ext, e in existing.items() if e.status == "open" and ext not in result.present_ids
+    ]
     if result.complete:
-        missing = [
-            e.id
-            for ext, e in existing.items()
-            if e.status == "open" and ext not in result.present_ids
-        ]
         result.missing = len(missing)
-        if missing:
-            # We looked and they were absent: checked, not seen. Closing is step 3.
-            session.execute(
-                update(Posting).where(Posting.id.in_(missing)).values(last_checked_at=now)
-            )
+    if result.status == "ok" and result.complete:
+        # Only an ok, complete run may count misses and close postings.
+        outcome = apply_closures(
+            session,
+            source_id=source_id,
+            run_id=run_id,
+            open_before=sum(e.status == "open" for e in existing.values()),
+            listed=len(result.present_ids),
+            missing_ids=missing,
+            now=now,
+        )
+        result.closed, result.closures_held = outcome.closed, outcome.held
 
     run.seen_count = len(result.present_ids)
     run.new_count, run.changed_count = result.new, result.changed
     run.missing_count = result.missing
+    run.closed_count, run.reopened_count = result.closed, result.reopened
+    run.closures_held = result.closures_held is not None
     run.field_coverage = result.coverage()
+    _check_coverage(session, source_id, run_id, result)
+
+
+def record_failure(
+    session: Session, source: Source, run_id: int, now: datetime, error_class: str | None
+) -> None:
+    """Count a failed run, back off the next attempt, alert after several in a row."""
+    source.consecutive_failures += 1
+    n = source.consecutive_failures
+    delay = min(FAILURE_BACKOFF_S * 2 ** (n - 1), MAX_BACKOFF_S)
+    source.next_run_at = now + timedelta(seconds=delay)
+    if n >= FAILURES_BEFORE_ALERT:
+        raise_alert(
+            session,
+            "repeated_failures",
+            source_id=source.id,
+            run_id=run_id,
+            details={"consecutive_failures": n, "last_error": error_class},
+        )
+
+
+def _save_fetch_failures(
+    session: Session, run_id: int, source_id: int, failures: list[FetchFailure]
+) -> None:
+    session.add_all(
+        FetchFailureRow(
+            run_id=run_id,
+            source_id=source_id,
+            at=f.at,
+            url=f.url,
+            http_status=f.status,
+            error=f.error[:2000],
+            attempt=f.attempt,
+        )
+        for f in failures
+    )
+
+
+def _check_coverage(session: Session, source_id: int, run_id: int, result: RunResult) -> None:
+    """Alert when a field's coverage falls against the source's previous successful run."""
+    current = result.coverage()
+    if not current:
+        return
+    previous = session.execute(
+        select(Run.field_coverage, Run.seen_count)
+        .where(
+            Run.source_id == source_id,
+            Run.id < run_id,
+            Run.status.in_(("ok", "partial")),
+            Run.field_coverage.isnot(None),
+        )
+        .order_by(Run.id.desc())
+        .limit(1)
+    ).first()
+    if previous is None or not previous.field_coverage:
+        return
+    enough = (
+        len(result.items) >= COVERAGE_MIN_POSTINGS and previous.seen_count >= COVERAGE_MIN_POSTINGS
+    )
+    drops = {}
+    for name, now_share in current.items():
+        before = previous.field_coverage.get(name)
+        if before is None:
+            continue
+        if name in REQUIRED_FIELDS:
+            dropped = now_share < 1 <= before
+        else:
+            dropped = enough and before - now_share > COVERAGE_DROP
+        if dropped:
+            drops[name] = {"previous": round(before, 4), "current": round(now_share, 4)}
+    if drops:
+        raise_alert(
+            session, "coverage_drop", source_id=source_id, run_id=run_id, details={"fields": drops}
+        )
 
 
 def _pack(raw: RawJob) -> bytes:

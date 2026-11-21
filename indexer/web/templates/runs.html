@@ -29,7 +29,7 @@
 <div class="scroll"><table>
   <thead><tr>
     <th class="n">Run</th><th>Started</th><th>Source</th><th>Status</th>
-    <th class="n">Seen</th><th class="n">New</th><th class="n">Changed</th><th class="n">Unchanged</th><th class="n">Missing</th><th class="n">Closed</th>
+    <th class="n">Seen</th><th class="n">New</th><th class="n">Changed</th><th class="n">Unchanged</th><th class="n">Missing</th><th class="n">Closed</th><th class="n">Reopened</th>
     <th class="n">Duration</th><th class="n">Rung</th><th class="n">Requests</th><th class="n">Bytes</th><th>Error</th>
   </tr></thead>
   <tbody>
@@ -45,6 +45,7 @@
     <td class="n">{{ row.unchanged | num }}</td>
     <td class="n">{{ run.missing_count | num }}</td>
     <td class="n">{{ run.closed_count | num }}</td>
+    <td class="n">{{ run.reopened_count | num }}</td>
     <td class="n">{{ row.duration_s | duration }}</td>
     <td class="n">{{ run.transport_rung }}</td>
     <td class="n">{{ run.requests | num }}</td>

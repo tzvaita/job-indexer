@@ -8,7 +8,7 @@
   <a class="tile" href="/runs"><div class="n">{{ o.runs_24h | num }}</div><div class="l">Runs in 24h</div></a>
   <a class="tile" href="/runs?status=failed"><div class="n">{{ o.failure_rate | pct(1) }}</div><div class="l">Failure rate, 24h{% if o.runs_24h %} ({{ o.failed_24h }} of {{ o.runs_24h }}){% endif %}</div></a>
   <a class="tile" href="#stale"><div class="n">{{ o.stale | length }}</div><div class="l">Stale sources</div></a>
-  <div class="tile"><div class="n muted">–</div><div class="l">Open alerts (built in step 3)</div></div>
+  <a class="tile" href="/alerts"><div class="n">{{ o.open_alerts | num }}</div><div class="l">Open alerts</div></a>
 </div>
 
 <h2>Platforms</h2>

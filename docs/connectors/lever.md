@@ -7,7 +7,7 @@
 | Transport rung | 1 (plain HTTP) |
 | Rate limit | 2 requests/second per host (our own choice; none published) |
 | Code | `indexer/connectors/lever.py` |
-| Status | **Building**: database runs work from the CLI and show on the dashboard (`/platforms/lever`); scheduling (step 3) not built |
+| Status | **Building**: refreshed every 12 hours by the worker; runs show on the dashboard (`/platforms/lever`). Not yet two scheduled runs per source |
 
 ## Endpoints (verified live 2026-11-13)
 
@@ -64,5 +64,5 @@ All 744 jobs passed validation. The second run of each site reported every job u
 - [x] At least three sources from different employers in `seeds/lever.yaml` (six)
 - [x] Recorded response fixtures and a test that checks normalised output
 - [x] A dry run that passes validation on all required fields (744 jobs across six sites)
-- [ ] Two successful *scheduled* runs visible on the dashboard. Three CLI runs per site are recorded in `runs` and show on the dashboard, but they were started by hand. The scheduler is step 3.
+- [ ] Two successful *scheduled* runs visible on the dashboard. Three CLI runs per site are recorded in `runs` and show on the dashboard, but they were started by hand. The worker now schedules them; check after a day.
 - [x] This page

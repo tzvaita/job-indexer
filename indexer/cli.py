@@ -1,4 +1,5 @@
-"""Command line: `indexer add | run | run --dry-run | runs | seed | platforms`."""
+"""Command line: `indexer add | run | run --dry-run | runs | seed | platforms | worker |
+schedule | alerts`."""
 
 from __future__ import annotations
 
@@ -39,6 +40,7 @@ def _resolve(target: str) -> SourceRef:
 
 
 def _fetch_context(connector: Connector) -> FetchContext:
+    """For dry runs: in-process rate limit, no database needed."""
     settings = get_settings()
     return FetchContext(
         user_agent=settings.user_agent,
@@ -127,7 +129,10 @@ def run(
         connector = get_connector(slug)
 
         async def go(source_id: int = source_id, connector: Connector = connector) -> RunResult:
-            async with _fetch_context(connector) as ctx:
+            from indexer.scheduler import make_fetch_context
+
+            # Shares the per-host budget with any running worker.
+            async with make_fetch_context(connector) as ctx:
                 return await run_source(source_id, ctx, details=details)
 
         result = asyncio.run(go())
@@ -211,6 +216,113 @@ def seed(
         typer.echo(f"{path.name}: {p} platform(s), {s} source(s) upserted")
 
 
+@app.command()
+def worker(
+    concurrency: Annotated[int, typer.Option(help="Source runs at once")] = 4,
+) -> None:
+    """Run the Procrastinate worker: the minute-by-minute manager plus source refreshes."""
+    import logging
+
+    from indexer.scheduler import MANAGER_QUEUE, SOURCES_QUEUE
+    from indexer.scheduler import app as queue_app
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+
+    async def go() -> None:
+        async with queue_app.open_async():
+            await queue_app.run_worker_async(
+                queues=[MANAGER_QUEUE, SOURCES_QUEUE], concurrency=concurrency
+            )
+
+    asyncio.run(go())
+
+
+@app.command()
+def schedule() -> None:
+    """Queue every due source now (what the manager does each minute). Needs a worker."""
+    from indexer.scheduler import app as queue_app
+    from indexer.scheduler import enqueue_due
+
+    async def go() -> list[int]:
+        async with queue_app.open_async():
+            return await enqueue_due(queue_app)
+
+    queued = asyncio.run(go())
+    typer.echo(f"queued {len(queued)} source(s)" + (f": {queued}" if queued else ""))
+
+
+alerts_app = typer.Typer(help="List and handle alerts.", no_args_is_help=False)
+app.add_typer(alerts_app, name="alerts")
+
+
+@alerts_app.callback(invoke_without_command=True)
+def alerts_list(
+    ctx: typer.Context,
+    show_all: Annotated[bool, typer.Option("--all", help="Include resolved alerts")] = False,
+) -> None:
+    """List unresolved alerts (or all with --all)."""
+    if ctx.invoked_subcommand is not None:
+        return
+    from indexer.db import session_scope
+    from indexer.models import Alert, Platform, Source
+
+    with session_scope() as session:
+        query = (
+            select(Alert, Source.identifier, Platform.slug)
+            .outerjoin(Source, Alert.source_id == Source.id)
+            .outerjoin(Platform, Alert.platform_id == Platform.id)
+            .order_by(Alert.id.desc())
+        )
+        if not show_all:
+            query = query.where(Alert.status != "resolved")
+        rows = session.execute(query).all()
+    if not rows:
+        typer.echo("no alerts")
+    for alert, identifier, slug in rows:
+        where = f"{slug}:{identifier}" if identifier else "-"
+        typer.echo(
+            f"{alert.id:>5}  {alert.status:<12} {alert.type:<18} {where:<28} "
+            f"x{alert.count}  run {alert.run_id}  {json.dumps(alert.details)}"
+        )
+
+
+@alerts_app.command("ack")
+def alerts_ack(alert_id: int, note: Annotated[str | None, typer.Option()] = None) -> None:
+    """Acknowledge an alert: seen, being looked at."""
+    from indexer.alerts import set_status
+    from indexer.db import session_scope
+
+    with session_scope() as session:
+        set_status(session, alert_id, "acknowledged", note)
+    typer.echo(f"alert {alert_id} acknowledged")
+
+
+@alerts_app.command("resolve")
+def alerts_resolve(alert_id: int, note: Annotated[str | None, typer.Option()] = None) -> None:
+    """Resolve an alert. Held closures stay held; use `release` to apply them."""
+    from indexer.alerts import set_status
+    from indexer.db import session_scope
+
+    with session_scope() as session:
+        set_status(session, alert_id, "resolved", note)
+    typer.echo(f"alert {alert_id} resolved")
+
+
+@alerts_app.command("release")
+def alerts_release(alert_id: int, note: Annotated[str | None, typer.Option()] = None) -> None:
+    """Accept a held drop: close the postings the held run found missing."""
+    from indexer.closures import release_held_closures
+    from indexer.db import session_scope
+
+    try:
+        with session_scope() as session:
+            closed = release_held_closures(session, alert_id, note)
+    except (LookupError, ValueError) as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from None
+    typer.echo(f"alert {alert_id} released: {closed} posting(s) closed")
+
+
 # --- output ------------------------------------------------------------------------
 
 
@@ -219,10 +331,12 @@ def _print_run_line(r: RunResult) -> None:
     if r.status == "failed":
         typer.echo(f"run {r.run_id} {name}: failed — {r.error_class}: {r.error}")
         return
+    held = f"  CLOSURES HELD ({r.closures_held})" if r.closures_held else ""
     typer.echo(
         f"run {r.run_id} {name}: {r.status}  seen {len(r.present_ids)}  new {r.new}  "
         f"changed {r.changed}  unchanged {r.unchanged}  missing {r.missing}  "
-        f"invalid {len(r.invalid)}  details {r.detail_requests}  requests {r.requests}"
+        f"closed {r.closed}  reopened {r.reopened}  invalid {len(r.invalid)}  "
+        f"details {r.detail_requests}  requests {r.requests}{held}"
     )
 
 
