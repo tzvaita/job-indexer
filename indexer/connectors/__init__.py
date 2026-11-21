@@ -15,11 +15,13 @@ from indexer.connectors.jobvite import JobviteConnector
 from indexer.connectors.join import JoinConnector
 from indexer.connectors.lever import LeverConnector
 from indexer.connectors.pageup import PageUpConnector
+from indexer.connectors.paylocity import PaylocityConnector
 from indexer.connectors.personio import PersonioConnector
 from indexer.connectors.pinpoint import PinpointConnector
 from indexer.connectors.recruitee import RecruiteeConnector
 from indexer.connectors.rippling import RipplingConnector
 from indexer.connectors.smartrecruiters import SmartRecruitersConnector
+from indexer.connectors.taleo import TaleoConnector
 from indexer.connectors.teamtailor import TeamtailorConnector
 from indexer.connectors.trakstar import TrakstarConnector
 from indexer.connectors.workable import WorkableConnector
@@ -49,6 +51,8 @@ CONNECTORS: dict[str, Connector] = {
         ICIMSConnector(),
         JobviteConnector(),
         PageUpConnector(),
+        TaleoConnector(),
+        PaylocityConnector(),
     )
 }
 

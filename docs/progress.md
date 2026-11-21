@@ -198,6 +198,9 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **JazzHR, iCIMS, Jobvite:** done except two scheduled runs. 50 sources each. JazzHR: list page + job pages (JSON-LD, else the page block; inactive accounts detected). iCIMS: paged search ("Page x of y") + job pages. Jobvite: ranged search pages with boundary re-reads + job pages (meta line when no JSON-LD).
 - **Shared:** a shorter spelling of a place ("Laurel, Maryland") now gives way to a fuller one ("Laurel, Maryland, United States") in `unique_locations`; postings whose location lists change record that once on their next run.
 - **PageUp:** done except two scheduled runs. 50 sites seeded; RSS feed per site (every job, full descriptions), one request per run.
+- **Taleo (Business Edition):** done except two scheduled runs. 50 sites. Search pages by `rowFrom` + job pages; sidebar fields read by keyword (place, pay, type, the employer's own requisition number). Sites that show no place anywhere are left invalid, not guessed. A live partial run (one job page failed) closed nothing and the next run filled it in.
+- **Paylocity:** done except two scheduled runs. 50 companies. `window.pageData` JSON on the careers page + job pages (JSON-LD, else the page's labelled sections).
+- **Shared:** `indexer seed-candidates` no longer stops on one candidate that raises.
 
 ## After a restart
 

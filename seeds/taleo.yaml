@@ -1,0 +1,154 @@
+# Taleo employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/taleo.csv.
+platform: taleo
+sources:
+  - identifier: "phh02/imrf/39"  # 6 jobs
+    company_name: "Illinois Municipal Retirement Fund"
+    url: "https://phh.tbe.taleo.net/phh02/ats/careers/v2/searchResults?org=IMRF&cws=39"
+  - identifier: "phe03/icann/1"  # 36 jobs
+    company_name: "ICANN"
+    url: "https://phe.tbe.taleo.net/phe03/ats/careers/v2/searchResults?org=ICANN&cws=1"
+  - identifier: "phg02/bvhs/40"  # 354 jobs
+    company_name: "Blanchard Valley Health System"
+    url: "https://phg.tbe.taleo.net/phg02/ats/careers/v2/searchResults?org=BVHS&cws=40"
+  - identifier: "phf01/futureweitech/47"  # 4 jobs
+    company_name: "Futurewei Technologies Inc"
+    url: "https://phf.tbe.taleo.net/phf01/ats/careers/v2/searchResults?org=FUTUREWEITECH&cws=47"
+  - identifier: "phe02/eduv6k/38"  # 3 jobs
+    company_name: "Centric Consulting India"
+    url: "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=EDUV6K&cws=38"
+  - identifier: "lde02/arnotts/73"  # 6 jobs
+    company_name: "Brown Thomas Arnotts"
+    url: "https://lde.tbe.taleo.net/lde02/ats/careers/v2/searchResults?org=ARNOTTS&cws=73"
+  - identifier: "phh04/defenceconstructioncanada/47"  # 51 jobs
+    company_name: "Defence Construction Canada"
+    url: "https://phh.tbe.taleo.net/phh04/ats/careers/v2/searchResults?org=DEFENCECONSTRUCTIONCANADA&cws=47"
+  - identifier: "phh04/invensense/1"  # 27 jobs
+    company_name: "INVENSENSE, INC."
+    url: "https://phh.tbe.taleo.net/phh04/ats/careers/v2/searchResults?org=INVENSENSE&cws=1"
+  - identifier: "phg01/prpl/52"  # 162 jobs
+    company_name: "Purple Communications, Inc."
+    url: "https://phg.tbe.taleo.net/phg01/ats/careers/v2/searchResults?org=PRPL&cws=52"
+  - identifier: "phf04/ifpri/43"  # 8 jobs
+    company_name: "IFPRI"
+    url: "https://phf.tbe.taleo.net/phf04/ats/careers/v2/searchResults?org=IFPRI&cws=43"
+  - identifier: "lde02/synemedi/37"  # 7 jobs
+    company_name: "Candela Medical"
+    url: "https://lde.tbe.taleo.net/lde02/ats/careers/v2/searchResults?org=SYNEMEDI&cws=37"
+  - identifier: "phg02/mckinstry/41"  # 198 jobs
+    company_name: "McKinstry"
+    url: "https://phg.tbe.taleo.net/phg02/ats/careers/v2/searchResults?org=MCKINSTRY&cws=41"
+  - identifier: "phg04/osource/1"  # 11 jobs
+    company_name: "OUTSOURCE Consulting Services, Inc."
+    url: "https://phg.tbe.taleo.net/phg04/ats/careers/v2/searchResults?org=OSOURCE&cws=1"
+  - identifier: "phe03/wwci/40"  # 8 jobs
+    company_name: "WTTW/Chicago PBS and WFMT/Chicago Classical"
+    url: "https://phe.tbe.taleo.net/phe03/ats/careers/v2/searchResults?org=WWCI&cws=40"
+  - identifier: "phh01/cisaustin/42"  # 10 jobs
+    company_name: "Communities In Schools of Central Texas"
+    url: "https://phh.tbe.taleo.net/phh01/ats/careers/v2/searchResults?org=CISAUSTIN&cws=42"
+  - identifier: "phe02/leisuresports/1"  # 5 jobs
+    company_name: "Leisure Sports, Inc."
+    url: "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=LEISURESPORTS&cws=1"
+  - identifier: "phh03/milcorp/1"  # 57 jobs
+    company_name: "The MIL Corporation"
+    url: "https://phh.tbe.taleo.net/phh03/ats/careers/v2/searchResults?org=MILCORP&cws=1"
+  - identifier: "phg03/experitec/1"  # 26 jobs
+    company_name: "Experitec"
+    url: "https://phg.tbe.taleo.net/phg03/ats/careers/v2/searchResults?org=EXPERITEC&cws=1"
+  - identifier: "phf02/keycoop/37"  # 21 jobs
+    company_name: "Key Cooperative"
+    url: "https://phf.tbe.taleo.net/phf02/ats/careers/v2/searchResults?org=KEYCOOP&cws=37"
+  - identifier: "phe02/telride/1"  # 37 jobs
+    company_name: "TSG Ski & Golf, LLC"
+    url: "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=TELRIDE&cws=1"
+  - identifier: "phg04/comacoun/1"  # 139 jobs
+    company_name: "Memorial Health System of Southwest Oklahoma"
+    url: "https://phg.tbe.taleo.net/phg04/ats/careers/v2/searchResults?org=COMACOUN&cws=1"
+  - identifier: "phg01/palobran/40"  # 4 jobs
+    company_name: "Palouse Brand"
+    url: "https://phg.tbe.taleo.net/phg01/ats/careers/v2/searchResults?org=PALOBRAN&cws=40"
+  - identifier: "phe01/basesolu/1"  # 224 jobs
+    company_name: "Base-2 Solutions, LLC"
+    url: "https://phe.tbe.taleo.net/phe01/ats/careers/v2/searchResults?org=BASESOLU&cws=1"
+  - identifier: "phh02/midstech/44"  # 67 jobs
+    company_name: "Mid-State Technical College"
+    url: "https://phh.tbe.taleo.net/phh02/ats/careers/v2/searchResults?org=MIDSTECH&cws=44"
+  - identifier: "phe01/tillclot/118"  # 415 jobs
+    company_name: "Tillys"
+    url: "https://phe.tbe.taleo.net/phe01/ats/careers/v2/searchResults?org=TILLCLOT&cws=118"
+  - identifier: "phe02/infogateways/1"  # 5 jobs
+    company_name: "Information Gateways Inc"
+    url: "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=INFOGATEWAYS&cws=1"
+  - identifier: "phg04/greathearts/40"  # 1 jobs
+    company_name: "Great Hearts Academies"
+    url: "https://phg.tbe.taleo.net/phg04/ats/careers/v2/searchResults?org=GREATHEARTS&cws=40"
+  - identifier: "tre01/senecoll4/41"  # 10 jobs
+    company_name: "Seneca College"
+    url: "https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=SENECOLL4&cws=41"
+  - identifier: "phg01/rohm/40"  # 36 jobs
+    company_name: "ROHM Semiconductor USA, LLC"
+    url: "https://phg.tbe.taleo.net/phg01/ats/careers/v2/searchResults?org=ROHM&cws=40"
+  - identifier: "phh01/axiosolu/37"  # 34 jobs
+    company_name: "Axiologic Solutions LLC"
+    url: "https://phh.tbe.taleo.net/phh01/ats/careers/v2/searchResults?org=AXIOSOLU&cws=37"
+  - identifier: "phf01/pfs/1"  # 79 jobs
+    company_name: "Potawatomi Federal Solutions, LLC"
+    url: "https://phf.tbe.taleo.net/phf01/ats/careers/v2/searchResults?org=PFS&cws=1"
+  - identifier: "phg03/causcapi/37"  # 5 jobs
+    company_name: "Causcapi"
+    url: "https://phg.tbe.taleo.net/phg03/ats/careers/v2/searchResults?org=CAUSCAPI&cws=37"
+  - identifier: "phg04/its/1"  # 18 jobs
+    company_name: "Sierra-Cedar"
+    url: "https://phg.tbe.taleo.net/phg04/ats/careers/v2/searchResults?org=ITS&cws=1"
+  - identifier: "phf01/mge/38"  # 20 jobs
+    company_name: "Madison Gas and Electric Company"
+    url: "https://phf.tbe.taleo.net/phf01/ats/careers/v2/searchResults?org=MGE&cws=38"
+  - identifier: "phe02/technatomy/44"  # 40 jobs
+    company_name: "Technatomy Corporation"
+    url: "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=TECHNATOMY&cws=44"
+  - identifier: "tre01/simofras/37"  # 32 jobs
+    company_name: "Simon Fraser University"
+    url: "https://tre.tbe.taleo.net/tre01/ats/careers/v2/searchResults?org=SIMOFRAS&cws=37"
+  - identifier: "phg03/hanorsli/39"  # 16 jobs
+    company_name: "Hanover R.S. Limited Partnership"
+    url: "https://phg.tbe.taleo.net/phg03/ats/careers/v2/searchResults?org=HANORSLI&cws=39"
+  - identifier: "phe03/asun/37"  # 11 jobs
+    company_name: "Arkansas State University-Newport"
+    url: "https://phe.tbe.taleo.net/phe03/ats/careers/v2/searchResults?org=ASUN&cws=37"
+  - identifier: "phe02/zaiinc/41"  # 11 jobs
+    company_name: "Zimmerman Associates, Inc."
+    url: "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=ZAIINC&cws=41"
+  - identifier: "phg02/careusa/52"  # 11 jobs
+    company_name: "CARE USA"
+    url: "https://phg.tbe.taleo.net/phg02/ats/careers/v2/searchResults?org=CAREUSA&cws=52"
+  - identifier: "phg02/centcons/38"  # 28 jobs
+    company_name: "Centric Consulting LLC"
+    url: "https://phg.tbe.taleo.net/phg02/ats/careers/v2/searchResults?org=CENTCONS&cws=38"
+  - identifier: "phe02/olin/47"  # 137 jobs
+    company_name: "Olin Corporation"
+    url: "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=OLIN&cws=47"
+  - identifier: "phe02/amerinc/1"  # 17 jobs
+    company_name: "AmeriHealth Caritas"
+    url: "https://phe.tbe.taleo.net/phe02/ats/careers/v2/searchResults?org=AMERINC&cws=1"
+  - identifier: "phh03/ageninc/37"  # 9 jobs
+    company_name: "Agenus Inc."
+    url: "https://phh.tbe.taleo.net/phh03/ats/careers/v2/searchResults?org=AGENINC&cws=37"
+  - identifier: "phf03/macpac/37"  # 2 jobs
+    company_name: "Medicaid And Chip Payment and Access Commission"
+    url: "https://phf.tbe.taleo.net/phf03/ats/careers/v2/searchResults?org=MACPAC&cws=37"
+  - identifier: "phh03/brainstorm/1"  # 5 jobs
+    company_name: "Brainstorm Creative Resources"
+    url: "https://phh.tbe.taleo.net/phh03/ats/careers/v2/searchResults?org=BRAINSTORM&cws=1"
+  - identifier: "phh04/wilco/37"  # 31 jobs
+    company_name: "Wilco"
+    url: "https://phh.tbe.taleo.net/phh04/ats/careers/v2/searchResults?org=WILCO&cws=37"
+  - identifier: "phg04/kattmuch2/1"  # 46 jobs
+    company_name: "Katten"
+    url: "https://phg.tbe.taleo.net/phg04/ats/careers/v2/searchResults?org=KATTMUCH2&cws=1"
+  - identifier: "phf03/graybarcanada/42"  # 38 jobs
+    company_name: "Graybar Canada"
+    url: "https://phf.tbe.taleo.net/phf03/ats/careers/v2/searchResults?org=GRAYBARCANADA&cws=42"
+  - identifier: "phh02/c2portfolio/38"  # 44 jobs
+    company_name: "C2 Essentials, Inc"
+    url: "https://phh.tbe.taleo.net/phh02/ats/careers/v2/searchResults?org=C2PORTFOLIO&cws=38"

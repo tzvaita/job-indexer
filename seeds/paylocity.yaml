@@ -1,0 +1,154 @@
+# Paylocity employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/paylocity.csv.
+platform: paylocity
+sources:
+  - identifier: "84ddf5eb-7241-45ca-bc9e-b3d815b36b7b"  # 2 jobs
+    company_name: "Infinity Sales Group LLC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/84ddf5eb-7241-45ca-bc9e-b3d815b36b7b"
+  - identifier: "504d8fdb-ccb2-46d4-8da4-23ad3a13be37"  # 5 jobs
+    company_name: "Erin Hills Golf Course, LLC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/504d8fdb-ccb2-46d4-8da4-23ad3a13be37"
+  - identifier: "241ab626-497c-4169-a17a-b24ee390f7dd"  # 2 jobs
+    company_name: "Peachtree Road United Methodist Church"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/241ab626-497c-4169-a17a-b24ee390f7dd"
+  - identifier: "4531a368-ce5b-48cb-8005-2b88725395c3"  # 3 jobs
+    company_name: "Village of Oak Lawn Library"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/4531a368-ce5b-48cb-8005-2b88725395c3"
+  - identifier: "97337bc8-105d-4e26-b883-dcb772fd07f7"  # 9 jobs
+    company_name: "Aventura"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/97337bc8-105d-4e26-b883-dcb772fd07f7"
+  - identifier: "18300151-3b4d-4044-912d-501cebb26321"  # 5 jobs
+    company_name: "Panacea Healthcare Solutions"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/18300151-3b4d-4044-912d-501cebb26321"
+  - identifier: "f07db0cb-eb94-4ecc-a883-94f20f915cfe"  # 15 jobs
+    company_name: "GWR Management LLC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/f07db0cb-eb94-4ecc-a883-94f20f915cfe"
+  - identifier: "9bc29265-ef87-4331-9545-26f4c96a1fd3"  # 12 jobs
+    company_name: "Family & Children Services, Inc."
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/9bc29265-ef87-4331-9545-26f4c96a1fd3"
+  - identifier: "790faccf-f2e9-4169-a75c-604417b485e1"  # 26 jobs
+    company_name: "North Mississippi Commission on Mental Illness & M"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/790faccf-f2e9-4169-a75c-604417b485e1"
+  - identifier: "2fa9b3ea-f66f-4f33-ba57-adc366759140"  # 14 jobs
+    company_name: "Neighborhood Legal Services of Los Angeles County"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/2fa9b3ea-f66f-4f33-ba57-adc366759140"
+  - identifier: "8a1f39aa-0d14-4a61-95e7-5a08f94cc441"  # 2 jobs
+    company_name: "Catholic Charities of Central Texas"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/8a1f39aa-0d14-4a61-95e7-5a08f94cc441"
+  - identifier: "ec79367e-a08d-47a0-beb1-c7949fe00b53"  # 4 jobs
+    company_name: "Jorgensen Laboratories, LLC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/ec79367e-a08d-47a0-beb1-c7949fe00b53"
+  - identifier: "be1e0b01-564e-4abd-891a-5ad02da2af36"  # 5 jobs
+    company_name: "Team Quality Services Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/be1e0b01-564e-4abd-891a-5ad02da2af36"
+  - identifier: "e118ac2c-d934-4594-aa3d-72b861fe71fd"  # 16 jobs
+    company_name: "Heidtman Steel Products Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/e118ac2c-d934-4594-aa3d-72b861fe71fd"
+  - identifier: "9a23f267-814b-4022-8b6d-9cc9a082ad42"  # 2 jobs
+    company_name: "Baden Sports Inc."
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/9a23f267-814b-4022-8b6d-9cc9a082ad42"
+  - identifier: "4ab209a0-c62e-40d1-aeee-bf59f9103928"  # 1 jobs
+    company_name: "Baytowne Liquor LLC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/4ab209a0-c62e-40d1-aeee-bf59f9103928"
+  - identifier: "89b5cf11-1de7-42c7-a9b9-8fd7585993f4"  # 2 jobs
+    company_name: "Court Programs Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/89b5cf11-1de7-42c7-a9b9-8fd7585993f4"
+  - identifier: "490dcced-f1f5-45ac-a013-12837ac961e2"  # 4 jobs
+    company_name: "Noodle Express"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/490dcced-f1f5-45ac-a013-12837ac961e2"
+  - identifier: "decdd05f-efa3-4ad9-80c5-8a7dbd93d653"  # 6 jobs
+    company_name: "Lynn County Hospital District"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/decdd05f-efa3-4ad9-80c5-8a7dbd93d653"
+  - identifier: "c8c66607-b052-4fa9-8f60-fa7b58f9f077"  # 193 jobs
+    company_name: "Ignite Medical Resorts"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/c8c66607-b052-4fa9-8f60-fa7b58f9f077"
+  - identifier: "ee28e506-91ad-4b1f-8f38-fd6ae089f43e"  # 7 jobs
+    company_name: "LITTLE FLOWER MANOR INC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/ee28e506-91ad-4b1f-8f38-fd6ae089f43e"
+  - identifier: "f0deab18-aacf-451f-99b3-cab65be96db7"  # 39 jobs
+    company_name: "Ted Britt Auto Group"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/f0deab18-aacf-451f-99b3-cab65be96db7"
+  - identifier: "145bf53b-8a00-4f18-96c7-a48b6e4c5d4d"  # 3 jobs
+    company_name: "Point Reyes Farmstead Cheese"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/145bf53b-8a00-4f18-96c7-a48b6e4c5d4d"
+  - identifier: "ff183a57-25d3-4745-b700-ae7747f8f202"  # 1 jobs
+    company_name: "Book Harvest"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/ff183a57-25d3-4745-b700-ae7747f8f202"
+  - identifier: "c1fb48aa-6d20-4fe0-83ea-97f66ff95ca8"  # 23 jobs
+    company_name: "Seacoast Service Partners"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/c1fb48aa-6d20-4fe0-83ea-97f66ff95ca8"
+  - identifier: "759e1de0-fbcd-4fb9-b49a-64894bedf0a3"  # 8 jobs
+    company_name: "Arlon Graphics LLC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/759e1de0-fbcd-4fb9-b49a-64894bedf0a3"
+  - identifier: "60c99687-001a-43d4-95dd-f7cfc61ba2b6"  # 1 jobs
+    company_name: "Dental Crafters Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/60c99687-001a-43d4-95dd-f7cfc61ba2b6"
+  - identifier: "7fc41a6e-848a-4a03-989b-deb9a4c28f27"  # 593 jobs
+    company_name: "HEALTHY KIDS PROGRAMS"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/7fc41a6e-848a-4a03-989b-deb9a4c28f27"
+  - identifier: "a3850ec9-61c4-43a9-9de6-22d5c00e1706"  # 1 jobs
+    company_name: "Turnkey Project Services, LLC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/a3850ec9-61c4-43a9-9de6-22d5c00e1706"
+  - identifier: "4d265716-84a9-4c4e-85d8-1382f4517c8c"  # 70 jobs
+    company_name: "LayerZero Power Systems, LLC."
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/4d265716-84a9-4c4e-85d8-1382f4517c8c"
+  - identifier: "5c1b5e86-2cd8-4053-81c9-2fea4c076de7"  # 4 jobs
+    company_name: "EIDS Cleaning & Consulting"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/5c1b5e86-2cd8-4053-81c9-2fea4c076de7"
+  - identifier: "ffd7e021-b3d8-4a74-81a1-8f3d60909a48"  # 1 jobs
+    company_name: "Association of Washington Cities"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/ffd7e021-b3d8-4a74-81a1-8f3d60909a48"
+  - identifier: "b0c56ee3-5a77-434f-b388-5598738a647c"  # 10 jobs
+    company_name: "As You Wish Electric"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/b0c56ee3-5a77-434f-b388-5598738a647c"
+  - identifier: "ac990765-ee6b-43af-becd-3149bc9e21f1"  # 6 jobs
+    company_name: "Advanced Pediatric Associates"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/ac990765-ee6b-43af-becd-3149bc9e21f1"
+  - identifier: "4c590419-0d69-4321-a042-f658779a8266"  # 4 jobs
+    company_name: "Haven Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/4c590419-0d69-4321-a042-f658779a8266"
+  - identifier: "7e910e06-c8cd-45aa-9b3c-85c61499c203"  # 5 jobs
+    company_name: "Qlay Co."
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/7e910e06-c8cd-45aa-9b3c-85c61499c203"
+  - identifier: "d3929583-da6b-404a-b1fb-9b76c903ea80"  # 4 jobs
+    company_name: "Americas Auto Auction New Orleans Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/d3929583-da6b-404a-b1fb-9b76c903ea80"
+  - identifier: "0e5009c3-26a6-4589-8f5e-51ca3e6c38b1"  # 14 jobs
+    company_name: "Jesco Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/0e5009c3-26a6-4589-8f5e-51ca3e6c38b1"
+  - identifier: "022b3a43-d3fc-4916-a3c7-214cb188d6ec"  # 19 jobs
+    company_name: "Costa Farms - Come Grow With Us!"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/022b3a43-d3fc-4916-a3c7-214cb188d6ec"
+  - identifier: "1da70b4a-9f1e-49eb-b38b-ecd7481018c4"  # 3 jobs
+    company_name: "CLASSIC AIR CARE, LLC"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/1da70b4a-9f1e-49eb-b38b-ecd7481018c4"
+  - identifier: "5079199f-db2b-4303-b502-74e8efcc28a2"  # 5 jobs
+    company_name: "La Crosse Sign Co., Inc."
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/5079199f-db2b-4303-b502-74e8efcc28a2"
+  - identifier: "882931c0-defb-4533-bc2e-7c0482f1f282"  # 6 jobs
+    company_name: "Focus Forward Counseling"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/882931c0-defb-4533-bc2e-7c0482f1f282"
+  - identifier: "56548c16-bfd4-455e-b211-1d8a3db54b9a"  # 1 jobs
+    company_name: "Supply Chain Solutions Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/56548c16-bfd4-455e-b211-1d8a3db54b9a"
+  - identifier: "1189f1be-3966-4496-8f3f-ad16ec6b3b63"  # 3 jobs
+    company_name: "Boulder Country Day School"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/1189f1be-3966-4496-8f3f-ad16ec6b3b63"
+  - identifier: "86e406e0-2bfb-46ff-b613-fa0bffe61f79"  # 9 jobs
+    company_name: "Fresno Rescue Mission Inc"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/86e406e0-2bfb-46ff-b613-fa0bffe61f79"
+  - identifier: "14724750-0d96-417c-acb1-743bcf1738b7"  # 71 jobs
+    company_name: "Mittera Group"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/14724750-0d96-417c-acb1-743bcf1738b7"
+  - identifier: "7990d293-5661-4716-82a3-bb4f97c5ff01"  # 8 jobs
+    company_name: "Caprock Academy"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/7990d293-5661-4716-82a3-bb4f97c5ff01"
+  - identifier: "f8fc6f2a-09d7-4af8-b3f2-da171cef109f"  # 3 jobs
+    company_name: "Updegraff Laser Vision"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/f8fc6f2a-09d7-4af8-b3f2-da171cef109f"
+  - identifier: "81d2d6bc-41d6-4875-b0c0-f70424d7ca76"  # 3 jobs
+    company_name: "City of Danville"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/81d2d6bc-41d6-4875-b0c0-f70424d7ca76"
+  - identifier: "3fb6e739-b008-43aa-bfab-078239b07bda"  # 11 jobs
+    company_name: "Edventure More"
+    url: "https://recruiting.paylocity.com/Recruiting/Jobs/All/3fb6e739-b008-43aa-bfab-078239b07bda"

@@ -100,8 +100,24 @@ async def check_candidates(
             platform=platform, identifier=row["slug"].strip().lower()
         )
         ref = SourceRef(platform, ref.identifier, ref.url, (row.get("name") or "").strip() or None)
-        async with make_ctx() as ctx:
-            result = await dry_run(connector, ref, ctx, limit=SAMPLE_SIZE)
+        try:
+            async with make_ctx() as ctx:
+                result = await dry_run(connector, ref, ctx, limit=SAMPLE_SIZE)
+        except Exception as exc:  # one odd candidate must not stop the search
+            item = CandidateResult(
+                identifier=ref.identifier,
+                company_name=ref.company_name,
+                url=ref.url,
+                status="failed",
+                listed=0,
+                valid=0,
+                invalid=0,
+                error=f"{type(exc).__name__}: {exc}"[:120],
+            )
+            results.append(item)
+            if on_result:
+                on_result(item)
+            continue
         item = CandidateResult(
             identifier=ref.identifier,
             company_name=ref.company_name,
