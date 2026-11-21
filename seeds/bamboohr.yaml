@@ -1,0 +1,154 @@
+# BambooHR employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/bamboohr.csv.
+platform: bamboohr
+sources:
+  - identifier: "securedental"  # 8 jobs
+    company_name: "Secure Dental"
+    url: "https://securedental.bamboohr.com/careers"
+  - identifier: "genserenergy"  # 10 jobs
+    company_name: "Genser Energy"
+    url: "https://genserenergy.bamboohr.com/careers"
+  - identifier: "netvendor"  # 6 jobs
+    company_name: "netvendor"
+    url: "https://netvendor.bamboohr.com/careers"
+  - identifier: "hoffmaninstitute"  # 3 jobs
+    company_name: "Hoffman Institute Foundation"
+    url: "https://hoffmaninstitute.bamboohr.com/careers"
+  - identifier: "saferidehealth"  # 9 jobs
+    company_name: "saferidehealth"
+    url: "https://saferidehealth.bamboohr.com/careers"
+  - identifier: "bridgecarbon"  # 5 jobs
+    company_name: "Bridge Carbon"
+    url: "https://bridgecarbon.bamboohr.com/careers"
+  - identifier: "novva"  # 1 jobs
+    company_name: "Novva Data Centers"
+    url: "https://novva.bamboohr.com/careers"
+  - identifier: "elproductions"  # 4 jobs
+    company_name: "EL Productions Ltd."
+    url: "https://elproductions.bamboohr.com/careers"
+  - identifier: "accuratecare"  # 1 jobs
+    company_name: "Clear Minds Behavioral Health"
+    url: "https://accuratecare.bamboohr.com/careers"
+  - identifier: "ccasa"  # 1 jobs
+    company_name: "Calgary Communities Against Sexual Abuse"
+    url: "https://ccasa.bamboohr.com/careers"
+  - identifier: "ultraluxhealth"  # 2 jobs
+    company_name: "Ultralux Health"
+    url: "https://ultraluxhealth.bamboohr.com/careers"
+  - identifier: "tourismemtl"  # 5 jobs
+    company_name: "Tourisme Montréal"
+    url: "https://tourismemtl.bamboohr.com/careers"
+  - identifier: "texmed"  # 1 jobs
+    company_name: "Texas Medical Association"
+    url: "https://texmed.bamboohr.com/careers"
+  - identifier: "lacheim"  # 8 jobs
+    company_name: "La Cheim School"
+    url: "https://lacheim.bamboohr.com/careers"
+  - identifier: "wasterecovery"  # 7 jobs
+    company_name: "Waste Recovery Systems"
+    url: "https://wasterecovery.bamboohr.com/careers"
+  - identifier: "kambogroup"  # 1 jobs
+    company_name: "Kambo Energy Group"
+    url: "https://kambogroup.bamboohr.com/careers"
+  - identifier: "effortlessadmin"  # 2 jobs
+    company_name: "Effortless Admin Inc."
+    url: "https://effortlessadmin.bamboohr.com/careers"
+  - identifier: "clhmentalhealth"  # 9 jobs
+    company_name: "Changing Lives at Home Mental Health Inc."
+    url: "https://clhmentalhealth.bamboohr.com/careers"
+  - identifier: "mrsw"  # 1 jobs
+    company_name: "Mrs wordsmith"
+    url: "https://mrsw.bamboohr.com/careers"
+  - identifier: "bonnevillebuilders"  # 1 jobs
+    company_name: "Bonneville Builders"
+    url: "https://bonnevillebuilders.bamboohr.com/careers"
+  - identifier: "qumulo"  # 1 jobs
+    company_name: "Qumulo"
+    url: "https://qumulo.bamboohr.com/careers"
+  - identifier: "mbaenergy"  # 11 jobs
+    company_name: "MBA Energy & Industrial, LLC"
+    url: "https://mbaenergy.bamboohr.com/careers"
+  - identifier: "bruyermackay"  # 2 jobs
+    company_name: "Bruyer & Mackay LLP"
+    url: "https://bruyermackay.bamboohr.com/careers"
+  - identifier: "seeds"  # 15 jobs
+    company_name: "seeds"
+    url: "https://seeds.bamboohr.com/careers"
+  - identifier: "theschoolhouse"  # 1 jobs
+    company_name: "The Schoolhouse"
+    url: "https://theschoolhouse.bamboohr.com/careers"
+  - identifier: "cloudticity"  # 2 jobs
+    company_name: "Cloudticity"
+    url: "https://cloudticity.bamboohr.com/careers"
+  - identifier: "hartwell"  # 13 jobs
+    company_name: "Hartwell PLC"
+    url: "https://hartwell.bamboohr.com/careers"
+  - identifier: "smma"  # 9 jobs
+    company_name: "SMMA"
+    url: "https://smma.bamboohr.com/careers"
+  - identifier: "spps"  # 1 jobs
+    company_name: "spps"
+    url: "https://spps.bamboohr.com/careers"
+  - identifier: "leadhub"  # 5 jobs
+    company_name: "leadhub"
+    url: "https://leadhub.bamboohr.com/careers"
+  - identifier: "afhs"  # 2 jobs
+    company_name: "Adult Family Health Services"
+    url: "https://afhs.bamboohr.com/careers"
+  - identifier: "liberty"  # 4 jobs
+    company_name: "liberty"
+    url: "https://liberty.bamboohr.com/careers"
+  - identifier: "essicorp"  # 4 jobs
+    company_name: "ESSI Corporation"
+    url: "https://essicorp.bamboohr.com/careers"
+  - identifier: "ykc"  # 1 jobs
+    company_name: "ykc"
+    url: "https://ykc.bamboohr.com/careers"
+  - identifier: "amigocareaba"  # 4 jobs
+    company_name: "Amigo Care ABA"
+    url: "https://amigocareaba.bamboohr.com/careers"
+  - identifier: "incomdirect"  # 3 jobs
+    company_name: "INCOM Manufacturing Group"
+    url: "https://incomdirect.bamboohr.com/careers"
+  - identifier: "swoyfc"  # 32 jobs
+    company_name: "swoyfc"
+    url: "https://swoyfc.bamboohr.com/careers"
+  - identifier: "wac"  # 3 jobs
+    company_name: "wac"
+    url: "https://wac.bamboohr.com/careers"
+  - identifier: "cchs"  # 9 jobs
+    company_name: "Covenant Christian High School"
+    url: "https://cchs.bamboohr.com/careers"
+  - identifier: "rclc"  # 19 jobs
+    company_name: "rclc"
+    url: "https://rclc.bamboohr.com/careers"
+  - identifier: "lawnrangers"  # 3 jobs
+    company_name: "Lawn Rangers"
+    url: "https://lawnrangers.bamboohr.com/careers"
+  - identifier: "bhub"  # 2 jobs
+    company_name: "bhub"
+    url: "https://bhub.bamboohr.com/careers"
+  - identifier: "catface"  # 9 jobs
+    company_name: "catface"
+    url: "https://catface.bamboohr.com/careers"
+  - identifier: "cssindustrial"  # 3 jobs
+    company_name: "CSS Industrial Group"
+    url: "https://cssindustrial.bamboohr.com/careers"
+  - identifier: "horizonsystemsinc"  # 5 jobs
+    company_name: "Horizon Systems"
+    url: "https://horizonsystemsinc.bamboohr.com/careers"
+  - identifier: "familytherapygroup"  # 2 jobs
+    company_name: "Family Therapy Group of Weston"
+    url: "https://familytherapygroup.bamboohr.com/careers"
+  - identifier: "clickatell"  # 5 jobs
+    company_name: "Clickatell"
+    url: "https://clickatell.bamboohr.com/careers"
+  - identifier: "bloomfieldtwp"  # 8 jobs
+    company_name: "Charter Township of Bloomfield"
+    url: "https://bloomfieldtwp.bamboohr.com/careers"
+  - identifier: "mcorp"  # 12 jobs
+    company_name: "Mechanical Engineering and Construction Corporation"
+    url: "https://mcorp.bamboohr.com/careers"
+  - identifier: "arcpca"  # 8 jobs
+    company_name: "ARCP"
+    url: "https://arcpca.bamboohr.com/careers"

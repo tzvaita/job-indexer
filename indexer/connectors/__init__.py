@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from indexer.connectors.ashby import AshbyConnector
+from indexer.connectors.bamboohr import BambooHRConnector
 from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.breezy import BreezyConnector
 from indexer.connectors.dayforce import DayforceConnector
@@ -39,6 +40,7 @@ CONNECTORS: dict[str, Connector] = {
         TrakstarConnector(),
         DayforceConnector(),
         WorkdayConnector(),
+        BambooHRConnector(),
     )
 }
 

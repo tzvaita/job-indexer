@@ -8,7 +8,7 @@ from decimal import Decimal
 from indexer.records import Salary, SalaryPeriod
 
 _PERIOD_PATTERNS = [
-    (SalaryPeriod.HOUR, re.compile(r"\b(hour|hourly|per hr|/hr)\b", re.IGNORECASE)),
+    (SalaryPeriod.HOUR, re.compile(r"\b(hour|hourly|hrly|per hr|/hr)\b", re.IGNORECASE)),
     (SalaryPeriod.DAY, re.compile(r"\b(day|daily|per diem)\b", re.IGNORECASE)),
     (SalaryPeriod.WEEK, re.compile(r"\b(week|weekly)\b", re.IGNORECASE)),
     (SalaryPeriod.MONTH, re.compile(r"\b(month|monthly)\b", re.IGNORECASE)),

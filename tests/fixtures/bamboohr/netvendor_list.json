@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "totalCount": 6
+ },
+ "result": [
+  {
+   "id": "81",
+   "jobOpeningName": "Customer Service Representative",
+   "departmentId": "18368",
+   "departmentLabel": "Customer Support",
+   "employmentStatusLabel": "Full Time Non-Exempt",
+   "employmentType": null,
+   "location": {
+    "city": "Tualatin",
+    "state": "Oregon"
+   },
+   "atsLocation": {
+    "country": null,
+    "state": null,
+    "province": null,
+    "city": null
+   },
+   "isRemote": null,
+   "locationType": "0"
+  },
+  {
+   "id": "93",
+   "jobOpeningName": "Document Processor",
+   "departmentId": "18173",
+   "departmentLabel": "Processing",
+   "employmentStatusLabel": "Full Time Non-Exempt",
+   "employmentType": null,
+   "location": {
+    "city": null,
+    "state": null
+   },
+   "atsLocation": {
+    "country": "United States",
+    "state": "Oregon",
+    "province": null,
+    "city": "Portland"
+   },
+   "isRemote": null,
+   "locationType": "1"
+  },
+  {
+   "id": "100",
+   "jobOpeningName": "Document Processing Lead",
+   "departmentId": "18173",
+   "departmentLabel": "Processing",
+   "employmentStatusLabel": "Full Time Non-Exempt",
+   "employmentType": null,
+   "location": {
+    "city": "Tualatin",
+    "state": "Oregon"
+   },
+   "atsLocation": {
+    "country": null,
+    "state": null,
+    "province": null,
+    "city": null
+   },
+   "isRemote": null,
+   "locationType": "2"
+  }
+ ]
+}

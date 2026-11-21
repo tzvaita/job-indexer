@@ -192,13 +192,17 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - The matcher has been tuned on its own test set; a second labelled set would measure it fairly.
 - Job boards (group D), the main future source of duplicates.
 
+### 2026-11-21: step 7, Group A2 (in progress)
+
+- **BambooHR:** done except two scheduled runs. 50 companies seeded; six run twice (97 jobs, none invalid). `/careers/list` JSON plus a detail call per new/changed job. `locationType` codes inferred from data.
+
 ## After a restart
 
 ```bash
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 245 passed
+uv run pytest -q              # should be 252 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing

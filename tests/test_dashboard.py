@@ -151,7 +151,7 @@ def test_sync_catalogue_adds_planned_rows_and_keeps_manual_status(db: str) -> No
         rows = dict(session.execute(select(Platform.slug, Platform.build_status)).all())
     assert len(rows) == 78
     assert {s for s, st in rows.items() if st == "building"} == set(CONNECTORS)
-    assert rows["bamboohr"] == "planned"
+    assert rows["deel"] == "planned"  # group C: built last
 
     with session_scope() as session:
         session.execute(
