@@ -15,6 +15,7 @@ from indexer.connectors.recruitee import RecruiteeConnector
 from indexer.connectors.rippling import RipplingConnector
 from indexer.connectors.smartrecruiters import SmartRecruitersConnector
 from indexer.connectors.teamtailor import TeamtailorConnector
+from indexer.connectors.trakstar import TrakstarConnector
 from indexer.connectors.workable import WorkableConnector
 
 CONNECTORS: dict[str, Connector] = {
@@ -33,6 +34,7 @@ CONNECTORS: dict[str, Connector] = {
         RipplingConnector(),
         JoinConnector(),
         GemConnector(),
+        TrakstarConnector(),
     )
 }
 

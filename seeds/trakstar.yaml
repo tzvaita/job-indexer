@@ -1,0 +1,154 @@
+# Trakstar employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/recruiterbox.csv.
+platform: trakstar
+sources:
+  - identifier: "qulinary"  # 4 jobs
+    company_name: "Qulinary Inc."
+    url: "https://qulinary.hire.trakstar.com/"
+  - identifier: "imigroup"  # 2 jobs
+    company_name: "IMI Group"
+    url: "https://imigroup.hire.trakstar.com/"
+  - identifier: "desertviewschools"  # 4 jobs
+    company_name: "Desert View Schools"
+    url: "https://desertviewschools.hire.trakstar.com/"
+  - identifier: "npca"  # 2 jobs
+    company_name: "National Parks Conservation Association"
+    url: "https://npca.hire.trakstar.com/"
+  - identifier: "rhncpa"  # 4 jobs
+    company_name: "RHN CPA"
+    url: "https://rhncpa.hire.trakstar.com/"
+  - identifier: "fcmh"  # 7 jobs
+    company_name: "Franklin County Memorial Hospital"
+    url: "https://fcmh.hire.trakstar.com/"
+  - identifier: "classe365"  # 5 jobs
+    company_name: "Classe365"
+    url: "https://classe365.hire.trakstar.com/"
+  - identifier: "addepar"  # 2 jobs
+    company_name: "Addepar"
+    url: "https://addepar.hire.trakstar.com/"
+  - identifier: "relevatehealth"  # 4 jobs
+    company_name: "Relevate Health"
+    url: "https://relevatehealth.hire.trakstar.com/"
+  - identifier: "flatle"  # 2 jobs
+    company_name: "Flatle"
+    url: "https://flatle.hire.trakstar.com/"
+  - identifier: "planetbeauty"  # 1 jobs
+    company_name: "Planet Beauty"
+    url: "https://planetbeauty.hire.trakstar.com/"
+  - identifier: "simotech"  # 1 jobs
+    company_name: "Simotech"
+    url: "https://simotech.hire.trakstar.com/"
+  - identifier: "cheesecakelabs"  # 5 jobs
+    company_name: "Cheesecake Labs"
+    url: "https://cheesecakelabs.hire.trakstar.com/"
+  - identifier: "fitfyles"  # 7 jobs
+    company_name: "Fitfyles LLP"
+    url: "https://fitfyles.hire.trakstar.com/"
+  - identifier: "eagletechva"  # 7 jobs
+    company_name: "Eagle Technologies, Inc."
+    url: "https://eagletechva.hire.trakstar.com/"
+  - identifier: "irishealthclinical"  # 18 jobs
+    company_name: "Iris Telehealth for Providers"
+    url: "https://irishealthclinical.hire.trakstar.com/"
+  - identifier: "lodestar"  # 4 jobs
+    company_name: "Lodestar Consulting, Inc."
+    url: "https://lodestar.hire.trakstar.com/"
+  - identifier: "sajenaturalwellnessoffice"  # 1 jobs
+    company_name: "Saje Natural Wellness"
+    url: "https://sajenaturalwellnessoffice.hire.trakstar.com/"
+  - identifier: "nital"  # 1 jobs
+    company_name: "No"
+    url: "https://nital.hire.trakstar.com/"
+  - identifier: "enfocus"  # 2 jobs
+    company_name: "enFocus"
+    url: "https://enfocus.hire.trakstar.com/"
+  - identifier: "whatfix101"  # 33 jobs
+    company_name: "Whatfix"
+    url: "https://whatfix101.hire.trakstar.com/"
+  - identifier: "zhaopin"  # 1 jobs
+    company_name: "Zhaopin"
+    url: "https://zhaopin.hire.trakstar.com/"
+  - identifier: "goflyhouse"  # 1 jobs
+    company_name: "Sun Air Jets, LLC"
+    url: "https://goflyhouse.hire.trakstar.com/"
+  - identifier: "bmccpa"  # 11 jobs
+    company_name: "Beasley, Mitchell, & Co"
+    url: "https://bmccpa.hire.trakstar.com/"
+  - identifier: "athena"  # 1 jobs
+    company_name: "Athena health"
+    url: "https://athena.hire.trakstar.com/"
+  - identifier: "themiabellagency"  # 1 jobs
+    company_name: "The Mia Bell Agency"
+    url: "https://themiabellagency.hire.trakstar.com/"
+  - identifier: "beltology"  # 1 jobs
+    company_name: "Beltology"
+    url: "https://beltology.hire.trakstar.com/"
+  - identifier: "ajc"  # 12 jobs
+    company_name: "American Jewish Committee"
+    url: "https://ajc.hire.trakstar.com/"
+  - identifier: "grooveshark"  # 1 jobs
+    company_name: "Grooveshark"
+    url: "https://grooveshark.hire.trakstar.com/"
+  - identifier: "homeshop18"  # 1 jobs
+    company_name: "Homeshop18.com"
+    url: "https://homeshop18.hire.trakstar.com/"
+  - identifier: "turnbullhill"  # 1 jobs
+    company_name: "Turnbull Hill Lawyers"
+    url: "https://turnbullhill.hire.trakstar.com/"
+  - identifier: "lmnarchitects"  # 3 jobs
+    company_name: "LMN"
+    url: "https://lmnarchitects.hire.trakstar.com/"
+  - identifier: "chilindo"  # 13 jobs
+    company_name: "Chilindo"
+    url: "https://chilindo.hire.trakstar.com/"
+  - identifier: "recruitnewyork"  # 1 jobs
+    company_name: "Recruit New York"
+    url: "https://recruitnewyork.hire.trakstar.com/"
+  - identifier: "edenspiekermann"  # 1 jobs
+    company_name: "Edenspiekermann AG"
+    url: "https://edenspiekermann.hire.trakstar.com/"
+  - identifier: "stax"  # 31 jobs
+    company_name: "Stax"
+    url: "https://stax.hire.trakstar.com/"
+  - identifier: "decathlonchina"  # 1 jobs
+    company_name: "Decathlon China"
+    url: "https://decathlonchina.hire.trakstar.com/"
+  - identifier: "langate"  # 13 jobs
+    company_name: "Langate"
+    url: "https://langate.hire.trakstar.com/"
+  - identifier: "rigidtactical"  # 7 jobs
+    company_name: "Rigid Tactical"
+    url: "https://rigidtactical.hire.trakstar.com/"
+  - identifier: "calibercorporateadvisers"  # 6 jobs
+    company_name: "Caliber Corporate Advisers"
+    url: "https://calibercorporateadvisers.hire.trakstar.com/"
+  - identifier: "stillaguamish"  # 6 jobs
+    company_name: "Stillaguamish Tribe of Indians"
+    url: "https://stillaguamish.hire.trakstar.com/"
+  - identifier: "windhambrannon"  # 7 jobs
+    company_name: "Windham Brannon"
+    url: "https://windhambrannon.hire.trakstar.com/"
+  - identifier: "exotel"  # 38 jobs
+    company_name: "Exotel Techcom Pvt Ltd"
+    url: "https://exotel.hire.trakstar.com/"
+  - identifier: "crncybelize"  # 14 jobs
+    company_name: "CRNCY Group"
+    url: "https://crncybelize.hire.trakstar.com/"
+  - identifier: "planate"  # 792 jobs
+    company_name: "Planate Management Group"
+    url: "https://planate.hire.trakstar.com/"
+  - identifier: "easebuzz"  # 35 jobs
+    company_name: "Easebuzz Pvt Ltd"
+    url: "https://easebuzz.hire.trakstar.com/"
+  - identifier: "ibisworld"  # 9 jobs
+    company_name: "IBISWorld"
+    url: "https://ibisworld.hire.trakstar.com/"
+  - identifier: "fortishealthcare"  # 9 jobs
+    company_name: "Fortis Healthcare"
+    url: "https://fortishealthcare.hire.trakstar.com/"
+  - identifier: "epcservices"  # 23 jobs
+    company_name: "EPC Services Company"
+    url: "https://epcservices.hire.trakstar.com/"
+  - identifier: "bonaventureseniorliving"  # 171 jobs
+    company_name: "Bonaventure Senior Living"
+    url: "https://bonaventureseniorliving.hire.trakstar.com/"

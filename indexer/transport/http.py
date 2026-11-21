@@ -98,9 +98,19 @@ class FetchContext:
         if self._client is not None:
             await self._client.aclose()
 
-    async def get(self, url: str, params: dict[str, Any] | None = None) -> httpx.Response:
-        """GET with rate limiting and retries. Raises FetchError on final failure."""
-        return await self.request("GET", url, params=params)
+    async def get(
+        self,
+        url: str,
+        params: dict[str, Any] | None = None,
+        *,
+        allow: frozenset[int] = frozenset(),
+    ) -> httpx.Response:
+        """GET with rate limiting and retries. Raises FetchError on final failure.
+
+        Statuses in `allow` are returned instead of raised (and not recorded as failures),
+        for callers that need to read an error page.
+        """
+        return await self.request("GET", url, params=params, allow=allow)
 
     async def post_json(
         self,
@@ -128,6 +138,7 @@ class FetchContext:
         params: dict[str, Any] | None = None,
         json: Any = None,
         headers: dict[str, str] | None = None,
+        allow: frozenset[int] = frozenset(),
     ) -> httpx.Response:
         """One request with rate limiting and retries. Raises FetchError on final failure."""
         assert self._client is not None, "use FetchContext as an async context manager"
@@ -146,7 +157,7 @@ class FetchContext:
                 last_status, last_error = None, f"{type(exc).__name__}: {exc}"
             else:
                 self.bytes += len(response.content)
-                if response.is_success:
+                if response.is_success or response.status_code in allow:
                     return response
                 last_status = response.status_code
                 last_error = f"HTTP {response.status_code}"

@@ -164,6 +164,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Rippling:** done except two scheduled runs. 50 boards seeded; five run twice (250 jobs, none invalid). List plus a detail call per new/changed job, all on api.rippling.com.
 - **JOIN.com:** done except two scheduled runs. 50 companies seeded; five run twice (68 jobs, none invalid). Company page for the id (domain-checked), JOIN's internal GraphQL list, job-page JSON-LD. Uses an internal API: terms of use matter more here. The shared fetch layer gained `post_json` (also needed for Gem and Workday).
 - **Gem:** done except two scheduled runs. 50 boards seeded; five run twice (475 jobs, none invalid). Gem's internal GraphQL batch endpoint at 1 request/second; unknown boards look empty.
+- **Trakstar:** done except two scheduled runs. 50 accounts seeded; five run twice (1,069 openings, none invalid). Paged feed plus one job page per run to catch accounts that left Trakstar (untested against a real one). No posting date exists. The fetch layer gained `allow=` for reading error pages.
 
 ## After a restart
 
@@ -171,7 +172,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 198 passed
+uv run pytest -q              # should be 207 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
 docker compose logs -f worker # what the scheduler is doing
