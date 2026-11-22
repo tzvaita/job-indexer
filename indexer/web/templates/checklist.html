@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Coverage checklist · Job Indexer{% endblock %}
+{% block content %}
+<h1>Coverage checklist</h1>
+<p class="small muted">Per platform: its status (from its docs page), active sources and how many have a successful run, the last successful run, open jobs indexed, and up to three live examples. <a href="/dashboard/checklist.md">Export as Markdown</a> (also <code>indexer export-checklist</code>).</p>
+{% set groups = rows | groupby("group") %}
+{% for group, items in groups %}
+<h2>Group {{ group }}</h2>
+<div class="scroll"><table>
+  <thead><tr><th>Platform</th><th>Status</th><th class="n">Sources</th><th class="n">With an ok run</th><th>Last ok run</th><th class="n">Open jobs</th><th>Live examples</th></tr></thead>
+  <tbody>
+  {% for r in items %}
+  <tr>
+    <td class="nowrap"><a href="/dashboard/platforms/{{ r.slug }}">{{ r.name }}</a></td>
+    <td class="small">{{ r.status }}</td>
+    <td class="n">{{ r.sources | num }}</td>
+    <td class="n">{{ r.sources_ok | num }}</td>
+    <td class="nowrap">{{ r.last_ok | ago }}</td>
+    <td class="n">{{ r.open_jobs | num }}</td>
+    <td class="small">{% for e in r.examples %}<code>{{ e.identifier }}</code> ({{ e.open_jobs | num }}){% if not loop.last %}, {% endif %}{% else %}<span class="muted">none yet</span>{% endfor %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endfor %}
+{% endblock %}

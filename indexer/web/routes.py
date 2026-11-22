@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
@@ -112,6 +112,26 @@ templates.env.globals.update(FIELDS=dashboard.FIELDS)
 def overview(request: Request, session: DbSession) -> HTMLResponse:
     return templates.TemplateResponse(
         request, "overview.html", {"o": dashboard.overview(session), "page": "overview"}
+    )
+
+
+@router.get("/checklist", response_class=HTMLResponse)
+def checklist_page(request: Request, session: DbSession) -> HTMLResponse:
+    from indexer.checklist import checklist
+
+    return templates.TemplateResponse(
+        request, "checklist.html", {"rows": checklist(session), "page": "checklist"}
+    )
+
+
+@router.get("/checklist.md", response_class=PlainTextResponse)
+def checklist_markdown(session: DbSession) -> PlainTextResponse:
+    from datetime import UTC, datetime
+
+    from indexer.checklist import checklist, markdown
+
+    return PlainTextResponse(
+        markdown(checklist(session), datetime.now(UTC)), media_type="text/markdown"
     )
 
 

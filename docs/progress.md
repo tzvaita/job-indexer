@@ -4,12 +4,11 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 ## Current state
 
-- **Done:** steps 1 to 4; step 5's 16 Group A1 connectors (Workday partly). Step 0 is done except CI (see open items).
-- **Deferred:** step 5's deploy (Tenny, 2026-11-21).
-- **Done:** step 6, deduplication: the labelled set passes (16/20 found, 0 false merges). See `docs/dedupe.md`.
-- **Next:** step 7, Group A2 (16 platforms: BambooHR, JazzHR, UltiPro, Eightfold, Oracle, SuccessFactors, CSOD, Phenom, Paycom, Paylocity, ADP, iCIMS, Jobvite, PageUp, Taleo, Avature).
-- **Git:** everything committed on `main`. No remote.
-- **Running:** `docker compose up -d` starts a worker that refreshes 676 sources every 12 hours. Rebuild app and worker together after code changes.
+- **Done:** build steps 0 to 10 (deploy deferred by Tenny, 2026-11-21; CI never run, see open items). Step 11, handoff: the documents are written (README, deployment, operating costs, dependencies, API, coverage, a page per connector); **not done:** a fresh machine installing from the README alone.
+- **Coverage** (`docs/coverage.md`, exported by `indexer export-checklist`): 55 connectors over the 78 platforms; 34 platforms with three or more sources that had a successful run, 15 with one or two; 2,094 active sources, about 79,500 open jobs. The other platforms each have a docs page saying why (blocked, or no live boards found).
+- **Needs Tenny:** the open items below, above all rung 2 (`curl_cffi`, for Workday, Eightfold, JobBoard.io, JobBoardFire, Polymer), the dashboard login and API keys before anything is public, a real user-agent contact, and whether the OpenPostings employer list may be used.
+- **Git:** everything committed on `main` except work in progress noted in the session log. No remote.
+- **Running:** `docker compose up -d` starts a worker that refreshes every active source on its interval (12 hours by default). Rebuild app and worker together after code changes.
 
 ## Open items to confirm
 
@@ -251,10 +250,20 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 cd /home/tenny/Desktop/vaya
 docker compose up -d          # database data persists in the pgdata volume
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
-uv run pytest -q              # should be 316 passed
+uv run pytest -q              # should be 410 passed
 uv run indexer runs           # recent runs, now scheduled by the worker
 uv run indexer alerts         # anything to look at
+uv run indexer export-checklist   # refresh docs/coverage.md
 docker compose logs -f worker # what the scheduler is doing
-# search: http://localhost:8001/  dashboard: http://localhost:8001/dashboard/
-# rebuild after code changes: docker compose up -d --build
+# search: http://localhost:8001/  dashboard: http://localhost:8001/dashboard/ (checklist: /dashboard/checklist)
+# rebuild after code changes: docker compose up -d --build app worker
+```
+
+A worker built before a connector existed records `NoConnector` failed runs. After rebuilding, re-queue those sources:
+
+```bash
+docker compose exec -T db psql -U indexer -d indexer -c "
+with latest as (select distinct on (source_id) source_id, error_class from runs order by source_id, id desc)
+update sources s set consecutive_failures = 0, next_run_at = now() + random() * interval '30 minutes'
+from latest l where l.source_id = s.id and l.error_class = 'NoConnector';"
 ```

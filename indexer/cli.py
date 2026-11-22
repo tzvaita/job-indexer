@@ -316,6 +316,25 @@ def seed_candidates(
     )
 
 
+@app.command("export-checklist")
+def export_checklist(
+    output: Annotated[Path, typer.Option(help="Where to write the Markdown.")] = Path(
+        "docs/coverage.md"
+    ),
+) -> None:
+    """Write the coverage checklist (status, live examples, last ok run, jobs) to Markdown."""
+    from datetime import UTC, datetime
+
+    from indexer.checklist import checklist, markdown
+    from indexer.db import session_scope
+
+    with session_scope() as session:
+        rows = checklist(session)
+    output.write_text(markdown(rows, datetime.now(UTC)))
+    working = sum(1 for r in rows if r.sources_ok >= 3)
+    typer.echo(f"{output}: {len(rows)} platforms, {working} with three or more working sources")
+
+
 @app.command("reindex-jobs")
 def reindex_jobs() -> None:
     """Create missing jobs and refresh every job's fields and search index."""

@@ -1,0 +1,82 @@
+# Deployment
+
+The whole system is three containers on one machine: `db` (Postgres 16), `app` (API, dashboard and search pages; runs migrations on start) and `worker` (the scheduler and source refreshes). Everything is in `docker-compose.yml`.
+
+**Not deployed yet.** Tenny deferred a public deployment on 2026-11-21. These instructions are tested locally only (see "What has been tested" below).
+
+## Requirements
+
+- A Linux machine with Docker Engine and the Compose v2 plugin. Measured use (2026-11-22, about 2,100 sources and 80,000 postings): about 700 MB of memory across the three containers, a 1.2 GB database, well under one CPU in steady state. A machine with 2 vCPUs, 4 GB of memory and 40 GB of disk leaves room for growth. See [operating-costs.md](operating-costs.md).
+- Outbound HTTPS to the job sites. No inbound ports other than the web port you choose to publish.
+
+## First install
+
+```bash
+git clone <repo> job-indexer && cd job-indexer
+cp .env.example .env
+```
+
+Edit `.env`:
+
+| Variable | Set to |
+| --- | --- |
+| `POSTGRES_PASSWORD` | A long random password (also change it inside `DATABASE_URL` if you use the CLI on the host) |
+| `INDEXER_USER_AGENT` | `JobIndexerBot/0.1 (+<public contact>)`: a real public contact (the repo's URL or a dedicated email). **Required before scheduled runs against third-party sites** (CLAUDE.md rule 6) |
+| `INDEXER_ADMIN_TOKEN` | A long random token, to allow `POST /v1/sources`; leave empty to disable writes over the API |
+| `INDEXER_PORT`, `INDEXER_DB_PORT` | Host ports (both bind to `127.0.0.1` only) |
+| `INDEXER_WORKER_CONCURRENCY` | Parallel refreshes (default 4). Per-host rate limits are shared in Postgres, so more workers don't hit one site harder |
+
+Then:
+
+```bash
+docker compose up -d --build          # db, app (runs migrations), worker
+docker compose exec app indexer seed   # load seeds/*.yaml: platforms and about 2,100 sources
+```
+
+New sources get a first run spread over 12 hours, so the first full index builds up over the first day. Watch it on the dashboard (`/dashboard/`): the overview, runs and alerts pages. `indexer export-checklist` writes [coverage.md](coverage.md) from the live index.
+
+## Exposing it
+
+The app listens on `127.0.0.1:${INDEXER_PORT}`. Put a reverse proxy with TLS in front of it on the public port.
+
+- **Public:** the search page `/`, job pages `/jobs/…`, and the API `/v1/…` with its docs at `/docs`.
+- **Not public:** `/dashboard/…` has **no login yet** (open item). Until one is built, restrict it at the proxy (basic authentication or an IP allow-list), or don't route it at all.
+- **The API has no keys or rate limits yet** (open item, CLAUDE.md section 10: "before the demo goes live"). Rate-limit `/v1/` at the proxy meanwhile.
+
+Choosing the proxy (and any hosting provider) is Tenny's decision (CLAUDE.md rule 5); nothing here depends on a particular one.
+
+## Updating
+
+```bash
+git pull
+docker compose up -d --build app worker   # rebuild both: the worker imports the connectors
+docker compose exec app indexer seed       # if seeds/*.yaml changed (adds new sources, keeps old)
+```
+
+Rebuild the **worker** after any connector change: a stale worker records `NoConnector` failed runs for platforms it doesn't know. Re-queue those sources afterwards (see `docs/progress.md`, "After a restart").
+
+## Backups
+
+The database is the only state. A nightly dump is enough:
+
+```bash
+docker compose exec -T db pg_dump -U indexer -Fc indexer > backup-$(date +%F).dump
+# restore: docker compose exec -T db pg_restore -U indexer -d indexer --clean < backup.dump
+```
+
+Postings keep their latest raw payload (compressed), so normaliser fixes can be replayed with `indexer reindex-jobs` without re-fetching.
+
+## Operating it
+
+| Look at | Where |
+| --- | --- |
+| Is it refreshing? | Dashboard overview: runs in the last 24 hours, failure rate, stale sources |
+| Problems | Dashboard alerts: zero results, listing drops (closures held), coverage drops, repeated failures, stalled runs |
+| Closures held by a safety check | `indexer alerts release <id>` once you've checked the source |
+| A blocked source (error class `Blocked`) | Its platform's docs page. Escalating transport (rung 2+) is a config change made by a person, never automatic |
+| One source by hand | `docker compose exec app indexer run platform:identifier` (or `--dry-run`) |
+
+## What has been tested
+
+- `docker compose up -d --build` on the development machine (Linux, Docker 27), repeatedly, with migrations, seeding, the worker's scheduled runs and the dashboard.
+- **Not tested:** an install on a fresh machine from this page alone (build step 11's "done when"), TLS and a proxy in front, backups and restores, and running for weeks.
