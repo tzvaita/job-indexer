@@ -15,11 +15,14 @@ from indexer.connectors.csod import CsodConnector
 from indexer.connectors.dayforce import DayforceConnector
 from indexer.connectors.dover import DoverConnector
 from indexer.connectors.eightfold import EightfoldConnector
+from indexer.connectors.firststage import FirstStageConnector
 from indexer.connectors.freshteam import FreshteamConnector
 from indexer.connectors.gem import GemConnector
+from indexer.connectors.gohire import GoHireConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.hibob import HiBobConnector
 from indexer.connectors.hirebridge import HireBridgeConnector
+from indexer.connectors.hirehive import HireHiveConnector
 from indexer.connectors.hireology import HireologyConnector
 from indexer.connectors.icims import ICIMSConnector
 from indexer.connectors.jazzhr import JazzHRConnector
@@ -29,6 +32,7 @@ from indexer.connectors.jobiqo import JobiqoConnector
 from indexer.connectors.jobkit import JobKitConnector
 from indexer.connectors.jobvite import JobviteConnector
 from indexer.connectors.join import JoinConnector
+from indexer.connectors.kula import KulaConnector
 from indexer.connectors.lever import LeverConnector
 from indexer.connectors.madgex import MadgexConnector
 from indexer.connectors.manatal import ManatalConnector
@@ -114,6 +118,10 @@ CONNECTORS: dict[str, Connector] = {
         PaycorConnector(),
         TalentReefConnector(),
         HireBridgeConnector(),
+        KulaConnector(),
+        FirstStageConnector(),
+        GoHireConnector(),
+        HireHiveConnector(),
     )
 }
 

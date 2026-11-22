@@ -213,3 +213,38 @@ def _identifier(posting: dict[str, Any]) -> str | None:
         value = value.get("value")
     text = str(value or "").strip()
     return text or None
+
+
+class ListPageJsonLdConnector(JsonLdBoardConnector):
+    """A careers page that links every open job, each job page carrying `JobPosting`
+    JSON-LD (Kula, FirstStage). Subclasses give `list_url` and `job_path`."""
+
+    kind = "ats"
+
+    def list_url(self, source: SourceRef) -> str:
+        raise NotImplementedError
+
+    async def list_jobs(self, source: SourceRef, ctx: FetchContext) -> AsyncIterator[RawJob]:
+        url = self.list_url(source)
+        try:
+            response = await ctx.get(url)
+        except FetchError as exc:
+            if exc.status in GONE_STATUSES:
+                raise SourceNotFound(f"no careers page at {url}") from exc
+            raise IncompleteRun(f"careers page failed: {exc}") from exc
+        origin = f"{urlsplit(str(response.url)).scheme}://{urlsplit(str(response.url)).netloc}"
+        seen: set[str] = set()
+        for href in Selector(text=response.text).xpath("//a/@href").getall():
+            link = href if href.startswith("http") else f"{origin}/{href.lstrip('/')}"
+            job_id = (
+                self.job_id(link.split("?")[0])
+                if urlsplit(link).netloc == urlsplit(origin).netloc
+                else None
+            )
+            if job_id and job_id not in seen:
+                seen.add(job_id)
+                yield RawJob(
+                    source=source,
+                    external_id=job_id,
+                    data={"url": link.split("?")[0], "lastmod": ""},
+                )

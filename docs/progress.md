@@ -216,6 +216,12 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Avature:** partial. 61 portals (a re-seed with the better label handling added 32). SearchJobs list (25 a page, legend checked) + job pages with per-employer fields matched by keyword. Gaps: WAF-blocked portals (Delta, CBRE, need rung 5), other templates (Deloitte US, Australia Post), JavaScript-only searches.
 - **Group A2 complete** (16 of 16 built; Avature partial, Eightfold and Workday-style blocks need rung 2).
 
+### 2026-11-22: step 10, Group C
+
+- **Works on one board each (the vendor's own):** Kula.ai, FirstStage, GoHire, HireHive, on a new `ListPageJsonLdConnector` (careers page links + JSON-LD job pages). No customer lists were found, so each is short of three employers.
+- **Blocked:** Polymer (Cloudflare challenge; rung 2 or 5).
+- **No live boards found:** Deel, WeRecruit, Recooty, HiringThing (white-label), Paradox, TriNet. Each has a docs page with what was tried.
+
 ### 2026-11-22: step 9, Group B
 
 - **Employer candidates** for all 15 platforms come from OpenPostings' `jobs.db` (no licence: URLs only, each checked live; open item for Tenny).

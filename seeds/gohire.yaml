@@ -1,0 +1,7 @@
+# GoHire employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the vendor's own careers page, the only live board found (see docs/connectors/gohire.md).
+platform: gohire
+sources:
+  - identifier: "gohire"  # 3 jobs
+    company_name: "GoHire"
+    url: "https://jobs.gohire.io/gohire"
