@@ -21,6 +21,7 @@ from indexer.connectors.pageup import PageUpConnector
 from indexer.connectors.paycom import PaycomConnector
 from indexer.connectors.paylocity import PaylocityConnector
 from indexer.connectors.personio import PersonioConnector
+from indexer.connectors.phenom import PhenomConnector
 from indexer.connectors.pinpoint import PinpointConnector
 from indexer.connectors.recruitee import RecruiteeConnector
 from indexer.connectors.rippling import RipplingConnector
@@ -62,6 +63,7 @@ CONNECTORS: dict[str, Connector] = {
         SuccessFactorsConnector(),
         OracleConnector(),
         CsodConnector(),
+        PhenomConnector(),
         UltiProConnector(),
         PaycomConnector(),
         AdpConnector(),

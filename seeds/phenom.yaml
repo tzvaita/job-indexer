@@ -1,0 +1,104 @@
+# Phenom employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/phenom.csv.
+platform: phenom
+sources:
+  - identifier: "careers.king.com/us/en"  # 12 jobs
+    company_name: "King"
+  - identifier: "joining.bouygues.com/global/en"  # 4146 jobs
+    company_name: "Bouygues"
+  - identifier: "careers.bcg.com/us/en"  # 949 jobs
+    company_name: "BCG"
+  - identifier: "careers.fleetfarm.com/us/en"  # 366 jobs
+    company_name: "Fleet Farm"
+  - identifier: "careers.choa.org/us/en"  # 520 jobs
+    company_name: "Children's Healthcare of Atlanta"
+  - identifier: "careers.drivenbrands.com/us/en"  # 2366 jobs
+    company_name: "Driven Brands"
+  - identifier: "jobs.gianteagle.com/us/en"  # 1089 jobs
+    company_name: "Giant Eagle"
+  - identifier: "careers.radian.com/us/en"  # 3 jobs
+    company_name: "Radian"
+  - identifier: "careers.welbehealth.com/us/en"  # 114 jobs
+    company_name: "WelbeHealth"
+  - identifier: "jobs.ascension.org/us/en"  # 4433 jobs
+    company_name: "Ascension"
+  - identifier: "careers.eisai.com/us/en"  # 59 jobs
+    company_name: "Eisai"
+  - identifier: "jobs.pwc.co.uk/uk/en"  # 325 jobs
+    company_name: "PwC UK"
+  - identifier: "careers.nationalacademies.org/us/en"  # 41 jobs
+    company_name: "The National Academies of Sciences, Engineering, and Medicine"
+  - identifier: "careers.justeattakeaway.com/global/en"  # 141 jobs
+    company_name: "Just Eat Takeaway.com"
+  - identifier: "careers.agilitihealth.com/us/en"  # 261 jobs
+    company_name: "Agiliti"
+  - identifier: "careers.versuni.com/gb/en"  # 62 jobs
+    company_name: "Versuni"
+  - identifier: "orange.jobs/gb/en"  # 880 jobs
+    company_name: "Orange"
+  - identifier: "careers.opentext.com/us/en"  # 336 jobs
+    company_name: "OpenText"
+  - identifier: "careers.freddys.com/us/en"  # 1432 jobs
+    company_name: "Freddy's Frozen Custard"
+  - identifier: "jobs-ta.pwc.com/global/en"  # 1347 jobs
+    company_name: "PwC Acceleration Centers"
+  - identifier: "talent.petco.com/us/en"  # 3865 jobs
+    company_name: "Petco"
+  - identifier: "careers.usfoods.com/us/en"  # 583 jobs
+    company_name: "US Foods"
+  - identifier: "careers.tuftsmedicine.org/us/en"  # 470 jobs
+    company_name: "Tufts Medicine"
+  - identifier: "careers.mars.com/us/en"  # 419 jobs
+    company_name: "Mars"
+  - identifier: "careers.gftinc.com/us/en"  # 256 jobs
+    company_name: "GFT"
+  - identifier: "jobs.centracare.com/us/en"  # 319 jobs
+    company_name: "CentraCare"
+  - identifier: "careers.hibu.com/us/en"  # 724 jobs
+    company_name: "Hibu"
+  - identifier: "careers.chop.edu/us/en"  # 265 jobs
+    company_name: "Children’s Hospital of Philadelphia"
+  - identifier: "careers.yale.edu/us/en"  # 305 jobs
+    company_name: "Yale University"
+  - identifier: "careers.zimmerbiomet.com/us/en"  # 417 jobs
+    company_name: "Zimmer Biomet"
+  - identifier: "careers.serco.com/gb/en"  # 311 jobs
+    company_name: "Serco"
+  - identifier: "careers.fivebelow.com/us/en"  # 3193 jobs
+    company_name: "Five Below"
+  - identifier: "careers.mccain.com/us/en"  # 377 jobs
+    company_name: "McCain Foods"
+  - identifier: "careers.ecuhealth.org/us/en"  # 465 jobs
+    company_name: "ECU Health"
+  - identifier: "careers.baptisthealth.net/us/en"  # 1381 jobs
+    company_name: "Baptist Health"
+  - identifier: "careers.conduent.com/us/en"  # 414 jobs
+    company_name: "Conduent"
+  - identifier: "careers.idexx.com/us/en"  # 227 jobs
+    company_name: "IDEXX"
+  - identifier: "jobs.pfchangs.com/us/en"  # 1230 jobs
+    company_name: "P.F. Chang's"
+  - identifier: "careers.cadilapharma.com/in/en"  # 986 jobs
+    company_name: "Cadila Pharmaceuticals"
+  - identifier: "careers.scopely.com/us/en"  # 172 jobs
+    company_name: "Scopely"
+  - identifier: "careers.thedacare.org/us/en"  # 474 jobs
+    company_name: "ThedaCare"
+  - identifier: "careers.mastercard.com/us/en"  # 724 jobs
+    company_name: "Mastercard"
+  - identifier: "www.pgcareers.com/global/en"  # 889 jobs
+    company_name: "Procter & Gamble"
+  - identifier: "careers.spartanburgregional.com/us/en"  # 615 jobs
+    company_name: "Spartanburg Regional Healthcare System"
+  - identifier: "careers.usventure.com/us/en"  # 192 jobs
+    company_name: "U.S. Venture"
+  - identifier: "careers.chenmed.com/us/en"  # 546 jobs
+    company_name: "ChenMed"
+  - identifier: "careers.michaels.com/us/en"  # 4104 jobs
+    company_name: "Michaels"
+  - identifier: "careers.teksystems.com/us/en"  # 2157 jobs
+    company_name: "TEKsystems"
+  - identifier: "careers.dennys.com/global/en"  # 2965 jobs
+    company_name: "Denny's"
+  - identifier: "careers.foxrehab.org/us/en"  # 1152 jobs
+    company_name: "Fox Rehabilitation"
