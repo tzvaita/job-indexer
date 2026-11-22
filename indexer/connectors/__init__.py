@@ -9,6 +9,7 @@ from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.breezy import BreezyConnector
 from indexer.connectors.csod import CsodConnector
 from indexer.connectors.dayforce import DayforceConnector
+from indexer.connectors.eightfold import EightfoldConnector
 from indexer.connectors.gem import GemConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.icims import ICIMSConnector
@@ -61,6 +62,7 @@ CONNECTORS: dict[str, Connector] = {
         TaleoConnector(),
         PaylocityConnector(),
         SuccessFactorsConnector(),
+        EightfoldConnector(),
         OracleConnector(),
         CsodConnector(),
         PhenomConnector(),
