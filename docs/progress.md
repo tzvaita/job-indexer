@@ -205,6 +205,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Shared:** `indexer seed-candidates` no longer stops on one candidate that raises.
 - **SAP SuccessFactors:** done except two scheduled runs. 64 sites. `/sitemal.xml` RSS feed per site. Feeds list a job once per locale; copies are collapsed only where the page language proves it (see the docs page). Legacy `career{N}.successfactors.com` pages not handled.
 - **Oracle Recruiting:** done except two scheduled runs. 50 sites. Public REST requisitions (200 a page) + details. Tolerates Oracle counting one job it never serves (1 per 1,000).
+- **Cornerstone (CSOD):** done except two scheduled runs. 50 sites. The careers page's anonymous token + regional job search (full advert text in the list); one token renewal on a 401.
 
 ## After a restart
 

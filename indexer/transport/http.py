@@ -124,13 +124,14 @@ class FetchContext:
         params: dict[str, Any] | None = None,
         *,
         allow: frozenset[int] = frozenset(),
+        headers: dict[str, str] | None = None,
     ) -> httpx.Response:
         """GET with rate limiting and retries. Raises FetchError on final failure.
 
         Statuses in `allow` are returned instead of raised (and not recorded as failures),
         for callers that need to read an error page.
         """
-        return await self.request("GET", url, params=params, allow=allow)
+        return await self.request("GET", url, params=params, allow=allow, headers=headers)
 
     async def post_json(
         self,
@@ -198,8 +199,14 @@ class FetchContext:
                 await asyncio.sleep(delay)
         raise FetchError(url, last_status, last_error)
 
-    async def get_json(self, url: str, params: dict[str, Any] | None = None) -> Any:
-        response = await self.get(url, params=params)
+    async def get_json(
+        self,
+        url: str,
+        params: dict[str, Any] | None = None,
+        *,
+        headers: dict[str, str] | None = None,
+    ) -> Any:
+        response = await self.get(url, params=params, headers=headers)
         try:
             return response.json()
         except ValueError as exc:

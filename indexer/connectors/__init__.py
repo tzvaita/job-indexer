@@ -6,6 +6,7 @@ from indexer.connectors.ashby import AshbyConnector
 from indexer.connectors.bamboohr import BambooHRConnector
 from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.breezy import BreezyConnector
+from indexer.connectors.csod import CsodConnector
 from indexer.connectors.dayforce import DayforceConnector
 from indexer.connectors.gem import GemConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
@@ -57,6 +58,7 @@ CONNECTORS: dict[str, Connector] = {
         PaylocityConnector(),
         SuccessFactorsConnector(),
         OracleConnector(),
+        CsodConnector(),
     )
 }
 

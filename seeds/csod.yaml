@@ -1,0 +1,154 @@
+# Cornerstone OnDemand employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/cornerstone.csv.
+platform: csod
+sources:
+  - identifier: "ewaketalent/12"  # 4 jobs
+    company_name: "eWake Talent"
+    url: "https://ewaketalent.csod.com/ux/ats/careersite/12/home?c=ewaketalent"
+  - identifier: "biola/1"  # 66 jobs
+    company_name: "Biola University"
+    url: "https://biola.csod.com/ux/ats/careersite/1/home?c=biola"
+  - identifier: "hec/1"  # 27 jobs
+    company_name: "HEC"
+    url: "https://hec.csod.com/ux/ats/careersite/1/home?c=hec"
+  - identifier: "fidpeopletool/4"  # 20 jobs
+    company_name: "Fidpeopletool"
+    url: "https://fidpeopletool.csod.com/ux/ats/careersite/4/home?c=fidpeopletool"
+  - identifier: "tandigm/1"  # 1 jobs
+    company_name: "Tandigm"
+    url: "https://tandigm.csod.com/ux/ats/careersite/1/home?c=tandigm"
+  - identifier: "myleman/4"  # 18 jobs
+    company_name: "Myleman"
+    url: "https://myleman.csod.com/ux/ats/careersite/4/home?c=myleman"
+  - identifier: "packard/1"  # 6 jobs
+    company_name: "Packard"
+    url: "https://packard.csod.com/ux/ats/careersite/1/home?c=packard"
+  - identifier: "usm/1"  # 153 jobs
+    company_name: "University of Southern Mississippi"
+    url: "https://usm.csod.com/ux/ats/careersite/1/home?c=usm"
+  - identifier: "synergyequip/1"  # 104 jobs
+    company_name: "Synergy Equipment"
+    url: "https://synergyequip.csod.com/ux/ats/careersite/1/home?c=synergyequip"
+  - identifier: "bc/2"  # 61 jobs
+    company_name: "Boston College"
+    url: "https://bc.csod.com/ux/ats/careersite/2/home?c=bc"
+  - identifier: "biosystems/1"  # 4 jobs
+    company_name: "BioSystems"
+    url: "https://biosystems.csod.com/ux/ats/careersite/1/home?c=biosystems"
+  - identifier: "tdc/17"  # 40 jobs
+    company_name: "TDC"
+    url: "https://tdc.csod.com/ux/ats/careersite/17/home?c=tdc"
+  - identifier: "vitronic/1"  # 12 jobs
+    company_name: "VITRONIC"
+    url: "https://vitronic.csod.com/ux/ats/careersite/1/home?c=vitronic"
+  - identifier: "chedrauiusa/19"  # 1189 jobs
+    company_name: "Chedraui USA"
+    url: "https://chedrauiusa.csod.com/ux/ats/careersite/19/home?c=chedrauiusa"
+  - identifier: "sbk/17"  # 8 jobs
+    company_name: "SBK"
+    url: "https://sbk.csod.com/ux/ats/careersite/17/home?c=sbk"
+  - identifier: "nippongases/4"  # 36 jobs
+    company_name: "Nippon Gases"
+    url: "https://nippongases.csod.com/ux/ats/careersite/4/home?c=nippongases"
+  - identifier: "seok/1"  # 19 jobs
+    company_name: "SEOK"
+    url: "https://seok.csod.com/ux/ats/careersite/1/home?c=seok"
+  - identifier: "employers/4"  # 21 jobs
+    company_name: "EMPLOYERS"
+    url: "https://employers.csod.com/ux/ats/careersite/4/home?c=employers"
+  - identifier: "trench/1"  # 99 jobs
+    company_name: "Trench Group"
+    url: "https://trench.csod.com/ux/ats/careersite/1/home?c=trench"
+  - identifier: "hsutx/3"  # 21 jobs
+    company_name: "Hsutx"
+    url: "https://hsutx.csod.com/ux/ats/careersite/3/home?c=hsutx"
+  - identifier: "sapshr/1"  # 5 jobs
+    company_name: "Sapshr"
+    url: "https://sapshr.csod.com/ux/ats/careersite/1/home?c=sapshr"
+  - identifier: "sacmi/4"  # 18 jobs
+    company_name: "Sacmi"
+    url: "https://sacmi.csod.com/ux/ats/careersite/4/home?c=sacmi"
+  - identifier: "cofinimmo/1"  # 1 jobs
+    company_name: "Cofinimmo"
+    url: "https://cofinimmo.csod.com/ux/ats/careersite/1/home?c=cofinimmo"
+  - identifier: "dandh/5"  # 78 jobs
+    company_name: "D&H"
+    url: "https://dandh.csod.com/ux/ats/careersite/5/home?c=dandh"
+  - identifier: "memora/1"  # 10 jobs
+    company_name: "Memora"
+    url: "https://memora.csod.com/ux/ats/careersite/1/home?c=memora"
+  - identifier: "cmpc/25"  # 20 jobs
+    company_name: "CMPC"
+    url: "https://cmpc.csod.com/ux/ats/careersite/25/home?c=cmpc"
+  - identifier: "seequent/1"  # 2 jobs
+    company_name: "Seequent"
+    url: "https://seequent.csod.com/ux/ats/careersite/1/home?c=seequent"
+  - identifier: "mcdonalds/1"  # 5348 jobs
+    company_name: "McDonald's Deutschland"
+    url: "https://mcdonalds.csod.com/ux/ats/careersite/1/home?c=mcdonalds"
+  - identifier: "sommet-education/3"  # 16 jobs
+    company_name: "Sommet Education"
+    url: "https://sommet-education.csod.com/ux/ats/careersite/3/home?c=sommet-education"
+  - identifier: "louisiana/1"  # 22 jobs
+    company_name: "University of Louisiana at Lafayette"
+    url: "https://louisiana.csod.com/ux/ats/careersite/1/home?c=louisiana"
+  - identifier: "hella/3"  # 480 jobs
+    company_name: "HELLA"
+    url: "https://hella.csod.com/ux/ats/careersite/3/home?c=hella"
+  - identifier: "thekids/4"  # 6 jobs
+    company_name: "The Kids"
+    url: "https://thekids.csod.com/ux/ats/careersite/4/home?c=thekids"
+  - identifier: "esu/6"  # 156 jobs
+    company_name: "ESU"
+    url: "https://esu.csod.com/ux/ats/careersite/6/home?c=esu"
+  - identifier: "haverboecker/6"  # 8 jobs
+    company_name: "HAVER & BOECKER"
+    url: "https://haverboecker.csod.com/ux/ats/careersite/6/home?c=haverboecker"
+  - identifier: "luxair/27"  # 36 jobs
+    company_name: "Luxair"
+    url: "https://luxair.csod.com/ux/ats/careersite/27/home?c=luxair"
+  - identifier: "three-ireland/5"  # 20 jobs
+    company_name: "Three Ireland"
+    url: "https://three-ireland.csod.com/ux/ats/careersite/5/home?c=three-ireland"
+  - identifier: "ccac/3"  # 95 jobs
+    company_name: "Community College of Allegheny County"
+    url: "https://ccac.csod.com/ux/ats/careersite/3/home?c=ccac"
+  - identifier: "transmecgroup/4"  # 1 jobs
+    company_name: "Transmec Group"
+    url: "https://transmecgroup.csod.com/ux/ats/careersite/4/home?c=transmecgroup"
+  - identifier: "krka/13"  # 18 jobs
+    company_name: "KRKA"
+    url: "https://krka.csod.com/ux/ats/careersite/13/home?c=krka"
+  - identifier: "bradesco/2"  # 132 jobs
+    company_name: "Bradesco"
+    url: "https://bradesco.csod.com/ux/ats/careersite/2/home?c=bradesco"
+  - identifier: "galeria/1"  # 61 jobs
+    company_name: "GALERIA"
+    url: "https://galeria.csod.com/ux/ats/careersite/1/home?c=galeria"
+  - identifier: "mytalent/2"  # 4 jobs
+    company_name: "MyTalent"
+    url: "https://mytalent.csod.com/ux/ats/careersite/2/home?c=mytalent"
+  - identifier: "celtic-manor/4"  # 96 jobs
+    company_name: "Celtic Manor"
+    url: "https://celtic-manor.csod.com/ux/ats/careersite/4/home?c=celtic-manor"
+  - identifier: "rosehulman/8"  # 11 jobs
+    company_name: "Rosehulman"
+    url: "https://rosehulman.csod.com/ux/ats/careersite/8/home?c=rosehulman"
+  - identifier: "workatrochester/1"  # 39 jobs
+    company_name: "Workatrochester"
+    url: "https://workatrochester.csod.com/ux/ats/careersite/1/home?c=workatrochester"
+  - identifier: "gestaotalentoasf/4"  # 2 jobs
+    company_name: "Gestaotalentoasf"
+    url: "https://gestaotalentoasf.csod.com/ux/ats/careersite/4/home?c=gestaotalentoasf"
+  - identifier: "luxair/25"  # 1 jobs
+    company_name: "Luxair"
+    url: "https://luxair.csod.com/ux/ats/careersite/25/home?c=luxair"
+  - identifier: "cuatrecasas/4"  # 47 jobs
+    company_name: "Cuatrecasas"
+    url: "https://cuatrecasas.csod.com/ux/ats/careersite/4/home?c=cuatrecasas"
+  - identifier: "roullier/21"  # 6 jobs
+    company_name: "Groupe Roullier"
+    url: "https://roullier.csod.com/ux/ats/careersite/21/home?c=roullier"
+  - identifier: "oebb/4"  # 335 jobs
+    company_name: "OEBB"
+    url: "https://oebb.csod.com/ux/ats/careersite/4/home?c=oebb"
