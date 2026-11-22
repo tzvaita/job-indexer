@@ -7,7 +7,7 @@
 | Transport rung | 1 (plain HTTP) where it works; some portals need 5 (see gaps) |
 | Rate limit | 1 request/second per host (`{company}.avature.net` hosts share `avature.net`) |
 | Code | `indexer/connectors/avature.py` |
-| Status | **Partial**: 29 portals seeded and refreshed every 12 hours by the worker; runs show on the dashboard (`/dashboard/platforms/avature`). Many listed portals can't be read; see gaps |
+| Status | **Partial**: 61 portals seeded and refreshed every 12 hours by the worker; runs show on the dashboard (`/dashboard/platforms/avature`). Many listed portals can't be read; see gaps |
 
 ## Pages (verified live 2026-11-22)
 
@@ -46,7 +46,7 @@ Labels vary by employer, so most fields are matched by keyword.
 | paybackgroup.avature.net/careers | 23 | 26 / 3 |
 | laplanduk.avature.net/careersmarketplace | 10 | 12 / 2 |
 
-All `ok`, none invalid; second runs unchanged. The first seeding pass kept 29 of 104 portals: most failures were place labels and text blocks the first version didn't read. The label handling above came from the failing pages; a second pass with it is under way (`seeds/avature.yaml` will grow).
+All `ok`, none invalid; second runs unchanged. The first seeding pass kept 29 of 104 portals; most failures were place labels and text blocks the first version didn't read. A second pass with the label handling above added 32 more (61). Of the rest, 27 still had no valid sampled job (other templates, places only in the text).
 
 ## Known gaps
 
@@ -58,7 +58,7 @@ All `ok`, none invalid; second runs unchanged. The first seeding pass kept 29 of
 
 ## Done checklist
 
-- [x] At least three sources from different employers in `seeds/avature.yaml`
+- [x] At least three sources from different employers in `seeds/avature.yaml` (61)
 - [x] Recorded fixtures (Consumer Direct Care Network's six list pages and a job, BMC's split place, Land O'Lakes' older layout) and tests
 - [x] A dry run that passes validation on all required fields, on the portals seeded
 - [ ] Two successful *scheduled* runs visible on the dashboard
