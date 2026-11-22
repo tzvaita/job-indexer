@@ -79,3 +79,28 @@ def test_a_client_can_be_tried_without_config(db: str) -> None:
     )
     assert (fetch.client, fetch.transport_rung) == ("fingerprint", 2)
     assert source_transport(GreenhouseConnector(), source_id).rung == 1  # nothing stored
+
+
+def test_a_seed_file_carries_a_platform_override(db: str, tmp_path) -> None:
+    from indexer.seeding import seed_database, write_seed_file
+
+    path = tmp_path / "greenhouse.yaml"
+    path.write_text(
+        "platform: greenhouse\ntransport: {client: fingerprint}\nsources:\n"
+        '  - identifier: "discord"\n    refresh_hours: 72\n'
+    )
+    list(seed_database([path]))
+    with session_scope() as session:
+        source = session.scalars(select(Source).where(Source.identifier == "discord")).one()
+        assert source.refresh_interval_s == 72 * 3600
+        source_id = source.id
+    assert source_transport(GreenhouseConnector(), source_id).rung == 2
+    # Rewriting the file (seed-candidates) keeps the override and the refresh interval.
+    write_seed_file(path, "greenhouse", [], ["header"])
+    import yaml
+
+    data = yaml.safe_load(path.read_text())
+    assert data["transport"] == {"client": "fingerprint"}
+    assert data["sources"][0]["refresh_hours"] == 72
+    list(seed_database([path]))
+    assert source_transport(GreenhouseConnector(), source_id).rung == 2

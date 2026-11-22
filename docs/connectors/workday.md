@@ -4,10 +4,10 @@
 | --- | --- |
 | Platform slug | `workday` |
 | Family | Hidden JSON (the career site's own search API) |
-| Transport rung | 1 (plain HTTP); **not enough for some tenants** (see "Rate limiting") |
+| Transport rung | **2** (`curl_cffi`, a browser's TLS fingerprint), set for the platform in `seeds/workday.yaml` (`transport: {client: fingerprint}`) since 2026-11-22 |
 | Rate limit | 0.25 requests/second (one every 4 s) for the whole `myworkdayjobs.com` domain, shared by every tenant |
 | Code | `indexer/connectors/workday.py` |
-| Status | **Building**: 15 sites seeded (not 50, see below); runs show on the dashboard (`/dashboard/platforms/workday`). Not yet two scheduled runs per site |
+| Status | **Building**: 56 sites seeded; runs show on the dashboard (`/dashboard/platforms/workday`). Not yet two scheduled runs per site |
 
 ## Endpoints (verified live 2026-11-21)
 
@@ -29,7 +29,9 @@ This is tested against Accenture's real facet layout (39,942 jobs) with simulate
 
 Cloudflare fronts every tenant. 84 tenants answered a plain client normally at first; after about 300 requests in 15 minutes across tenants (roughly 1 per second), searches started answering `HTTP 429` and recovered a few minutes later. The limit is evidently per client address across all of `myworkdayjobs.com`, so the shared rate limit now applies per **domain** for every platform (`rate_key` in `indexer/transport/http.py`), and Workday's is 0.25/s.
 
-Even at 0.25/s, some tenants (ILB) answered every search with 429, while others (Future Fund) were fine. That matches the ats-scrapers note that Cloudflare's decision depends on the client's TLS fingerprint as well as the rate. **Rung 1 is not enough for every Workday tenant.** The next rung, a browser-like TLS client such as `curl_cffi`, needs Tenny's approval as a new dependency (CLAUDE.md rule 5 and section 7); escalation is a per-source config change after an alert, never automatic.
+Even at 0.25/s, some tenants (ILB) answered every search with 429, while others (Future Fund) were fine. That matches the ats-scrapers note that Cloudflare's decision depends on the client's TLS fingerprint as well as the rate. **Rung 1 is not enough for every Workday tenant.**
+
+**Rung 2 (2026-11-22).** Tenny approved `curl_cffi`. Dry runs of three tenants that were blocked at rung 1 (American, Kodiak Gas, Northeastern London) listed all their jobs at rung 2, so the platform was set to rung 2 (by hand, after those blocks: `indexer transport set workday fingerprint`, now also in the seed file). The worker's first seven scheduled runs at rung 2 were all `ok` and complete, 115 requests and **no 429s**, including ILB, which had failed every run at rung 1. The rate stays at one request every 4 seconds.
 
 ## Field mapping
 
@@ -54,18 +56,17 @@ Even at 0.25/s, some tenants (ILB) answered every search with 429, while others 
 | --- | --- | --- | --- | --- |
 | csiweb.wd1/csi_careers | 34 | partial: 51 requests, 6 details answered 429 (saved without description → invalid) | ok: 10 requests, 4 of the 6 recovered, 2 still invalid | posted date, remote, type and requisition 100% |
 | futurefund.wd105/future_fund | 2 | ok, 3 requests | ok, 1 request, unchanged | |
-| ilb.wd103/ilb_karriere | 10 | failed: search 429 | failed: search 429 | 429 at one request per 4 s too |
+| ilb.wd103/ilb_karriere | 10 | failed: search 429 | failed: search 429 | 429 at one request per 4 s too. **At rung 2 (2026-11-22): ok, complete, 8 requests** |
 
 27 requests in these runs were answered 429 and are in `fetch_failures`. Failed and partial runs closed nothing, as designed.
 
 ## Seeding
 
-`indexer seed-candidates` pages through each candidate's whole listing, so a 40,000-job tenant would cost thousands of requests just to be checked. Candidates were therefore screened first with one search request each (84 tenants), keeping the 70 under 500 jobs. Seeding those then hit Cloudflare's 429s: 15 sites made it into `seeds/workday.yaml`, 54 failed with 429 and 1 had no valid sample. Re-run seeding later at the new rate to reach 50. Large employers (3M: 811, Labcorp: 1,717, PwC: 2,889 jobs) are left for after the scheduler has run the small ones for a while.
+`indexer seed-candidates` pages through each candidate's whole listing, so a 40,000-job tenant would cost thousands of requests just to be checked. Candidates were therefore screened first with one search request each (84 tenants), keeping the 70 under 500 jobs. Seeding those then hit Cloudflare's 429s: 15 sites made it into `seeds/workday.yaml`, 54 failed with 429 and 1 had no valid sample. **Re-seeded at rung 2 on 2026-11-22:** of 54 more candidates from the same list, 50 had jobs and passed the sample check (2 sites no longer exist, 1 failed mid-listing, 1 had no jobs), so 41 new sites were added: 56 in all. None was blocked. Large employers (3M: 811, Labcorp: 1,717, PwC: 2,889 jobs) are left for after the scheduler has run the small ones for a while.
 
 ## Known gaps
 
-- **Cloudflare 429s**: some tenants refuse rung 1 at any rate; others fail details intermittently. Rung 2 needs approval.
-- **Only 15 seeded sites.**
+- **Cloudflare at rung 2 is only lightly tested:** seven scheduled runs and the seeding of 54 candidates (none blocked). If 429s come back, the dashboard's alerts show them; the next rungs (proxies) need Tenny's approval.
 - **The facet split is untested live.**
 - **First runs are slow:** one detail call per job at one request per 4 seconds across all tenants.
 - **No salary field.**

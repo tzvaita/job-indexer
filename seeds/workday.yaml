@@ -1,49 +1,174 @@
-# Workday employers. Checked live on 2026-11-21 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
-# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/workday.csv, screened to sites under 500 jobs.
+# Workday employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/workday.csv, tried at rung 2 (curl_cffi).
 platform: workday
+# Rung 2: Cloudflare refuses plain clients on many tenants (CLAUDE.md section 7; Tenny approved curl_cffi 2026-11-22).
+transport: {client: fingerprint}
 sources:
-  - identifier: "bcassessment.wd10/bca"  # 4 jobs
+  - identifier: "bcassessment.wd10/bca"
     company_name: "Bcassessment"
     url: "https://bcassessment.wd10.myworkdayjobs.com/bca"
-  - identifier: "strayer.wd1/anz_tua_external1"  # 21 jobs
+  - identifier: "strayer.wd1/anz_tua_external1"
     company_name: "Torrens University Australia"
     url: "https://strayer.wd1.myworkdayjobs.com/anz_tua_external1"
-  - identifier: "csiweb.wd1/csi_careers"  # 34 jobs
+  - identifier: "csiweb.wd1/csi_careers"
     company_name: "Csiweb"
     url: "https://csiweb.wd1.myworkdayjobs.com/csi_careers"
-  - identifier: "american.wd1/au"  # 93 jobs
+  - identifier: "american.wd1/au"
     company_name: "American University"
     url: "https://american.wd1.myworkdayjobs.com/au"
-  - identifier: "guggenheim.wd1/guggenheim_careers"  # 34 jobs
+  - identifier: "guggenheim.wd1/guggenheim_careers"
     company_name: "Guggenheim Securities"
     url: "https://guggenheim.wd1.myworkdayjobs.com/guggenheim_careers"
-  - identifier: "kodiakgas.wd12/kodiakgascareers"  # 118 jobs
+  - identifier: "kodiakgas.wd12/kodiakgascareers"
     company_name: "Kodiakgas"
     url: "https://kodiakgas.wd12.myworkdayjobs.com/kodiakgascareers"
-  - identifier: "grosvenor.wd3/external_careers_site_grosvenor"  # 3 jobs
+  - identifier: "grosvenor.wd3/external_careers_site_grosvenor"
     company_name: "Grosvenor"
     url: "https://grosvenor.wd3.myworkdayjobs.com/external_careers_site_grosvenor"
-  - identifier: "econicpartners.wd501/econicpartnerscareers"  # 16 jobs
+  - identifier: "econicpartners.wd501/econicpartnerscareers"
     company_name: "Econicpartners"
     url: "https://econicpartners.wd501.myworkdayjobs.com/econicpartnerscareers"
-  - identifier: "modsquad.wd5/modsquad"  # 2 jobs
+  - identifier: "modsquad.wd5/modsquad"
     company_name: "ModSquad"
     url: "https://modsquad.wd5.myworkdayjobs.com/modsquad"
-  - identifier: "futurefund.wd105/future_fund"  # 2 jobs
+  - identifier: "futurefund.wd105/future_fund"
     company_name: "Futurefund"
     url: "https://futurefund.wd105.myworkdayjobs.com/future_fund"
-  - identifier: "9dot.wd503/pie_careers"  # 11 jobs
+  - identifier: "9dot.wd503/pie_careers"
     company_name: "9Dot (PIE Careers)"
     url: "https://9dot.wd503.myworkdayjobs.com/pie_careers"
-  - identifier: "openlane.wd115/openlane_careers"  # 143 jobs
+  - identifier: "openlane.wd115/openlane_careers"
     company_name: "Openlane"
     url: "https://openlane.wd115.myworkdayjobs.com/openlane_careers"
-  - identifier: "bentley.wd503/faculty"  # 31 jobs
+  - identifier: "bentley.wd503/faculty"
     company_name: "Bentley University"
     url: "https://bentley.wd503.myworkdayjobs.com/faculty"
-  - identifier: "ilb.wd103/ilb_karriere"  # 10 jobs
+  - identifier: "ilb.wd103/ilb_karriere"
     company_name: "ILB"
     url: "https://ilb.wd103.myworkdayjobs.com/ilb_karriere"
-  - identifier: "northeastern.wd1/gbr_nulondoncareers"  # 8 jobs
+  - identifier: "northeastern.wd1/gbr_nulondoncareers"
     company_name: "Northeastern (GBR NULondonCareers)"
     url: "https://northeastern.wd1.myworkdayjobs.com/gbr_nulondoncareers"
+  - identifier: "aenetworks.wd1/ae-careers"  # 21 jobs
+    company_name: "Aenetworks"
+    url: "https://aenetworks.wd1.myworkdayjobs.com/ae-careers"
+  - identifier: "gvsu.wd1/careers"  # 24 jobs
+    company_name: "GVSU"
+    url: "https://gvsu.wd1.myworkdayjobs.com/careers"
+  - identifier: "fau.wd1/fau"  # 53 jobs
+    company_name: "FAU"
+    url: "https://fau.wd1.myworkdayjobs.com/fau"
+  - identifier: "labcorp.wd1/external"  # 1721 jobs
+    company_name: "Labcorp"
+    url: "https://labcorp.wd1.myworkdayjobs.com/external"
+  - identifier: "wofford.wd5/wofford"  # 15 jobs
+    company_name: "Wofford"
+    url: "https://wofford.wd5.myworkdayjobs.com/wofford"
+  - identifier: "fei.wd5/external"  # 2 jobs
+    company_name: "fei"
+    url: "https://fei.wd5.myworkdayjobs.com/external"
+  - identifier: "schnucks.wd5/schnuckscareers"  # 250 jobs
+    company_name: "Schnucks"
+    url: "https://schnucks.wd5.myworkdayjobs.com/schnuckscareers"
+  - identifier: "chg.wd5/us_external_career_site"  # 63 jobs
+    company_name: "C.H. Guenther"
+    url: "https://chg.wd5.myworkdayjobs.com/us_external_career_site"
+  - identifier: "discoverylandco.wd5/dlc"  # 219 jobs
+    company_name: "Discovery Land Company"
+    url: "https://discoverylandco.wd5.myworkdayjobs.com/dlc"
+  - identifier: "leonardocompany.wd3/leonardocareersite"  # 828 jobs
+    company_name: "Leonardocompany"
+    url: "https://leonardocompany.wd3.myworkdayjobs.com/leonardocareersite"
+  - identifier: "dno.wd3/dno_careers"  # 1 jobs
+    company_name: "DNO ASA"
+    url: "https://dno.wd3.myworkdayjobs.com/dno_careers"
+  - identifier: "permianres.wd12/permian_resources_careers"  # 47 jobs
+    company_name: "Permian Resources"
+    url: "https://permianres.wd12.myworkdayjobs.com/permian_resources_careers"
+  - identifier: "loyensloeff.wd3/ll"  # 46 jobs
+    company_name: "Loyensloeff"
+    url: "https://loyensloeff.wd3.myworkdayjobs.com/ll"
+  - identifier: "montefiore.wd12/slch"  # 158 jobs
+    company_name: "Montefiore St. Luke's Cornwall"
+    url: "https://montefiore.wd12.myworkdayjobs.com/slch"
+  - identifier: "probegroup.wd3/careers"  # 82 jobs
+    company_name: "Probegroup"
+    url: "https://probegroup.wd3.myworkdayjobs.com/careers"
+  - identifier: "cardlytics.wd5/cardlyticsexternalcareersite"  # 2 jobs
+    company_name: "Cardlytics"
+    url: "https://cardlytics.wd5.myworkdayjobs.com/cardlyticsexternalcareersite"
+  - identifier: "alliantenergy.wd1/travero"  # 1 jobs
+    company_name: "Alliantenergy (Travero)"
+    url: "https://alliantenergy.wd1.myworkdayjobs.com/travero"
+  - identifier: "plmarketing.wd12/plm"  # 123 jobs
+    company_name: "Plmarketing"
+    url: "https://plmarketing.wd12.myworkdayjobs.com/plm"
+  - identifier: "lego.wd103/lego_external"  # 382 jobs
+    company_name: "LEGO"
+    url: "https://lego.wd103.myworkdayjobs.com/lego_external"
+  - identifier: "tcbrands.wd1/callaway-careers"  # 92 jobs
+    company_name: "Tcbrands"
+    url: "https://tcbrands.wd1.myworkdayjobs.com/callaway-careers"
+  - identifier: "patientfirst.wd5/patientfirst"  # 192 jobs
+    company_name: "Patientfirst"
+    url: "https://patientfirst.wd5.myworkdayjobs.com/patientfirst"
+  - identifier: "talentmanagementsolution.wd3/jonassoftwarecanada"  # 53 jobs
+    company_name: "Jonas (JonasSoftwareCanada)"
+    url: "https://talentmanagementsolution.wd3.myworkdayjobs.com/jonassoftwarecanada"
+  - identifier: "royalihc.wd103/external_career"  # 104 jobs
+    company_name: "Royal IHC"
+    url: "https://royalihc.wd103.myworkdayjobs.com/external_career"
+  - identifier: "catalent.wd1/external"  # 322 jobs
+    company_name: "Catalent, Inc"
+    url: "https://catalent.wd1.myworkdayjobs.com/external"
+  - identifier: "ossur.wd3/careersformotion"  # 49 jobs
+    company_name: "ForMotion"
+    url: "https://ossur.wd3.myworkdayjobs.com/careersformotion"
+  - identifier: "alterra.wd1/winterparkresort"  # 17 jobs
+    company_name: "Mont Tremblant (WinterParkResort)"
+    url: "https://alterra.wd1.myworkdayjobs.com/winterparkresort"
+  - identifier: "lloyds.wd3/lloyds-of-london"  # 11 jobs
+    company_name: "Lloyd’s aim"
+    url: "https://lloyds.wd3.myworkdayjobs.com/lloyds-of-london"
+  - identifier: "swarovski.wd3/swarovski"  # 529 jobs
+    company_name: "Swarovski"
+    url: "https://swarovski.wd3.myworkdayjobs.com/swarovski"
+  - identifier: "oshkoshcorporation.wd5/oshkosh"  # 528 jobs
+    company_name: "Oshkoshcorporation"
+    url: "https://oshkoshcorporation.wd5.myworkdayjobs.com/oshkosh"
+  - identifier: "terumo.wd3/external"  # 103 jobs
+    company_name: "Terumo (Thailand) Co., Ltd."
+    url: "https://terumo.wd3.myworkdayjobs.com/external"
+  - identifier: "kone.wd3/careers"  # 922 jobs
+    company_name: "KONE"
+    url: "https://kone.wd3.myworkdayjobs.com/careers"
+  - identifier: "rrhs.wd5/acm"  # 13 jobs
+    company_name: "Rrhs"
+    url: "https://rrhs.wd5.myworkdayjobs.com/acm"
+  - identifier: "sjrmc.wd1/sjrmc"  # 189 jobs
+    company_name: "Sjrmc"
+    url: "https://sjrmc.wd1.myworkdayjobs.com/sjrmc"
+  - identifier: "fedex.wd1/fxe_apac_external"  # 124 jobs
+    company_name: "Fedex"
+    url: "https://fedex.wd1.myworkdayjobs.com/fxe_apac_external"
+  - identifier: "vopak.wd3/careersatvopak"  # 73 jobs
+    company_name: "Royal Vopak"
+    url: "https://vopak.wd3.myworkdayjobs.com/careersatvopak"
+  - identifier: "ferguson.wd1/ferguson_campus"  # 1 jobs
+    company_name: "Ferguson"
+    url: "https://ferguson.wd1.myworkdayjobs.com/ferguson_campus"
+  - identifier: "megger.wd3/meggercareers"  # 40 jobs
+    company_name: "Megger"
+    url: "https://megger.wd3.myworkdayjobs.com/meggercareers"
+  - identifier: "selfhelp.wd108/self_help_careers"  # 52 jobs
+    company_name: "Selfhelp"
+    url: "https://selfhelp.wd108.myworkdayjobs.com/self_help_careers"
+  - identifier: "browardcollege.wd5/ft"  # 31 jobs
+    company_name: "Broward College"
+    url: "https://browardcollege.wd5.myworkdayjobs.com/ft"
+  - identifier: "brompton.wd3/brompton"  # 8 jobs
+    company_name: "Brompton"
+    url: "https://brompton.wd3.myworkdayjobs.com/brompton"
+  - identifier: "brilliancanada.wd3/omegro"  # 1 jobs
+    company_name: "Brilliancanada"
+    url: "https://brilliancanada.wd3.myworkdayjobs.com/omegro"

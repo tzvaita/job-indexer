@@ -13,7 +13,7 @@ import yaml
 
 from indexer.connectors.base import SourceRef
 from indexer.db import session_scope
-from indexer.models import Source
+from indexer.models import Platform, Source
 from indexer.sources import jittered_first_run, sync_catalogue, upsert_platform, upsert_source
 
 
@@ -27,6 +27,11 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
       - identifier: discord
         company_name: Discord
         url: https://job-boards.greenhouse.io/discord   # optional
+        refresh_hours: 72                                # optional
+
+    An optional top-level `transport: {client: fingerprint}` is the platform's transport
+    override (a person's decision after blocks, CLAUDE.md section 7), kept in the file so a
+    fresh install starts with it. Without it, an override set in the database is left alone.
     """
     with session_scope() as session:
         sync_catalogue(session)
@@ -35,7 +40,9 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
         platform = data["platform"]
         count = 0
         with session_scope() as session:
-            upsert_platform(session, platform)
+            platform_id = upsert_platform(session, platform)
+            if data.get("transport"):
+                set_platform_override(session, platform_id, data["transport"])
             for entry in data.get("sources") or []:
                 ref = SourceRef(platform=platform, identifier=str(entry["identifier"]))
                 source_id = upsert_source(
@@ -53,6 +60,14 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
                     )
                 count += 1
         yield path, (1, count)
+
+
+def set_platform_override(session: Any, platform_id: int, override: dict[str, Any]) -> None:
+    unknown = set(override) - {"client", "rate_per_host"}
+    if unknown:
+        raise ValueError(f"unknown transport settings {sorted(unknown)}")
+    platform = session.get(Platform, platform_id)
+    platform.transport = {**(platform.transport or {}), "override": dict(override)}
 
 
 SAMPLE_SIZE = 3  # postings per candidate that are normalised and validated
@@ -148,17 +163,26 @@ def write_seed_file(
 ) -> int:
     """Merge kept candidates into seeds/<platform>.yaml; existing entries stay first."""
     existing: list[dict[str, Any]] = []
+    transport: dict[str, Any] | None = None
     if path.exists():
-        existing = (yaml.safe_load(path.read_text()) or {}).get("sources") or []
+        data = yaml.safe_load(path.read_text()) or {}
+        existing = data.get("sources") or []
+        transport = data.get("transport")
     have = {str(e["identifier"]).lower() for e in existing}
     added = 0
-    lines = [f"# {h}" for h in header] + [f"platform: {platform}", "sources:"]
+    lines = [f"# {h}" for h in header] + [f"platform: {platform}"]
+    if transport:
+        items = ", ".join(f"{k}: {_yaml_scalar(v)}" for k, v in transport.items())
+        lines.append(f"transport: {{{items}}}")
+    lines.append("sources:")
     for e in existing:
         lines.append(f"  - identifier: {_yaml_str(e['identifier'])}")
         if e.get("company_name"):
             lines.append(f"    company_name: {_yaml_str(e['company_name'])}")
         if e.get("url"):
             lines.append(f"    url: {_yaml_str(e['url'])}")
+        if e.get("refresh_hours"):
+            lines.append(f"    refresh_hours: {e['refresh_hours']}")
     for c in kept:
         if c.identifier in have:
             continue
@@ -175,3 +199,7 @@ def write_seed_file(
 
 def _yaml_str(value: Any) -> str:
     return json.dumps(str(value), ensure_ascii=False)  # JSON strings are valid YAML
+
+
+def _yaml_scalar(value: Any) -> str:
+    return str(value) if isinstance(value, int | float) else _yaml_str(str(value))
