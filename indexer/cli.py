@@ -235,18 +235,10 @@ def worker(
     """Run the Procrastinate worker: the minute-by-minute manager plus source refreshes."""
     import logging
 
-    from indexer.scheduler import MANAGER_QUEUE, SOURCES_QUEUE
-    from indexer.scheduler import app as queue_app
+    from indexer.scheduler import run_workers
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-
-    async def go() -> None:
-        async with queue_app.open_async():
-            await queue_app.run_worker_async(
-                queues=[MANAGER_QUEUE, SOURCES_QUEUE], concurrency=concurrency
-            )
-
-    asyncio.run(go())
+    asyncio.run(run_workers(concurrency))
 
 
 @app.command()
@@ -282,6 +274,7 @@ def seed_candidates(
     import random
     from datetime import date
 
+    from indexer.scheduler import make_fetch_context
     from indexer.seeding import (
         SAMPLE_SIZE,
         check_candidates,
@@ -312,7 +305,9 @@ def seed_candidates(
             rows,
             want=want,
             max_tries=max_tries,
-            make_ctx=lambda: _fetch_context(connector, client),
+            # The worker's per-host budget, shared through Postgres: trying candidates
+            # while the worker runs mustn't double the rate at a host (CLAUDE.md section 8).
+            make_ctx=lambda: make_fetch_context(connector, client=client),
             on_result=show,
         )
     )

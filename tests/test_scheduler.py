@@ -148,3 +148,25 @@ async def test_missing_connector_is_a_recorded_failed_run(db: str, monkeypatch) 
         source = session.get(Source, source_id)
         assert source.consecutive_failures == 1
         assert source.next_run_at < datetime.now(UTC) + timedelta(minutes=16)  # backoff
+
+
+def test_the_manager_has_its_own_worker_and_lock(monkeypatch) -> None:
+    """Long source runs must never hold the slot the manager needs (seen 2026-11-22)."""
+    assert scheduler.manager.queueing_lock == "manager"
+    started: list[dict] = []
+
+    async def fake_run_worker_async(**kwargs) -> None:
+        started.append(kwargs)
+
+    class FakeOpen:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+    monkeypatch.setattr(scheduler.app, "run_worker_async", fake_run_worker_async)
+    monkeypatch.setattr(scheduler.app, "open_async", lambda: FakeOpen())
+    asyncio.run(scheduler.run_workers(4))
+    queues = {tuple(w["queues"]): w["concurrency"] for w in started}
+    assert queues == {(scheduler.MANAGER_QUEUE,): 1, (scheduler.SOURCES_QUEUE,): 4}

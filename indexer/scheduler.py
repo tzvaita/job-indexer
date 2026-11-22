@@ -10,6 +10,9 @@ runs every minute and does the real scheduling from the database:
 3. fail runs stuck in `running` (their worker died) and Procrastinate jobs whose worker
    stopped sending heartbeats, so their source lock is released.
 
+The manager has its own worker (one slot) beside the source runs' worker, so long source
+runs can never hold every slot and stop scheduling (`run_workers`).
+
 The pipeline sets the real `next_run_at` when a run finishes: one interval after a
 success, a backoff after a failure.
 
@@ -77,11 +80,18 @@ def source_transport(connector: Connector, source_id: int | None) -> Transport:
 
 
 def make_fetch_context(
-    connector: Connector, *, source_id: int | None = None, shared_limits: bool = True
+    connector: Connector,
+    *,
+    source_id: int | None = None,
+    shared_limits: bool = True,
+    client: str | None = None,
 ) -> FetchContext:
-    """Fetch context for one run. Database runs share per-host limits through Postgres."""
+    """Fetch context for one run. Database runs share per-host limits through Postgres.
+    `client` overrides the configured transport (for trying candidates by hand)."""
     settings = get_settings()
     transport = source_transport(connector, source_id)
+    if client:
+        transport = transport.with_overrides({"client": client})
     if transport.client == "browser" or transport.proxy:
         raise NotImplementedError(f"transport rung {transport.rung} is not built")
     rate = transport.rate_per_host
@@ -216,7 +226,9 @@ async def fail_stalled_jobs(target_app: App | None = None) -> list[int]:
 
 
 @app.periodic(cron="* * * * *", periodic_id="manager")
-@app.task(name="manager", queue=MANAGER_QUEUE, pass_context=True)
+# The queueing lock keeps at most one manager job waiting: ticks missed while it was busy
+# are skipped, not piled up.
+@app.task(name="manager", queue=MANAGER_QUEUE, pass_context=True, queueing_lock="manager")
 async def manager(context: JobContext, timestamp: int) -> None:
     def reap() -> list[int]:
         with session_scope() as session:
@@ -232,3 +244,20 @@ async def manager(context: JobContext, timestamp: int) -> None:
             len(reaped),
             len(stalled_jobs),
         )
+
+
+async def run_workers(concurrency: int) -> None:
+    """The manager's worker (one slot) and the source runs' worker, in one process.
+
+    With one shared worker, a few long first runs (big boards, a details call per job) held
+    every slot and the manager's jobs waited behind them: nothing was scheduled and stalled
+    jobs weren't failed until a slot freed (seen 2026-11-22, an hour without scheduling).
+    """
+    async with app.open_async():
+        await asyncio.gather(
+            app.run_worker_async(
+                queues=[MANAGER_QUEUE], concurrency=1, name="manager",
+                install_signal_handlers=False,
+            ),
+            app.run_worker_async(queues=[SOURCES_QUEUE], concurrency=concurrency, name="sources"),
+        )  # fmt: skip

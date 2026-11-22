@@ -70,3 +70,12 @@ async def test_runs_record_the_rung_they_used(db: str) -> None:
         assert run.transport_rung == 2
     fetch = make_fetch_context(GreenhouseConnector(), source_id=source_id, shared_limits=False)
     assert fetch.client == "http" and fetch.transport_rung == 1
+
+
+def test_a_client_can_be_tried_without_config(db: str) -> None:
+    source_id = add_source("greenhouse", "discord")
+    fetch = make_fetch_context(
+        GreenhouseConnector(), source_id=source_id, shared_limits=False, client="fingerprint"
+    )
+    assert (fetch.client, fetch.transport_rung) == ("fingerprint", 2)
+    assert source_transport(GreenhouseConnector(), source_id).rung == 1  # nothing stored
