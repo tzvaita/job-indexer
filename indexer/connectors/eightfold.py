@@ -103,6 +103,12 @@ class EightfoldConnector(HiddenJsonConnector):
             except FetchError as exc:
                 if start == 0 and exc.status in (404, 422):
                     raise SourceNotFound(f"no Eightfold site {source.identifier}") from exc
+                if start == 0 and exc.status == 403:
+                    # "PCSX is not enabled for this user": the tenant hasn't turned on the
+                    # newer search, which isn't bot blocking. The older jobs API serves it.
+                    async for raw in self._list_v2(source, base, domain, ctx):
+                        yield raw
+                    return
                 raise IncompleteRun(f"search at {start} failed: {exc}") from exc
             data = (body or {}).get("data") or {}
             positions = data.get("positions")
@@ -132,8 +138,64 @@ class EightfoldConnector(HiddenJsonConnector):
         if rows < (total or 0):
             raise IncompleteRun(f"served {rows} of {total} rows ({len(seen)} jobs)")
 
+    async def _list_v2(
+        self, source: SourceRef, base: str, domain: str, ctx: FetchContext
+    ) -> AsyncIterator[RawJob]:
+        """`/api/apply/v2/jobs?domain=&start=&num=`: ten a page, `count` jobs. Positions are
+        mapped onto the newer search's field names, so `normalise` reads both."""
+        seen: set[str] = set()
+        total: int | None = None
+        start = 0
+        for _ in range(MAX_PAGES):
+            params = {"domain": domain, "start": start, "num": PAGE_SIZE}
+            try:
+                body = await ctx.get_json(f"{base}/api/apply/v2/jobs", params=params)
+            except FetchError as exc:
+                raise IncompleteRun(f"jobs (older API) at {start} failed: {exc}") from exc
+            positions = (body or {}).get("positions")
+            if not isinstance(positions, list):
+                raise IncompleteRun(f"jobs (older API) at {start} had no positions list")
+            if total is None:
+                total = int((body or {}).get("count") or 0)
+            for position in positions:
+                job_id = str(position.get("id") or "")
+                if not job_id:
+                    raise IncompleteRun("position without id")
+                if job_id in seen:
+                    continue
+                seen.add(job_id)
+                yield RawJob(
+                    source=source,
+                    external_id=job_id,
+                    data={
+                        "name": position.get("posting_name") or position.get("name"),
+                        "locations": position.get("locations") or [position.get("location")],
+                        "postedTs": position.get("t_create"),
+                        "workLocationOption": position.get("work_location_option"),
+                        "displayJobId": position.get("display_job_id"),
+                        "positionUrl": f"/careers/job/{job_id}",
+                        "_domain": domain,
+                        "_api": "v2",
+                    },
+                )
+            start += PAGE_SIZE
+            if not positions or start >= total:
+                break
+        if len(seen) < (total or 0):
+            raise IncompleteRun(f"found {len(seen)} of {total} jobs (older API)")
+
     async def fetch_detail(self, raw: RawJob, ctx: FetchContext) -> RawJob:
         base, _ = _parts(raw.source.identifier)
+        if raw.data.get("_api") == "v2":
+            body = await ctx.get_json(
+                f"{base}/api/apply/v2/jobs/{raw.external_id}",
+                params={"domain": raw.data.get("_domain")},
+            )
+            raw.detail = {
+                "jobDescription": (body or {}).get("job_description"),
+                "publicUrl": (body or {}).get("canonicalPositionUrl"),
+            }
+            return raw
         body = await ctx.get_json(
             f"{base}/api/pcsx/position_details",
             params={"position_id": raw.external_id, "domain": raw.data.get("_domain"), "hl": "en"},

@@ -123,48 +123,112 @@ sources:
   - identifier: "tailoredbrands.eightfold.ai"
     company_name: "Tailored Brands"
     url: "https://tailoredbrands.eightfold.ai/careers"
-  - identifier: "dolby.eightfold.ai"  # 80 jobs
+  - identifier: "dolby.eightfold.ai"
     company_name: "Dolby"
     url: "https://dolby.eightfold.ai/careers"
-  - identifier: "appliedmaterials.eightfold.ai"  # 2254 jobs
+  - identifier: "appliedmaterials.eightfold.ai"
     company_name: "Applied Materials"
     url: "https://appliedmaterials.eightfold.ai/careers"
-  - identifier: "kering.eightfold.ai"  # 1214 jobs
+  - identifier: "kering.eightfold.ai"
     company_name: "Kering"
     url: "https://kering.eightfold.ai/careers"
-  - identifier: "stradaglobal.eightfold.ai"  # 82 jobs
+  - identifier: "stradaglobal.eightfold.ai"
     company_name: "Strada Global"
     url: "https://stradaglobal.eightfold.ai/careers"
-  - identifier: "citi.eightfold.ai"  # 3033 jobs
+  - identifier: "citi.eightfold.ai"
     company_name: "Citi"
     url: "https://citi.eightfold.ai/careers"
-  - identifier: "morganstanley.eightfold.ai"  # 1103 jobs
+  - identifier: "morganstanley.eightfold.ai"
     company_name: "Morgan Stanley"
     url: "https://morganstanley.eightfold.ai/careers"
-  - identifier: "worley.eightfold.ai"  # 1092 jobs
+  - identifier: "worley.eightfold.ai"
     company_name: "Worley"
     url: "https://worley.eightfold.ai/careers"
-  - identifier: "lumen.eightfold.ai"  # 131 jobs
+  - identifier: "lumen.eightfold.ai"
     company_name: "Lumen Technologies"
     url: "https://lumen.eightfold.ai/careers"
-  - identifier: "kraftheinz.eightfold.ai"  # 796 jobs
+  - identifier: "kraftheinz.eightfold.ai"
     company_name: "Kraft Heinz"
     url: "https://kraftheinz.eightfold.ai/careers"
-  - identifier: "grupobimbo.eightfold.ai"  # 508 jobs
+  - identifier: "grupobimbo.eightfold.ai"
     company_name: "Bimbo Bakeries USA"
     url: "https://grupobimbo.eightfold.ai/careers"
-  - identifier: "arcadis.eightfold.ai"  # 1250 jobs
+  - identifier: "arcadis.eightfold.ai"
     company_name: "Arcadis"
     url: "https://arcadis.eightfold.ai/careers"
-  - identifier: "vodafone.eightfold.ai"  # 1120 jobs
+  - identifier: "vodafone.eightfold.ai"
     company_name: "Vodafone"
     url: "https://vodafone.eightfold.ai/careers"
-  - identifier: "twilio.eightfold.ai"  # 108 jobs
+  - identifier: "twilio.eightfold.ai"
     company_name: "Twilio"
     url: "https://twilio.eightfold.ai/careers"
-  - identifier: "whirlpool.eightfold.ai"  # 241 jobs
+  - identifier: "whirlpool.eightfold.ai"
     company_name: "Whirlpool"
     url: "https://whirlpool.eightfold.ai/careers"
-  - identifier: "ford.eightfold.ai"  # 649 jobs
+  - identifier: "ford.eightfold.ai"
     company_name: "Ford"
     url: "https://ford.eightfold.ai/careers"
+  - identifier: "lgcns.eightfold.ai/lgcns.com"
+    company_name: "LG CNS"
+    url: "https://lgcns.eightfold.ai/careers"
+  - identifier: "hsbc.eightfold.ai"
+    company_name: "HSBC"
+    url: "https://hsbc.eightfold.ai/careers"
+  - identifier: "ftr.eightfold.ai/ftr.com"  # 18 jobs
+    company_name: "Frontier Communications"
+    url: "https://ftr.eightfold.ai/careers"
+  - identifier: "dexcom.eightfold.ai"  # 260 jobs
+    company_name: "Dexcom"
+    url: "https://dexcom.eightfold.ai/careers"
+  - identifier: "caci.eightfold.ai"  # 1696 jobs
+    company_name: "CACI"
+    url: "https://caci.eightfold.ai/careers"
+  - identifier: "symetra.eightfold.ai"  # 60 jobs
+    company_name: "Symetra"
+    url: "https://symetra.eightfold.ai/careers"
+  - identifier: "albemarle.eightfold.ai/albemarle.com"  # 60 jobs
+    company_name: "Albemarle"
+    url: "https://albemarle.eightfold.ai/careers"
+  - identifier: "explore.jobs.netflix.net"  # 442 jobs
+    company_name: "Netflix"
+  - identifier: "nvidia.eightfold.ai"  # 2654 jobs
+    company_name: "NVIDIA Corporation"
+    url: "https://nvidia.eightfold.ai/careers"
+  - identifier: "career.mlp.com"  # 240 jobs
+    company_name: "Millennium"
+  - identifier: "costar.eightfold.ai"  # 390 jobs
+    company_name: "CoStar Group"
+    url: "https://costar.eightfold.ai/careers"
+  - identifier: "newyorklife.eightfold.ai"  # 325 jobs
+    company_name: "New York Life"
+    url: "https://newyorklife.eightfold.ai/careers"
+  - identifier: "stmicroelectronics.eightfold.ai/stmicroelectronics.com"  # 658 jobs
+    company_name: "STMicroelectronics"
+    url: "https://stmicroelectronics.eightfold.ai/careers"
+  - identifier: "libertymutual.eightfold.ai"  # 234 jobs
+    company_name: "Liberty Mutual Insurance"
+    url: "https://libertymutual.eightfold.ai/careers"
+  - identifier: "ccep.eightfold.ai"  # 396 jobs
+    company_name: "Coca-Cola Europacific Partners"
+    url: "https://ccep.eightfold.ai/careers"
+  - identifier: "vale.eightfold.ai/vale.com"  # 95 jobs
+    company_name: "Vale"
+    url: "https://vale.eightfold.ai/careers"
+  - identifier: "mm-group.eightfold.ai"  # 56 jobs
+    company_name: "MM Group"
+    url: "https://mm-group.eightfold.ai/careers"
+  - identifier: "faurecia.eightfold.ai"  # 366 jobs
+    company_name: "Forvia"
+    url: "https://faurecia.eightfold.ai/careers"
+  - identifier: "netapp.eightfold.ai/netapp.com"  # 331 jobs
+    company_name: "NetApp"
+    url: "https://netapp.eightfold.ai/careers"
+  - identifier: "haleon.eightfold.ai"  # 181 jobs
+    company_name: "Haleon"
+    url: "https://haleon.eightfold.ai/careers"
+  - identifier: "plexus.eightfold.ai/plexus.com"  # 341 jobs
+    company_name: "Plexus"
+    url: "https://plexus.eightfold.ai/careers"
+  - identifier: "insight.eightfold.ai"  # 129 jobs
+    company_name: "Insight"
+    url: "https://insight.eightfold.ai/careers"

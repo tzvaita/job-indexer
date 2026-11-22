@@ -117,3 +117,57 @@ async def test_repeated_rows_count_towards_the_total() -> None:
                             transport=httpx.MockTransport(handler)) as ctx:  # fmt: skip
         result = await dry_run(eightfold, SOURCE, ctx, limit=1)
     assert result.status == "ok" and result.listed == 58
+
+
+# --- tenants without the newer search (403 "PCSX is not enabled"): the older jobs API.
+# Albemarle, recorded live on 2026-11-22: 60 jobs in six pages, and one job's details.
+import gzip  # noqa: E402
+
+ALBEMARLE = SourceRef("eightfold", "albemarle.eightfold.ai/albemarle.com", company_name="Albemarle")
+
+
+def v2_ctx(*, short_page: int | None = None) -> FetchContext:
+    def handler(request: httpx.Request) -> httpx.Response:
+        path = request.url.path
+        if path.endswith("/pcsx/search"):
+            return httpx.Response(403, json={"message": "PCSX is not enabled for this user."})
+        if path == "/api/apply/v2/jobs":
+            start = int(request.url.params["start"])
+            body = json.loads(
+                gzip.decompress((FIXTURES / f"albemarle_v2_start{start}.json.gz").read_bytes())
+            )
+            if start == short_page:
+                body["positions"] = body["positions"][:3]
+            return httpx.Response(200, json=body)
+        assert path == "/api/apply/v2/jobs/1099557229300"
+        return httpx.Response(200, text=(FIXTURES / "albemarle_v2_1099557229300.json").read_text())
+
+    return FetchContext(user_agent="t", rate_per_host=0, backoff_base=0, max_attempts=1,
+                        transport=httpx.MockTransport(handler))  # fmt: skip
+
+
+async def test_older_api_lists_every_job() -> None:
+    async with v2_ctx() as ctx:
+        jobs = [raw async for raw in eightfold.list_jobs(ALBEMARLE, ctx)]
+    assert len(jobs) == 60 and len({j.external_id for j in jobs}) == 60
+
+
+async def test_older_api_short_list_is_incomplete() -> None:
+    async with v2_ctx(short_page=20) as ctx:
+        result = await dry_run(eightfold, ALBEMARLE, ctx, details=False)
+    assert result.status == "failed" and result.error_class == "IncompleteRun"
+
+
+async def test_older_api_job_normalises() -> None:
+    async with v2_ctx() as ctx:
+        jobs = [j async for j in eightfold.list_jobs(ALBEMARLE, ctx)]
+        raw = next(j for j in jobs if j.external_id == "1099557229300")
+        raw = await eightfold.fetch_detail(raw, ctx)
+    record = eightfold.normalise(raw)
+    assert record.title == "Global Ocean Logistics Procurement Manager"
+    assert "Charlotte" in str(record.location)
+    assert len(record.description_text) > 1000
+    assert record.source_url.startswith("https://albemarle.eightfold.ai/careers/job/1099557229300")
+    assert record.requisition_id == "REQ-31900"
+    for name in REQUIRED_FIELDS:
+        assert getattr(record, name), name
