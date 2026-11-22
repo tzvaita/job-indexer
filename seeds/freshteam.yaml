@@ -1,0 +1,154 @@
+# Freshteam employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: freshteam
+sources:
+  - identifier: "oursong-talent"  # 3 jobs
+    company_name: "oursong-talent"
+    url: "https://oursong-talent.freshteam.com/jobs"
+  - identifier: "stepn"  # 4 jobs
+    company_name: "stepn"
+    url: "https://stepn.freshteam.com/jobs"
+  - identifier: "apptestify"  # 2 jobs
+    company_name: "apptestify"
+    url: "https://apptestify.freshteam.com/jobs"
+  - identifier: "builtgh"  # 3 jobs
+    company_name: "builtgh"
+    url: "https://builtgh.freshteam.com/jobs"
+  - identifier: "epicnationalrealty"  # 2 jobs
+    company_name: "epicnationalrealty"
+    url: "https://epicnationalrealty.freshteam.com/jobs"
+  - identifier: "pmbsoftware-talent"  # 2 jobs
+    company_name: "pmbsoftware-talent"
+    url: "https://pmbsoftware-talent.freshteam.com/jobs"
+  - identifier: "spire"  # 1 jobs
+    company_name: "spire"
+    url: "https://spire.freshteam.com/jobs"
+  - identifier: "propine"  # 3 jobs
+    company_name: "propine"
+    url: "https://propine.freshteam.com/jobs"
+  - identifier: "thethrivesquad"  # 3 jobs
+    company_name: "thethrivesquad"
+    url: "https://thethrivesquad.freshteam.com/jobs"
+  - identifier: "zetwerk"  # 5 jobs
+    company_name: "zetwerk"
+    url: "https://zetwerk.freshteam.com/jobs"
+  - identifier: "blended"  # 4 jobs
+    company_name: "blended"
+    url: "https://blended.freshteam.com/jobs"
+  - identifier: "emergencyresponseafrica"  # 3 jobs
+    company_name: "emergencyresponseafrica"
+    url: "https://emergencyresponseafrica.freshteam.com/jobs"
+  - identifier: "everland"  # 1 jobs
+    company_name: "everland"
+    url: "https://everland.freshteam.com/jobs"
+  - identifier: "storyproc"  # 2 jobs
+    company_name: "storyproc"
+    url: "https://storyproc.freshteam.com/jobs"
+  - identifier: "psgsonscharities"  # 68 jobs
+    company_name: "psgsonscharities"
+    url: "https://psgsonscharities.freshteam.com/jobs"
+  - identifier: "aurochs"  # 1 jobs
+    company_name: "aurochs"
+    url: "https://aurochs.freshteam.com/jobs"
+  - identifier: "proweb"  # 2 jobs
+    company_name: "proweb"
+    url: "https://proweb.freshteam.com/jobs"
+  - identifier: "nfrederic"  # 2 jobs
+    company_name: "nfrederic"
+    url: "https://nfrederic.freshteam.com/jobs"
+  - identifier: "akridata"  # 1 jobs
+    company_name: "akridata"
+    url: "https://akridata.freshteam.com/jobs"
+  - identifier: "maxtechnologies"  # 1 jobs
+    company_name: "maxtechnologies"
+    url: "https://maxtechnologies.freshteam.com/jobs"
+  - identifier: "meetlara"  # 2 jobs
+    company_name: "meetlara"
+    url: "https://meetlara.freshteam.com/jobs"
+  - identifier: "webmasteratelyon"  # 1 jobs
+    company_name: "webmasteratelyon"
+    url: "https://webmasteratelyon.freshteam.com/jobs"
+  - identifier: "containiq"  # 3 jobs
+    company_name: "containiq"
+    url: "https://containiq.freshteam.com/jobs"
+  - identifier: "foodmarkethub-talent"  # 4 jobs
+    company_name: "foodmarkethub-talent"
+    url: "https://foodmarkethub-talent.freshteam.com/jobs"
+  - identifier: "elliotsystems"  # 5 jobs
+    company_name: "elliotsystems"
+    url: "https://elliotsystems.freshteam.com/jobs"
+  - identifier: "cynlr"  # 1 jobs
+    company_name: "cynlr"
+    url: "https://cynlr.freshteam.com/jobs"
+  - identifier: "jugiterindia"  # 3 jobs
+    company_name: "jugiterindia"
+    url: "https://jugiterindia.freshteam.com/jobs"
+  - identifier: "yudrio-team"  # 14 jobs
+    company_name: "yudrio-team"
+    url: "https://yudrio-team.freshteam.com/jobs"
+  - identifier: "klar"  # 5 jobs
+    company_name: "klar"
+    url: "https://klar.freshteam.com/jobs"
+  - identifier: "haptik"  # 16 jobs
+    company_name: "haptik"
+    url: "https://haptik.freshteam.com/jobs"
+  - identifier: "23m"  # 2 jobs
+    company_name: "23m"
+    url: "https://23m.freshteam.com/jobs"
+  - identifier: "mediboost"  # 1 jobs
+    company_name: "mediboost"
+    url: "https://mediboost.freshteam.com/jobs"
+  - identifier: "go360cloud"  # 3 jobs
+    company_name: "go360cloud"
+    url: "https://go360cloud.freshteam.com/jobs"
+  - identifier: "nawgati"  # 1 jobs
+    company_name: "nawgati"
+    url: "https://nawgati.freshteam.com/jobs"
+  - identifier: "lowpixelstudios"  # 3 jobs
+    company_name: "lowpixelstudios"
+    url: "https://lowpixelstudios.freshteam.com/jobs"
+  - identifier: "purpleuniforms"  # 2 jobs
+    company_name: "purpleuniforms"
+    url: "https://purpleuniforms.freshteam.com/jobs"
+  - identifier: "sarvm"  # 5 jobs
+    company_name: "sarvm"
+    url: "https://sarvm.freshteam.com/jobs"
+  - identifier: "echofin"  # 2 jobs
+    company_name: "echofin"
+    url: "https://echofin.freshteam.com/jobs"
+  - identifier: "accelerationrobotics"  # 2 jobs
+    company_name: "accelerationrobotics"
+    url: "https://accelerationrobotics.freshteam.com/jobs"
+  - identifier: "allihoop"  # 1 jobs
+    company_name: "allihoop"
+    url: "https://allihoop.freshteam.com/jobs"
+  - identifier: "nline"  # 1 jobs
+    company_name: "nline"
+    url: "https://nline.freshteam.com/jobs"
+  - identifier: "flynote"  # 1 jobs
+    company_name: "flynote"
+    url: "https://flynote.freshteam.com/jobs"
+  - identifier: "abnhire"  # 1000 jobs
+    company_name: "abnhire"
+    url: "https://abnhire.freshteam.com/jobs"
+  - identifier: "theoffix"  # 1 jobs
+    company_name: "theoffix"
+    url: "https://theoffix.freshteam.com/jobs"
+  - identifier: "hanhaa"  # 3 jobs
+    company_name: "hanhaa"
+    url: "https://hanhaa.freshteam.com/jobs"
+  - identifier: "monolithome"  # 3 jobs
+    company_name: "monolithome"
+    url: "https://monolithome.freshteam.com/jobs"
+  - identifier: "jiva"  # 75 jobs
+    company_name: "jiva"
+    url: "https://jiva.freshteam.com/jobs"
+  - identifier: "neokomtv"  # 1 jobs
+    company_name: "neokomtv"
+    url: "https://neokomtv.freshteam.com/jobs"
+  - identifier: "androcid"  # 3 jobs
+    company_name: "androcid"
+    url: "https://androcid.freshteam.com/jobs"
+  - identifier: "encoreschoolofmusic"  # 1 jobs
+    company_name: "encoreschoolofmusic"
+    url: "https://encoreschoolofmusic.freshteam.com/jobs"

@@ -1,0 +1,154 @@
+# Manatal employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: manatal
+sources:
+  - identifier: "aiotac"  # 3 jobs
+    company_name: "aiotac"
+    url: "https://aiotac.careers-page.com/"
+  - identifier: "fly-flat"  # 11 jobs
+    company_name: "fly-flat"
+    url: "https://fly-flat.careers-page.com/"
+  - identifier: "nimrodcareers"  # 2 jobs
+    company_name: "nimrodcareers"
+    url: "https://nimrodcareers.careers-page.com/"
+  - identifier: "spursol"  # 8 jobs
+    company_name: "spursol"
+    url: "https://spursol.careers-page.com/"
+  - identifier: "united"  # 16 jobs
+    company_name: "united"
+    url: "https://united.careers-page.com/"
+  - identifier: "yeah-global"  # 318 jobs
+    company_name: "yeah-global"
+    url: "https://yeah-global.careers-page.com/"
+  - identifier: "heritagecivils"  # 15 jobs
+    company_name: "heritagecivils"
+    url: "https://heritagecivils.careers-page.com/"
+  - identifier: "castelion-corporation"  # 108 jobs
+    company_name: "castelion-corporation"
+    url: "https://castelion-corporation.careers-page.com/"
+  - identifier: "aperiohub"  # 2 jobs
+    company_name: "aperiohub"
+    url: "https://aperiohub.careers-page.com/"
+  - identifier: "zephyrus-engineering-limited"  # 42 jobs
+    company_name: "zephyrus-engineering-limited"
+    url: "https://zephyrus-engineering-limited.careers-page.com/"
+  - identifier: "tech-partners"  # 19 jobs
+    company_name: "tech-partners"
+    url: "https://tech-partners.careers-page.com/"
+  - identifier: "camhrjobs"  # 65 jobs
+    company_name: "camhrjobs"
+    url: "https://camhrjobs.careers-page.com/"
+  - identifier: "catalyst"  # 80 jobs
+    company_name: "catalyst"
+    url: "https://catalyst.careers-page.com/"
+  - identifier: "selective-crew-2"  # 4 jobs
+    company_name: "selective-crew-2"
+    url: "https://selective-crew-2.careers-page.com/"
+  - identifier: "teamgdcme"  # 74 jobs
+    company_name: "teamgdcme"
+    url: "https://teamgdcme.careers-page.com/"
+  - identifier: "pinewood"  # 2 jobs
+    company_name: "pinewood"
+    url: "https://pinewood.careers-page.com/"
+  - identifier: "career-panacea-3"  # 49 jobs
+    company_name: "career-panacea-3"
+    url: "https://career-panacea-3.careers-page.com/"
+  - identifier: "smartsourcing-bpo"  # 22 jobs
+    company_name: "smartsourcing-bpo"
+    url: "https://smartsourcing-bpo.careers-page.com/"
+  - identifier: "myva360"  # 3 jobs
+    company_name: "myva360"
+    url: "https://myva360.careers-page.com/"
+  - identifier: "ubp-2"  # 5 jobs
+    company_name: "ubp-2"
+    url: "https://ubp-2.careers-page.com/"
+  - identifier: "red-dot"  # 6 jobs
+    company_name: "red-dot"
+    url: "https://red-dot.careers-page.com/"
+  - identifier: "itc-worldwide-info"  # 477 jobs
+    company_name: "itc-worldwide-info"
+    url: "https://itc-worldwide-info.careers-page.com/"
+  - identifier: "mission-consultant-engineering"  # 6 jobs
+    company_name: "mission-consultant-engineering"
+    url: "https://mission-consultant-engineering.careers-page.com/"
+  - identifier: "beovexis"  # 39 jobs
+    company_name: "beovexis"
+    url: "https://beovexis.careers-page.com/"
+  - identifier: "excitingtravelnow"  # 615 jobs
+    company_name: "excitingtravelnow"
+    url: "https://excitingtravelnow.careers-page.com/"
+  - identifier: "lumiq"  # 15 jobs
+    company_name: "lumiq"
+    url: "https://lumiq.careers-page.com/"
+  - identifier: "crew-manning"  # 41 jobs
+    company_name: "crew-manning"
+    url: "https://crew-manning.careers-page.com/"
+  - identifier: "gwm-brasil"  # 36 jobs
+    company_name: "gwm-brasil"
+    url: "https://gwm-brasil.careers-page.com/"
+  - identifier: "globalstaffconnections"  # 24 jobs
+    company_name: "globalstaffconnections"
+    url: "https://globalstaffconnections.careers-page.com/"
+  - identifier: "best-track-2"  # 179 jobs
+    company_name: "best-track-2"
+    url: "https://best-track-2.careers-page.com/"
+  - identifier: "talentus"  # 3 jobs
+    company_name: "talentus"
+    url: "https://talentus.careers-page.com/"
+  - identifier: "american-income-life-ao"  # 125 jobs
+    company_name: "american-income-life-ao"
+    url: "https://american-income-life-ao.careers-page.com/"
+  - identifier: "olioli"  # 5 jobs
+    company_name: "olioli"
+    url: "https://olioli.careers-page.com/"
+  - identifier: "hr-pod-hiring-talent-globally"  # 33 jobs
+    company_name: "hr-pod-hiring-talent-globally"
+    url: "https://hr-pod-hiring-talent-globally.careers-page.com/"
+  - identifier: "hirearchi"  # 4 jobs
+    company_name: "hirearchi"
+    url: "https://hirearchi.careers-page.com/"
+  - identifier: "manpower-malta"  # 272 jobs
+    company_name: "manpower-malta"
+    url: "https://manpower-malta.careers-page.com/"
+  - identifier: "datamatics-2"  # 50 jobs
+    company_name: "datamatics-2"
+    url: "https://datamatics-2.careers-page.com/"
+  - identifier: "origo-bpo"  # 31 jobs
+    company_name: "origo-bpo"
+    url: "https://origo-bpo.careers-page.com/"
+  - identifier: "mvpsolutions"  # 11 jobs
+    company_name: "mvpsolutions"
+    url: "https://mvpsolutions.careers-page.com/"
+  - identifier: "reliance-hrc"  # 15 jobs
+    company_name: "reliance-hrc"
+    url: "https://reliance-hrc.careers-page.com/"
+  - identifier: "haraik"  # 2 jobs
+    company_name: "haraik"
+    url: "https://haraik.careers-page.com/"
+  - identifier: "exequt"  # 10 jobs
+    company_name: "exequt"
+    url: "https://exequt.careers-page.com/"
+  - identifier: "surge-marine"  # 6 jobs
+    company_name: "surge-marine"
+    url: "https://surge-marine.careers-page.com/"
+  - identifier: "propelmanila"  # 13 jobs
+    company_name: "propelmanila"
+    url: "https://propelmanila.careers-page.com/"
+  - identifier: "champion-travel"  # 15 jobs
+    company_name: "champion-travel"
+    url: "https://champion-travel.careers-page.com/"
+  - identifier: "leading-edge"  # 667 jobs
+    company_name: "leading-edge"
+    url: "https://leading-edge.careers-page.com/"
+  - identifier: "vitosolutions"  # 5 jobs
+    company_name: "vitosolutions"
+    url: "https://vitosolutions.careers-page.com/"
+  - identifier: "the-aci-group-inc"  # 9 jobs
+    company_name: "the-aci-group-inc"
+    url: "https://the-aci-group-inc.careers-page.com/"
+  - identifier: "orascom-investment-holding"  # 10 jobs
+    company_name: "orascom-investment-holding"
+    url: "https://orascom-investment-holding.careers-page.com/"
+  - identifier: "stwhj"  # 15 jobs
+    company_name: "stwhj"
+    url: "https://stwhj.careers-page.com/"

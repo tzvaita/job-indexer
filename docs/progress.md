@@ -222,7 +222,9 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Comeet** (50): the careers page's embedded `COMPANY_POSITIONS_DATA`, full text, one request per employer.
 - **Dover** (50): careers-page slug → company id → job groups, plus each job's portal resource for its text and pay.
 - **HiBob** (50): `/api/job-ad` with the `companyIdentifier` header the page sends; full text, pay fields.
-- **Manatal, Freshteam, Zoho Recruit:** built and tested; seeding.
+- **Manatal** (50): the public jobs API (paged, full text). **Freshteam** (50): the careers page's links + job pages' JSON-LD. **Hireology** (50): its public careers API.
+- **Zoho Recruit:** built; re-seeding after finding that some sites leave descriptions out of the careers page's embedded list (the job page has them).
+- **ApplicantPro / iSolvedHire** (one engine): careers page `domain_id` → `/core/jobs/{id}` JSON + job pages' JSON-LD; ApplicantPro 50 seeded, iSolvedHire seeding.
 
 ### 2026-11-22: step 8, Group D job boards (in progress)
 

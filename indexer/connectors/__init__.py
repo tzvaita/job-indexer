@@ -13,9 +13,11 @@ from indexer.connectors.csod import CsodConnector
 from indexer.connectors.dayforce import DayforceConnector
 from indexer.connectors.dover import DoverConnector
 from indexer.connectors.eightfold import EightfoldConnector
+from indexer.connectors.freshteam import FreshteamConnector
 from indexer.connectors.gem import GemConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.hibob import HiBobConnector
+from indexer.connectors.hireology import HireologyConnector
 from indexer.connectors.icims import ICIMSConnector
 from indexer.connectors.jazzhr import JazzHRConnector
 from indexer.connectors.jboard import JBoardConnector
@@ -26,6 +28,7 @@ from indexer.connectors.jobvite import JobviteConnector
 from indexer.connectors.join import JoinConnector
 from indexer.connectors.lever import LeverConnector
 from indexer.connectors.madgex import MadgexConnector
+from indexer.connectors.manatal import ManatalConnector
 from indexer.connectors.niceboard import NiceboardConnector
 from indexer.connectors.oracle import OracleConnector
 from indexer.connectors.pageup import PageUpConnector
@@ -92,7 +95,10 @@ CONNECTORS: dict[str, Connector] = {
         JobKitConnector(),
         ComeetConnector(),
         DoverConnector(),
+        ManatalConnector(),
         HiBobConnector(),
+        FreshteamConnector(),
+        HireologyConnector(),
     )
 }
 

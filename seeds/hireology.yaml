@@ -1,0 +1,154 @@
+# Hireology employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: hireology
+sources:
+  - identifier: "griffinford"  # 1 jobs
+    company_name: "griffinford"
+    url: "https://griffinford.hireology.careers/"
+  - identifier: "lifespireglebe"  # 5 jobs
+    company_name: "lifespireglebe"
+    url: "https://lifespireglebe.hireology.careers/"
+  - identifier: "familytiesinc"  # 3 jobs
+    company_name: "familytiesinc"
+    url: "https://familytiesinc.hireology.careers/"
+  - identifier: "seminolechevrolet"  # 6 jobs
+    company_name: "seminolechevrolet"
+    url: "https://seminolechevrolet.hireology.careers/"
+  - identifier: "familypillarshomecare"  # 247 jobs
+    company_name: "familypillarshomecare"
+    url: "https://familypillarshomecare.hireology.careers/"
+  - identifier: "capitalcdjrofgarner"  # 6 jobs
+    company_name: "capitalcdjrofgarner"
+    url: "https://capitalcdjrofgarner.hireology.careers/"
+  - identifier: "academyfordsales"  # 2 jobs
+    company_name: "academyfordsales"
+    url: "https://academyfordsales.hireology.careers/"
+  - identifier: "musiccityrecon"  # 150 jobs
+    company_name: "musiccityrecon"
+    url: "https://musiccityrecon.hireology.careers/"
+  - identifier: "capitalautomotivegroup"  # 113 jobs
+    company_name: "capitalautomotivegroup"
+    url: "https://capitalautomotivegroup.hireology.careers/"
+  - identifier: "goschford"  # 12 jobs
+    company_name: "goschford"
+    url: "https://goschford.hireology.careers/"
+  - identifier: "firkinscdjr"  # 11 jobs
+    company_name: "firkinscdjr"
+    url: "https://firkinscdjr.hireology.careers/"
+  - identifier: "stellarseniorliving"  # 127 jobs
+    company_name: "stellarseniorliving"
+    url: "https://stellarseniorliving.hireology.careers/"
+  - identifier: "merloconstruction"  # 11 jobs
+    company_name: "merloconstruction"
+    url: "https://merloconstruction.hireology.careers/"
+  - identifier: "edgewoodestates"  # 14 jobs
+    company_name: "edgewoodestates"
+    url: "https://edgewoodestates.hireology.careers/"
+  - identifier: "fondomonte"  # 15 jobs
+    company_name: "fondomonte"
+    url: "https://fondomonte.hireology.careers/"
+  - identifier: "alliancehomecare"  # 19 jobs
+    company_name: "alliancehomecare"
+    url: "https://alliancehomecare.hireology.careers/"
+  - identifier: "slhospitality"  # 21 jobs
+    company_name: "slhospitality"
+    url: "https://slhospitality.hireology.careers/"
+  - identifier: "dorazioford"  # 2 jobs
+    company_name: "dorazioford"
+    url: "https://dorazioford.hireology.careers/"
+  - identifier: "diamondgroup"  # 1 jobs
+    company_name: "diamondgroup"
+    url: "https://diamondgroup.hireology.careers/"
+  - identifier: "arlohotelsheadoffice"  # 14 jobs
+    company_name: "arlohotelsheadoffice"
+    url: "https://arlohotelsheadoffice.hireology.careers/"
+  - identifier: "lifespire-culpeper"  # 6 jobs
+    company_name: "lifespire-culpeper"
+    url: "https://lifespire-culpeper.hireology.careers/"
+  - identifier: "pohankaautocenterinc"  # 84 jobs
+    company_name: "pohankaautocenterinc"
+    url: "https://pohankaautocenterinc.hireology.careers/"
+  - identifier: "tiptonmotorsalesllc"  # 6 jobs
+    company_name: "tiptonmotorsalesllc"
+    url: "https://tiptonmotorsalesllc.hireology.careers/"
+  - identifier: "lifespireofvirginiainc"  # 38 jobs
+    company_name: "lifespireofvirginiainc"
+    url: "https://lifespireofvirginiainc.hireology.careers/"
+  - identifier: "wayfinderpm"  # 1 jobs
+    company_name: "wayfinderpm"
+    url: "https://wayfinderpm.hireology.careers/"
+  - identifier: "utilitysolutionsinc"  # 6 jobs
+    company_name: "utilitysolutionsinc"
+    url: "https://utilitysolutionsinc.hireology.careers/"
+  - identifier: "vanbortelford"  # 11 jobs
+    company_name: "vanbortelford"
+    url: "https://vanbortelford.hireology.careers/"
+  - identifier: "planethonda"  # 14 jobs
+    company_name: "planethonda"
+    url: "https://planethonda.hireology.careers/"
+  - identifier: "reliablecars"  # 1 jobs
+    company_name: "reliablecars"
+    url: "https://reliablecars.hireology.careers/"
+  - identifier: "russhublerford"  # 1 jobs
+    company_name: "russhublerford"
+    url: "https://russhublerford.hireology.careers/"
+  - identifier: "plazafordinc"  # 3 jobs
+    company_name: "plazafordinc"
+    url: "https://plazafordinc.hireology.careers/"
+  - identifier: "allenhonda"  # 4 jobs
+    company_name: "allenhonda"
+    url: "https://allenhonda.hireology.careers/"
+  - identifier: "mercedes-benzofsanfrancisco"  # 10 jobs
+    company_name: "mercedes-benzofsanfrancisco"
+    url: "https://mercedes-benzofsanfrancisco.hireology.careers/"
+  - identifier: "uptopartaylorhospitality"  # 47 jobs
+    company_name: "uptopartaylorhospitality"
+    url: "https://uptopartaylorhospitality.hireology.careers/"
+  - identifier: "ocwelchfordlincoln"  # 31 jobs
+    company_name: "ocwelchfordlincoln"
+    url: "https://ocwelchfordlincoln.hireology.careers/"
+  - identifier: "buchanankia"  # 4 jobs
+    company_name: "buchanankia"
+    url: "https://buchanankia.hireology.careers/"
+  - identifier: "hvmg"  # 322 jobs
+    company_name: "hvmg"
+    url: "https://hvmg.hireology.careers/"
+  - identifier: "keyfordofhazleton"  # 1 jobs
+    company_name: "keyfordofhazleton"
+    url: "https://keyfordofhazleton.hireology.careers/"
+  - identifier: "centerlinehealthcarepartners"  # 21 jobs
+    company_name: "centerlinehealthcarepartners"
+    url: "https://centerlinehealthcarepartners.hireology.careers/"
+  - identifier: "samlemanautomotive"  # 17 jobs
+    company_name: "samlemanautomotive"
+    url: "https://samlemanautomotive.hireology.careers/"
+  - identifier: "serracdjrlakeorion"  # 4 jobs
+    company_name: "serracdjrlakeorion"
+    url: "https://serracdjrlakeorion.hireology.careers/"
+  - identifier: "alpackerautogroup"  # 12 jobs
+    company_name: "alpackerautogroup"
+    url: "https://alpackerautogroup.hireology.careers/"
+  - identifier: "webbford"  # 4 jobs
+    company_name: "webbford"
+    url: "https://webbford.hireology.careers/"
+  - identifier: "360shs"  # 5 jobs
+    company_name: "360shs"
+    url: "https://360shs.hireology.careers/"
+  - identifier: "missioncommunityhospital"  # 28 jobs
+    company_name: "missioncommunityhospital"
+    url: "https://missioncommunityhospital.hireology.careers/"
+  - identifier: "livermoreford"  # 13 jobs
+    company_name: "livermoreford"
+    url: "https://livermoreford.hireology.careers/"
+  - identifier: "tommievaughnmotorsinc"  # 1 jobs
+    company_name: "tommievaughnmotorsinc"
+    url: "https://tommievaughnmotorsinc.hireology.careers/"
+  - identifier: "courtesyfordofnorfolk"  # 1 jobs
+    company_name: "courtesyfordofnorfolk"
+    url: "https://courtesyfordofnorfolk.hireology.careers/"
+  - identifier: "akinsford"  # 4 jobs
+    company_name: "akinsford"
+    url: "https://akinsford.hireology.careers/"
+  - identifier: "colonnadehotel"  # 3 jobs
+    company_name: "colonnadehotel"
+    url: "https://colonnadehotel.hireology.careers/"
