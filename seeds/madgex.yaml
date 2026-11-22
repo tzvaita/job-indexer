@@ -1,0 +1,9 @@
+# Wiley Madgex employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from publisher boards whose pages carry Madgex's markup (Guardian, New Scientist and PharmiWeb jobs, all Madgex, have closed).
+platform: madgex
+sources:
+  - identifier: "jobs.chronicle.com"  # 28693 jobs
+    refresh_hours: 72  # ~28,700 listings: a first read takes about 8 hours at 1/s
+    company_name: "The Chronicle of Higher Education Jobs"
+  - identifier: "jobs.sciencecareers.org"  # 511 jobs
+    company_name: "Science Careers"

@@ -218,9 +218,11 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 
 - **Shared closure signal (CLAUDE.md section 8, rule 4):** connectors can say a listed job is over (`is_gone`); it then counts as missing, so the usual two-clean-runs rule closes it. The pipeline reports these as `gone`.
 - **Sitemap + JSON-LD family** (`families/jsonld.py`, docs/connectors/jsonld-boards.md): robots.txt sitemaps, indexes followed (job-looking ones preferred, platform skips), gzip, every sitemap required; listing pages' `JobPosting`; a 404/410, removed markup or past `validThrough` is gone.
-- **Built:** JBoard.io (20 boards), Niceboard (4), Jobiqo (3), SmartJobBoard (paged list, its sitemap has no jobs; seeding), WP Job Manager (1 board), Jobboardly (1 board). WP Job Manager and Jobboardly are short of the three-board target.
+- **Built:** JBoard.io (17 boards), SmartJobBoard (10; its sitemap has no jobs, so its paged list), Niceboard (4), Jobiqo (3), Wiley Madgex (2), WP Job Manager (1), Jobboardly (1), JobKit (1). The last four are short of the three-board target.
+- **Very large boards:** JBoard boards that backfill aggregator jobs (usa.jobs 139,774 listings, Hiring Our Heroes 106,881, jobs-in.com 83,079) are left out of the seeds and deactivated: a first read takes a day or more at 1/s. Seed entries can now carry `refresh_hours` (Chronicle Jobs and ApartmentJobs: 72).
 - **Finding boards** is the slow part: footers aren't indexed, the Common Crawl index timed out, and vendors' customer lists mix platforms. Boards are kept only when their markup shows the platform.
-- **Not yet built:** JobKit, JobBoard.io, JobBoardFire, Wiley Madgex, Talenetic, JobMount, CareerSiteCloud, JobBoard.com, Artha, jobboardsoftware.com, jobBoardHQ (boards found have no sitemap and an empty Atom feed), Nodex, eJobBoard, ejobsitesoftware.com (boards found point their sitemaps at the vendor's demo).
+- **Madgex boards closed:** Guardian Jobs, New Scientist Jobs and PharmiWeb.Jobs now show closing notices.
+- **Not yet built:** JobBoard.io, JobBoardFire, Talenetic, JobMount, CareerSiteCloud, JobBoard.com, Artha, jobboardsoftware.com, jobBoardHQ (boards found have no sitemap and an empty Atom feed), Nodex, eJobBoard, ejobsitesoftware.com (boards found point their sitemaps at the vendor's demo).
 - **Shared block detector (CLAUDE.md section 7, missing until now):** `indexer/transport/blocks.py` recognises AWS WAF, Cloudflare, Imperva and Akamai challenge or deny pages, including 2xx ones (Delta's Avature portal answers `202` with an empty body). A blocked response raises `Blocked` (no status, so no connector reads it as "not found"), isn't retried, and the run fails with error class `Blocked`. Escalation stays a person's decision.
 
 ## After a restart

@@ -18,9 +18,11 @@ from indexer.connectors.jazzhr import JazzHRConnector
 from indexer.connectors.jboard import JBoardConnector
 from indexer.connectors.jobboardly import JobboardlyConnector
 from indexer.connectors.jobiqo import JobiqoConnector
+from indexer.connectors.jobkit import JobKitConnector
 from indexer.connectors.jobvite import JobviteConnector
 from indexer.connectors.join import JoinConnector
 from indexer.connectors.lever import LeverConnector
+from indexer.connectors.madgex import MadgexConnector
 from indexer.connectors.niceboard import NiceboardConnector
 from indexer.connectors.oracle import OracleConnector
 from indexer.connectors.pageup import PageUpConnector
@@ -83,6 +85,8 @@ CONNECTORS: dict[str, Connector] = {
         WpJobManagerConnector(),
         JobiqoConnector(),
         JobboardlyConnector(),
+        MadgexConnector(),
+        JobKitConnector(),
     )
 }
 

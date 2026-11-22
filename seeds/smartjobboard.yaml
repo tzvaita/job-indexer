@@ -1,0 +1,26 @@
+# SmartJobBoard employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from boards from SmartJobBoard's customer page (https://smartjobboard.com/customers), kept when their pages carry SmartJobBoard's markup.
+platform: smartjobboard
+sources:
+  - identifier: "jobs.tribalcollegejournal.org"  # 96 jobs
+    company_name: "jobs.tribalcollegejournal.org"
+  - identifier: "www.christiancareercenter.com"  # 20 jobs
+    company_name: "www.christiancareercenter.com"
+  - identifier: "www.jobsinchildcare.com"  # 142 jobs
+    company_name: "www.jobsinchildcare.com"
+  - identifier: "newimmigrantjobs.ca"  # 1247 jobs
+    company_name: "newimmigrantjobs.ca"
+  - identifier: "jobs.thechemicalengineer.com"  # 23 jobs
+    company_name: "jobs.thechemicalengineer.com"
+  - identifier: "jobs.acem.org.au"  # 27 jobs
+    company_name: "jobs.acem.org.au"
+  - identifier: "academiccareers.com"  # 2989 jobs
+    company_name: "academiccareers.com"
+  - identifier: "jobs.psychologicalscience.org"  # 68 jobs
+    company_name: "jobs.psychologicalscience.org"
+  - identifier: "apartmentjobs.com"  # 15546 jobs
+    refresh_hours: 72  # 15,546 listings: 778 list pages plus a page per new listing
+    company_name: "apartmentjobs.com"
+    refresh_hours: 72  # 15,546 listings: 778 list pages plus a page per new listing
+  - identifier: "environmentalcareer.com"  # 303 jobs
+    company_name: "environmentalcareer.com"

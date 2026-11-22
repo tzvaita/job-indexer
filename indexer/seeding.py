@@ -13,6 +13,7 @@ import yaml
 
 from indexer.connectors.base import SourceRef
 from indexer.db import session_scope
+from indexer.models import Source
 from indexer.sources import jittered_first_run, sync_catalogue, upsert_platform, upsert_source
 
 
@@ -37,13 +38,19 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
             upsert_platform(session, platform)
             for entry in data.get("sources") or []:
                 ref = SourceRef(platform=platform, identifier=str(entry["identifier"]))
-                upsert_source(
+                source_id = upsert_source(
                     session,
                     ref,
                     company_name=entry.get("company_name"),
                     url=entry.get("url"),
                     first_run_at=jittered_first_run(),  # new sources only; spread over 12h
                 )
+                if entry.get("refresh_hours"):
+                    # For large boards whose full read takes longer than the default 12h
+                    # interval allows for (CLAUDE.md section 8, scheduling).
+                    session.get(Source, source_id).refresh_interval_s = int(
+                        float(entry["refresh_hours"]) * 3600
+                    )
                 count += 1
         yield path, (1, count)
 

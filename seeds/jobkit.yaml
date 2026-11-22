@@ -1,0 +1,6 @@
+# JobKit employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from a board named as a JobKit customer by a comparison site, carrying JobKit's markup.
+platform: jobkit
+sources:
+  - identifier: "jobs.rubyonrails.org"  # 12 jobs
+    company_name: "Ruby on Rails Jobs"
