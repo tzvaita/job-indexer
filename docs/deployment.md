@@ -79,4 +79,5 @@ Postings keep their latest raw payload (compressed), so normaliser fixes can be 
 ## What has been tested
 
 - `docker compose up -d --build` on the development machine (Linux, Docker 27), repeatedly, with migrations, seeding, the worker's scheduled runs and the dashboard.
-- **Not tested:** an install on a fresh machine from this page alone (build step 11's "done when"), TLS and a proxy in front, backups and restores, and running for weeks.
+- **A clean clone, on 2026-11-22:** `git clone`, `cp .env.example .env` (ports changed to 5544 and 8011), `docker compose -p freshtest up -d --build`, `indexer seed`, following the README only: the image built, migrations ran, every page answered 200 (search, dashboard, checklist, API docs, health, `/v1/platforms`), 2,234 sources loaded and a dry run read Greenhouse. Then torn down. This was on the same machine (Docker and its image cache were already there), so it stands in for, but isn't, a fresh machine.
+- **Not tested:** a different machine, TLS and a proxy in front, backups and restores, and running for weeks.

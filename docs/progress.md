@@ -4,7 +4,7 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 ## Current state
 
-- **Done:** build steps 0 to 10 (deploy deferred by Tenny, 2026-11-21; CI never run, see open items). Step 11, handoff: the documents are written (README, deployment, operating costs, dependencies, API, coverage, a page per connector); **not done:** a fresh machine installing from the README alone.
+- **Done:** build steps 0 to 10 (deploy deferred by Tenny, 2026-11-21; CI never run, see open items). Step 11, handoff: the documents are written (README, deployment, operating costs, dependencies, API, coverage, a page per connector); a clean clone installed from the README alone on this machine (see `docs/deployment.md`); **not done:** an install on a different machine.
 - **Coverage** (`docs/coverage.md`, exported by `indexer export-checklist`): 55 connectors over the 78 platforms; 34 platforms with three or more sources that had a successful run, 15 with one or two; 2,094 active sources, about 79,500 open jobs. The other platforms each have a docs page saying why (blocked, or no live boards found).
 - **Needs Tenny:** the open items below, above all rung 2 (`curl_cffi`, for Workday, Eightfold, JobBoard.io, JobBoardFire, Polymer), the dashboard login and API keys before anything is public, a real user-agent contact, and whether the OpenPostings employer list may be used.
 - **Git:** everything committed on `main` except work in progress noted in the session log. No remote.
