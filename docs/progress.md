@@ -6,7 +6,8 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 - **Done:** build steps 0 to 10 (deploy deferred by Tenny, 2026-11-21; CI never run, see open items). Step 11, handoff: the documents are written (README, deployment, operating costs, dependencies, API, coverage, a page per connector); a clean clone installed from the README alone on this machine (see `docs/deployment.md`); **not done:** an install on a different machine.
 - **Coverage** (`docs/coverage.md`, exported by `indexer export-checklist`): 55 connectors over the 78 platforms; 34 platforms with three or more sources that had a successful run, 15 with one or two; 2,094 active sources, about 79,500 open jobs. The other platforms each have a docs page saying why (blocked, or no live boards found).
-- **Needs Tenny:** the open items below, above all rung 2 (`curl_cffi`, for Workday, Eightfold, JobBoard.io, JobBoardFire, Polymer), the dashboard login and API keys before anything is public, a real user-agent contact, and whether the OpenPostings employer list may be used.
+- **Rung 2** (`curl_cffi`) approved by Tenny and built on 2026-11-22; Workday runs on it.
+- **Needs Tenny:** the open items below, above all the dashboard login and API keys before anything is public, a real user-agent contact, and whether the OpenPostings employer list may be used.
 - **Git:** everything committed on `main` except work in progress noted in the session log. No remote.
 - **Running:** `docker compose up -d` starts a worker that refreshes every active source on its interval (12 hours by default). Rebuild app and worker together after code changes.
 
@@ -39,7 +40,7 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - [ ] Connector checklists: two *scheduled* runs each for Greenhouse and Lever. The worker now schedules them; check the dashboard after a day.
 - [ ] Search result quality on real queries: ranking looks right on spot checks, but `ts_rank` scores bunch near 1.0 on long descriptions. Tune the weights or normalisation if ordering looks off.
 - [ ] Company names: "A/S" and similar slash forms split into separate words in `company_key`; revisit with the deduplication test set (step 6).
-- [ ] Workday: re-run `indexer seed-candidates` at the new rate to reach 50 sites; seed large employers once small ones run cleanly; watch for 429s (rung 2, `curl_cffi`, would need approval).
+- [x] Workday: re-seeded at rung 2 (56 sites). Large employers (over 500 jobs) still left out until the small ones have run for a while.
 - [ ] Deploy should rebuild app and worker together, always (a stale worker silently skipped new platforms here).
 - [ ] Spot-check the deduplication labels (200 pairs, by Claude) and, ideally, label a second set for a fair measure.
 - [ ] `docs/dependencies.md` is a draft (packages, services, the ats-scrapers employer lists); complete it at handoff.
@@ -267,3 +268,15 @@ with latest as (select distinct on (source_id) source_id, error_class from runs 
 update sources s set consecutive_failures = 0, next_run_at = now() + random() * interval '30 minutes'
 from latest l where l.source_id = s.id and l.error_class = 'NoConnector';"
 ```
+
+## Session: rung 2 (2026-11-22)
+
+Tenny approved `curl_cffi` for rung 2.
+
+- **Rung 2 built** (`indexer/transport/fingerprint.py`): `curl_cffi` wrapped as an httpx transport, so rate limits, retries, block detection and failure records are unchanged; our own user agent is still sent. A run's transport is the connector's default, then the platform's override, then the source's: `indexer transport set|show`, or `transport:` in a seed file. `--client fingerprint` on a dry run or `seed-candidates` tries it without changing anything. Runs record the rung used.
+- **What rung 2 reached:** Workday (blocked tenants list fully; platform set to rung 2; 41 new sites, 56 in all; first seven scheduled runs ok with no 429s). JobBoard.io passes Cloudflare, but no live customer board is known. Polymer, JobBoardFire and the challenged Avature portals still challenge (rung 5 only).
+- **Eightfold wasn't blocked:** its 403s say the newer search "is not enabled" for the tenant. The connector now falls back to the older jobs API (`/api/apply/v2/jobs`); Albemarle ran twice in the database (60 jobs; 67 then 7 requests). 78 tenants seeded (22 new).
+- **Scheduler bug fixed:** the manager shared the worker's slots with source runs; four long first runs held them for over an hour, so nothing was scheduled and stalled jobs weren't failed. The manager now has its own one-slot worker and a queueing lock.
+- **Seeding shared no rate limit with the worker:** re-seeding Eightfold while the worker ran reached about 4 requests a second at `eightfold.ai`, and AWS WAF answered a captcha for every tenant for a few minutes (the worker's runs included; recorded as `Blocked`, nothing closed). `seed-candidates` now uses the shared Postgres limiter.
+- **Seed files:** rewriting one (`seed-candidates`) used to drop entries' `refresh_hours`; it now keeps them and the `transport:` override.
+- **Not tested:** rung 2 over days (Cloudflare may still rate-limit it); Workday's large employers; the older Eightfold API's paging while jobs change; JobBoard.io boards (none found).
