@@ -1,0 +1,70 @@
+# Rival employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: rival
+sources:
+  - identifier: "BlandLandscaping"  # 44 jobs
+    company_name: "BlandLandscaping"
+    url: "https://jobs.silkroad.com/BlandLandscaping/Careers"
+  - identifier: "Bienvivir"  # 14 jobs
+    company_name: "Bienvivir"
+    url: "https://jobs.silkroad.com/Bienvivir/Careers"
+  - identifier: "RiversideCC"  # 174 jobs
+    company_name: "RiversideCC"
+    url: "https://jobs.silkroad.com/RiversideCC/Careers"
+  - identifier: "CityOfConcordNC"  # 6 jobs
+    company_name: "CityOfConcordNC"
+    url: "https://jobs.silkroad.com/CityOfConcordNC/Careers"
+  - identifier: "KPSGlobal"  # 14 jobs
+    company_name: "KPSGlobal"
+    url: "https://jobs.silkroad.com/KPSGlobal/Careers"
+  - identifier: "WPCU"  # 13 jobs
+    company_name: "WPCU"
+    url: "https://jobs.silkroad.com/WPCU/Careers"
+  - identifier: "LCEC"  # 9 jobs
+    company_name: "LCEC"
+    url: "https://jobs.silkroad.com/LCEC/Careers"
+  - identifier: "SkyllaEng"  # 4 jobs
+    company_name: "SkyllaEng"
+    url: "https://jobs.silkroad.com/SkyllaEng/Careers"
+  - identifier: "DRPA"  # 1 jobs
+    company_name: "DRPA"
+    url: "https://jobs.silkroad.com/DRPA/Careers"
+  - identifier: "STGInternational"  # 155 jobs
+    company_name: "STGInternational"
+    url: "https://jobs.silkroad.com/STGInternational/Careers"
+  - identifier: "kellogggarden"  # 18 jobs
+    company_name: "kellogggarden"
+    url: "https://jobs.silkroad.com/kellogggarden/Careers"
+  - identifier: "tvcca"  # 28 jobs
+    company_name: "tvcca"
+    url: "https://jobs.silkroad.com/tvcca/Careers"
+  - identifier: "Gristedes"  # 44 jobs
+    company_name: "Gristedes"
+    url: "https://jobs.silkroad.com/Gristedes/Careers"
+  - identifier: "massmed"  # 4 jobs
+    company_name: "massmed"
+    url: "https://jobs.silkroad.com/massmed/Careers"
+  - identifier: "Kofax"  # 36 jobs
+    company_name: "Kofax"
+    url: "https://jobs.silkroad.com/Kofax/Careers"
+  - identifier: "Valpo"  # 33 jobs
+    company_name: "Valpo"
+    url: "https://jobs.silkroad.com/Valpo/Careers"
+  - identifier: "HallmarkAviation"  # 61 jobs
+    company_name: "HallmarkAviation"
+    url: "https://jobs.silkroad.com/HallmarkAviation/Careers"
+  - identifier: "Cameron"  # 41 jobs
+    company_name: "Cameron"
+    url: "https://jobs.silkroad.com/Cameron/Careers"
+  - identifier: "Numotion"  # 254 jobs
+    company_name: "Numotion"
+    url: "https://jobs.silkroad.com/Numotion/Careers"
+  - identifier: "SOCCo"  # 42 jobs
+    company_name: "SOCCo"
+    url: "https://jobs.silkroad.com/SOCCo/Careers"
+  - identifier: "speccorp"  # 70 jobs
+    company_name: "speccorp"
+    url: "https://jobs.silkroad.com/speccorp/Careers"
+  - identifier: "Core4ce"  # 32 jobs
+    company_name: "Core4ce"
+    url: "https://jobs.silkroad.com/Core4ce/Careers"

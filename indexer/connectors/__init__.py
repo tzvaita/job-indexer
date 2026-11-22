@@ -34,12 +34,14 @@ from indexer.connectors.niceboard import NiceboardConnector
 from indexer.connectors.oracle import OracleConnector
 from indexer.connectors.pageup import PageUpConnector
 from indexer.connectors.paycom import PaycomConnector
+from indexer.connectors.paycor import PaycorConnector
 from indexer.connectors.paylocity import PaylocityConnector
 from indexer.connectors.personio import PersonioConnector
 from indexer.connectors.phenom import PhenomConnector
 from indexer.connectors.pinpoint import PinpointConnector
 from indexer.connectors.recruitee import RecruiteeConnector
 from indexer.connectors.rippling import RipplingConnector
+from indexer.connectors.rival import RivalConnector
 from indexer.connectors.smartjobboard import SmartJobBoardConnector
 from indexer.connectors.smartrecruiters import SmartRecruitersConnector
 from indexer.connectors.successfactors import SuccessFactorsConnector
@@ -50,6 +52,7 @@ from indexer.connectors.ultipro import UltiProConnector
 from indexer.connectors.workable import WorkableConnector
 from indexer.connectors.workday import WorkdayConnector
 from indexer.connectors.wpjobmanager import WpJobManagerConnector
+from indexer.connectors.zohorecruit import ZohoRecruitConnector
 
 CONNECTORS: dict[str, Connector] = {
     c.platform: c
@@ -99,9 +102,12 @@ CONNECTORS: dict[str, Connector] = {
         ManatalConnector(),
         HiBobConnector(),
         FreshteamConnector(),
+        ZohoRecruitConnector(),
         HireologyConnector(),
         ApplicantProConnector(),
         IsolvedHireConnector(),
+        RivalConnector(),
+        PaycorConnector(),
     )
 }
 

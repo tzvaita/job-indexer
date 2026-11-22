@@ -1,0 +1,154 @@
+# Paycor employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: paycor
+sources:
+  - identifier: "8a7883c697ae19270197ea5358a0114e"  # 1 jobs
+    company_name: "Center for Sight Las Vegas"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c697ae19270197ea5358a0114e"
+  - identifier: "8a7883c696888d170196d048fe613de9"  # 6 jobs
+    company_name: "Butterfield Trail Village"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c696888d170196d048fe613de9"
+  - identifier: "8a7883c6894c4dc901896f476ebe0edb"  # 64 jobs
+    company_name: "OHM Concession Group"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c6894c4dc901896f476ebe0edb"
+  - identifier: "8a7883c68cf53477018cff84d9301071"  # 8 jobs
+    company_name: "People USA"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c68cf53477018cff84d9301071"
+  - identifier: "8a7883d096d0d55a0197171dad304ec0"  # 21 jobs
+    company_name: "AAA Hoosier Motor Club"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d096d0d55a0197171dad304ec0"
+  - identifier: "8a7883c68584007b0185c5e9a6e81d5e"  # 12 jobs
+    company_name: "Winsert"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c68584007b0185c5e9a6e81d5e"
+  - identifier: "8a7883c681b199c90181b5a0c172022e"  # 101 jobs
+    company_name: "8a7883c681b199c90181b5a0c172022e"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c681b199c90181b5a0c172022e"
+  - identifier: "8a321814489b99660148a400e9534f3a"  # 26 jobs
+    company_name: "Martinsville, VA, 24112"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a321814489b99660148a400e9534f3a"
+  - identifier: "8a7883d078f524a101795ce50bb42ef5"  # 6 jobs
+    company_name: "Careers at Friends Homes"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d078f524a101795ce50bb42ef5"
+  - identifier: "8a7883d09a31ed69019a5b11230b0f74"  # 17 jobs
+    company_name: "Teton County"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d09a31ed69019a5b11230b0f74"
+  - identifier: "8a7883d09397efbb0193d6b717ae1a0c"  # 13 jobs
+    company_name: "Elysian Construction"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d09397efbb0193d6b717ae1a0c"
+  - identifier: "8a7883d09397efbb01939dd26c3605c8"  # 7 jobs
+    company_name: "EAGLE College Prep Schools"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d09397efbb01939dd26c3605c8"
+  - identifier: "8a7883c697ae19270197faff99221981"  # 17 jobs
+    company_name: "McCall Farms"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c697ae19270197faff99221981"
+  - identifier: "8a7883d0798f66af017a10900e1834cf"  # 4 jobs
+    company_name: "Track Property Management Software Property Management Software"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d0798f66af017a10900e1834cf"
+  - identifier: "8a7883d09157fd8f0191808c494207ca"  # 26 jobs
+    company_name: "8a7883d09157fd8f0191808c494207ca"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d09157fd8f0191808c494207ca"
+  - identifier: "8a7883c68e824f98018ec054167416ed"  # 9 jobs
+    company_name: "The Los Angeles Rams"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c68e824f98018ec054167416ed"
+  - identifier: "8a7883d08d19fedb018d42bd54d81fc1"  # 24 jobs
+    company_name: "Excellence Community Schools"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08d19fedb018d42bd54d81fc1"
+  - identifier: "8a7883d08ecaad99018ee8c226120e0c"  # 5 jobs
+    company_name: "Prato"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08ecaad99018ee8c226120e0c"
+  - identifier: "8a7883d08f367827018f3f3be344042c"  # 8 jobs
+    company_name: "SIMONA America"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08f367827018f3f3be344042c"
+  - identifier: "8a7883c691e3132e01920acbbcc2087f"  # 7 jobs
+    company_name: "Fort De Soto Hospitality, LLC"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c691e3132e01920acbbcc2087f"
+  - identifier: "8a7883c69af127d1019afe66d0190006"  # 4 jobs
+    company_name: "Storylink Creative"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c69af127d1019afe66d0190006"
+  - identifier: "8a7883c67553554201756fcc89f40612"  # 15 jobs
+    company_name: "Careers"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c67553554201756fcc89f40612"
+  - identifier: "8a7883c695f85390019616f04fa50c19"  # 17 jobs
+    company_name: "Buchanan Hauling and Rigging Inc."
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c695f85390019616f04fa50c19"
+  - identifier: "8a7883d08ecaad99018ecddd8a7a013a"  # 13 jobs
+    company_name: "Lou Bachrodt Auto Group"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08ecaad99018ecddd8a7a013a"
+  - identifier: "8a7883c68dce8d76018debab60dc1564"  # 6 jobs
+    company_name: "Sisters of Charity Health System"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c68dce8d76018debab60dc1564"
+  - identifier: "8a7883d08d19fedb018d6ba8917b38ff"  # 56 jobs
+    company_name: "Catholic Diocese of Columbus"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08d19fedb018d6ba8917b38ff"
+  - identifier: "8a7883c6902d77d30190795724061a57"  # 10 jobs
+    company_name: "Economy Linen & Towel Service Inc"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c6902d77d30190795724061a57"
+  - identifier: "8a7883c689b7fbd5018a0908613127e1"  # 34 jobs
+    company_name: "Advenco Forests"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c689b7fbd5018a0908613127e1"
+  - identifier: "8a7883d07ed6004a017ee123e5b50ce3"  # 1 jobs
+    company_name: "8a7883d07ed6004a017ee123e5b50ce3"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d07ed6004a017ee123e5b50ce3"
+  - identifier: "8a7883c69a5b2f45019a7e94498609f3"  # 229 jobs
+    company_name: "Hollywood Feed"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c69a5b2f45019a7e94498609f3"
+  - identifier: "8a7883d06829986c016834c3fdff2bbf"  # 3 jobs
+    company_name: "8a7883d06829986c016834c3fdff2bbf"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d06829986c016834c3fdff2bbf"
+  - identifier: "8a7883d074274b7d01744b8e5a280ecf"  # 5 jobs
+    company_name: "Richland Glass"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d074274b7d01744b8e5a280ecf"
+  - identifier: "8a7883c6894c4dc9018950993f5b02c8"  # 36 jobs
+    company_name: "ServiceMaster Restoration Services"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c6894c4dc9018950993f5b02c8"
+  - identifier: "8a7883c66be7ca9f016bf6c37cd5073b"  # 69 jobs
+    company_name: "Union Joints"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c66be7ca9f016bf6c37cd5073b"
+  - identifier: "8a7883d07725ca8701772c64100204ac"  # 939 jobs
+    company_name: "8a7883d07725ca8701772c64100204ac"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d07725ca8701772c64100204ac"
+  - identifier: "8a7883c68584007b0185c2124c241c3f"  # 3 jobs
+    company_name: "Cristo Rey Fort Worth"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c68584007b0185c2124c241c3f"
+  - identifier: "8a7883d07ed6004a017f221b5e372ec2"  # 29 jobs
+    company_name: "TEMPO Employment Services"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d07ed6004a017f221b5e372ec2"
+  - identifier: "8a7883d090b87b970190e27961ce11c4"  # 41 jobs
+    company_name: "Townsen Memorial Hospital"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d090b87b970190e27961ce11c4"
+  - identifier: "8a7883d09a31ed69019a5a1aa6c80d00"  # 237 jobs
+    company_name: "American Golf Corporation"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d09a31ed69019a5a1aa6c80d00"
+  - identifier: "8a7883c689b7fbd50189e5c1f08d144b"  # 9 jobs
+    company_name: "PTPST, LLC"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c689b7fbd50189e5c1f08d144b"
+  - identifier: "8a7883c67239c84401725785a6321266"  # 3 jobs
+    company_name: "Government Acquisitions Inc."
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c67239c84401725785a6321266"
+  - identifier: "8a7883d0798f66af0179ce3d19a717e7"  # 1109 jobs
+    company_name: "8a7883d0798f66af0179ce3d19a717e7"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d0798f66af0179ce3d19a717e7"
+  - identifier: "8a7883d07c5da337017ccd92006176e0"  # 30 jobs
+    company_name: "A.Ray Hospitality"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d07c5da337017ccd92006176e0"
+  - identifier: "8a7883c68cf53477018d13c8dfce13bf"  # 229 jobs
+    company_name: "Crestview Management, LLC"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c68cf53477018d13c8dfce13bf"
+  - identifier: "8a7883d09397efbb0193da8700f11b96"  # 39 jobs
+    company_name: "BYLT Premium Basics"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d09397efbb0193da8700f11b96"
+  - identifier: "8a7883d08c7f5f9a018cca9a4b194c80"  # 11 jobs
+    company_name: "Ion Field Services, LLC"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d08c7f5f9a018cca9a4b194c80"
+  - identifier: "8a7883d0861fc63d018629278a17050c"  # 12 jobs
+    company_name: "Wendy's -- Rayan Enterprises"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d0861fc63d018629278a17050c"
+  - identifier: "8a7883d06f1c2f5f016f250d6f4d04a3"  # 2 jobs
+    company_name: "Right At Home"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883d06f1c2f5f016f250d6f4d04a3"
+  - identifier: "8a7883c69cd56968019cdd341972016f"  # 5 jobs
+    company_name: "Serenity Mesa"
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c69cd56968019cdd341972016f"
+  - identifier: "8a7883c68fe53878018feaf3110902ad"  # 19 jobs
+    company_name: "Hollywood Park Management Company, LLC."
+    url: "https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a7883c68fe53878018feaf3110902ad"

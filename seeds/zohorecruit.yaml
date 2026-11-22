@@ -1,0 +1,154 @@
+# Zoho Recruit employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: zohorecruit
+sources:
+  - identifier: "acl"  # 2 jobs
+    company_name: "acl"
+    url: "https://acl.zohorecruit.com/jobs/Careers"
+  - identifier: "th-staffing"  # 1 jobs
+    company_name: "th-staffing"
+    url: "https://th-staffing.zohorecruit.com/jobs/Careers"
+  - identifier: "ventureglobalsolution"  # 8 jobs
+    company_name: "ventureglobalsolution"
+    url: "https://ventureglobalsolution.zohorecruit.com/jobs/Careers"
+  - identifier: "cquail"  # 121 jobs
+    company_name: "cquail"
+    url: "https://cquail.zohorecruit.com/jobs/Careers"
+  - identifier: "stacklr"  # 1 jobs
+    company_name: "stacklr"
+    url: "https://stacklr.zohorecruit.com/jobs/Careers"
+  - identifier: "orcus"  # 5 jobs
+    company_name: "orcus"
+    url: "https://orcus.zohorecruit.com/jobs/Careers"
+  - identifier: "aitp"  # 1 jobs
+    company_name: "aitp"
+    url: "https://aitp.zohorecruit.com/jobs/Careers"
+  - identifier: "solaireentertainment"  # 1 jobs
+    company_name: "solaireentertainment"
+    url: "https://solaireentertainment.zohorecruit.com/jobs/Careers"
+  - identifier: "plexitydigital"  # 1 jobs
+    company_name: "plexitydigital"
+    url: "https://plexitydigital.zohorecruit.com/jobs/Careers"
+  - identifier: "northlandss"  # 1 jobs
+    company_name: "northlandss"
+    url: "https://northlandss.zohorecruit.com/jobs/Careers"
+  - identifier: "pecb"  # 3 jobs
+    company_name: "pecb"
+    url: "https://pecb.zohorecruit.com/jobs/Careers"
+  - identifier: "outsourceaccess"  # 21 jobs
+    company_name: "outsourceaccess"
+    url: "https://outsourceaccess.zohorecruit.com/jobs/Careers"
+  - identifier: "aviationgategroup"  # 1 jobs
+    company_name: "aviationgategroup"
+    url: "https://aviationgategroup.zohorecruit.com/jobs/Careers"
+  - identifier: "recruitmymom"  # 127 jobs
+    company_name: "recruitmymom"
+    url: "https://recruitmymom.zohorecruit.com/jobs/Careers"
+  - identifier: "ntuma"  # 4 jobs
+    company_name: "ntuma"
+    url: "https://ntuma.zohorecruit.com/jobs/Careers"
+  - identifier: "heritagehealthnetwork"  # 7 jobs
+    company_name: "heritagehealthnetwork"
+    url: "https://heritagehealthnetwork.zohorecruit.com/jobs/Careers"
+  - identifier: "catalystoz"  # 1 jobs
+    company_name: "catalystoz"
+    url: "https://catalystoz.zohorecruit.com/jobs/Careers"
+  - identifier: "emiratalent"  # 1 jobs
+    company_name: "emiratalent"
+    url: "https://emiratalent.zohorecruit.com/jobs/Careers"
+  - identifier: "trefoilsearch"  # 1 jobs
+    company_name: "trefoilsearch"
+    url: "https://trefoilsearch.zohorecruit.com/jobs/Careers"
+  - identifier: "comerit"  # 83 jobs
+    company_name: "comerit"
+    url: "https://comerit.zohorecruit.com/jobs/Careers"
+  - identifier: "qsourcing"  # 206 jobs
+    company_name: "qsourcing"
+    url: "https://qsourcing.zohorecruit.com/jobs/Careers"
+  - identifier: "altitude-sports"  # 3 jobs
+    company_name: "altitude-sports"
+    url: "https://altitude-sports.zohorecruit.com/jobs/Careers"
+  - identifier: "allenergywestafrica"  # 1 jobs
+    company_name: "allenergywestafrica"
+    url: "https://allenergywestafrica.zohorecruit.com/jobs/Careers"
+  - identifier: "cbdnational"  # 3 jobs
+    company_name: "cbdnational"
+    url: "https://cbdnational.zohorecruit.com/jobs/Careers"
+  - identifier: "daspac"  # 1 jobs
+    company_name: "daspac"
+    url: "https://daspac.zohorecruit.com/jobs/Careers"
+  - identifier: "svengroup"  # 27 jobs
+    company_name: "svengroup"
+    url: "https://svengroup.zohorecruit.com/jobs/Careers"
+  - identifier: "almawolf"  # 7 jobs
+    company_name: "almawolf"
+    url: "https://almawolf.zohorecruit.com/jobs/Careers"
+  - identifier: "transom-group"  # 1 jobs
+    company_name: "transom-group"
+    url: "https://transom-group.zohorecruit.com/jobs/Careers"
+  - identifier: "lacorta"  # 2 jobs
+    company_name: "lacorta"
+    url: "https://lacorta.zohorecruit.com/jobs/Careers"
+  - identifier: "alttrix"  # 47 jobs
+    company_name: "alttrix"
+    url: "https://alttrix.zohorecruit.com/jobs/Careers"
+  - identifier: "offineeds"  # 25 jobs
+    company_name: "offineeds"
+    url: "https://offineeds.zohorecruit.com/jobs/Careers"
+  - identifier: "techfirstgulf"  # 20 jobs
+    company_name: "techfirstgulf"
+    url: "https://techfirstgulf.zohorecruit.com/jobs/Careers"
+  - identifier: "superiorboiler"  # 16 jobs
+    company_name: "superiorboiler"
+    url: "https://superiorboiler.zohorecruit.com/jobs/Careers"
+  - identifier: "dpacnc"  # 5 jobs
+    company_name: "dpacnc"
+    url: "https://dpacnc.zohorecruit.com/jobs/Careers"
+  - identifier: "reborn"  # 1 jobs
+    company_name: "reborn"
+    url: "https://reborn.zohorecruit.com/jobs/Careers"
+  - identifier: "lawnsbeyond"  # 20 jobs
+    company_name: "lawnsbeyond"
+    url: "https://lawnsbeyond.zohorecruit.com/jobs/Careers"
+  - identifier: "holohire"  # 1 jobs
+    company_name: "holohire"
+    url: "https://holohire.zohorecruit.com/jobs/Careers"
+  - identifier: "24hours-group"  # 578 jobs
+    company_name: "24hours-group"
+    url: "https://24hours-group.zohorecruit.com/jobs/Careers"
+  - identifier: "luchismart"  # 1 jobs
+    company_name: "luchismart"
+    url: "https://luchismart.zohorecruit.com/jobs/Careers"
+  - identifier: "jobsbuddy"  # 33 jobs
+    company_name: "jobsbuddy"
+    url: "https://jobsbuddy.zohorecruit.com/jobs/Careers"
+  - identifier: "solulan"  # 2 jobs
+    company_name: "solulan"
+    url: "https://solulan.zohorecruit.com/jobs/Careers"
+  - identifier: "kceadventures"  # 1 jobs
+    company_name: "kceadventures"
+    url: "https://kceadventures.zohorecruit.com/jobs/Careers"
+  - identifier: "hiremefast"  # 1 jobs
+    company_name: "hiremefast"
+    url: "https://hiremefast.zohorecruit.com/jobs/Careers"
+  - identifier: "infoya"  # 11 jobs
+    company_name: "infoya"
+    url: "https://infoya.zohorecruit.com/jobs/Careers"
+  - identifier: "hireups"  # 1 jobs
+    company_name: "hireups"
+    url: "https://hireups.zohorecruit.com/jobs/Careers"
+  - identifier: "bridgetalentgroup"  # 123 jobs
+    company_name: "bridgetalentgroup"
+    url: "https://bridgetalentgroup.zohorecruit.com/jobs/Careers"
+  - identifier: "aptun"  # 1 jobs
+    company_name: "aptun"
+    url: "https://aptun.zohorecruit.com/jobs/Careers"
+  - identifier: "avlc"  # 1 jobs
+    company_name: "avlc"
+    url: "https://avlc.zohorecruit.com/jobs/Careers"
+  - identifier: "sectona"  # 8 jobs
+    company_name: "sectona"
+    url: "https://sectona.zohorecruit.com/jobs/Careers"
+  - identifier: "shopmaivie"  # 1 jobs
+    company_name: "shopmaivie"
+    url: "https://shopmaivie.zohorecruit.com/jobs/Careers"

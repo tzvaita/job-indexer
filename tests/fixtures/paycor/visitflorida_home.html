@@ -1,0 +1,827 @@
+ 
+
+
+
+
+
+
+
+    <!-- Begin Custom Header  -->
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+
+    <link rel="shortcut icon" href="https://www.visitflorida.org/assets/images/favicon.ico" />
+
+   <title>Careers | VISIT FLORIDA</title>
+
+   <!-- Bootstrap core CSS -->
+   <link href="https://images.recruitingbypaycor.com/assets/css-standalone-hosted/bootstrap.css" rel="stylesheet">
+
+   <!-- Custom styles for this template -->
+   <link href="https://images.recruitingbypaycor.com/assets/css-standalone-hosted/main.css" rel="stylesheet">
+   <link href="https://images.recruitingbypaycor.com/assets/css-standalone-hosted/icomoon.css" rel="stylesheet">
+   <link href="https://images.recruitingbypaycor.com/assets/css-standalone-hosted/animate-custom.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,700" rel="stylesheet">
+   <link href='https://fonts.googleapis.com/css?family=Raleway:400,300,700' rel='stylesheet' type='text/css'>
+
+    <style>
+    @import url('https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700');
+    @import url('https://fonts.googleapis.com/css?family=Raleway:400,300,700');
+ 
+
+body {
+
+}
+
+#fullcontainer {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.flexer {
+    flex-grow: 1;
+}
+
+.divider1 {
+   background-color: #3498db !important;
+}
+.divider1.textdivider {
+    padding:25px 0px;
+}
+
+.divider1.textdivider h1 {
+    color:#fff !important;
+    padding:0px;
+    margin:0px auto;
+}
+
+#headerwrap {
+
+}
+
+/* social icons*/
+
+
+i.fa.fa-linkedin-square {
+    color: white !important;
+}
+
+input[type=checkbox] {
+    -webkit-appearance: checkbox !important;
+}
+
+</style>
+
+<script src="https://use.fontawesome.com/7c6be65acd.js"></script>
+ </head>
+ <body data-spy="scroll" data-offset="0" data-target="#navbar-main">
+<div id="fullcontainer">
+   <div id="navbar-main">
+     <!-- Fixed navbar -->
+   <div class="navbar navbar-inverse navbar-fixed-top">
+     <div class="container">
+       <div class="navbar-header">
+         <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse"><a href="#">
+           <img src="https://www.visitflorida.org/assets/images/logo.png"   alt="Logo-mobile"></a>          </button>
+         <a class="navbar-brand hidden-xs hidden-sm"><img src="https://www.visitflorida.org/assets/images/logo.png" style="height: 50px;" alt="Logo-main"></a>
+        
+       </div>
+       <div class="navbar-collapse collapse">
+         <ul class="nav navbar-nav">
+            <li> <a href="https://recruitingbypaycor.com/career/CareerHome.action?clientId=8a37b2194de6c673014df966a70801f5">Careers</a></li>
+        </ul>
+       </div><!--/.nav-collapse -->
+     </div><!--/container-->
+   </div><!--/navbar-fixed-top-->
+   </div><!--/navbar-main-->
+<br/>
+
+   <section class="section-divider textdivider divider1" >
+     <div class="container ">
+       <h1 style=”Font-family: ‘Open Sans’!important ;”>JOIN OUR TEAM</h1>
+
+     </div><!-- container -->
+   </section><!-- section -->
+  
+   <!-- ==== CAREERS ==== -->
+  
+   <div class="container flexer" id="careers" name="careers">
+   <a name="careers"></a>
+     <br />
+
+ 
+<!-- End Custom Header  -->
+    <link rel="stylesheet" href="https://recruitingbypaycor.com/career/css/careerv3/newton.css">
+    <meta name="_csrf" content="">
+    <meta name="_csrf_header" content="">
+    
+
+
+
+<script src="https://recruitingbypaycor.com/career/node_modules/jquery/dist/jquery.min.js"></script>
+<script type="text/javascript">
+    // Make sure we do not conflict with a customer's jQuery library.
+    $nQuery = jQuery.noConflict(true);
+    $nQuery(window).on('beforeunload', function(){
+        window.parent.postMessage("IFRAME_BEFOREUNLOAD_EVENT","*");
+    });
+</script>
+<script src="https://recruitingbypaycor.com/career/js/careerv3/sessionStore.js"></script>
+<script src="https://recruitingbypaycor.com/career/node_modules/urijs/src/URI.min.js"></script>
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    function formSubmitNoOverlay(fName){
+        if(fName) {
+            document.forms[fName].submit();
+        } else {
+            document.forms[0].submit();
+        }
+    }
+
+    function formSubmitToShowAllJobs() {
+        document.getElementById("showAllJobs").value = "true";
+        formSubmitToSort('candidateHome', '');
+    }
+
+    function formSubmitToSort(fName, sortField, sortFieldSecond, clickField, relatedSort) {
+        if (sortField) {
+            var descend = document.getElementById("descend").value;
+            var descendSecond = document.getElementById("descendSecond").value;
+            var clickFieldOld = document.getElementById("clickField").value;
+            var sortFieldOld = document.getElementById("sortField").value;
+            if (relatedSort) {
+                if (clickField == sortField) {
+                    document.getElementById("descend").value = descend == 'true' ? 'false' : 'true';
+                } else {
+                    document.getElementById("descendSecond").value = descendSecond == 'true' ? 'false' : 'true';
+                }
+                document.getElementById("sortField").value = sortField;
+            } else {
+                if (sortFieldOld == sortField) {
+                    document.getElementById("descend").value = descend == 'true' ? 'false' : 'true';
+                } else {
+                    document.getElementById("descend").value = descendSecond == 'true' ? 'false' : 'true';
+                    document.getElementById("sortField").value = sortField;
+                    document.getElementById("descendSecond").value = descend;
+                    document.getElementById("sortFieldSecond").value = sortFieldSecond;
+                }
+            }
+        } else {
+            // Fix bug NWTN-13339, when client remove like, set all sort info as default (Empty).
+            document.getElementById("descend").value = '';
+            document.getElementById("sortField").value = 'jobTitle';
+            document.getElementById("descendSecond").value = '';
+            document.getElementById("sortFieldSecond").value = '';
+            if (document.getElementById("gnewtonKeyword")) {
+                document.getElementById("gnewtonKeyword").value = '';
+            }
+
+            if (document.getElementById("gnewtonDepartment")) {
+                document.getElementById("gnewtonDepartment").options[0].selected = true;
+            }
+
+            if (document.getElementById("gnewtonLocation")) {
+                document.getElementById("gnewtonLocation").options[0].selected = true;
+            } 
+            
+            if (document.getElementById("gnewtonState") && document.getElementById("gnewtonCity")) {
+                document.getElementById("gnewtonState").options[0].selected = true;
+                document.getElementById("gnewtonCity").options[0].selected = true;
+            }
+
+            if (document.getElementById("gnewtonZipCode")) {
+                document.getElementById("gnewtonZipCode").options[0].selected = true;
+            } 
+
+            formSubmitNoOverlay(fName);
+        }
+        if (document.getElementById("clickField")) {
+            document.getElementById("clickField").value = clickField;
+        }
+        formSubmitNoOverlay(fName);
+    }
+
+    function onStateChange(option) {
+        var cityList = [];
+        var isCitySelected = false;
+        var selectedState = $nQuery("#gnewtonState").find("option:selected").text();
+        var checkedState;
+        $nQuery("#gnewtonCity").empty();
+        $nQuery("#gnewtonCity").append("<option value=''>All Cities</option>");
+        if (selectedState == "All States") {
+            $nQuery("#gnewtonCity").attr("disabled", true);
+            $nQuery("#gnewtonCity").attr("title", 'Select a state first.');
+            elementColorChangeGray($nQuery("#gnewtonCity"));
+            $nQuery("#gnewtonZipCode").attr("disabled", true);
+            elementColorChangeGray($nQuery("#gnewtonZipCode"));
+        } else if ($nQuery("input#hiddenState[name='"+selectedState+"']").length > 0) {
+            $nQuery("input#hiddenState[name='"+selectedState+"']").each(function(index, item){
+                if (cityList.indexOf(item.defaultValue) === -1 && item.defaultValue != "") {
+                    cityList.push(item.defaultValue);
+                    var option = $nQuery("<option>").val(item.defaultValue).text(item.defaultValue);
+                    if (item.checked) {
+                        checkedState = item.name;
+                    }
+                    if (item.name == checkedState && item.defaultValue == $nQuery("input[name='selectedCity']").val()) {
+                        option.attr("selected", "selected");
+                        isCitySelected = true;
+                    }
+                    $nQuery("#gnewtonCity").append(option);
+                }
+            });
+            $nQuery("#gnewtonCity").removeAttr("disabled");
+            $nQuery("#gnewtonCity").removeAttr("title");
+            $nQuery("#gnewtonCity").css("color", "#4f4e59");
+        } 
+        handleSelectorChange("City");   
+    }
+
+    function elementColorChangeGray(element) {
+        element.css("color", "#afb5ba");
+    }
+
+    function elementColorChangeDefault(element) {
+        element.css("color", "#4f4e59");
+    }
+
+    function onStateClick() {
+        var stateList = [];
+        var selectedState = false;
+        elementColorChangeGray($nQuery("#gnewtonCity"));
+        elementColorChangeGray($nQuery("#gnewtonZipCode"));
+        if ($nQuery("#gnewtonState option").length == 1) {
+            $nQuery("input[type='checkbox'][id='hiddenState']").each(function(index, item){
+                if (stateList.indexOf(item.name) === -1 && item.name != "") {
+                    stateList.push(item.name);
+                    var option = $nQuery("<option>").val(item.name).text(item.name);
+                    if (item.checked) {
+                        option.attr("selected", "selected");
+                        selectedState = true;
+                    }
+                    $nQuery("#gnewtonState").append(option);
+                }
+            });
+            if (selectedState) {
+                onStateChange();
+            }
+        }
+    }
+
+    function initLocation() {
+        var locationList = [];
+        var isLocationSelected = false;
+        $nQuery("input.hiddenLocation").each(function(index, item){
+            if (locationList.indexOf(item.name) === -1) {
+                locationList.push(item.name);
+                var option = $nQuery("<option>").val(item.name).text(item.name);
+                if (item.checked) {
+                    option.attr("selected", "selected");
+                    isLocationSelected = true;
+                }
+                $nQuery("#gnewtonLocation").append(option);
+            }
+        });
+        if (isLocationSelected) {
+            handleSelectorChange("Location");
+        }
+    }
+
+    function handleSelectorChange(type) {
+        var zipCodeList = [];
+        var selectedOption = $nQuery("#gnewton" + type).find("option:selected").text();
+        var selectedValue = $nQuery("#gnewton" + type).find("option:selected").val();
+        var checkedName;
+        $nQuery("#gnewtonZipCode").empty();
+        $nQuery("#gnewtonZipCode").append("<option value=''>All Postal Codes</option>");
+        if (selectedValue == "") {
+            $nQuery("#gnewtonZipCode").attr("disabled", true);
+            elementColorChangeGray($nQuery("#gnewtonZipCode"));
+        } else {
+            $nQuery("input#hiddenZipCode[name='"+selectedOption.replace(/'/g, "\\'")+"']").each(function(index, item){
+                if (zipCodeList.indexOf(item.defaultValue) === -1 && item.defaultValue != "") {
+                    zipCodeList.push(item.defaultValue);
+                    var option = $nQuery("<option>").val(item.defaultValue).text(item.defaultValue);
+                    if (item.checked) {
+                        checkedName = item.name;
+                    }
+                    if (item.name == checkedName && item.defaultValue == $nQuery("input[name='selectedZipCode']").val()) {
+                        option.attr("selected", "selected");
+                    }
+                    $nQuery("#gnewtonZipCode").append(option);
+                }
+            });
+            $nQuery("#gnewtonZipCode").removeAttr("disabled");
+            $nQuery("#gnewtonZipCode").css("color", "#4f4e59");
+        }
+    };
+
+    // call function in windows.onload event
+    function addToOnloadEvent(functionName) {
+        if (document.all){
+            window.attachEvent('onload', functionName)
+        }
+        else{
+            window.addEventListener('load', functionName, false);
+        }
+    }
+
+    function getParameters(para, url, arg) {
+        var args = '';
+
+        var p = url.indexOf('?' + para);
+
+        if (p == -1) {
+            p = url.indexOf('&' + para);
+        }
+
+        if (p != -1) {
+            p += (para.length + 1);
+
+            var p2 = url.indexOf('&', p);
+            if (p2 == -1)
+                p2 = url.length;
+
+            args = arg + url.substring(p, p2);
+        }
+
+        return args;
+    }
+
+    //if parent page url contains a gns parameter, it will change all job apply url
+    function modifyJobURL() {
+        //Fix #11882
+        if ($nQuery("#gnewtonState")) {
+            onStateClick();
+            initLocation();
+        }
+        var newSource = getParameters('gns', location.href, '');
+
+        if (!newSource) {
+            return;
+        }
+        newSource = newSource.substring(1);
+
+        var links = document.getElementsByTagName("a");
+        if (!links) {
+            return;
+        }
+        for (var i = 0; i < links.length; i++) {
+            var e = links[i];
+            if (e.href.indexOf('JobIntroduction.action') != -1) {
+                e.href = setQueryStringParameter(e.href, 'source', newSource);
+            }
+        }
+    }
+
+    function setQueryStringParameter(url, paramName, paramValue) {
+        if (!url) {
+            return "";
+        } else if (url.indexOf(paramName) != -1) {
+            var regex = new RegExp('(' + paramName + '=)[^\&]*');
+            return url.replace(regex, paramName + '=' + paramValue);
+        }  else if (url.endsWith('?') || url.endsWith('&')) {
+            return url + paramName + '=' + paramValue;
+        } else if (url.indexOf('?') != -1) {
+            return url + '&' + paramName + '=' + paramValue;
+        } else {
+            return url + '?' + paramName + '=' + paramValue;
+        }
+    }
+
+    addToOnloadEvent(modifyJobURL);
+</script>
+
+
+<style>
+    .gnewtonJobLink a, .gnewtonJobLink a:visited, .gnewtonJobNode a, .gnewtonJobNode a:visited, .gnewtonNode a, .gnewtonNode a:visited, .gnewtonCareerGroupJobTitleClass a, .gnewtonCareerGroupJobTitleClass a:visited{
+        line-height: 18px;
+        display: block;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+    }
+    .gnewtonCareerBodyClass *, .gnewtonLandingAreaClass * {
+        font-size:12px;
+        font-family:arial,helvetica,sans-serif;
+    }
+    .gnewtonCareerBodyClass img {
+        cursor: pointer;
+    }
+    .gnewtonCareerBodyClass table{
+        border-collapse: collapse;
+        table-layout: fixed;
+        width: 100%;
+    }
+    #gnewtonCareerBody form input,#gnewtonCareerBody form textarea,#gnewtonCareerBody form select,.non-form-input{
+        margin: 0px;
+        padding: 0;
+        float: none;
+    }
+    .gnewtonImgArrow{
+        text-decoration: none;
+        border: 0px solid #ffffff;
+        display:inline;
+    }
+
+    #gnewtonCareerHome .gnewtonJobFilter .gnewtonComboSearch .gnewtonKeywordInput {
+        width:235px;
+        height: 32px;
+        border-radius: 2px;
+        border: solid 1px #ccd3d8;
+        padding: 0 5px;
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+    }
+
+    .gnewtonComboSearch {
+        padding:0 9px 0 0;
+    }
+    .gnewtonNode{
+        display: list-item;
+        margin: 0px;
+        list-style-type:none;
+    }
+    .gnewtonTest{
+        margin:0;
+        padding: 0;
+    }
+
+    .gnewtonJobLink, .gnewtonJobNode{
+        text-align: left;
+        padding-right: 6px;
+        text-overflow: ellipsis;
+        overflow-x: hidden;
+    }
+    .gnewtonJobLink a, .gnewtonJobList a, .gnewtonCareerGroupRowClass .gnewtonCareerGroupJobTitleClass a {
+        display: inline;
+    }
+    .gnewtonJobLocation {
+        text-align: right;
+        width: 30%;
+        overflow: hidden;
+        white-space: nowrap;
+        -ms-text-overflow: ellipsis;
+        text-overflow: ellipsis;
+    }
+
+    #gnewtonCareerBody div.gnewtonBlueBtn {
+        height:15px;
+        padding: 7px 10px 8px;
+    }
+
+    #gnewtonCareerBody div.gnewtonSearchBtnClass {
+        line-height: 15px;
+    }
+
+    .gnewtonLocationClass {
+        width:auto;
+    }
+    .gnewtonStateClass {
+        width:auto;
+    }
+    .gnewtonCityClass {
+        width:auto;
+    }
+    .gnewtonHidden {
+        display: none;
+    }
+    .gnewtonDepartmentClass, .gnewtonLocationClass, .gnewtonStateClass, .gnewtonCityClass, .gnewtonZipCodeClass {
+        height: 30px;
+        width: 120px;
+        border: solid 1px #ccd3d8;
+        border-radius: 2px;
+        color: #4f4e59;
+        font-size: 12px;
+        line-height: 14px;
+    }
+    #gnewtonDepartment{
+        width: 120px;
+    }
+    .gnewtonJobList{
+        margin: 0;
+        padding: 0;
+    }
+
+    .gnewtonCareerBodyClass table.gnewtonJobFilter{
+        margin-bottom: 21px;
+        width: auto;
+    }
+    #gnewtonCareerBody .gnewtonJobListWithLocation .gnewtonColumnHeaders th{
+        padding-bottom: 6px;
+        font-weight: bold;
+    }
+
+    #gnewtonGeneric > td{
+        padding-top: 12px;
+    }
+
+
+/*Group By Department*/
+    .gnewtonCategoryBar{
+        font-size: 14px;
+        cursor: pointer;
+    }
+    .gnewtonUlTag{
+        padding: 6px 0 0 15px;
+        cursor: pointer;
+    }
+    .gnewtonDefault{
+        margin-bottom: 14px;
+        cursor: pointer;
+        position: relative;
+    }
+    .gnewtonDefault svg{
+        width: 10px;
+        height: 10px;
+        stroke-width: 2px;
+    }
+    .gnewtonDefault.expanded svg line.horizontal{
+        display: none;
+    }
+
+/* EXPANDED - Group By Department*/
+    .gnewtonCareerGroupHeaderClass {
+        font-size: 16px;
+        margin-top: 21px;
+        overflow: hidden;
+    }
+    .gnewtonCareerGroupRowClass {
+        flex-wrap: nowrap;
+        flex-flow: row;
+
+        display: -webkit-box;
+        display: -moz-box;
+        display: -ms-flexbox;
+        display: -webkit-flex;
+        display: flex;
+
+        -webkit-flex-flow: row;
+        justify-content: space-around;
+        margin-top: 2px;
+    }
+    .gnewtonCareerGroupHeaderClass:first-child{
+        margin: 0;
+    }
+    .gnewtonCareerGroupJobTitleClass {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding-right: 6px;
+    }
+    .gnewtonCareerGroupJobDescriptionClass {
+        -webkit-flex: 1 1 100px;
+        flex: 1 1 100px;
+        min-width: 105px;
+        text-align: right;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @media (max-width: 600px) {
+        #gnewtonDepartmentCell, #gnewtonLocationCell, #gnewtonCityCell{
+            display: none;
+        }
+        #gnewtonSearchButtonCell{
+            width: 70px;
+        }
+        .gnewtonKeywordInput{
+            width: 100%;
+        }
+        .gnewtonJobFilter{
+            width: 100% !important;
+        }
+        .gnewtonJobLocation {
+            width: 110px;
+        }
+    }
+
+    .gnewtonSortByJob {
+        float: left;
+        margin-bottom: 21px;
+        cursor: pointer;
+        line-height: normal;
+    }
+
+    .gnewtonSortByLocationOrDepartment {
+        float: right;
+        margin-bottom: 21px;
+        cursor: pointer;
+    }
+
+    .arrow-btn {
+        float: right;
+        margin-top: 4px;
+        margin-left: 8px;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+    }
+    
+    .arrow-up {
+        border-bottom: 5px solid #3498DB;
+    }
+
+    .arrow-up-disable {
+        border-bottom: 5px solid #ccd3d8;
+    }
+
+    .arrow-down {
+        border-top: 5px solid #3498DB;
+    }
+
+    .arrow-down-disable {
+        border-top: 5px solid #ccd3d8;
+    }
+</style>
+
+
+
+
+<div id = "gnewtonCareerBody" class="gnewtonCareerBodyClass">
+    <div id="gnewtonLandingArea" class="gnewtonLandingAreaClass">
+        
+    </div>
+    <form name="candidateHome" method="GET" action="https://recruitingbypaycor.com/career/CareerHomeSearch.action">
+        <input type="hidden" id="isMobileDevice" name="isMobileDevice" value="null"/>
+        <input type='hidden' name='sortField' id='sortField' value='jobTitle'/>
+        <input type='hidden' name='descend' id='descend' value='false'/>
+        <input type='hidden' name='sortFieldSecond' id='sortFieldSecond' value=''/>
+        <input type='hidden' name='descendSecond' id='descendSecond' value='false'/>
+        <input type='hidden' name='clickField' id='clickField' value=''/>
+        <input type="hidden" name="_csrf" value=""/>
+        <input type="hidden" name="clientId" value="8a37b2194de6c673014df966a70801f5"/>
+        <input type="hidden" name="showAllJobs" id="showAllJobs" value=""/>
+        <input type="hidden" name="internal" value="false"/>
+        <input type="hidden" name="key" value=""/>
+        <input type="hidden" name="fromAggregate" value="false"/>
+        <table id="gnewtonCareerHome">
+            
+            
+                
+                
+                    
+
+
+<tr>
+    <td>
+        <table>
+            
+                <tr>
+                    <th>
+                        <div class="gnewtonSortByJob" onclick="formSubmitToSort('candidateHome', 'jobTitle', 'location', 'jobTitle')">
+                            <a>Job</a>
+                            
+                            
+                                
+                                
+                                    <div class="arrow-btn arrow-up"></div>
+                                
+                            
+                        </div>    
+                    </th>
+                    <th>
+                        <div class="gnewtonSortByLocationOrDepartment" onclick="formSubmitToSort('candidateHome', 'location', 'jobTitle', 'location')">
+                            <a>Location</a>
+                            
+                            
+                                
+                                
+                                    <div class="arrow-btn arrow-up-disable"></div>
+                                
+                            
+                        </div>   
+                    </th>
+                </tr>
+            
+            
+                <tr>
+                    <td class="gnewtonJobLink">
+                        <a href="https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a37b2194de6c673014df966a70801f5&id=8a78859ea064211b01a08be71d2f39b9&source=&lang=en">Information Specialist</a>
+                        
+                    </td>
+                    <td class="gnewtonJobLocation" nowrap="nowrap">
+                        
+                        Jennings, FL
+                    </td>
+                </tr>
+            
+                <tr>
+                    <td class="gnewtonJobLink">
+                        <a href="https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a37b2194de6c673014df966a70801f5&id=8a78879e9eb34c2a019ef51e986c71e6&source=&lang=en">Information Specialist</a>
+                        
+                    </td>
+                    <td class="gnewtonJobLocation" nowrap="nowrap">
+                        
+                        Pensacola, FL
+                    </td>
+                </tr>
+            
+        </table>
+    </td>
+</tr>
+
+                
+                
+                
+                
+                
+                
+                
+                
+            
+            
+            
+            
+            <tr>
+                <td>
+                    
+
+
+
+  <div id="gnewtonLogo" class="gnewtonLogoClass">
+    <div class="newton_logo">
+        <div>powered by</div>
+        <a href="https://www.paycor.com/recruiting-software" target="_blank">
+            <img src="https://hcm.paycor.com/pds/logo/corporate/official-paycor-logo-vert.png" alt="Paycor Logo" id="logo">
+        </a>
+    </div>
+  </div>
+
+
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+
+
+ 
+
+
+
+
+
+
+<!-- End of Main Content Area -->
+
+
+
+
+
+    <!-- Begin Custom Footer -->
+
+
+
+</div><!-- col-lg -->
+
+
+<div id="footerwrap">
+
+<div class="container">
+
+<a href="https://www.linkedin.com/company/visit-florida/" target="_blank"><i class="fa fa-linkedin-square" style="font-size:36px"></i> </a>
+
+  <h4>VISIT FLORIDA | 850.488.5607</h4>
+
+</div>
+
+</div>
+
+</div><!--/fullcontainer-->
+
+</body>
+
+</html>
+
+
+<!-- End Custom Footer -->
+
+
+
