@@ -8,6 +8,7 @@ from indexer.connectors.ashby import AshbyConnector
 from indexer.connectors.avature import AvatureConnector
 from indexer.connectors.bamboohr import BambooHRConnector
 from indexer.connectors.base import Connector, SourceRef
+from indexer.connectors.brassring import BrassRingConnector
 from indexer.connectors.breezy import BreezyConnector
 from indexer.connectors.careerplug import CareerPlugConnector
 from indexer.connectors.comeet import ComeetConnector
@@ -117,6 +118,7 @@ CONNECTORS: dict[str, Connector] = {
         RivalConnector(),
         PaycorConnector(),
         TalentReefConnector(),
+        BrassRingConnector(),
         HireBridgeConnector(),
         KulaConnector(),
         FirstStageConnector(),

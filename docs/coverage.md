@@ -1,8 +1,8 @@
 # Coverage checklist
 
-Exported from the index by `indexer export-checklist` on 2026-11-22 14:39 UTC. Per platform: its status (from its docs page), sources, sources with a successful run, the last successful run, open jobs indexed, and up to three live examples. Every platform's page in `docs/connectors/` says what was verified and what wasn't.
+Exported from the index by `indexer export-checklist` on 2026-11-22 15:29 UTC. Per platform: its status (from its docs page), sources, sources with a successful run, the last successful run, open jobs indexed, and up to three live examples. Every platform's page in `docs/connectors/` says what was verified and what wasn't.
 
-**34 of 78 platforms** have three or more sources with a successful run; 15 more have one or two. 2,094 active sources, 73,741 open jobs.
+**34 of 78 platforms** have three or more sources with a successful run; 15 more have one or two. 2,135 active sources, 76,965 open jobs.
 
 ## Group A1: public JSON or feed
 
@@ -31,12 +31,12 @@ Exported from the index by `indexer export-checklist` on 2026-11-22 14:39 UTC. P
 | --- | --- | --- | --- | --- | --- |
 | [BambooHR](connectors/bamboohr.md) | Building | 50 (50) | 2026-11-22 | 283 | `swoyfc` (32), `rclc` (19), `seeds` (15) |
 | [JazzHR](connectors/jazzhr.md) | Building | 50 (50) | 2026-11-22 | 980 | `aoglobelifebrittmarieyarian` (330), `fitspr` (112), `foxconnggroup` (104) |
-| [UltiPro (UKG)](connectors/ultipro.md) | Building | 50 (17) | 2026-11-22 | 738 | `recruiting2.ultipro.com/sal1016salo/3347ce03-ba60-4bdc-8af2-26369c80b18f` (425), `recruiting.ultipro.ca/pro5002propa/db2f54bf-5114-45e8-b4b7-6f69f750ad6a` (79), `recruiting.ultipro.com/gci1000gci/09636f6c-2fa1-4a76-adb9-57dea469416b` (58) |
-| [Eightfold AI](connectors/eightfold.md) | Building | 56 (13) | 2026-11-22 | 4,443 | `morganstanley.eightfold.ai` (1,137), `jhu.eightfold.ai/jhu.edu` (604), `premierhealth.eightfold.ai` (599) |
-| [Oracle Recruiting](connectors/oracle.md) | Building | 50 (44) | 2026-11-22 | 5,568 | `eiqg.fa.us2.oraclecloud.com/cx_1` (2,341), `edmn.fa.us2.oraclecloud.com/cx_1` (1,210), `ejta.fa.us6.oraclecloud.com/cx_2001` (286) |
+| [UltiPro (UKG)](connectors/ultipro.md) | Building | 50 (19) | 2026-11-22 | 749 | `recruiting2.ultipro.com/sal1016salo/3347ce03-ba60-4bdc-8af2-26369c80b18f` (425), `recruiting.ultipro.ca/pro5002propa/db2f54bf-5114-45e8-b4b7-6f69f750ad6a` (79), `recruiting.ultipro.com/gci1000gci/09636f6c-2fa1-4a76-adb9-57dea469416b` (58) |
+| [Eightfold AI](connectors/eightfold.md) | Building | 56 (16) | 2026-11-22 | 5,179 | `morganstanley.eightfold.ai` (1,137), `jhu.eightfold.ai/jhu.edu` (604), `premierhealth.eightfold.ai` (599) |
+| [Oracle Recruiting](connectors/oracle.md) | Building | 50 (46) | 2026-11-22 | 7,495 | `eiqg.fa.us2.oraclecloud.com/cx_1` (2,341), `edmn.fa.us2.oraclecloud.com/cx_1` (1,210), `ibspjb.fa.ocs.oraclecloud.com/cx` (1,181) |
 | [SAP SuccessFactors](connectors/successfactors.md) | Building | 65 (65) | 2026-11-22 | 14,327 | `apply.checkers.com` (6,307), `jobs.gxo.com` (1,329), `tuyendung.vpbank.com.vn` (761) |
 | [CSOD](connectors/csod.md) | Building | 50 (50) | 2026-11-22 | 8,952 | `mcdonalds/1` (5,352), `chedrauiusa/19` (1,189), `hella/3` (479) |
-| [Phenom People](connectors/phenom.md) | Building | 50 (11) | 2026-11-22 | 4,710 | `jobs.pfchangs.com/us/en` (1,230), `careers.cadilapharma.com/in/en` (986), `orange.jobs/gb/en` (875) |
+| [Phenom People](connectors/phenom.md) | Building | 50 (12) | 2026-11-22 | 5,035 | `jobs.pfchangs.com/us/en` (1,230), `careers.cadilapharma.com/in/en` (986), `orange.jobs/gb/en` (875) |
 | [Paycom](connectors/paycom.md) | Building | 50 (25) | 2026-11-22 | 505 | `eb82070c6aa6915265efa8fb2591dd70` (90), `54c3affbc2eae6ffb4d91586e4bdbbb6` (74), `5810f11165b024d2e7233dbd72f314b4` (51) |
 | [Paylocity](connectors/paylocity.md) | Building | 50 (50) | 2026-11-22 | 1,259 | `7fc41a6e-848a-4a03-989b-deb9a4c28f27` (593), `c8c66607-b052-4fa9-8f60-fa7b58f9f077` (193), `14724750-0d96-417c-acb1-743bcf1738b7` (70) |
 | [ADP](connectors/adp.md) | Building | 50 (20) | 2026-11-22 | 156 | `0d59d750-7861-4c2e-92f4-c7da49dd100a/19000101_000001` (19), `3fe15c4a-23fd-4aec-9918-58ce2e03eeec/19000101_000001` (18), `17aa709f-d22c-4d28-8c32-567d73bb7c5a/19000101_000001` (16) |
@@ -44,7 +44,7 @@ Exported from the index by `indexer export-checklist` on 2026-11-22 14:39 UTC. P
 | [Jobvite](connectors/jobvite.md) | Building | 50 (49) | 2026-11-22 | 1,634 | `nutanix` (233), `vitaminworld` (207), `ayrwellness` (171) |
 | [PageUp](connectors/pageup.md) | Building | 50 (50) | 2026-11-22 | 5,728 | `674/cw/en-us` (717), `782/cw/en-us` (481), `889/cw/en` (408) |
 | [Taleo](connectors/taleo.md) | Building | 50 (50) | 2026-11-22 | 2,570 | `phe01/tillclot/118` (416), `phg02/bvhs/40` (354), `phe01/basesolu/1` (224) |
-| [Avature](connectors/avature.md) | Partial | 29 (6) | 2026-11-22 | 530 | `bloomberg.avature.net/careers` (327), `cdcn.avature.net/careers` (133), `broadinstitute.avature.net/careers` (34) |
+| [Avature](connectors/avature.md) | Partial | 29 (7) | 2026-11-22 | 755 | `bloomberg.avature.net/careers` (327), `talent.stjude.org/careers` (225), `cdcn.avature.net/careers` (133) |
 
 ## Group B: endpoint leads only
 
@@ -52,7 +52,7 @@ Exported from the index by `indexer export-checklist` on 2026-11-22 14:39 UTC. P
 | --- | --- | --- | --- | --- | --- |
 | [ApplicantPro](connectors/applicantpro.md) | Building | 50 (1) | 2026-11-22 | 5 | `banddfoods` (5) |
 | [iSolvedHire](connectors/isolvedhire.md) | building | 50 (1) | 2026-11-22 | 4 | `a1roofingny` (4) |
-| [BrassRing](connectors/brassring.md) | Building | 0 (0) | never | 0 | none yet |
+| [BrassRing](connectors/brassring.md) | Building | 41 (0) | never | 0 | none yet |
 | [CareerPlug](connectors/careerplug.md) | Building | 0 (0) | never | 0 | none yet |
 | [Comeet](connectors/comeet.md) | Building | 50 (1) | 2026-11-22 | 5 | `jvp/35.00e` (5) |
 | [Dover](connectors/dover.md) | Building | 50 (1) | 2026-11-22 | 5 | `dover` (5) |

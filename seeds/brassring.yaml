@@ -1,0 +1,127 @@
+# BrassRing employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: brassring
+sources:
+  - identifier: "25103/5042"  # 50 jobs
+    company_name: "Fairfax County Public Schools"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25103&siteid=5042"
+  - identifier: "82/5197"  # 12 jobs
+    company_name: "Westat"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=82&siteid=5197"
+  - identifier: "25752/5541"  # 50 jobs
+    company_name: "University of Kansas"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25752&siteid=5541"
+  - identifier: "455/185"  # 50 jobs
+    company_name: "Transformco"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=455&siteid=185"
+  - identifier: "25813/5178"  # 11 jobs
+    company_name: "Corporate Careers"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25813&siteid=5178"
+  - identifier: "25806/5759"  # 20 jobs
+    company_name: "Careers at Teichert"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25806&siteid=5759"
+  - identifier: "25539/5313"  # 54 jobs
+    company_name: "General Atomics and Affiliated Companies"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25539&siteid=5313"
+  - identifier: "25752/5539"  # 29 jobs
+    company_name: "University of Kansas"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25752&siteid=5539"
+  - identifier: "25806/5117"  # 20 jobs
+    company_name: "Careers at Teichert"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25806&siteid=5117"
+  - identifier: "25949/5707"  # 50 jobs
+    company_name: "Helzberg"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25949&siteid=5707"
+  - identifier: "25137/5371"  # 50 jobs
+    company_name: "Stantec"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25137&siteid=5371"
+  - identifier: "25752/5542"  # 50 jobs
+    company_name: "University of Kansas"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25752&siteid=5542"
+  - identifier: "25416/6007"  # 50 jobs
+    company_name: "Archer Daniels Midland"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25416&siteid=6007"
+  - identifier: "16030/6100"  # 71 jobs
+    company_name: "MSCCN"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=16030&siteid=6100"
+  - identifier: "16030/6098"  # 50 jobs
+    company_name: "MSCCN"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=16030&siteid=6098"
+  - identifier: "25965/5169"  # 50 jobs
+    company_name: "Wildlife Conservation Society"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25965&siteid=5169"
+  - identifier: "25940/5203"  # 50 jobs
+    company_name: "Highland Hospital"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25940&siteid=5203"
+  - identifier: "16030/6091"  # 50 jobs
+    company_name: "MSCCN"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=16030&siteid=6091"
+  - identifier: "25519/5215"  # 51 jobs
+    company_name: "American Greetings Corporation"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25519&siteid=5215"
+  - identifier: "25103/5041"  # 14 jobs
+    company_name: "Fairfax County Public Schools"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25103&siteid=5041"
+  - identifier: "25539/5310"  # 45 jobs
+    company_name: "General Atomics and Affiliated Companies"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25539&siteid=5310"
+  - identifier: "25416/5429"  # 50 jobs
+    company_name: "Archer Daniels Midland"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25416&siteid=5429"
+  - identifier: "368/5205"  # 50 jobs
+    company_name: "Boston Childrens Hospital"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=368&siteid=5205"
+  - identifier: "25790/5083"  # 50 jobs
+    company_name: "UnityPoint Health-Meriter"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25790&siteid=5083"
+  - identifier: "25103/5019"  # 50 jobs
+    company_name: "Fairfax County Public Schools"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25103&siteid=5019"
+  - identifier: "455/256"  # 50 jobs
+    company_name: "Transformco"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=455&siteid=256"
+  - identifier: "25137/5221"  # 50 jobs
+    company_name: "Stantec"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25137&siteid=5221"
+  - identifier: "25416/5998"  # 50 jobs
+    company_name: "Archer Daniels Midland"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25416&siteid=5998"
+  - identifier: "25872/5513"  # 22 jobs
+    company_name: "Hexagon Geosystems"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25872&siteid=5513"
+  - identifier: "25632/5649"  # 65 jobs
+    company_name: "Best Buy"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25632&siteid=5649"
+  - identifier: "25940/5204"  # 50 jobs
+    company_name: "Highland Hospital"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25940&siteid=5204"
+  - identifier: "25965/5168"  # 50 jobs
+    company_name: "Wildlife Conservation Society"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25965&siteid=5168"
+  - identifier: "25103/5415"  # 50 jobs
+    company_name: "Fairfax County Public Schools"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25103&siteid=5415"
+  - identifier: "25539/5311"  # 50 jobs
+    company_name: "General Atomics and Affiliated Companies"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25539&siteid=5311"
+  - identifier: "25771/5403"  # 70 jobs
+    company_name: "BAE Systems"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25771&siteid=5403"
+  - identifier: "25667/5418"  # 13 jobs
+    company_name: "HCL Technologies"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25667&siteid=5418"
+  - identifier: "25633/5439"  # 53 jobs
+    company_name: "Infosys"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25633&siteid=5439"
+  - identifier: "368/5874"  # 20 jobs
+    company_name: "Boston Childrens Hospital"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=368&siteid=5874"
+  - identifier: "25539/5757"  # 25 jobs
+    company_name: "General Atomics and Affiliated Companies"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25539&siteid=5757"
+  - identifier: "25790/5084"  # 50 jobs
+    company_name: "Meriter"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=25790&siteid=5084"
+  - identifier: "16030/6090"  # 77 jobs
+    company_name: "MSCCN"
+    url: "https://sjobs.brassring.com/TGnewUI/Search/Home/Home?partnerid=16030&siteid=6090"
