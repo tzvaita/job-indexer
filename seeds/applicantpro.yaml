@@ -1,0 +1,154 @@
+# ApplicantPro employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: applicantpro
+sources:
+  - identifier: "utahhousingcorp"  # 2 jobs
+    company_name: "utahhousingcorp"
+    url: "https://utahhousingcorp.applicantpro.com/jobs"
+  - identifier: "mapcommunications"  # 3 jobs
+    company_name: "mapcommunications"
+    url: "https://mapcommunications.applicantpro.com/jobs"
+  - identifier: "galtaero"  # 8 jobs
+    company_name: "galtaero"
+    url: "https://galtaero.applicantpro.com/jobs"
+  - identifier: "sportadvisory"  # 159 jobs
+    company_name: "sportadvisory"
+    url: "https://sportadvisory.applicantpro.com/jobs"
+  - identifier: "merjent"  # 21 jobs
+    company_name: "merjent"
+    url: "https://merjent.applicantpro.com/jobs"
+  - identifier: "retlif"  # 1 jobs
+    company_name: "retlif"
+    url: "https://retlif.applicantpro.com/jobs"
+  - identifier: "dtb"  # 15 jobs
+    company_name: "dtb"
+    url: "https://dtb.applicantpro.com/jobs"
+  - identifier: "matric"  # 6 jobs
+    company_name: "matric"
+    url: "https://matric.applicantpro.com/jobs"
+  - identifier: "burienwa"  # 3 jobs
+    company_name: "burienwa"
+    url: "https://burienwa.applicantpro.com/jobs"
+  - identifier: "resourcerenew"  # 5 jobs
+    company_name: "resourcerenew"
+    url: "https://resourcerenew.applicantpro.com/jobs"
+  - identifier: "noengwks"  # 1 jobs
+    company_name: "noengwks"
+    url: "https://noengwks.applicantpro.com/jobs"
+  - identifier: "niagara"  # 25 jobs
+    company_name: "niagara"
+    url: "https://niagara.applicantpro.com/jobs"
+  - identifier: "missiondrivenresearch"  # 31 jobs
+    company_name: "missiondrivenresearch"
+    url: "https://missiondrivenresearch.applicantpro.com/jobs"
+  - identifier: "northernclearing"  # 64 jobs
+    company_name: "northernclearing"
+    url: "https://northernclearing.applicantpro.com/jobs"
+  - identifier: "southogdencity"  # 2 jobs
+    company_name: "southogdencity"
+    url: "https://southogdencity.applicantpro.com/jobs"
+  - identifier: "uhgc"  # 7 jobs
+    company_name: "uhgc"
+    url: "https://uhgc.applicantpro.com/jobs"
+  - identifier: "amblermetals"  # 4 jobs
+    company_name: "amblermetals"
+    url: "https://amblermetals.applicantpro.com/jobs"
+  - identifier: "castla"  # 5 jobs
+    company_name: "castla"
+    url: "https://castla.applicantpro.com/jobs"
+  - identifier: "ergoncareers"  # 39 jobs
+    company_name: "ergoncareers"
+    url: "https://ergoncareers.applicantpro.com/jobs"
+  - identifier: "craftpattern"  # 6 jobs
+    company_name: "craftpattern"
+    url: "https://craftpattern.applicantpro.com/jobs"
+  - identifier: "wcpeds"  # 1 jobs
+    company_name: "wcpeds"
+    url: "https://wcpeds.applicantpro.com/jobs"
+  - identifier: "draperinc"  # 1 jobs
+    company_name: "draperinc"
+    url: "https://draperinc.applicantpro.com/jobs"
+  - identifier: "kenaitze"  # 58 jobs
+    company_name: "kenaitze"
+    url: "https://kenaitze.applicantpro.com/jobs"
+  - identifier: "beekindaba"  # 15 jobs
+    company_name: "beekindaba"
+    url: "https://beekindaba.applicantpro.com/jobs"
+  - identifier: "primetechint"  # 24 jobs
+    company_name: "primetechint"
+    url: "https://primetechint.applicantpro.com/jobs"
+  - identifier: "highlandroofingcompany"  # 7 jobs
+    company_name: "highlandroofingcompany"
+    url: "https://highlandroofingcompany.applicantpro.com/jobs"
+  - identifier: "adriandominicans"  # 2 jobs
+    company_name: "adriandominicans"
+    url: "https://adriandominicans.applicantpro.com/jobs"
+  - identifier: "deborahsplace"  # 4 jobs
+    company_name: "deborahsplace"
+    url: "https://deborahsplace.applicantpro.com/jobs"
+  - identifier: "ucitymo"  # 14 jobs
+    company_name: "ucitymo"
+    url: "https://ucitymo.applicantpro.com/jobs"
+  - identifier: "cityofrochelle"  # 4 jobs
+    company_name: "cityofrochelle"
+    url: "https://cityofrochelle.applicantpro.com/jobs"
+  - identifier: "firstchicagoinsurance"  # 64 jobs
+    company_name: "firstchicagoinsurance"
+    url: "https://firstchicagoinsurance.applicantpro.com/jobs"
+  - identifier: "yvea"  # 2 jobs
+    company_name: "yvea"
+    url: "https://yvea.applicantpro.com/jobs"
+  - identifier: "trailersdirectexpress"  # 1 jobs
+    company_name: "trailersdirectexpress"
+    url: "https://trailersdirectexpress.applicantpro.com/jobs"
+  - identifier: "pridgeonandclay"  # 21 jobs
+    company_name: "pridgeonandclay"
+    url: "https://pridgeonandclay.applicantpro.com/jobs"
+  - identifier: "cuw"  # 28 jobs
+    company_name: "cuw"
+    url: "https://cuw.applicantpro.com/jobs"
+  - identifier: "sapcenteratsanjose"  # 3 jobs
+    company_name: "sapcenteratsanjose"
+    url: "https://sapcenteratsanjose.applicantpro.com/jobs"
+  - identifier: "lobelfinancial"  # 2 jobs
+    company_name: "lobelfinancial"
+    url: "https://lobelfinancial.applicantpro.com/jobs"
+  - identifier: "envelopgroup"  # 44 jobs
+    company_name: "envelopgroup"
+    url: "https://envelopgroup.applicantpro.com/jobs"
+  - identifier: "perfectioncommercialservicesinc"  # 15 jobs
+    company_name: "perfectioncommercialservicesinc"
+    url: "https://perfectioncommercialservicesinc.applicantpro.com/jobs"
+  - identifier: "azhumane"  # 16 jobs
+    company_name: "azhumane"
+    url: "https://azhumane.applicantpro.com/jobs"
+  - identifier: "starkmhar"  # 2 jobs
+    company_name: "starkmhar"
+    url: "https://starkmhar.applicantpro.com/jobs"
+  - identifier: "eqm"  # 8 jobs
+    company_name: "eqm"
+    url: "https://eqm.applicantpro.com/jobs"
+  - identifier: "globalinformation"  # 42 jobs
+    company_name: "globalinformation"
+    url: "https://globalinformation.applicantpro.com/jobs"
+  - identifier: "jgslifecare"  # 11 jobs
+    company_name: "jgslifecare"
+    url: "https://jgslifecare.applicantpro.com/jobs"
+  - identifier: "strittmatterwealth"  # 9 jobs
+    company_name: "strittmatterwealth"
+    url: "https://strittmatterwealth.applicantpro.com/jobs"
+  - identifier: "sunsetautogroup"  # 17 jobs
+    company_name: "sunsetautogroup"
+    url: "https://sunsetautogroup.applicantpro.com/jobs"
+  - identifier: "airbusspaceanddefense"  # 44 jobs
+    company_name: "airbusspaceanddefense"
+    url: "https://airbusspaceanddefense.applicantpro.com/jobs"
+  - identifier: "banddfoods"  # 5 jobs
+    company_name: "banddfoods"
+    url: "https://banddfoods.applicantpro.com/jobs"
+  - identifier: "als"  # 1 jobs
+    company_name: "als"
+    url: "https://als.applicantpro.com/jobs"
+  - identifier: "summitgolfbrands"  # 7 jobs
+    company_name: "summitgolfbrands"
+    url: "https://summitgolfbrands.applicantpro.com/jobs"

@@ -1,0 +1,154 @@
+# iSolvedHire employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: isolvedhire
+sources:
+  - identifier: "berkshireeast"  # 15 jobs
+    company_name: "berkshireeast"
+    url: "https://berkshireeast.isolvedhire.com/jobs"
+  - identifier: "nwcoffeeaz"  # 2 jobs
+    company_name: "nwcoffeeaz"
+    url: "https://nwcoffeeaz.isolvedhire.com/jobs"
+  - identifier: "nirainc"  # 11 jobs
+    company_name: "nirainc"
+    url: "https://nirainc.isolvedhire.com/jobs"
+  - identifier: "santehealth"  # 13 jobs
+    company_name: "santehealth"
+    url: "https://santehealth.isolvedhire.com/jobs"
+  - identifier: "gatewayregional"  # 68 jobs
+    company_name: "gatewayregional"
+    url: "https://gatewayregional.isolvedhire.com/jobs"
+  - identifier: "courageouskids"  # 4 jobs
+    company_name: "courageouskids"
+    url: "https://courageouskids.isolvedhire.com/jobs"
+  - identifier: "aboveandbeyonddelivery"  # 6 jobs
+    company_name: "aboveandbeyonddelivery"
+    url: "https://aboveandbeyonddelivery.isolvedhire.com/jobs"
+  - identifier: "immigrantjustice"  # 7 jobs
+    company_name: "immigrantjustice"
+    url: "https://immigrantjustice.isolvedhire.com/jobs"
+  - identifier: "cascademfgco"  # 5 jobs
+    company_name: "cascademfgco"
+    url: "https://cascademfgco.isolvedhire.com/jobs"
+  - identifier: "capitolhomehealthcare"  # 39 jobs
+    company_name: "capitolhomehealthcare"
+    url: "https://capitolhomehealthcare.isolvedhire.com/jobs"
+  - identifier: "firebirdmotorsports"  # 3 jobs
+    company_name: "firebirdmotorsports"
+    url: "https://firebirdmotorsports.isolvedhire.com/jobs"
+  - identifier: "carolinafoodsinc"  # 7 jobs
+    company_name: "carolinafoodsinc"
+    url: "https://carolinafoodsinc.isolvedhire.com/jobs"
+  - identifier: "apexentertainment"  # 29 jobs
+    company_name: "apexentertainment"
+    url: "https://apexentertainment.isolvedhire.com/jobs"
+  - identifier: "wovenlegal"  # 6 jobs
+    company_name: "wovenlegal"
+    url: "https://wovenlegal.isolvedhire.com/jobs"
+  - identifier: "3brothersrestaurants"  # 45 jobs
+    company_name: "3brothersrestaurants"
+    url: "https://3brothersrestaurants.isolvedhire.com/jobs"
+  - identifier: "episcopalacademy"  # 10 jobs
+    company_name: "episcopalacademy"
+    url: "https://episcopalacademy.isolvedhire.com/jobs"
+  - identifier: "plumbsupply"  # 2 jobs
+    company_name: "plumbsupply"
+    url: "https://plumbsupply.isolvedhire.com/jobs"
+  - identifier: "cchci"  # 15 jobs
+    company_name: "cchci"
+    url: "https://cchci.isolvedhire.com/jobs"
+  - identifier: "avissgf"  # 3 jobs
+    company_name: "avissgf"
+    url: "https://avissgf.isolvedhire.com/jobs"
+  - identifier: "confires"  # 4 jobs
+    company_name: "confires"
+    url: "https://confires.isolvedhire.com/jobs"
+  - identifier: "plasticingenuity"  # 17 jobs
+    company_name: "plasticingenuity"
+    url: "https://plasticingenuity.isolvedhire.com/jobs"
+  - identifier: "americanhomedesign"  # 59 jobs
+    company_name: "americanhomedesign"
+    url: "https://americanhomedesign.isolvedhire.com/jobs"
+  - identifier: "bairdholm"  # 6 jobs
+    company_name: "bairdholm"
+    url: "https://bairdholm.isolvedhire.com/jobs"
+  - identifier: "sunvalleyacademy"  # 18 jobs
+    company_name: "sunvalleyacademy"
+    url: "https://sunvalleyacademy.isolvedhire.com/jobs"
+  - identifier: "liacars"  # 94 jobs
+    company_name: "liacars"
+    url: "https://liacars.isolvedhire.com/jobs"
+  - identifier: "honeoyefallsmarketplace"  # 11 jobs
+    company_name: "honeoyefallsmarketplace"
+    url: "https://honeoyefallsmarketplace.isolvedhire.com/jobs"
+  - identifier: "interceptyouth"  # 39 jobs
+    company_name: "interceptyouth"
+    url: "https://interceptyouth.isolvedhire.com/jobs"
+  - identifier: "mputmarcospizza"  # 86 jobs
+    company_name: "mputmarcospizza"
+    url: "https://mputmarcospizza.isolvedhire.com/jobs"
+  - identifier: "acyraz"  # 3 jobs
+    company_name: "acyraz"
+    url: "https://acyraz.isolvedhire.com/jobs"
+  - identifier: "myaegis"  # 21 jobs
+    company_name: "myaegis"
+    url: "https://myaegis.isolvedhire.com/jobs"
+  - identifier: "aboutyouinhomeseniorcare"  # 22 jobs
+    company_name: "aboutyouinhomeseniorcare"
+    url: "https://aboutyouinhomeseniorcare.isolvedhire.com/jobs"
+  - identifier: "ethoscannabis"  # 3 jobs
+    company_name: "ethoscannabis"
+    url: "https://ethoscannabis.isolvedhire.com/jobs"
+  - identifier: "popeyeslegacychicken"  # 52 jobs
+    company_name: "popeyeslegacychicken"
+    url: "https://popeyeslegacychicken.isolvedhire.com/jobs"
+  - identifier: "lakecountyohio"  # 3 jobs
+    company_name: "lakecountyohio"
+    url: "https://lakecountyohio.isolvedhire.com/jobs"
+  - identifier: "a1roofingny"  # 5 jobs
+    company_name: "a1roofingny"
+    url: "https://a1roofingny.isolvedhire.com/jobs"
+  - identifier: "folinoestate"  # 4 jobs
+    company_name: "folinoestate"
+    url: "https://folinoestate.isolvedhire.com/jobs"
+  - identifier: "baldwinschool"  # 9 jobs
+    company_name: "baldwinschool"
+    url: "https://baldwinschool.isolvedhire.com/jobs"
+  - identifier: "corvidtec"  # 37 jobs
+    company_name: "corvidtec"
+    url: "https://corvidtec.isolvedhire.com/jobs"
+  - identifier: "talonairjets"  # 10 jobs
+    company_name: "talonairjets"
+    url: "https://talonairjets.isolvedhire.com/jobs"
+  - identifier: "benchdogs"  # 1 jobs
+    company_name: "benchdogs"
+    url: "https://benchdogs.isolvedhire.com/jobs"
+  - identifier: "johnnyseeds"  # 7 jobs
+    company_name: "johnnyseeds"
+    url: "https://johnnyseeds.isolvedhire.com/jobs"
+  - identifier: "edtmgt"  # 11 jobs
+    company_name: "edtmgt"
+    url: "https://edtmgt.isolvedhire.com/jobs"
+  - identifier: "stonebriarautoservices"  # 194 jobs
+    company_name: "stonebriarautoservices"
+    url: "https://stonebriarautoservices.isolvedhire.com/jobs"
+  - identifier: "catamountski"  # 21 jobs
+    company_name: "catamountski"
+    url: "https://catamountski.isolvedhire.com/jobs"
+  - identifier: "ecountybank"  # 5 jobs
+    company_name: "ecountybank"
+    url: "https://ecountybank.isolvedhire.com/jobs"
+  - identifier: "usna"  # 5 jobs
+    company_name: "usna"
+    url: "https://usna.isolvedhire.com/jobs"
+  - identifier: "criadvantage"  # 4 jobs
+    company_name: "criadvantage"
+    url: "https://criadvantage.isolvedhire.com/jobs"
+  - identifier: "crownventures"  # 19 jobs
+    company_name: "crownventures"
+    url: "https://crownventures.isolvedhire.com/jobs"
+  - identifier: "armiusa"  # 4 jobs
+    company_name: "armiusa"
+    url: "https://armiusa.isolvedhire.com/jobs"
+  - identifier: "cdac"  # 1 jobs
+    company_name: "cdac"
+    url: "https://cdac.isolvedhire.com/jobs"

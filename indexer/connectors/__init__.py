@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from indexer.connectors.adp import AdpConnector
+from indexer.connectors.applicantpro import ApplicantProConnector, IsolvedHireConnector
 from indexer.connectors.ashby import AshbyConnector
 from indexer.connectors.avature import AvatureConnector
 from indexer.connectors.bamboohr import BambooHRConnector
@@ -99,6 +100,8 @@ CONNECTORS: dict[str, Connector] = {
         HiBobConnector(),
         FreshteamConnector(),
         HireologyConnector(),
+        ApplicantProConnector(),
+        IsolvedHireConnector(),
     )
 }
 
