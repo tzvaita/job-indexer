@@ -77,6 +77,14 @@ class Connector(ABC):
         """Optional: fetch extra fields for one job. Only called for new or changed postings."""
         return raw
 
+    def is_gone(self, raw: RawJob) -> bool:
+        """Optional: whether the job's own page says it is over although it is still
+        listed (CLAUDE.md section 8, rule 4: a past `validThrough`, removed `JobPosting`
+        markup, a 404 or 410). Such a job counts as missing, so the usual closure rules
+        (two clean runs in a row) apply to it. Called after the detail is known, fresh or
+        stored."""
+        return False
+
     @abstractmethod
     def normalise(self, raw: RawJob) -> JobRecord:
         """Map platform fields to the standard record."""

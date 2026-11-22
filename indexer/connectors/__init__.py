@@ -15,9 +15,13 @@ from indexer.connectors.gem import GemConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.icims import ICIMSConnector
 from indexer.connectors.jazzhr import JazzHRConnector
+from indexer.connectors.jboard import JBoardConnector
+from indexer.connectors.jobboardly import JobboardlyConnector
+from indexer.connectors.jobiqo import JobiqoConnector
 from indexer.connectors.jobvite import JobviteConnector
 from indexer.connectors.join import JoinConnector
 from indexer.connectors.lever import LeverConnector
+from indexer.connectors.niceboard import NiceboardConnector
 from indexer.connectors.oracle import OracleConnector
 from indexer.connectors.pageup import PageUpConnector
 from indexer.connectors.paycom import PaycomConnector
@@ -27,6 +31,7 @@ from indexer.connectors.phenom import PhenomConnector
 from indexer.connectors.pinpoint import PinpointConnector
 from indexer.connectors.recruitee import RecruiteeConnector
 from indexer.connectors.rippling import RipplingConnector
+from indexer.connectors.smartjobboard import SmartJobBoardConnector
 from indexer.connectors.smartrecruiters import SmartRecruitersConnector
 from indexer.connectors.successfactors import SuccessFactorsConnector
 from indexer.connectors.taleo import TaleoConnector
@@ -35,6 +40,7 @@ from indexer.connectors.trakstar import TrakstarConnector
 from indexer.connectors.ultipro import UltiProConnector
 from indexer.connectors.workable import WorkableConnector
 from indexer.connectors.workday import WorkdayConnector
+from indexer.connectors.wpjobmanager import WpJobManagerConnector
 
 CONNECTORS: dict[str, Connector] = {
     c.platform: c
@@ -71,6 +77,12 @@ CONNECTORS: dict[str, Connector] = {
         PaycomConnector(),
         AdpConnector(),
         AvatureConnector(),
+        JBoardConnector(),
+        SmartJobBoardConnector(),
+        NiceboardConnector(),
+        WpJobManagerConnector(),
+        JobiqoConnector(),
+        JobboardlyConnector(),
     )
 }
 

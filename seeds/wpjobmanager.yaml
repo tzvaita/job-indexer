@@ -1,0 +1,6 @@
+# WP Job Manager employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from a board whose sitemap is WP Job Manager's (Yoast job_listing-sitemap.xml).
+platform: wpjobmanager
+sources:
+  - identifier: "jobs.ogv.energy"  # 16 jobs
+    company_name: "Global Energy Network (OGV Energy)"

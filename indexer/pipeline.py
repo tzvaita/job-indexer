@@ -93,6 +93,7 @@ class RunResult:
     present_ids: set[str] = field(default_factory=set)
     detail_requests: int = 0
     detail_failures: int = 0
+    gone: int = 0  # listed, but their own page says they are over (counted as missing)
     error_class: str | None = None
     error: str | None = None
     requests: int = 0
@@ -177,6 +178,10 @@ async def collect(
                     raw.detail = stored
             else:
                 raw.detail = stored
+        if connector.is_gone(raw):
+            result.present_ids.discard(raw.external_id)
+            result.gone += 1
+            continue
         try:
             record = connector.normalise(raw)
         except ValidationError as exc:

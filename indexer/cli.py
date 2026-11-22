@@ -412,6 +412,7 @@ def _print_run_line(r: RunResult) -> None:
         f"run {r.run_id} {name}: {r.status}  seen {len(r.present_ids)}  new {r.new}  "
         f"changed {r.changed}  unchanged {r.unchanged}  missing {r.missing}  "
         f"closed {r.closed}  reopened {r.reopened}  invalid {len(r.invalid)}  "
+        f"{f'gone {r.gone}  ' if r.gone else ''}"
         f"details {r.detail_requests}  requests {r.requests}{held}"
     )
 
@@ -448,7 +449,8 @@ def _print_summary(result: RunResult, provides: dict[str, bool]) -> None:
         print(f"error      {result.error_class}: {result.error}", file=out)
     print(
         f"jobs       listed {result.listed}, valid {len(result.records)}, "
-        f"invalid {len(result.invalid)}, detail failures {result.detail_failures}",
+        f"invalid {len(result.invalid)}, detail failures {result.detail_failures}"
+        + (f", gone {result.gone}" if result.gone else ""),
         file=out,
     )
     print(

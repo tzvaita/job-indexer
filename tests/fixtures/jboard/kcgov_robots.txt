@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /rss/
+Crawl-delay: 1
+Sitemap: https://kcgovjobs.org/sitemap.xml

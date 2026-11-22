@@ -1,0 +1,44 @@
+# JBoard.io employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from boards from JBoard's showcase page (https://jboard.io/showcase), kept when their pages carry JBoard's markup.
+platform: jboard
+sources:
+  - identifier: "www.charityjobs.ie"  # 41 jobs
+    company_name: "www.charityjobs.ie"
+  - identifier: "jobs.hiringourheroes.org"  # 106881 jobs
+    company_name: "jobs.hiringourheroes.org"
+  - identifier: "jobs.dealershipguy.com"  # 8 jobs
+    company_name: "jobs.dealershipguy.com"
+  - identifier: "www.crtvchurchjobs.com"  # 140 jobs
+    company_name: "www.crtvchurchjobs.com"
+  - identifier: "careers.cais.ca"  # 113 jobs
+    company_name: "careers.cais.ca"
+  - identifier: "golf-jobs.com"  # 2594 jobs
+    company_name: "golf-jobs.com"
+  - identifier: "fluidjobs.com"  # 2790 jobs
+    company_name: "fluidjobs.com"
+  - identifier: "jobs-in.com"  # 83079 jobs
+    company_name: "jobs-in.com"
+  - identifier: "jobs.shsrecruitmentpartners.com"  # 8 jobs
+    company_name: "jobs.shsrecruitmentpartners.com"
+  - identifier: "jobs.cisontario.ca"  # 49 jobs
+    company_name: "jobs.cisontario.ca"
+  - identifier: "kcgovjobs.org"  # 418 jobs
+    company_name: "kcgovjobs.org"
+  - identifier: "www.usa.jobs"  # 139774 jobs
+    company_name: "www.usa.jobs"
+  - identifier: "jobs.mydermrecruiter.com"  # 2406 jobs
+    company_name: "jobs.mydermrecruiter.com"
+  - identifier: "privatehouseholdjobs.com"  # 19 jobs
+    company_name: "privatehouseholdjobs.com"
+  - identifier: "ascjobs.hstpathways.com"  # 4682 jobs
+    company_name: "ascjobs.hstpathways.com"
+  - identifier: "nuclearjobscanada.ca"  # 936 jobs
+    company_name: "nuclearjobscanada.ca"
+  - identifier: "www.mystaffhq.com"  # 1267 jobs
+    company_name: "www.mystaffhq.com"
+  - identifier: "icanapply.uk"  # 1254 jobs
+    company_name: "icanapply.uk"
+  - identifier: "jobs.mycareercollective.com"  # 387 jobs
+    company_name: "jobs.mycareercollective.com"
+  - identifier: "lwgjobs.leagueofwomeningovernment.org"  # 72 jobs
+    company_name: "lwgjobs.leagueofwomeningovernment.org"

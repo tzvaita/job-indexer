@@ -250,3 +250,28 @@ async def test_an_invalid_posting_does_not_block_closures(db: str) -> None:
     r3 = await board.run(source_id)
     assert (r3.status, r3.closed) == ("ok", 1)
     assert postings(source_id)[str(gone["id"])].status == "closed"
+
+
+async def test_a_listed_job_whose_page_says_it_is_over_closes_after_two_runs(
+    db: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """CLAUDE.md section 8, rule 4: still in the listing (a board's sitemap), but its own
+    page says it's over (validThrough past, markup removed). It counts as missing, so it
+    closes only after two clean runs, like a job that left the listing."""
+    from indexer.connectors.greenhouse import GreenhouseConnector
+
+    listing = jobs()
+    gid = str(listing[3]["id"])
+    over: set[str] = set()
+    monkeypatch.setattr(GreenhouseConnector, "is_gone", lambda self, raw: raw.external_id in over)
+    board = FakeGreenhouse(listing)
+    source_id = add_source("greenhouse", "discord")
+    await board.run(source_id)
+
+    over.add(gid)
+    r2 = await board.run(source_id)
+    assert (r2.gone, r2.missing, r2.closed) == (1, 1, 0)
+    assert postings(source_id)[gid].status == "open"
+    r3 = await board.run(source_id)
+    assert (r3.gone, r3.missing, r3.closed) == (1, 1, 1)
+    assert postings(source_id)[gid].status == "closed"

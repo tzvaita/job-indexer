@@ -1,0 +1,12 @@
+# Niceboard employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from boards linked from Niceboard's own site, kept when their pages carry Niceboard's markup.
+platform: niceboard
+sources:
+  - identifier: "jobs.aicad.org"  # 11 jobs
+    company_name: "AICAD"
+  - identifier: "jobs.forcebrands.com"  # 939 jobs
+    company_name: "Force Brands"
+  - identifier: "jobs.aiacolorado.org"  # 16 jobs
+    company_name: "AIA Colorado"
+  - identifier: "jobs.nonprofittalent.com"  # 63 jobs
+    company_name: "Nonprofit Talent"

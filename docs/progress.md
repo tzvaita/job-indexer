@@ -213,6 +213,14 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Eightfold AI:** done except two scheduled runs. 56 tenants. PCSX search (10 rows a page; the count is of rows, and jobs can repeat) + position details. About a third of the list is behind Cloudflare (needs rung 2).
 - **Avature:** partial. 29 portals so far (re-seed with better label handling running). SearchJobs list (25 a page, legend checked) + job pages with per-employer fields matched by keyword. Gaps: WAF-blocked portals (Delta, CBRE, need rung 5), other templates (Deloitte US, Australia Post), JavaScript-only searches.
 - **Group A2 complete** (16 of 16 built; Avature partial, Eightfold and Workday-style blocks need rung 2).
+
+### 2026-11-22: step 8, Group D job boards (in progress)
+
+- **Shared closure signal (CLAUDE.md section 8, rule 4):** connectors can say a listed job is over (`is_gone`); it then counts as missing, so the usual two-clean-runs rule closes it. The pipeline reports these as `gone`.
+- **Sitemap + JSON-LD family** (`families/jsonld.py`, docs/connectors/jsonld-boards.md): robots.txt sitemaps, indexes followed (job-looking ones preferred, platform skips), gzip, every sitemap required; listing pages' `JobPosting`; a 404/410, removed markup or past `validThrough` is gone.
+- **Built:** JBoard.io (20 boards), Niceboard (4), Jobiqo (3), SmartJobBoard (paged list, its sitemap has no jobs; seeding), WP Job Manager (1 board), Jobboardly (1 board). WP Job Manager and Jobboardly are short of the three-board target.
+- **Finding boards** is the slow part: footers aren't indexed, the Common Crawl index timed out, and vendors' customer lists mix platforms. Boards are kept only when their markup shows the platform.
+- **Not yet built:** JobKit, JobBoard.io, JobBoardFire, Wiley Madgex, Talenetic, JobMount, CareerSiteCloud, JobBoard.com, Artha, jobboardsoftware.com, jobBoardHQ (boards found have no sitemap and an empty Atom feed), Nodex, eJobBoard, ejobsitesoftware.com (boards found point their sitemaps at the vendor's demo).
 - **Shared block detector (CLAUDE.md section 7, missing until now):** `indexer/transport/blocks.py` recognises AWS WAF, Cloudflare, Imperva and Akamai challenge or deny pages, including 2xx ones (Delta's Avature portal answers `202` with an empty body). A blocked response raises `Blocked` (no status, so no connector reads it as "not found"), isn't retried, and the run fails with error class `Blocked`. Escalation stays a person's decision.
 
 ## After a restart

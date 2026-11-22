@@ -1,0 +1,10 @@
+# Jobiqo employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from boards Jobiqo names as customers, kept when their pages carry Jobiqo's markup.
+platform: jobiqo
+sources:
+  - identifier: "www.miamijobs.com"  # 174 jobs
+    company_name: "MiamiJobs"
+  - identifier: "www.lovelocaljobs.com"  # 1693 jobs
+    company_name: "LoveLocalJobs"
+  - identifier: "jobs.nytimes.com"  # 119 jobs
+    company_name: "The New York Times Jobs"
