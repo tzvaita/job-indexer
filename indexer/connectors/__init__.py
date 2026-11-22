@@ -9,6 +9,7 @@ from indexer.connectors.avature import AvatureConnector
 from indexer.connectors.bamboohr import BambooHRConnector
 from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.breezy import BreezyConnector
+from indexer.connectors.careerplug import CareerPlugConnector
 from indexer.connectors.comeet import ComeetConnector
 from indexer.connectors.csod import CsodConnector
 from indexer.connectors.dayforce import DayforceConnector
@@ -46,6 +47,7 @@ from indexer.connectors.rival import RivalConnector
 from indexer.connectors.smartjobboard import SmartJobBoardConnector
 from indexer.connectors.smartrecruiters import SmartRecruitersConnector
 from indexer.connectors.successfactors import SuccessFactorsConnector
+from indexer.connectors.talentreef import TalentReefConnector
 from indexer.connectors.taleo import TaleoConnector
 from indexer.connectors.teamtailor import TeamtailorConnector
 from indexer.connectors.trakstar import TrakstarConnector
@@ -107,8 +109,10 @@ CONNECTORS: dict[str, Connector] = {
         HireologyConnector(),
         ApplicantProConnector(),
         IsolvedHireConnector(),
+        CareerPlugConnector(),
         RivalConnector(),
         PaycorConnector(),
+        TalentReefConnector(),
         HireBridgeConnector(),
     )
 }

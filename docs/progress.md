@@ -223,7 +223,7 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Dover** (50): careers-page slug → company id → job groups, plus each job's portal resource for its text and pay.
 - **HiBob** (50): `/api/job-ad` with the `companyIdentifier` header the page sends; full text, pay fields.
 - **Manatal** (50): the public jobs API (paged, full text). **Freshteam** (50): the careers page's links + job pages' JSON-LD. **Hireology** (50): its public careers API.
-- **Zoho Recruit** (50): the careers page's embedded jobs; when a site leaves a description out, the job page's escaped `JSON.parse('…')` has it. **Paycor** (50): one careers page per client + job pages' labelled cells. **Rival** (22, all the list had with jobs): paged careers + JSON-LD. **HireBridge** (50): one list page + job pages' labelled blocks.
+- **Zoho Recruit** (50): the careers page's embedded jobs; when a site leaves a description out, the job page's escaped `JSON.parse('…')` has it. **Paycor** (50): one careers page per client + job pages' labelled cells. **Rival** (22, all the list had with jobs): paged careers + JSON-LD. **HireBridge** (50): one list page + job pages' labelled blocks. **CareerPlug** (50): paged list + JSON-LD. **talentReef** (50): the career page's settings → our own query on its posting search.
 - **Database runs (two each, 2026-11-22), all `ok`, second runs unchanged at 1 to 3 requests:** one small employer per platform for Comeet, Dover, HiBob, Manatal, Freshteam, Hireology, ApplicantPro, iSolvedHire (1 job without a place, invalid), Zoho Recruit, Paycor, Rival, HireBridge.
 - **ApplicantPro / iSolvedHire** (one engine): careers page `domain_id` → `/core/jobs/{id}` JSON + job pages' JSON-LD; 50 seeded on each.
 

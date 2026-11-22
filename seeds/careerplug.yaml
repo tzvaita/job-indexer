@@ -1,0 +1,154 @@
+# CareerPlug employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: careerplug
+sources:
+  - identifier: "pf-oneworldfitness"  # 67 jobs
+    company_name: "pf-oneworldfitness"
+    url: "https://pf-oneworldfitness.careerplug.com/jobs"
+  - identifier: "massage-heights-pearland-river-oaks"  # 3 jobs
+    company_name: "massage-heights-pearland-river-oaks"
+    url: "https://massage-heights-pearland-river-oaks.careerplug.com/jobs"
+  - identifier: "central-sunbelt-federal-credit-union"  # 8 jobs
+    company_name: "central-sunbelt-federal-credit-union"
+    url: "https://central-sunbelt-federal-credit-union.careerplug.com/jobs"
+  - identifier: "comforcarecareers"  # 1077 jobs
+    company_name: "comforcarecareers"
+    url: "https://comforcarecareers.careerplug.com/jobs"
+  - identifier: "nothing-bundt-cakes-careers"  # 1233 jobs
+    company_name: "nothing-bundt-cakes-careers"
+    url: "https://nothing-bundt-cakes-careers.careerplug.com/jobs"
+  - identifier: "ductz-careers"  # 23 jobs
+    company_name: "ductz-careers"
+    url: "https://ductz-careers.careerplug.com/jobs"
+  - identifier: "pfcareers"  # 3336 jobs
+    company_name: "pfcareers"
+    url: "https://pfcareers.careerplug.com/jobs"
+  - identifier: "goldfish-swim-school"  # 92 jobs
+    company_name: "goldfish-swim-school"
+    url: "https://goldfish-swim-school.careerplug.com/jobs"
+  - identifier: "103"  # 179 jobs
+    company_name: "103"
+    url: "https://103.careerplug.com/jobs"
+  - identifier: "handandstonecareers"  # 1355 jobs
+    company_name: "handandstonecareers"
+    url: "https://handandstonecareers.careerplug.com/jobs"
+  - identifier: "lil-kickers-portland"  # 5 jobs
+    company_name: "lil-kickers-portland"
+    url: "https://lil-kickers-portland.careerplug.com/jobs"
+  - identifier: "jackson-hewitt-3562"  # 77 jobs
+    company_name: "jackson-hewitt-3562"
+    url: "https://jackson-hewitt-3562.careerplug.com/jobs"
+  - identifier: "woodhousecareers"  # 303 jobs
+    company_name: "woodhousecareers"
+    url: "https://woodhousecareers.careerplug.com/jobs"
+  - identifier: "brightstar-care-of-denton"  # 30 jobs
+    company_name: "brightstar-care-of-denton"
+    url: "https://brightstar-care-of-denton.careerplug.com/jobs"
+  - identifier: "lil-kickers-lk-soccer"  # 9 jobs
+    company_name: "lil-kickers-lk-soccer"
+    url: "https://lil-kickers-lk-soccer.careerplug.com/jobs"
+  - identifier: "orangetheory-fitness-affiliates"  # 29 jobs
+    company_name: "orangetheory-fitness-affiliates"
+    url: "https://orangetheory-fitness-affiliates.careerplug.com/jobs"
+  - identifier: "10858-opco-llc"  # 7 jobs
+    company_name: "10858-opco-llc"
+    url: "https://10858-opco-llc.careerplug.com/jobs"
+  - identifier: "goldfish-swim-school-louisville"  # 3 jobs
+    company_name: "goldfish-swim-school-louisville"
+    url: "https://goldfish-swim-school-louisville.careerplug.com/jobs"
+  - identifier: "servpro-omaha-southwest"  # 5 jobs
+    company_name: "servpro-omaha-southwest"
+    url: "https://servpro-omaha-southwest.careerplug.com/jobs"
+  - identifier: "soccer-shots-north-florida"  # 25 jobs
+    company_name: "soccer-shots-north-florida"
+    url: "https://soccer-shots-north-florida.careerplug.com/jobs"
+  - identifier: "blue-parasol"  # 79 jobs
+    company_name: "blue-parasol"
+    url: "https://blue-parasol.careerplug.com/jobs"
+  - identifier: "boost-home-health-careers"  # 95 jobs
+    company_name: "boost-home-health-careers"
+    url: "https://boost-home-health-careers.careerplug.com/jobs"
+  - identifier: "fastsigns-11603"  # 5 jobs
+    company_name: "fastsigns-11603"
+    url: "https://fastsigns-11603.careerplug.com/jobs"
+  - identifier: "1-800-plumber-air-dallas"  # 3 jobs
+    company_name: "1-800-plumber-air-dallas"
+    url: "https://1-800-plumber-air-dallas.careerplug.com/jobs"
+  - identifier: "merrymaidschampaign-urbana"  # 5 jobs
+    company_name: "merrymaidschampaign-urbana"
+    url: "https://merrymaidschampaign-urbana.careerplug.com/jobs"
+  - identifier: "owbc-careerplug-com"  # 30 jobs
+    company_name: "owbc-careerplug-com"
+    url: "https://owbc-careerplug-com.careerplug.com/jobs"
+  - identifier: "proliftcareers"  # 6 jobs
+    company_name: "proliftcareers"
+    url: "https://proliftcareers.careerplug.com/jobs"
+  - identifier: "saullopez-1"  # 20 jobs
+    company_name: "saullopez-1"
+    url: "https://saullopez-1.careerplug.com/jobs"
+  - identifier: "sbzoo"  # 13 jobs
+    company_name: "sbzoo"
+    url: "https://sbzoo.careerplug.com/jobs"
+  - identifier: "sw-technologies-inc"  # 4 jobs
+    company_name: "sw-technologies-inc"
+    url: "https://sw-technologies-inc.careerplug.com/jobs"
+  - identifier: "firehousefranchiseejobs"  # 896 jobs
+    company_name: "firehousefranchiseejobs"
+    url: "https://firehousefranchiseejobs.careerplug.com/jobs"
+  - identifier: "soccershots-laurelhighlands"  # 11 jobs
+    company_name: "soccershots-laurelhighlands"
+    url: "https://soccershots-laurelhighlands.careerplug.com/jobs"
+  - identifier: "perkins"  # 276 jobs
+    company_name: "perkins"
+    url: "https://perkins.careerplug.com/jobs"
+  - identifier: "massage-heights-dallas"  # 6 jobs
+    company_name: "massage-heights-dallas"
+    url: "https://massage-heights-dallas.careerplug.com/jobs"
+  - identifier: "clevelandwoodhousespas"  # 23 jobs
+    company_name: "clevelandwoodhousespas"
+    url: "https://clevelandwoodhousespas.careerplug.com/jobs"
+  - identifier: "theglassguruwestminneapolis"  # 3 jobs
+    company_name: "theglassguruwestminneapolis"
+    url: "https://theglassguruwestminneapolis.careerplug.com/jobs"
+  - identifier: "big-i-south-carolina-careers"  # 14 jobs
+    company_name: "big-i-south-carolina-careers"
+    url: "https://big-i-south-carolina-careers.careerplug.com/jobs"
+  - identifier: "1-tom-plumber-johnstown"  # 12 jobs
+    company_name: "1-tom-plumber-johnstown"
+    url: "https://1-tom-plumber-johnstown.careerplug.com/jobs"
+  - identifier: "nbc-careers"  # 35 jobs
+    company_name: "nbc-careers"
+    url: "https://nbc-careers.careerplug.com/jobs"
+  - identifier: "chiquita"  # 3 jobs
+    company_name: "chiquita"
+    url: "https://chiquita.careerplug.com/jobs"
+  - identifier: "oleandsteennyc"  # 11 jobs
+    company_name: "oleandsteennyc"
+    url: "https://oleandsteennyc.careerplug.com/jobs"
+  - identifier: "ram-jack-careers"  # 59 jobs
+    company_name: "ram-jack-careers"
+    url: "https://ram-jack-careers.careerplug.com/jobs"
+  - identifier: "line-saguaro-careers"  # 25 jobs
+    company_name: "line-saguaro-careers"
+    url: "https://line-saguaro-careers.careerplug.com/jobs"
+  - identifier: "puroclean"  # 310 jobs
+    company_name: "puroclean"
+    url: "https://puroclean.careerplug.com/jobs"
+  - identifier: "jackson-hewitt-careers"  # 2027 jobs
+    company_name: "jackson-hewitt-careers"
+    url: "https://jackson-hewitt-careers.careerplug.com/jobs"
+  - identifier: "1-tom-plumber-lafayette"  # 2 jobs
+    company_name: "1-tom-plumber-lafayette"
+    url: "https://1-tom-plumber-lafayette.careerplug.com/jobs"
+  - identifier: "patchmaster-careers"  # 13 jobs
+    company_name: "patchmaster-careers"
+    url: "https://patchmaster-careers.careerplug.com/jobs"
+  - identifier: "nerdstogo-careers"  # 29 jobs
+    company_name: "nerdstogo-careers"
+    url: "https://nerdstogo-careers.careerplug.com/jobs"
+  - identifier: "hce-careers"  # 952 jobs
+    company_name: "hce-careers"
+    url: "https://hce-careers.careerplug.com/jobs"
+  - identifier: "iicrc-careers"  # 5362 jobs
+    company_name: "iicrc-careers"
+    url: "https://iicrc-careers.careerplug.com/jobs"

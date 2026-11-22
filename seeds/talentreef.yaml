@@ -1,0 +1,154 @@
+# talentReef employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: talentreef
+sources:
+  - identifier: "bob-evans"  # 3663 jobs
+    company_name: "bob-evans"
+    url: "https://apply.jobappnetwork.com/bob-evans"
+  - identifier: "signal-careers"  # 231 jobs
+    company_name: "signal-careers"
+    url: "https://apply.jobappnetwork.com/signal-careers"
+  - identifier: "foodcityinternship"  # 17 jobs
+    company_name: "foodcityinternship"
+    url: "https://apply.jobappnetwork.com/foodcityinternship"
+  - identifier: "saren"  # 19 jobs
+    company_name: "saren"
+    url: "https://apply.jobappnetwork.com/saren"
+  - identifier: "marlows-tavern"  # 66 jobs
+    company_name: "marlows-tavern"
+    url: "https://apply.jobappnetwork.com/marlows-tavern"
+  - identifier: "teammemberrrh"  # 418 jobs
+    company_name: "teammemberrrh"
+    url: "https://apply.jobappnetwork.com/teammemberrrh"
+  - identifier: "seq-florida"  # 4 jobs
+    company_name: "seq-florida"
+    url: "https://apply.jobappnetwork.com/seq-florida"
+  - identifier: "papamurphyscareers"  # 1750 jobs
+    company_name: "papamurphyscareers"
+    url: "https://apply.jobappnetwork.com/papamurphyscareers"
+  - identifier: "dekk"  # 180 jobs
+    company_name: "dekk"
+    url: "https://apply.jobappnetwork.com/dekk"
+  - identifier: "southern-multifoods"  # 910 jobs
+    company_name: "southern-multifoods"
+    url: "https://apply.jobappnetwork.com/southern-multifoods"
+  - identifier: "taco-bell-bde-florida-llc"  # 139 jobs
+    company_name: "taco-bell-bde-florida-llc"
+    url: "https://apply.jobappnetwork.com/taco-bell-bde-florida-llc"
+  - identifier: "guernseysonic"  # 1125 jobs
+    company_name: "guernseysonic"
+    url: "https://apply.jobappnetwork.com/guernseysonic"
+  - identifier: "soar-restaurants-sonic"  # 634 jobs
+    company_name: "soar-restaurants-sonic"
+    url: "https://apply.jobappnetwork.com/soar-restaurants-sonic"
+  - identifier: "rtg"  # 354 jobs
+    company_name: "rtg"
+    url: "https://apply.jobappnetwork.com/rtg"
+  - identifier: "chop-house"  # 130 jobs
+    company_name: "chop-house"
+    url: "https://apply.jobappnetwork.com/chop-house"
+  - identifier: "mastoran"  # 259 jobs
+    company_name: "mastoran"
+    url: "https://apply.jobappnetwork.com/mastoran"
+  - identifier: "nfiace"  # 80 jobs
+    company_name: "nfiace"
+    url: "https://apply.jobappnetwork.com/nfiace"
+  - identifier: "krispy"  # 664 jobs
+    company_name: "krispy"
+    url: "https://apply.jobappnetwork.com/krispy"
+  - identifier: "jasonsdeli-dei"  # 818 jobs
+    company_name: "jasonsdeli-dei"
+    url: "https://apply.jobappnetwork.com/jasonsdeli-dei"
+  - identifier: "clarkspns"  # 13 jobs
+    company_name: "clarkspns"
+    url: "https://apply.jobappnetwork.com/clarkspns"
+  - identifier: "carrols"  # 6435 jobs
+    company_name: "carrols"
+    url: "https://apply.jobappnetwork.com/carrols"
+  - identifier: "landis"  # 23 jobs
+    company_name: "landis"
+    url: "https://apply.jobappnetwork.com/landis"
+  - identifier: "fdc"  # 2 jobs
+    company_name: "fdc"
+    url: "https://apply.jobappnetwork.com/fdc"
+  - identifier: "schmidt"  # 46 jobs
+    company_name: "schmidt"
+    url: "https://apply.jobappnetwork.com/schmidt"
+  - identifier: "tumblefreshlaundry"  # 29 jobs
+    company_name: "tumblefreshlaundry"
+    url: "https://apply.jobappnetwork.com/tumblefreshlaundry"
+  - identifier: "capcareers"  # 204 jobs
+    company_name: "capcareers"
+    url: "https://apply.jobappnetwork.com/capcareers"
+  - identifier: "rose-group-applebees"  # 253 jobs
+    company_name: "rose-group-applebees"
+    url: "https://apply.jobappnetwork.com/rose-group-applebees"
+  - identifier: "supply-chain"  # 1198 jobs
+    company_name: "supply-chain"
+    url: "https://apply.jobappnetwork.com/supply-chain"
+  - identifier: "dairy-queen"  # 1811 jobs
+    company_name: "dairy-queen"
+    url: "https://apply.jobappnetwork.com/dairy-queen"
+  - identifier: "papamurphys"  # 171 jobs
+    company_name: "papamurphys"
+    url: "https://apply.jobappnetwork.com/papamurphys"
+  - identifier: "bluestone-johnny-carinos"  # 21 jobs
+    company_name: "bluestone-johnny-carinos"
+    url: "https://apply.jobappnetwork.com/bluestone-johnny-carinos"
+  - identifier: "dmd"  # 80 jobs
+    company_name: "dmd"
+    url: "https://apply.jobappnetwork.com/dmd"
+  - identifier: "harvestmarket"  # 83 jobs
+    company_name: "harvestmarket"
+    url: "https://apply.jobappnetwork.com/harvestmarket"
+  - identifier: "lowes"  # 935 jobs
+    company_name: "lowes"
+    url: "https://apply.jobappnetwork.com/lowes"
+  - identifier: "schulman-theatres"  # 49 jobs
+    company_name: "schulman-theatres"
+    url: "https://apply.jobappnetwork.com/schulman-theatres"
+  - identifier: "nri"  # 36 jobs
+    company_name: "nri"
+    url: "https://apply.jobappnetwork.com/nri"
+  - identifier: "porch"  # 11 jobs
+    company_name: "porch"
+    url: "https://apply.jobappnetwork.com/porch"
+  - identifier: "eat-n-park"  # 260 jobs
+    company_name: "eat-n-park"
+    url: "https://apply.jobappnetwork.com/eat-n-park"
+  - identifier: "rtg-internal"  # 354 jobs
+    company_name: "rtg-internal"
+    url: "https://apply.jobappnetwork.com/rtg-internal"
+  - identifier: "charlestowne"  # 141 jobs
+    company_name: "charlestowne"
+    url: "https://apply.jobappnetwork.com/charlestowne"
+  - identifier: "truenorth"  # 801 jobs
+    company_name: "truenorth"
+    url: "https://apply.jobappnetwork.com/truenorth"
+  - identifier: "mgc"  # 399 jobs
+    company_name: "mgc"
+    url: "https://apply.jobappnetwork.com/mgc"
+  - identifier: "g2g"  # 108 jobs
+    company_name: "g2g"
+    url: "https://apply.jobappnetwork.com/g2g"
+  - identifier: "fox-bros-piggly-wiggly"  # 82 jobs
+    company_name: "fox-bros-piggly-wiggly"
+    url: "https://apply.jobappnetwork.com/fox-bros-piggly-wiggly"
+  - identifier: "old-chicago"  # 10 jobs
+    company_name: "old-chicago"
+    url: "https://apply.jobappnetwork.com/old-chicago"
+  - identifier: "kvat-distribution-center"  # 12 jobs
+    company_name: "kvat-distribution-center"
+    url: "https://apply.jobappnetwork.com/kvat-distribution-center"
+  - identifier: "seq-taco-bell"  # 4 jobs
+    company_name: "seq-taco-bell"
+    url: "https://apply.jobappnetwork.com/seq-taco-bell"
+  - identifier: "afd-group-ihop"  # 157 jobs
+    company_name: "afd-group-ihop"
+    url: "https://apply.jobappnetwork.com/afd-group-ihop"
+  - identifier: "del-taco"  # 2452 jobs
+    company_name: "del-taco"
+    url: "https://apply.jobappnetwork.com/del-taco"
+  - identifier: "pic-n-pac-convenience-stores"  # 23 jobs
+    company_name: "pic-n-pac-convenience-stores"
+    url: "https://apply.jobappnetwork.com/pic-n-pac-convenience-stores"
