@@ -1,0 +1,154 @@
+# UKG Pro Recruiting (UltiPro) employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/ukg.csv.
+platform: ultipro
+sources:
+  - identifier: "recruiting2.ultipro.com/sim1010smpf/6f7aad9a-4c91-42aa-8356-8977aa25a2a4"  # 194 jobs
+    company_name: "Simmons"
+    url: "https://recruiting2.ultipro.com/SIM1010SMPF/JobBoard/6f7aad9a-4c91-42aa-8356-8977aa25a2a4"
+  - identifier: "recruiting2.ultipro.com/adb1000adbc/41648143-db27-4906-836e-7f9a417d1a19"  # 80 jobs
+    company_name: "ADB Companies"
+    url: "https://recruiting2.ultipro.com/ADB1000ADBC/JobBoard/41648143-db27-4906-836e-7f9a417d1a19"
+  - identifier: "recruiting2.ultipro.com/blh1000/95c669d4-039f-422b-b64d-fc6f62387957"  # 6 jobs
+    company_name: "BLHI"
+    url: "https://recruiting2.ultipro.com/BLH1000/JobBoard/95c669d4-039f-422b-b64d-fc6f62387957"
+  - identifier: "recruiting2.ultipro.com/sal1013sibs/6340e3d6-9512-4def-9fdf-68be001be337"  # 5 jobs
+    company_name: "Salk"
+    url: "https://recruiting2.ultipro.com/SAL1013SIBS/JobBoard/6340e3d6-9512-4def-9fdf-68be001be337"
+  - identifier: "recruiting.ultipro.com/gre1021gpre/adf64895-d942-47a1-bbbf-2eb40f1f126f"  # 5 jobs
+    company_name: "Fluid Quip Technologies"
+    url: "https://recruiting.ultipro.com/GRE1021GPRE/JobBoard/adf64895-d942-47a1-bbbf-2eb40f1f126f"
+  - identifier: "recruiting2.ultipro.com/cat1021ccsn/0ff7b40b-483b-4908-9cd1-537cf06988ed"  # 8 jobs
+    company_name: "Catholic Charities"
+    url: "https://recruiting2.ultipro.com/CAT1021CCSN/JobBoard/0ff7b40b-483b-4908-9cd1-537cf06988ed"
+  - identifier: "recruiting.ultipro.com/jon1002jrose/c51a28c6-10aa-402e-beb2-f25413abef8d"  # 3 jobs
+    company_name: "Rose Companies"
+    url: "https://recruiting.ultipro.com/JON1002JROSE/JobBoard/c51a28c6-10aa-402e-beb2-f25413abef8d"
+  - identifier: "recruiting2.ultipro.com/mar1022/7db9926f-7564-3521-4a93-13c1764fdae3"  # 125 jobs
+    company_name: "Martin"
+    url: "https://recruiting2.ultipro.com/MAR1022/JobBoard/7db9926f-7564-3521-4a93-13c1764fdae3"
+  - identifier: "recruiting2.ultipro.com/flo1003floin/5550d409-f5a7-4537-982e-8ee0b45527b0"  # 21 jobs
+    company_name: "Shape Technologies"
+    url: "https://recruiting2.ultipro.com/FLO1003FLOIN/JobBoard/5550d409-f5a7-4537-982e-8ee0b45527b0"
+  - identifier: "recruiting2.ultipro.com/cen1033ceev/29c44a13-9ff0-45c9-840b-8d2c4834aaec"  # 3 jobs
+    company_name: "Center for Energy and Environment"
+    url: "https://recruiting2.ultipro.com/CEN1033CEEV/JobBoard/29c44a13-9ff0-45c9-840b-8d2c4834aaec"
+  - identifier: "recruiting.ultipro.com/mea1004mevm/d561e1d3-aa5e-4c1b-bcf5-5319c6abdcac"  # 133 jobs
+    company_name: "Meadville Medical Center"
+    url: "https://recruiting.ultipro.com/MEA1004MEVM/JobBoard/d561e1d3-aa5e-4c1b-bcf5-5319c6abdcac"
+  - identifier: "recruiting.ultipro.com/han1015hfcu/fba58347-e29f-4416-8e12-98236b8302e7"  # 18 jobs
+    company_name: "Hanscom Federal Credit Union"
+    url: "https://recruiting.ultipro.com/HAN1015HFCU/JobBoard/fba58347-e29f-4416-8e12-98236b8302e7"
+  - identifier: "recruiting.ultipro.com/nor1020nairc/62572f21-dac9-415f-886c-cb7ab88fb756"  # 17 jobs
+    company_name: "Aloha Air Cargo"
+    url: "https://recruiting.ultipro.com/NOR1020NAIRC/JobBoard/62572f21-dac9-415f-886c-cb7ab88fb756"
+  - identifier: "recruiting.ultipro.ca/his5000hisca/8c9454d5-baba-4c20-a9d6-79e2e5b2a0fd"  # 13 jobs
+    company_name: "Stenberg College"
+    url: "https://recruiting.ultipro.ca/HIS5000HISCA/JobBoard/8c9454d5-baba-4c20-a9d6-79e2e5b2a0fd"
+  - identifier: "recruiting.ultipro.com/mod1009moda/f7f918fc-de98-4892-9028-6151336d813f"  # 2 jobs
+    company_name: "Modern Automotive"
+    url: "https://recruiting.ultipro.com/MOD1009MODA/JobBoard/f7f918fc-de98-4892-9028-6151336d813f"
+  - identifier: "recruiting.ultipro.com/sig1005sigm/25f0a774-289e-4deb-a0c0-2982887ab0ba"  # 176 jobs
+    company_name: "Park Lawn"
+    url: "https://recruiting.ultipro.com/SIG1005SIGM/JobBoard/25f0a774-289e-4deb-a0c0-2982887ab0ba"
+  - identifier: "recruiting.ultipro.ca/car5001cars/65254eda-a168-4846-86ed-442ed6042262"  # 6 jobs
+    company_name: "Osler"
+    url: "https://recruiting.ultipro.ca/CAR5001CARS/JobBoard/65254eda-a168-4846-86ed-442ed6042262"
+  - identifier: "recruiting.ultipro.com/ame1095achm/c52f9a39-fdc5-4ae2-9eaf-cb8a7bda923e"  # 21 jobs
+    company_name: "American Chemical Society"
+    url: "https://recruiting.ultipro.com/AME1095ACHM/JobBoard/c52f9a39-fdc5-4ae2-9eaf-cb8a7bda923e"
+  - identifier: "recruiting.ultipro.com/red1006rdi/ad3451ac-eefa-447e-9c66-0fa38a8d311d"  # 9 jobs
+    company_name: "Red Diamond"
+    url: "https://recruiting.ultipro.com/RED1006RDI/JobBoard/ad3451ac-eefa-447e-9c66-0fa38a8d311d"
+  - identifier: "recruiting.ultipro.com/moo1004moodn/d112ccbc-e28d-488e-b89f-921b987157f2"  # 5 jobs
+    company_name: "Moody Nolan"
+    url: "https://recruiting.ultipro.com/MOO1004MOODN/JobBoard/d112ccbc-e28d-488e-b89f-921b987157f2"
+  - identifier: "recruiting.ultipro.com/new1059nwch/2303fa88-cc71-464e-9bb7-929b7742757f"  # 2 jobs
+    company_name: "New Chapter"
+    url: "https://recruiting.ultipro.com/NEW1059NWCH/JobBoard/2303fa88-cc71-464e-9bb7-929b7742757f"
+  - identifier: "recruiting2.ultipro.com/sal1016salo/3347ce03-ba60-4bdc-8af2-26369c80b18f"  # 425 jobs
+    company_name: "Salas O’Brien"
+    url: "https://recruiting2.ultipro.com/SAL1016SALO/JobBoard/3347ce03-ba60-4bdc-8af2-26369c80b18f"
+  - identifier: "recruiting.ultipro.com/sou1038/40661876-d402-2c23-cfc4-c136679d6bbc"  # 1 jobs
+    company_name: "South Metro"
+    url: "https://recruiting.ultipro.com/SOU1038/JobBoard/40661876-d402-2c23-cfc4-c136679d6bbc"
+  - identifier: "recruiting.ultipro.ca/lon5100lply/5a8bb7ac-1f7b-4aae-9db8-37f3df5b9940"  # 2 jobs
+    company_name: "LPL"
+    url: "https://recruiting.ultipro.ca/LON5100LPLY/JobBoard/5a8bb7ac-1f7b-4aae-9db8-37f3df5b9940"
+  - identifier: "recruiting.ultipro.com/ger1000geral/1cae1f19-4e39-48fc-89c6-532578978530"  # 3 jobs
+    company_name: "GH Phipps Wyoming"
+    url: "https://recruiting.ultipro.com/GER1000GERAL/JobBoard/1cae1f19-4e39-48fc-89c6-532578978530"
+  - identifier: "recruiting.ultipro.com/mim1000mmedx/1d9bee39-4128-4512-aa23-005f0e124469"  # 14 jobs
+    company_name: "MIMEDX"
+    url: "https://recruiting.ultipro.com/MIM1000MMEDX/JobBoard/1d9bee39-4128-4512-aa23-005f0e124469"
+  - identifier: "recruiting.ultipro.com/tor1003tcai2/1a3761a6-d04c-48fb-abb5-beac6bd39773"  # 6 jobs
+    company_name: "Toray CMA"
+    url: "https://recruiting.ultipro.com/TOR1003TCAI2/JobBoard/1a3761a6-d04c-48fb-abb5-beac6bd39773"
+  - identifier: "recruiting.ultipro.com/col1036cbec/20948292-ad6d-45a1-804b-4f20c45ef3b4"  # 13 jobs
+    company_name: "Columbus Equipment"
+    url: "https://recruiting.ultipro.com/COL1036CBEC/JobBoard/20948292-ad6d-45a1-804b-4f20c45ef3b4"
+  - identifier: "recruiting.ultipro.com/ibp1000ibp/3c231f35-b9e5-4411-958f-29bd86a929a9"  # 1 jobs
+    company_name: "Superior Insulation"
+    url: "https://recruiting.ultipro.com/IBP1000IBP/JobBoard/3c231f35-b9e5-4411-958f-29bd86a929a9"
+  - identifier: "recruiting.ultipro.com/hic1002hsmc/ee60fb00-907f-4b73-99da-216918328f53"  # 29 jobs
+    company_name: "HSM Solutions"
+    url: "https://recruiting.ultipro.com/HIC1002HSMC/JobBoard/ee60fb00-907f-4b73-99da-216918328f53"
+  - identifier: "recruiting.ultipro.com/ven1001vrm/588ac960-538c-412e-8e62-1f5d152dc28a"  # 1 jobs
+    company_name: "Vendor Resource Management"
+    url: "https://recruiting.ultipro.com/VEN1001VRM/JobBoard/588ac960-538c-412e-8e62-1f5d152dc28a"
+  - identifier: "recruiting.ultipro.com/spa1006spccu/a1ad5f09-7f9c-420c-9e77-4ace84ced6e0"  # 44 jobs
+    company_name: "SCCU"
+    url: "https://recruiting.ultipro.com/SPA1006SPCCU/JobBoard/a1ad5f09-7f9c-420c-9e77-4ace84ced6e0"
+  - identifier: "recruiting.ultipro.com/cyx1000cyxt/6ce3c532-60ea-4691-8e59-5f0a86be31a9"  # 14 jobs
+    company_name: "Csquare"
+    url: "https://recruiting.ultipro.com/CYX1000CYXT/JobBoard/6ce3c532-60ea-4691-8e59-5f0a86be31a9"
+  - identifier: "recruiting.ultipro.com/oll1000ollie/2bf6f90b-7dbb-402b-800b-f462fd857781"  # 23 jobs
+    company_name: "Ollie's Bargain Outlet"
+    url: "https://recruiting.ultipro.com/OLL1000OLLIE/JobBoard/2bf6f90b-7dbb-402b-800b-f462fd857781"
+  - identifier: "recruiting.ultipro.com/roc1012rfrl/272b4c1a-fab6-40c1-a319-8debb2bb3dc4"  # 7 jobs
+    company_name: "Superica"
+    url: "https://recruiting.ultipro.com/ROC1012RFRL/JobBoard/272b4c1a-fab6-40c1-a319-8debb2bb3dc4"
+  - identifier: "recruiting.ultipro.com/ame1019atrim/0a2b885e-90c4-4e0e-b323-bae70835fa2c"  # 2 jobs
+    company_name: "American Trim"
+    url: "https://recruiting.ultipro.com/AME1019ATRIM/JobBoard/0a2b885e-90c4-4e0e-b323-bae70835fa2c"
+  - identifier: "recruiting.ultipro.com/roc1012rfrl/99acbab8-0600-40aa-aa13-a440f984eba3"  # 5 jobs
+    company_name: "Little Rey"
+    url: "https://recruiting.ultipro.com/ROC1012RFRL/JobBoard/99acbab8-0600-40aa-aa13-a440f984eba3"
+  - identifier: "recruiting.ultipro.com/van1011vanp/71a647a6-b80b-48a6-b60f-7159443cfd30"  # 66 jobs
+    company_name: "Vanda Pharmaceuticals"
+    url: "https://recruiting.ultipro.com/VAN1011VANP/JobBoard/71a647a6-b80b-48a6-b60f-7159443cfd30"
+  - identifier: "recruiting.ultipro.ca/pat5000psg/bbefb216-7e9d-49a9-98fe-b37d948e3aad"  # 32 jobs
+    company_name: "Pattison ID"
+    url: "https://recruiting.ultipro.ca/PAT5000PSG/JobBoard/bbefb216-7e9d-49a9-98fe-b37d948e3aad"
+  - identifier: "recruiting2.ultipro.com/con1079cnnr/ce2dfe16-0a88-41b4-af22-abac00e22228"  # 10 jobs
+    company_name: "Connor Co."
+    url: "https://recruiting2.ultipro.com/CON1079CNNR/JobBoard/ce2dfe16-0a88-41b4-af22-abac00e22228"
+  - identifier: "recruiting.ultipro.com/mcc1014mccor/456412e1-0865-466e-b9f4-5946e6dd06d1"  # 2 jobs
+    company_name: "MNI Direct"
+    url: "https://recruiting.ultipro.com/MCC1014MCCOR/JobBoard/456412e1-0865-466e-b9f4-5946e6dd06d1"
+  - identifier: "recruiting2.ultipro.com/aur1004aurn/5581066a-62fb-4681-9f46-2482deb01adc"  # 10 jobs
+    company_name: "Aureon"
+    url: "https://recruiting2.ultipro.com/AUR1004AURN/JobBoard/5581066a-62fb-4681-9f46-2482deb01adc"
+  - identifier: "recruiting.ultipro.ca/qma5000qma/96a75686-e601-4187-89b1-ef89e2353b70"  # 3 jobs
+    company_name: "Q2 Management"
+    url: "https://recruiting.ultipro.ca/QMA5000QMA/JobBoard/96a75686-e601-4187-89b1-ef89e2353b70"
+  - identifier: "recruiting.ultipro.com/gci1000gci/09636f6c-2fa1-4a76-adb9-57dea469416b"  # 58 jobs
+    company_name: "GCI"
+    url: "https://recruiting.ultipro.com/GCI1000GCI/JobBoard/09636f6c-2fa1-4a76-adb9-57dea469416b"
+  - identifier: "recruiting.ultipro.com/fam1002fambc/2f1934aa-4303-4611-9ae7-e94100772b7d"  # 109 jobs
+    company_name: "Oaks Integrated Care"
+    url: "https://recruiting.ultipro.com/FAM1002FAMBC/JobBoard/2f1934aa-4303-4611-9ae7-e94100772b7d"
+  - identifier: "recruiting.ultipro.com/ker1002kern/e74fb506-5af0-e4c1-999e-64d5e8414cb0"  # 57 jobs
+    company_name: "Kern Medical"
+    url: "https://recruiting.ultipro.com/KER1002KERN/JobBoard/e74fb506-5af0-e4c1-999e-64d5e8414cb0"
+  - identifier: "recruiting2.ultipro.com/mag1010mog/ad21ad71-8fa4-4c01-a472-6ee9b3a12125"  # 11 jobs
+    company_name: "Magnolia Oil & Gas"
+    url: "https://recruiting2.ultipro.com/MAG1010MOG/JobBoard/ad21ad71-8fa4-4c01-a472-6ee9b3a12125"
+  - identifier: "recruiting.ultipro.ca/pro5002propa/db2f54bf-5114-45e8-b4b7-6f69f750ad6a"  # 79 jobs
+    company_name: "Propak Systems"
+    url: "https://recruiting.ultipro.ca/PRO5002PROPA/JobBoard/db2f54bf-5114-45e8-b4b7-6f69f750ad6a"
+  - identifier: "recruiting2.ultipro.com/lub1000lubt/629efa07-fa36-49c6-8e69-54a9f5bd96d2"  # 44 jobs
+    company_name: "Ascentek"
+    url: "https://recruiting2.ultipro.com/LUB1000LUBT/JobBoard/629efa07-fa36-49c6-8e69-54a9f5bd96d2"
+  - identifier: "recruiting.ultipro.com/joh1014jhc/5507b538-c713-4874-a0c9-7b0358c3e5ec"  # 14 jobs
+    company_name: "Johnson Health"
+    url: "https://recruiting.ultipro.com/JOH1014JHC/JobBoard/5507b538-c713-4874-a0c9-7b0358c3e5ec"

@@ -1,0 +1,1370 @@
+{
+  "opportunities": [
+    {
+      "Id": "feb25c8e-6253-4251-b0cf-40eeec874806",
+      "Featured": true,
+      "Title": "Construction Project Manager - Restoration",
+      "RequisitionNumber": "CONST001603",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "b732a15c-562d-51e0-8b72-22acf36293fc",
+          "LocalizedName": null,
+          "LocalizedLocationId": "NMA",
+          "LocalizedDescription": "North Metro Atlanta",
+          "Address": {
+            "Line1": "120 Mountain Brook Dr",
+            "Line2": null,
+            "City": "Canton",
+            "PostalCode": "30115",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 34.178972995923,
+            "Longitude": -84.505368976158
+          }
+        }
+      ],
+      "PostedDate": "2026-11-19T15:39:39.617Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a Project Manager to lead restoration construction projects with excellence, clarity, and compassion. In this role, you will walk homeowners through the repair process from scope to completion, ensuring each project is delivered on time, within budget, and to the highest quality standard. You’ll work closely with Site Managers, Trade Partners, and customers to create a smooth and professional experience while achieving location production goals and maintaining profitability.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "11244091-217b-48f4-965d-d2723e24cedb",
+      "Featured": true,
+      "Title": "Construction Project Manager",
+      "RequisitionNumber": "CONST001601",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "c4926576-b733-5437-81c9-f97a95714afa",
+          "LocalizedName": null,
+          "LocalizedLocationId": "EMA",
+          "LocalizedDescription": "East Metro Atlanta",
+          "Address": {
+            "Line1": "125 Park Access Dr",
+            "Line2": null,
+            "City": "Lawrenceville",
+            "PostalCode": "30046",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 33.976348994289,
+            "Longitude": -83.99406902678
+          }
+        }
+      ],
+      "PostedDate": "2026-11-16T01:55:17.986Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a Project Manager to lead restoration construction projects with excellence, clarity, and compassion. In this role, you will walk homeowners through the repair process from scope to completion, ensuring each project is delivered on time, within budget, and to the highest quality standard. You’ll work closely with Site Managers, Trade Partners, and customers to create a smooth and professional experience while achieving location production goals and maintaining profitability.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "8f449b34-ef41-440c-b817-73e11aa4c9a1",
+      "Featured": true,
+      "Title": "Emergency Response Chief - Fire Department Relationship Building!",
+      "RequisitionNumber": "EMERG001581",
+      "FullTime": false,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "f6f1c3df-c790-4af5-b6f4-d0fdee9ff90a",
+          "LocalizedName": "Columbus",
+          "LocalizedLocationId": "03",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "8364 Fortson Ct",
+            "Line2": null,
+            "City": "Fortson",
+            "PostalCode": "31808",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 32.56999429188347,
+            "Longitude": -84.95159788907766
+          }
+        }
+      ],
+      "PostedDate": "2026-11-02T15:27:26.248Z",
+      "BriefDescription": "We're seeking a respected and community-connected Emergency Response Chief to serve as a trusted liaison between Southeast Emergency Response and the local fire service community throughout the Columbus area. This part-time role is ideal for someone with established relationships within local Fire Departments, EMS agencies, and emergency services organizations who is passionate about strengthening partnerships, supporting community engagement, and helping connect emergency responders with the resources they need. As the face of Southeast Emergency Response within the fire community, you'll foster existing relationships, build new connections, represent the company at events and meetings, and help create opportunities that strengthen our presence and reputation throughout the region.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": null,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "cd278647-e5f1-4d9d-8bcc-0ae8db847f3e",
+      "Featured": false,
+      "Title": "Administrative Team Coordinator",
+      "RequisitionNumber": "ADMIN001596",
+      "FullTime": true,
+      "JobCategoryName": "Administrative",
+      "Locations": [
+        {
+          "Id": "b4a57551-589c-4644-9f62-78f6641e7c69",
+          "LocalizedName": "Knoxville",
+          "LocalizedLocationId": "07",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "10325 Yellow Pine Lane",
+            "Line2": null,
+            "City": "Knoxville",
+            "PostalCode": "37932",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.917414918503,
+            "Longitude": -84.1332962942
+          }
+        }
+      ],
+      "PostedDate": "2026-10-31T15:35:16.397Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a highly organized, detail-driven Administrative Coordinator to support and elevate our Mitigation and Production operations. Joining Southeast Restoration means becoming part of one of the most respected and high-performing teams in the restoration industry. This essential role ensures operational excellence by maintaining data integrity, optimizing scheduling, supporting administrative processes, and enhancing communication between team members, customers, and trade partners.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "af5f34d7-3f0c-4c1a-92fe-26e7df4f713c",
+      "Featured": false,
+      "Title": "Asbestos Abatement Supervisor",
+      "RequisitionNumber": "ASBES001595",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "db4a8ced-f47e-4905-8e61-abae51f668cd",
+          "LocalizedName": "Support Center",
+          "LocalizedLocationId": "Z",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "4979 Old Highway 5",
+            "Line2": null,
+            "City": "Canton",
+            "PostalCode": "30115",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 34.142855241603435,
+            "Longitude": -84.51022658626505
+          }
+        }
+      ],
+      "PostedDate": "2026-10-30T13:18:36.76Z",
+      "BriefDescription": "Blue Shield Environmental is a licensed environmental services contractor based in Canton, GA., serving the communities in Georgia, Tennessee, and Alabama.  We are seeking a licensed Georgia Asbestos Abatement Supervisor to lead and manage asbestos abatement projects across Georgia. We are a family-owned business with the goal of streamlining the restoration process for customers with asbestos- or lead-containing materials. By integrating testing and abatement services, we aim to restore more lives - faster.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "6371c366-26f2-4624-8637-b86b71ead243",
+      "Featured": false,
+      "Title": "Demand Generation Manager (In Office)",
+      "RequisitionNumber": "DEMAN001600",
+      "FullTime": true,
+      "JobCategoryName": "Marketing",
+      "Locations": [
+        {
+          "Id": "db4a8ced-f47e-4905-8e61-abae51f668cd",
+          "LocalizedName": "Support Center",
+          "LocalizedLocationId": "Z",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "4979 Old Highway 5",
+            "Line2": null,
+            "City": "Canton",
+            "PostalCode": "30115",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 34.142855241603435,
+            "Longitude": -84.51022658626505
+          }
+        }
+      ],
+      "PostedDate": "2026-10-29T21:25:48.703Z",
+      "BriefDescription": "Demand Generation Manager \n\nSoutheast Restoration, a faith-based company, is seeking a highly organized, detail-oriented, and results-driven Demand Generation Manager to own the execution of our marketing and demand-generation initiatives. Working under the strategic direction of the VP of Revenue, this role is responsible for turning established revenue strategies into actionable programs, campaigns, processes, and tools that create qualified demand and support company growth. Joining Southeast means becoming part of a dedicated, fast-paced team committed to excellence, accountability, and meaningful results. If you have strong SEO experience, exceptional project management skills, and a passion for turning plans into results, this could be the perfect opportunity for you.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "a8a6f8b5-6527-494e-9644-b1ff3c1aa713",
+      "Featured": false,
+      "Title": "Restoration - Production Manager",
+      "RequisitionNumber": "PRODU001599",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "c4926576-b733-5437-81c9-f97a95714afa",
+          "LocalizedName": null,
+          "LocalizedLocationId": "EMA",
+          "LocalizedDescription": "East Metro Atlanta",
+          "Address": {
+            "Line1": "125 Park Access Dr",
+            "Line2": null,
+            "City": "Lawrenceville",
+            "PostalCode": "30046",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 33.976348994289,
+            "Longitude": -83.99406902678
+          }
+        }
+      ],
+      "PostedDate": "2026-10-29T20:44:05.308Z",
+      "BriefDescription": "Southeast Restoration, a faith-based company, is seeking a dynamic and results-oriented Production Manager to lead our incredible team. Your mission? To set clear expectations, empower each team member with the tools and capabilities they need, and hold them accountable for the daily actions required to successfully complete and close projects. You'll be the driving force behind our team's achievement of goals, ensuring every project is executed with precision, efficiency, and a focus on customer satisfaction. If you're a natural leader who loves fostering growth and delivering outstanding results in a fast-paced environment, this is your opportunity to shine!",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "2fb45161-5b3d-4059-bbad-b18e1bbcf17f",
+      "Featured": true,
+      "Title": "Field Estimator",
+      "RequisitionNumber": "FIELD001597",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "b4a57551-589c-4644-9f62-78f6641e7c69",
+          "LocalizedName": "Knoxville",
+          "LocalizedLocationId": "07",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "10325 Yellow Pine Lane",
+            "Line2": null,
+            "City": "Knoxville",
+            "PostalCode": "37932",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.917414918503,
+            "Longitude": -84.1332962942
+          }
+        }
+      ],
+      "PostedDate": "2026-10-28T19:08:53.83Z",
+      "BriefDescription": "When disaster hits, we rebuild hope - and every successful restoration starts with a clear, accurate estimate. As an Estimator at Southeast Restoration, you’ll play a critical role in our mission: Restoring Lives. Repairing Property. You’re not just a numbers person - you’re a trusted guide in a time of crisis, providing clarity and confidence for those we serve.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "9309c044-3def-4005-b62d-1c6ac829d6c8",
+      "Featured": true,
+      "Title": "Construction Project Manager",
+      "RequisitionNumber": "CONST001598",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "3d52a972-fa3b-5da6-a200-1654a7acd155",
+          "LocalizedName": null,
+          "LocalizedLocationId": "KNOX",
+          "LocalizedDescription": "Knoxville",
+          "Address": {
+            "Line1": "10325 Yellow Pine Ln",
+            "Line2": null,
+            "City": "Knoxville",
+            "PostalCode": "37932",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 35.917404985948,
+            "Longitude": -84.133289001944
+          }
+        }
+      ],
+      "PostedDate": "2026-10-28T19:08:29.362Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a Project Manager to lead restoration construction projects with excellence, clarity, and compassion. In this role, you will walk homeowners through the repair process from scope to completion, ensuring each project is delivered on time, within budget, and to the highest quality standard. You’ll work closely with Site Managers, Trade Partners, and customers to create a smooth and professional experience while achieving location production goals and maintaining profitability.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "bdf1886f-fbc2-43a2-a581-504023fcfb5d",
+      "Featured": true,
+      "Title": "Water Restoration Technician",
+      "RequisitionNumber": "WATER001594",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "b732a15c-562d-51e0-8b72-22acf36293fc",
+          "LocalizedName": null,
+          "LocalizedLocationId": "NMA",
+          "LocalizedDescription": "North Metro Atlanta",
+          "Address": {
+            "Line1": "120 Mountain Brook Dr",
+            "Line2": null,
+            "City": "Canton",
+            "PostalCode": "30115",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 34.178972995923,
+            "Longitude": -84.505368976158
+          }
+        }
+      ],
+      "PostedDate": "2026-10-20T19:24:58.411Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is looking for hardworking and service-minded individuals to join our team as Mitigation Technicians. In this entry-level role, you’ll help mitigate water damage, restore properties, and support customers in their time of need. This is a hands-on position that offers ongoing training, a supportive team culture, and opportunities for long-term career growth in the property damage restoration industry.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "4cfa66cc-d862-4a74-a182-e7d25bb7a1a3",
+      "Featured": false,
+      "Title": "Administrative Team Coordinator",
+      "RequisitionNumber": "MITIG001590",
+      "FullTime": true,
+      "JobCategoryName": "Administrative",
+      "Locations": [
+        {
+          "Id": "f6f1c3df-c790-4af5-b6f4-d0fdee9ff90a",
+          "LocalizedName": "Columbus",
+          "LocalizedLocationId": "03",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "8364 Fortson Ct",
+            "Line2": null,
+            "City": "Fortson",
+            "PostalCode": "31808",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 32.56999429188347,
+            "Longitude": -84.95159788907766
+          }
+        }
+      ],
+      "PostedDate": "2026-10-08T15:33:01.627Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a highly organized and detail-oriented Mitigation Team Coordinator to provide essential operational support to our Mitigation Department. This role plays a critical part in ensuring accurate scheduling, data integrity, dispatching efficiency, and financial stewardship across all mitigation projects. If you're a systems-minded coordinator who thrives in a fast-paced environment and loves keeping things running smoothly behind the scenes, this could be the perfect opportunity for you.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "adf3153c-cfd4-4500-9c5a-d48fe8dff0aa",
+      "Featured": false,
+      "Title": "Construction Site Manager",
+      "RequisitionNumber": "SITEM001574",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "d491b494-bd3d-445f-9f59-103b36d81f1e",
+          "LocalizedName": "North Metro Atlanta",
+          "LocalizedLocationId": "01",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "120 Mountain Brook Dr",
+            "Line2": null,
+            "City": "Canton",
+            "PostalCode": "30115",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 34.178821281177626,
+            "Longitude": -84.50575909551102
+          }
+        }
+      ],
+      "PostedDate": "2026-10-02T17:14:53.523Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a motivated and detail-oriented Construction Site Manager to support our production team in managing the field aspects of repair projects. Joining SRG means becoming part of a dedicated, fast-paced team focused on delivering exceptional customer service and quality workmanship. This role plays a key part in ensuring projects are completed on time, within scope, and to the highest standards, while maintaining clear communication between customers, project managers, and trade partners.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "d1fdcede-6a8b-4541-ab95-f3e92f9b5427",
+      "Featured": false,
+      "Title": "Superintendent",
+      "RequisitionNumber": "SUPER001573",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "d491b494-bd3d-445f-9f59-103b36d81f1e",
+          "LocalizedName": "North Metro Atlanta",
+          "LocalizedLocationId": "01",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "120 Mountain Brook Dr",
+            "Line2": null,
+            "City": "Canton",
+            "PostalCode": "30115",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 34.178821281177626,
+            "Longitude": -84.50575909551102
+          }
+        }
+      ],
+      "PostedDate": "2026-10-02T17:14:32.348Z",
+      "BriefDescription": "Southeast Restoration, a faith-based company, is seeking a skilled and proactive Superintendent to lead field operations and ensure the successful execution of residential repair projects. As a critical link between the production team, trade partners, and customers, you will oversee job site management, maintain high standards of quality, and ensure projects are completed safely, on schedule, and within scope. Join SRG and be part of a team dedicated to restoring lives through excellence and integrity in every repair.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "27bccc24-6431-422d-bbd3-4934c39ea5f6",
+      "Featured": false,
+      "Title": "Drywall Finisher",
+      "RequisitionNumber": "CARPE001588",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "73dfcd43-d198-4934-8f6b-efdb5a10f51a",
+          "LocalizedName": "Nashville",
+          "LocalizedLocationId": "08",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "1507 Sarah Ct",
+            "Line2": null,
+            "City": "Murfreesboro",
+            "PostalCode": "37129",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.82527636113266,
+            "Longitude": -86.407107076061
+          }
+        }
+      ],
+      "PostedDate": "2026-09-30T20:06:46.181Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a skilled, resourceful, and open-minded Restoration Drywall Finisher ready to serve our customers and team with a joyful and intentional sense of urgency. This role requires hands-on problem solving and expert drywall repair and finishing skills to handle projects from start to finish while delivering the highest level of professionalism on site.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "3ca7c3e8-d14b-4795-a130-9ba3c27cc7b4",
+      "Featured": false,
+      "Title": "Carpenter",
+      "RequisitionNumber": "CARPE001586",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "b042bf58-6313-420d-ad32-21f761a85be7",
+          "LocalizedName": "Augusta",
+          "LocalizedLocationId": "06",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "529 Grand Slam Dr",
+            "Line2": null,
+            "City": "Evans",
+            "PostalCode": "30809",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 33.53870433372987,
+            "Longitude": -82.12067732351133
+          }
+        }
+      ],
+      "PostedDate": "2026-09-28T21:16:03.398Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a skilled, resourceful, and open-minded Restoration Technicians ready to serve our customers and team with a joyful and intentional sense of urgency. This role requires hands-on problem solving and quality workmanship to handle projects from start to finish while delivering the highest level of professionalism on site.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "38d82adc-4ee9-4e60-a4c7-7745796c3e1c",
+      "Featured": false,
+      "Title": "Restoration Sales Advisor",
+      "RequisitionNumber": "RESTO001583",
+      "FullTime": true,
+      "JobCategoryName": "Marketing",
+      "Locations": [
+        {
+          "Id": "b042bf58-6313-420d-ad32-21f761a85be7",
+          "LocalizedName": "Augusta",
+          "LocalizedLocationId": "06",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "529 Grand Slam Dr",
+            "Line2": null,
+            "City": "Evans",
+            "PostalCode": "30809",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 33.53870433372987,
+            "Longitude": -82.12067732351133
+          }
+        }
+      ],
+      "PostedDate": "2026-09-22T19:19:29.574Z",
+      "BriefDescription": "When disaster strikes, we're restoring lives, not just repairing property. As a Restoration Sales Advisor at Southeast Restoration, you'll be a vital part of this mission. You won't just assess damage; you'll provide a clear, accurate foundation that brings hope and confidence back to those we serve. If you're a sales-minded professional who excels at communication and care, this is your opportunity to shine!",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "4931cc35-b7d0-40ba-b172-884f000cf1f3",
+      "Featured": false,
+      "Title": "Water Restoration Technician",
+      "RequisitionNumber": "MITIG001552",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "b4a57551-589c-4644-9f62-78f6641e7c69",
+          "LocalizedName": "Knoxville",
+          "LocalizedLocationId": "07",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "10325 Yellow Pine Lane",
+            "Line2": null,
+            "City": "Knoxville",
+            "PostalCode": "37932",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.917414918503,
+            "Longitude": -84.1332962942
+          }
+        }
+      ],
+      "PostedDate": "2026-09-03T14:21:33.404Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is looking for hardworking and service-minded individuals to join our team as Mitigation Technicians. In this entry-level role, you’ll help mitigate water damage, restore properties, and support customers in their time of need. This is a hands-on position that offers ongoing training, a supportive team culture, and opportunities for long-term career growth in the property damage restoration industry.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": null,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "adc253d5-8ba0-407f-91e5-e2cd1a4b9e2d",
+      "Featured": false,
+      "Title": "Mitigation Technician*",
+      "RequisitionNumber": "MITIG001551",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "b042bf58-6313-420d-ad32-21f761a85be7",
+          "LocalizedName": "Augusta",
+          "LocalizedLocationId": "06",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "529 Grand Slam Dr",
+            "Line2": null,
+            "City": "Evans",
+            "PostalCode": "30809",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 33.53870433372987,
+            "Longitude": -82.12067732351133
+          }
+        }
+      ],
+      "PostedDate": "2026-09-03T14:20:54.024Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is looking for hardworking and service-minded individuals to join our team as Mitigation Technicians. In this entry-level role, you’ll help mitigate water damage, restore properties, and support customers in their time of need. This is a hands-on position that offers ongoing training, a supportive team culture, and opportunities for long-term career growth in the property damage restoration industry.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": null,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "7f27743b-a468-485e-a45b-008f268addce",
+      "Featured": false,
+      "Title": "Mitigation Technician*",
+      "RequisitionNumber": "MITIG001547",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "f6f1c3df-c790-4af5-b6f4-d0fdee9ff90a",
+          "LocalizedName": "Columbus",
+          "LocalizedLocationId": "03",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "8364 Fortson Ct",
+            "Line2": null,
+            "City": "Fortson",
+            "PostalCode": "31808",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 32.56999429188347,
+            "Longitude": -84.95159788907766
+          }
+        }
+      ],
+      "PostedDate": "2026-09-03T14:18:52.329Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is looking for hardworking and service-minded individuals to join our team as Mitigation Technicians. In this entry-level role, you’ll help mitigate water damage, restore properties, and support customers in their time of need. This is a hands-on position that offers ongoing training, a supportive team culture, and opportunities for long-term career growth in the property damage restoration industry.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": null,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "05750d65-4801-4980-b74f-41ab632b5d9f",
+      "Featured": false,
+      "Title": "Mitigation Technician*",
+      "RequisitionNumber": "MITIG001539",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "c4926576-b733-5437-81c9-f97a95714afa",
+          "LocalizedName": null,
+          "LocalizedLocationId": "EMA",
+          "LocalizedDescription": "East Metro Atlanta",
+          "Address": {
+            "Line1": "125 Park Access Dr",
+            "Line2": null,
+            "City": "Lawrenceville",
+            "PostalCode": "30046",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 33.976348994289,
+            "Longitude": -83.99406902678
+          }
+        }
+      ],
+      "PostedDate": "2026-09-03T14:18:09.813Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is looking for hardworking and service-minded individuals to join our team as Mitigation Technicians. In this entry-level role, you’ll help mitigate water damage, restore properties, and support customers in their time of need. This is a hands-on position that offers ongoing training, a supportive team culture, and opportunities for long-term career growth in the property damage restoration industry.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "6d59dfb3-0c67-4e5d-a930-3903e5f9d68a",
+      "Featured": false,
+      "Title": "Construction Project Manager",
+      "RequisitionNumber": "CONST001569",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "7b9d3b20-8cd1-4558-9061-632d47304129",
+          "LocalizedName": "Chattanooga",
+          "LocalizedLocationId": "04",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "4071 S Access Rd",
+            "Line2": null,
+            "City": "Chattanooga",
+            "PostalCode": "37406",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.085918879444705,
+            "Longitude": -85.21426023745929
+          }
+        }
+      ],
+      "PostedDate": "2026-07-17T20:23:20.74Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a Project Manager to lead restoration construction projects with excellence, clarity, and compassion. In this role, you will walk homeowners through the repair process from scope to completion, ensuring each project is delivered on time, within budget, and to the highest quality standard. You’ll work closely with Site Managers, Trade Partners, and customers to create a smooth and professional experience while achieving location production goals and maintaining profitability.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "0ad36dbd-2c82-4438-b063-63c138f95c46",
+      "Featured": false,
+      "Title": "Market Development Representative",
+      "RequisitionNumber": "MARKE001563",
+      "FullTime": true,
+      "JobCategoryName": "Marketing",
+      "Locations": [
+        {
+          "Id": "c4926576-b733-5437-81c9-f97a95714afa",
+          "LocalizedName": null,
+          "LocalizedLocationId": "EMA",
+          "LocalizedDescription": "East Metro Atlanta",
+          "Address": {
+            "Line1": "125 Park Access Dr",
+            "Line2": null,
+            "City": "Lawrenceville",
+            "PostalCode": "30046",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 33.976348994289,
+            "Longitude": -83.99406902678
+          }
+        }
+      ],
+      "PostedDate": "2026-06-26T17:19:28.225Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a driven and highly communicative Market Development Representative to actively and strategically market our services to desirable referral sources. This role is essential in generating new relationships and quality leads that fuel business growth, while fostering long-term, mutually beneficial partnerships. If you are a resilient, relationship-focused professional who thrives on building connections and driving growth, this opportunity is for you!",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "594d4b5c-169f-495f-a97f-3db08911d8c4",
+      "Featured": false,
+      "Title": "Construction Project Manager",
+      "RequisitionNumber": "CONST001558",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "73dfcd43-d198-4934-8f6b-efdb5a10f51a",
+          "LocalizedName": "Nashville",
+          "LocalizedLocationId": "08",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "1507 Sarah Ct",
+            "Line2": null,
+            "City": "Murfreesboro",
+            "PostalCode": "37129",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.82527636113266,
+            "Longitude": -86.407107076061
+          }
+        }
+      ],
+      "PostedDate": "2026-05-26T19:34:57.373Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a Construction Project Manager to lead restoration construction projects with excellence, clarity, and compassion. In this role, you will walk homeowners through the repair process from scope to completion, ensuring each project is delivered on time, within budget, and to the highest quality standard. You’ll work closely with Site Managers, Trade Partners, and customers to create a smooth and professional experience while achieving location production goals and maintaining profitability.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "165a7c80-a236-4583-8706-1fd1777b9d12",
+      "Featured": false,
+      "Title": "Carpenter*",
+      "RequisitionNumber": "CARPE001556",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "73dfcd43-d198-4934-8f6b-efdb5a10f51a",
+          "LocalizedName": "Nashville",
+          "LocalizedLocationId": "08",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "1507 Sarah Ct",
+            "Line2": null,
+            "City": "Murfreesboro",
+            "PostalCode": "37129",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.82527636113266,
+            "Longitude": -86.407107076061
+          }
+        }
+      ],
+      "PostedDate": "2026-05-07T13:02:36.298Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a skilled, resourceful, and open-minded Restoration Technicians ready to serve our customers and team with a joyful and intentional sense of urgency. This role requires hands-on problem solving and quality workmanship to handle projects from start to finish while delivering the highest level of professionalism on site.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "aa9c13d7-5e2a-4a1e-82eb-e5513fe41c27",
+      "Featured": false,
+      "Title": "Construction Site Manager",
+      "RequisitionNumber": "SITEM001555",
+      "FullTime": true,
+      "JobCategoryName": "Production",
+      "Locations": [
+        {
+          "Id": "7b9d3b20-8cd1-4558-9061-632d47304129",
+          "LocalizedName": "Chattanooga",
+          "LocalizedLocationId": "04",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "4071 S Access Rd",
+            "Line2": null,
+            "City": "Chattanooga",
+            "PostalCode": "37406",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.085918879444705,
+            "Longitude": -85.21426023745929
+          }
+        }
+      ],
+      "PostedDate": "2026-05-04T12:20:39.93Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a motivated and detail-oriented Construction Site Manager to support our production team in managing the field aspects of repair projects. Joining SRG means becoming part of a dedicated, fast-paced team focused on delivering exceptional customer service and quality workmanship. This role plays a key part in ensuring projects are completed on time, within scope, and to the highest standards, while maintaining clear communication between customers, project managers, and trade partners.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "12d3f7f4-80a2-47e9-838f-a48bab7de257",
+      "Featured": false,
+      "Title": "Mitigation Technician*",
+      "RequisitionNumber": "MITIG001550",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "7b9d3b20-8cd1-4558-9061-632d47304129",
+          "LocalizedName": "Chattanooga",
+          "LocalizedLocationId": "04",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "4071 S Access Rd",
+            "Line2": null,
+            "City": "Chattanooga",
+            "PostalCode": "37406",
+            "State": {
+              "Code": "TN",
+              "Name": "Tennessee"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 35.085918879444705,
+            "Longitude": -85.21426023745929
+          }
+        }
+      ],
+      "PostedDate": "2026-04-28T19:15:33.98Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is looking for hardworking and service-minded individuals to join our team as Mitigation Technicians. In this entry-level role, you’ll help mitigate water damage, restore properties, and support customers in their time of need. This is a hands-on position that offers ongoing training, a supportive team culture, and opportunities for long-term career growth in the property damage restoration industry.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": null,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "954cc37f-2d16-42bb-a112-990ee1610300",
+      "Featured": false,
+      "Title": "Carpenter",
+      "RequisitionNumber": "RESTO001540",
+      "FullTime": true,
+      "JobCategoryName": "Manual Labor",
+      "Locations": [
+        {
+          "Id": "f6f1c3df-c790-4af5-b6f4-d0fdee9ff90a",
+          "LocalizedName": "Columbus",
+          "LocalizedLocationId": "03",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "8364 Fortson Ct",
+            "Line2": null,
+            "City": "Fortson",
+            "PostalCode": "31808",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 32.56999429188347,
+            "Longitude": -84.95159788907766
+          }
+        }
+      ],
+      "PostedDate": "2026-04-08T14:36:19.317Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a skilled, resourceful, and open-minded Restoration Technicians ready to serve our customers and team with a joyful and intentional sense of urgency. This role requires hands-on problem solving and quality workmanship to handle projects from start to finish while delivering the highest level of professionalism on site.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "7e3e7f1b-122d-4fe1-899d-4ba48bdad7ed",
+      "Featured": false,
+      "Title": "Construction General Manager (Various Locations)",
+      "RequisitionNumber": "CONST001515",
+      "FullTime": true,
+      "JobCategoryName": "Executive",
+      "Locations": [
+        {
+          "Id": "db4a8ced-f47e-4905-8e61-abae51f668cd",
+          "LocalizedName": "Support Center",
+          "LocalizedLocationId": "Z",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "4979 Old Highway 5",
+            "Line2": null,
+            "City": "Canton",
+            "PostalCode": "30115",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 34.142855241603435,
+            "Longitude": -84.51022658626505
+          }
+        }
+      ],
+      "PostedDate": "2026-03-16T13:05:46.154Z",
+      "BriefDescription": "Southeast Restoration Group (SRG), a faith-based company, is seeking a highly experienced and results-oriented General Manager to oversee and optimize our operations. Joining SRG means stepping into one of the most respected and high-performing teams in the restoration industry. This pivotal role encompasses the strategic direction, planning, and comprehensive management of the location functions, including full P&L responsibility, project management, daily operations, and customer service. The General Manager will play a critical role in hiring, coaching and developing their team, as well as being an ambassador in the community we serve.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "57b1c68c-fc33-4a71-b453-31e01136d337",
+      "Featured": true,
+      "Title": "General Application",
+      "RequisitionNumber": "GENER001510",
+      "FullTime": true,
+      "JobCategoryName": "Administrative",
+      "Locations": [
+        {
+          "Id": "db4a8ced-f47e-4905-8e61-abae51f668cd",
+          "LocalizedName": "Support Center",
+          "LocalizedLocationId": "Z",
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": "4979 Old Highway 5",
+            "Line2": null,
+            "City": "Canton",
+            "PostalCode": "30115",
+            "State": {
+              "Code": "GA",
+              "Name": "Georgia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 34.142855241603435,
+            "Longitude": -84.51022658626505
+          }
+        }
+      ],
+      "PostedDate": "2026-01-13T04:17:17.564Z",
+      "BriefDescription": "Don’t see an opportunity that fits? Submit a general application to share your resume and interests. We’re always looking for great talent and will reach out if a suitable opportunity comes up.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    }
+  ],
+  "totalCount": 29,
+  "initialTotalOpportunitiesCount": 29,
+  "locations": []
+}

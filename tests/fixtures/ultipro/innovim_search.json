@@ -1,0 +1,431 @@
+{
+  "opportunities": [
+    {
+      "Id": "07488b7a-5895-4eab-95f3-7b0298e7a7c1",
+      "Featured": false,
+      "Title": "Mid-Level Cloud Network Engineer - DoW",
+      "RequisitionNumber": "MIDLE002825",
+      "FullTime": true,
+      "JobCategoryName": "IRES",
+      "Locations": [
+        {
+          "Id": "a1b7c33b-d6a5-51fe-a582-59af355c120c",
+          "LocalizedName": null,
+          "LocalizedLocationId": null,
+          "LocalizedDescription": "IDS Colorado",
+          "Address": {
+            "Line1": "980 Technology Court",
+            "Line2": null,
+            "City": "Colorado Springs",
+            "PostalCode": "809153628",
+            "State": {
+              "Code": "CO",
+              "Name": "Colorado"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": true,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 38.845427154032826,
+            "Longitude": -104.72388909960881
+          }
+        },
+        {
+          "Id": "6d8c66c5-bf0d-42e1-bcd8-d8b2dac439fd",
+          "LocalizedName": "Huntsville, AL",
+          "LocalizedLocationId": null,
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": null,
+            "Line2": null,
+            "City": "Huntsville",
+            "PostalCode": null,
+            "State": {
+              "Code": "AL",
+              "Name": "Alabama"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 34.72929355032906,
+            "Longitude": -86.58509704708995
+          }
+        },
+        {
+          "Id": "9dcd6a0c-8fb3-429a-9e3e-9c52aa4854ef",
+          "LocalizedName": "Ft. Belvoir, VA",
+          "LocalizedLocationId": null,
+          "LocalizedDescription": null,
+          "Address": {
+            "Line1": null,
+            "Line2": null,
+            "City": "Alexandria",
+            "PostalCode": null,
+            "State": {
+              "Code": "VA",
+              "Name": "Virginia"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": true,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 0,
+          "Coordinates": {
+            "Latitude": 38.80460083561106,
+            "Longitude": -77.04340902247594
+          }
+        }
+      ],
+      "PostedDate": "2026-11-20T20:07:44.18Z",
+      "BriefDescription": "INNOVIM is seeking a Mid-Level Cloud Network Engineer to support the Missile Defense Agency (MDA) on the Integrated Research and Development for Enterprise Solutions (IRES) contract.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "01ebae27-2857-47aa-8662-cdb9f1ac9279",
+      "Featured": false,
+      "Title": "Junior Multi-Disciplinary Engineer - DoW",
+      "RequisitionNumber": "MULTI002824",
+      "FullTime": true,
+      "JobCategoryName": "IRES",
+      "Locations": [
+        {
+          "Id": "a1b7c33b-d6a5-51fe-a582-59af355c120c",
+          "LocalizedName": null,
+          "LocalizedLocationId": null,
+          "LocalizedDescription": "IDS Colorado",
+          "Address": {
+            "Line1": "980 Technology Court",
+            "Line2": null,
+            "City": "Colorado Springs",
+            "PostalCode": "809153628",
+            "State": {
+              "Code": "CO",
+              "Name": "Colorado"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": true,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 38.845427154032826,
+            "Longitude": -104.72388909960881
+          }
+        }
+      ],
+      "PostedDate": "2026-11-19T18:12:09.22Z",
+      "BriefDescription": "INNOVIM Defense Services is seeking a Junior Multi-Disciplinary Engineer to join our team supporting the Integrated Research and Development for Enterprise Solutions (IRES) program at the Missile Defense Agency (MDA). INNOVIM supports the development, implementation, sustainment, and operations of enclaves and systems that manage missile defense training, events, analysis, and operations.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "df4911a6-31b7-4949-ba62-da0348b39764",
+      "Featured": true,
+      "Title": "Systems Analyst - DoD (2 positions)",
+      "RequisitionNumber": "SYSTE002823",
+      "FullTime": true,
+      "JobCategoryName": "NISSC II",
+      "Locations": [
+        {
+          "Id": "a1b7c33b-d6a5-51fe-a582-59af355c120c",
+          "LocalizedName": null,
+          "LocalizedLocationId": null,
+          "LocalizedDescription": "IDS Colorado",
+          "Address": {
+            "Line1": "980 Technology Court",
+            "Line2": null,
+            "City": "Colorado Springs",
+            "PostalCode": "809153628",
+            "State": {
+              "Code": "CO",
+              "Name": "Colorado"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": true,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 38.845427154032826,
+            "Longitude": -104.72388909960881
+          }
+        }
+      ],
+      "PostedDate": "2026-11-18T18:16:58.574Z",
+      "BriefDescription": "INNOVIM is seeking a Systems Analyst supports the 21 CS on the North American Aerospace Defense Command (NORAD) Cheyenne Mountain Complex (NCMC) Integrated Tactical Warning/Attack Assessment (ITW/AA) and Space Support Contract II (NISSC II).",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "e6d69b47-22d4-485e-882d-a3b3c9205b01",
+      "Featured": true,
+      "Title": "Communications Security Responsible Officer (CRO)",
+      "RequisitionNumber": "COMMU002822",
+      "FullTime": true,
+      "JobCategoryName": "NISSC II",
+      "Locations": [
+        {
+          "Id": "a1b7c33b-d6a5-51fe-a582-59af355c120c",
+          "LocalizedName": null,
+          "LocalizedLocationId": null,
+          "LocalizedDescription": "IDS Colorado",
+          "Address": {
+            "Line1": "980 Technology Court",
+            "Line2": null,
+            "City": "Colorado Springs",
+            "PostalCode": "809153628",
+            "State": {
+              "Code": "CO",
+              "Name": "Colorado"
+            },
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": true,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 38.845427154032826,
+            "Longitude": -104.72388909960881
+          }
+        }
+      ],
+      "PostedDate": "2026-11-17T20:08:15.701Z",
+      "BriefDescription": "INNVOIM is seeking a Communications Security Responsible Officer (CRO) supports the 21 CS on the North American Aerospace Defense Command (NORAD) Cheyenne Mountain Complex (NCMC) Integrated Tactical Warning/Attack Assessment (ITW/AA) and Space Support Contract II (NISSC II).",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 1,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "ecc97278-ab0b-4c9f-879e-1be7932b1717",
+      "Featured": false,
+      "Title": "Senior Network Engineer - CBO",
+      "RequisitionNumber": "NETWO002765",
+      "FullTime": true,
+      "JobCategoryName": "MGMT",
+      "Locations": [
+        {
+          "Id": "39ce17d2-194e-5132-adc7-f0374801c948",
+          "LocalizedName": null,
+          "LocalizedLocationId": null,
+          "LocalizedDescription": "Innovim DC",
+          "Address": {
+            "Line1": null,
+            "Line2": null,
+            "City": null,
+            "PostalCode": null,
+            "State": null,
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 39.759999,
+            "Longitude": -98.499997
+          }
+        }
+      ],
+      "PostedDate": "2026-09-09T16:37:21.851Z",
+      "BriefDescription": "The Senior Network Engineer provides advanced engineering, operational, and advisory leadership for a U.S. legislative branch agency's Cisco-based enterprise network. Serving as a senior technical advisor, the role leads the design and implementation of secure network architectures, drives Zero Trust adoption, and leads security assessments and audits — strengthening the security, reliability, and resilience of the network in alignment with NIST SP 800-53, NIST SP 800-207, and Cisco best practices.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 0,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "4f3c9bc9-3670-426d-ae9a-1dc823b1f034",
+      "Featured": false,
+      "Title": "Program Manager - CBO",
+      "RequisitionNumber": "CYBER002764",
+      "FullTime": true,
+      "JobCategoryName": "MGMT",
+      "Locations": [
+        {
+          "Id": "39ce17d2-194e-5132-adc7-f0374801c948",
+          "LocalizedName": null,
+          "LocalizedLocationId": null,
+          "LocalizedDescription": "Innovim DC",
+          "Address": {
+            "Line1": null,
+            "Line2": null,
+            "City": null,
+            "PostalCode": null,
+            "State": null,
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 39.759999,
+            "Longitude": -98.499997
+          }
+        }
+      ],
+      "PostedDate": "2026-09-09T16:22:12.725Z",
+      "BriefDescription": "The Program Manager provides overall management and administration across all task orders under a Federal IT Support Services BPA for a U.S. legislative branch agency, serving as the single point of contact to the customer. The role coordinates all tasks, deliverables, and personnel; manages resources, schedule, risk, and quality; and acts as liaison between the contractor's technical teams, the Contracting Officer's Representative (COR), and executive leadership.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 0,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "19124388-bb3c-4785-8cf3-8284b02ad3d5",
+      "Featured": false,
+      "Title": "Network Engineer - CBO",
+      "RequisitionNumber": "CYBER002763",
+      "FullTime": true,
+      "JobCategoryName": "MGMT",
+      "Locations": [
+        {
+          "Id": "39ce17d2-194e-5132-adc7-f0374801c948",
+          "LocalizedName": null,
+          "LocalizedLocationId": null,
+          "LocalizedDescription": "Innovim DC",
+          "Address": {
+            "Line1": null,
+            "Line2": null,
+            "City": null,
+            "PostalCode": null,
+            "State": null,
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 39.759999,
+            "Longitude": -98.499997
+          }
+        }
+      ],
+      "PostedDate": "2026-09-09T15:53:29.939Z",
+      "BriefDescription": "The Network Engineer provides secure engineering and operational support for a U.S. legislative branch agency's Cisco-based enterprise network. The role designs, implements, and sustains secure network architectures that enforce Zero Trust principles — segmentation, micro-segmentation, and least-privilege access — while hardening and continuously monitoring switches, routers, and perimeter systems in accordance with federal cybersecurity standards (NIST SP 800-53 and NIST SP 800-207) and Cisco best practices.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 0,
+      "OpportunityType": 0
+    },
+    {
+      "Id": "cc50a8c4-1617-4c01-bc1a-2cfa03c2c3e8",
+      "Featured": false,
+      "Title": "Cybersecurity Engineer - CBO",
+      "RequisitionNumber": "CYBER002762",
+      "FullTime": true,
+      "JobCategoryName": "MGMT",
+      "Locations": [
+        {
+          "Id": "39ce17d2-194e-5132-adc7-f0374801c948",
+          "LocalizedName": null,
+          "LocalizedLocationId": null,
+          "LocalizedDescription": "Innovim DC",
+          "Address": {
+            "Line1": null,
+            "Line2": null,
+            "City": null,
+            "PostalCode": null,
+            "State": null,
+            "Country": {
+              "Code": "USA",
+              "Name": "United States"
+            }
+          },
+          "DisplayName": false,
+          "DisplayLocationId": false,
+          "DisplayAddress": true,
+          "DisplayStreetAddress": false,
+          "DisplayDescription": false,
+          "SourceOfTruth": 1,
+          "Coordinates": {
+            "Latitude": 39.759999,
+            "Longitude": -98.499997
+          }
+        }
+      ],
+      "PostedDate": "2026-09-09T15:25:40.962Z",
+      "BriefDescription": "The Cybersecurity Engineer designs, implements, and maintains enterprise security controls that enforce Zero Trust principles — identity-centric access, least-privilege enforcement, continuous monitoring, and threat detection — across cloud, network, and endpoint environments for a U.S. legislative branch agency. The role strengthens the organization's overall security posture and improves detection and response capabilities in alignment with NIST SP 800-53 and NIST SP 800-207. This position is contingent upon contract award.",
+      "MatchScore": 1.0,
+      "MatchedLocations": [],
+      "Distance": null,
+      "JobLocationType": 0,
+      "OpportunityType": 0
+    }
+  ],
+  "totalCount": 8,
+  "initialTotalOpportunitiesCount": 8,
+  "locations": []
+}

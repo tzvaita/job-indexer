@@ -207,6 +207,8 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Oracle Recruiting:** done except two scheduled runs. 50 sites. Public REST requisitions (200 a page) + details. Tolerates Oracle counting one job it never serves (1 per 1,000).
 - **Cornerstone (CSOD):** done except two scheduled runs. 50 sites. The careers page's anonymous token + regional job search (full advert text in the list); one token renewal on a 401.
 - **ADP Workforce Now:** done except two scheduled runs. 50 career centres. Public requisition JSON + per-requisition descriptions; skips by rows served (some centres cap pages at 20).
+- **UKG Pro Recruiting (`ultipro`):** done except two scheduled runs. 50 boards. The board's own search (POST, 50 a page) + opportunity pages (embedded detail object). A DNS-failure partial run closed nothing and the next run filled in.
+- **Paycom:** done except two scheduled runs. 50 portals. The portal's anonymous session + preview search (re-read up to three times if the list shifts) + job postings with Google Jobs JSON-LD.
 - **Shared block detector (CLAUDE.md section 7, missing until now):** `indexer/transport/blocks.py` recognises AWS WAF, Cloudflare, Imperva and Akamai challenge or deny pages, including 2xx ones (Delta's Avature portal answers `202` with an empty body). A blocked response raises `Blocked` (no status, so no connector reads it as "not found"), isn't retried, and the run fails with error class `Blocked`. Escalation stays a person's decision.
 
 ## After a restart

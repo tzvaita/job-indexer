@@ -18,6 +18,7 @@ from indexer.connectors.join import JoinConnector
 from indexer.connectors.lever import LeverConnector
 from indexer.connectors.oracle import OracleConnector
 from indexer.connectors.pageup import PageUpConnector
+from indexer.connectors.paycom import PaycomConnector
 from indexer.connectors.paylocity import PaylocityConnector
 from indexer.connectors.personio import PersonioConnector
 from indexer.connectors.pinpoint import PinpointConnector
@@ -28,6 +29,7 @@ from indexer.connectors.successfactors import SuccessFactorsConnector
 from indexer.connectors.taleo import TaleoConnector
 from indexer.connectors.teamtailor import TeamtailorConnector
 from indexer.connectors.trakstar import TrakstarConnector
+from indexer.connectors.ultipro import UltiProConnector
 from indexer.connectors.workable import WorkableConnector
 from indexer.connectors.workday import WorkdayConnector
 
@@ -60,6 +62,8 @@ CONNECTORS: dict[str, Connector] = {
         SuccessFactorsConnector(),
         OracleConnector(),
         CsodConnector(),
+        UltiProConnector(),
+        PaycomConnector(),
         AdpConnector(),
     )
 }

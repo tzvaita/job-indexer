@@ -1,0 +1,154 @@
+# Paycom employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/paycom.csv.
+platform: paycom
+sources:
+  - identifier: "e8dcaf9ab362e130c697bfd5404d08f9"  # 4 jobs
+    company_name: "NETWORK DOCTOR LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/e8dcaf9ab362e130c697bfd5404d08f9/career-page"
+  - identifier: "b345da5bbdf1b7ecc76cde289d2f1a48"  # 47 jobs
+    company_name: "CRAZY SHIRTS"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/b345da5bbdf1b7ecc76cde289d2f1a48/career-page"
+  - identifier: "a3c72653d0ab797057f231cbeb3dfeac"  # 14 jobs
+    company_name: "Grossenburg Implement"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/a3c72653d0ab797057f231cbeb3dfeac/career-page"
+  - identifier: "079af052d982e5bab842d06ec62d80eb"  # 4 jobs
+    company_name: "FELLOWSHIP CHRISTIAN SCHOOL"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/079af052d982e5bab842d06ec62d80eb/career-page"
+  - identifier: "014931ebf3e2c5352199a24b8feb62c8"  # 19 jobs
+    company_name: "HAAG INC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/014931ebf3e2c5352199a24b8feb62c8/career-page"
+  - identifier: "9be1e62f47604e6b657c88eff0b5d2f8"  # 10 jobs
+    company_name: "CellNetix Pathology & Laboratories"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/9be1e62f47604e6b657c88eff0b5d2f8/career-page"
+  - identifier: "c5f638117510a44db528d856cd996b5f"  # 8 jobs
+    company_name: "Lorain Public Library System"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/c5f638117510a44db528d856cd996b5f/career-page"
+  - identifier: "1a2d0f8df812c8774a27c775c92691b6"  # 8 jobs
+    company_name: "Oscar Winski Company"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/1a2d0f8df812c8774a27c775c92691b6/career-page"
+  - identifier: "b05442d2ddea9742c4f09fa5a489dc63"  # 90 jobs
+    company_name: "King & George, LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/b05442d2ddea9742c4f09fa5a489dc63/career-page"
+  - identifier: "f6b4cc1a331273e3e1fb7dd1fa3f953d"  # 6 jobs
+    company_name: "YWCA Central Carolinas"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/f6b4cc1a331273e3e1fb7dd1fa3f953d/career-page"
+  - identifier: "ee5cb2a72bd10c8e603beb73af4c8411"  # 5 jobs
+    company_name: "LOS ANGELES COUNTY FAIR ASSOCIATION"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/ee5cb2a72bd10c8e603beb73af4c8411/career-page"
+  - identifier: "617bd2b543107a92e441a2d6ad614413"  # 15 jobs
+    company_name: "CARET"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/617bd2b543107a92e441a2d6ad614413/career-page"
+  - identifier: "a14e0288a7c5b0d673c45d983ef7f859"  # 23 jobs
+    company_name: "ON OUR OWN SERVICES INC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/a14e0288a7c5b0d673c45d983ef7f859/career-page"
+  - identifier: "6557ed3c2f13498deb9ec8daf279bf53"  # 1 jobs
+    company_name: "BOHLIN CYWINSKI JACKSON"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/6557ed3c2f13498deb9ec8daf279bf53/career-page"
+  - identifier: "7bd520ce8de047633ebb39b5c2d2caa8"  # 23 jobs
+    company_name: "Penn United Technologies, Inc."
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/7bd520ce8de047633ebb39b5c2d2caa8/career-page"
+  - identifier: "5cf0f7cfc73aeb45e23d7b6b66c37567"  # 6 jobs
+    company_name: "THE PADUCAH BANK AND TRUST COMPANY"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/5cf0f7cfc73aeb45e23d7b6b66c37567/career-page"
+  - identifier: "f09c0bc814cafc58b3953e96437b2976"  # 21 jobs
+    company_name: "ADVENTURE UNLIMITED"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/f09c0bc814cafc58b3953e96437b2976/career-page"
+  - identifier: "09dcd3da6889021ac4cdc55d50442166"  # 28 jobs
+    company_name: "Gonzaba Medical Group"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/09dcd3da6889021ac4cdc55d50442166/career-page"
+  - identifier: "035b03af39a4a71ddc835727bfcba0b4"  # 21 jobs
+    company_name: "CRISTIAN PIETOSO RESTAURANT GROUP"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/035b03af39a4a71ddc835727bfcba0b4/career-page"
+  - identifier: "561c595eb41027c3ae10c444a3d79b7d"  # 6 jobs
+    company_name: "TARRANT COUNTY ASSOCIATION FOR THE BLIND"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/561c595eb41027c3ae10c444a3d79b7d/career-page"
+  - identifier: "88ee63cab2e70bfc2e49e7e0ad4f717d"  # 8 jobs
+    company_name: "SHEPHERD OF THE HILLS DEVELOPMENT LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/88ee63cab2e70bfc2e49e7e0ad4f717d/career-page"
+  - identifier: "7c1fc9ce77ec4a2b5a2497e460244211"  # 5 jobs
+    company_name: "DutchX"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/7c1fc9ce77ec4a2b5a2497e460244211/career-page"
+  - identifier: "f7c46b1c445bc9ab9541e7881140dc41"  # 19 jobs
+    company_name: "Tiara Yachts"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/f7c46b1c445bc9ab9541e7881140dc41/career-page"
+  - identifier: "19bbe8d913ae762ec700c6bdfe9b1efd"  # 8 jobs
+    company_name: "Hotel Clermont"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/19bbe8d913ae762ec700c6bdfe9b1efd/career-page"
+  - identifier: "f604a43320be45d4b1247615c027580e"  # 11 jobs
+    company_name: "MILSCO LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/f604a43320be45d4b1247615c027580e/career-page"
+  - identifier: "785e9f8f1e6723f025e87f5e1b7ae558"  # 7 jobs
+    company_name: "COAST360 FEDERAL CREDIT UNION"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/785e9f8f1e6723f025e87f5e1b7ae558/career-page"
+  - identifier: "a0e52233eb22e4770ab4b9aa4ad4f055"  # 9 jobs
+    company_name: "CALDWELL COUNTY HOSPITAL INC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/a0e52233eb22e4770ab4b9aa4ad4f055/career-page"
+  - identifier: "54c3affbc2eae6ffb4d91586e4bdbbb6"  # 78 jobs
+    company_name: "ASSOCIATION FOR INDIVIDUAL DEVELOPMENT"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/54c3affbc2eae6ffb4d91586e4bdbbb6/career-page"
+  - identifier: "c72eed30450446a5c9b15c3c04b620b3"  # 7 jobs
+    company_name: "JM OLIVER INC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/c72eed30450446a5c9b15c3c04b620b3/career-page"
+  - identifier: "1f36139d46176f8feb3ae0e28c522aed"  # 22 jobs
+    company_name: "LLOYD COMPANIES INC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/1f36139d46176f8feb3ae0e28c522aed/career-page"
+  - identifier: "9bcd7a1d7fd2ab3b98573809906d39fc"  # 32 jobs
+    company_name: "Anchor Fabrication"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/9bcd7a1d7fd2ab3b98573809906d39fc/career-page"
+  - identifier: "03b1c89840b62e2c8b47c94fceb7bd09"  # 7 jobs
+    company_name: "SPRINGS FABRICATION LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/03b1c89840b62e2c8b47c94fceb7bd09/career-page"
+  - identifier: "75495c4cfece2e12e8c98395f2550629"  # 6 jobs
+    company_name: "Children's Health of Northern CA"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/75495c4cfece2e12e8c98395f2550629/career-page"
+  - identifier: "bfb96f35dc6fc2eafb2aea5ba4d80f87"  # 7 jobs
+    company_name: "NEI General Contracting"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/bfb96f35dc6fc2eafb2aea5ba4d80f87/career-page"
+  - identifier: "9a14864aa7723e6068eb02d2f80d7666"  # 6 jobs
+    company_name: "VTX COMMUNICATIONS LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/9a14864aa7723e6068eb02d2f80d7666/career-page"
+  - identifier: "0def4b7fe9818bafe5d8acc01e1606c1"  # 4 jobs
+    company_name: "ASSOCIATION FOR ENERGY AFFORDABILITY INC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/0def4b7fe9818bafe5d8acc01e1606c1/career-page"
+  - identifier: "4db291f2e356e26fdd9238e7ab0f3d9c"  # 34 jobs
+    company_name: "HANSEL AUTO GROUP"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/4db291f2e356e26fdd9238e7ab0f3d9c/career-page"
+  - identifier: "40daf8661dddedc7f6fc1c5288d290ba"  # 9 jobs
+    company_name: "CHINESE AMERICAN INTERNATIONAL SCHOOL"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/40daf8661dddedc7f6fc1c5288d290ba/career-page"
+  - identifier: "1735a419397c15680f68c8d4631fceb1"  # 17 jobs
+    company_name: "K2D LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/1735a419397c15680f68c8d4631fceb1/career-page"
+  - identifier: "561a7ebc4611f8b505b977072b851762"  # 1 jobs
+    company_name: "Eye Surgical Associates"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/561a7ebc4611f8b505b977072b851762/career-page"
+  - identifier: "eb82070c6aa6915265efa8fb2591dd70"  # 91 jobs
+    company_name: "PRIORITY WASTE RESOURCES LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/eb82070c6aa6915265efa8fb2591dd70/career-page"
+  - identifier: "39139ad57dac7a4f7d619ad8cde7b5fd"  # 5 jobs
+    company_name: "NATIVE MAINE OPERATIONS INC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/39139ad57dac7a4f7d619ad8cde7b5fd/career-page"
+  - identifier: "0feb0c309d3e93ef4b2f15faf561a2e6"  # 6 jobs
+    company_name: "GOOD NEIGHBOR SOCIETY"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/0feb0c309d3e93ef4b2f15faf561a2e6/career-page"
+  - identifier: "06a08b6719cac93ae9c853139ea4220d"  # 1 jobs
+    company_name: "COMMUNICATIONS STRATEGY GROUP INC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/06a08b6719cac93ae9c853139ea4220d/career-page"
+  - identifier: "6201b3900ac114d91b8962da2c5deb51"  # 5 jobs
+    company_name: "SEOLTA HOLDINGS LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/6201b3900ac114d91b8962da2c5deb51/career-page"
+  - identifier: "342738eeb129574405af7de8c19a8f7a"  # 5 jobs
+    company_name: "Mid-Am Holdings, LLC"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/342738eeb129574405af7de8c19a8f7a/career-page"
+  - identifier: "d424d3afcfa75a732d455a9d0cde5216"  # 25 jobs
+    company_name: "HOMEWARD BOUND, INC."
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/d424d3afcfa75a732d455a9d0cde5216/career-page"
+  - identifier: "8a447bc5fcd6b95c1d0610e61444da92"  # 3 jobs
+    company_name: "Cirris Inc."
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/8a447bc5fcd6b95c1d0610e61444da92/career-page"
+  - identifier: "8b72117d971c19b20bed638ab0a9fc4b"  # 17 jobs
+    company_name: "LAKE ARROWHEAD COUNTRY CLUB"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/8b72117d971c19b20bed638ab0a9fc4b/career-page"
+  - identifier: "5810f11165b024d2e7233dbd72f314b4"  # 52 jobs
+    company_name: "A&R GROUP"
+    url: "https://www.paycomonline.net/v4/ats/web.php/portal/5810f11165b024d2e7233dbd72f314b4/career-page"
