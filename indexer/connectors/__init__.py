@@ -8,11 +8,14 @@ from indexer.connectors.avature import AvatureConnector
 from indexer.connectors.bamboohr import BambooHRConnector
 from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.breezy import BreezyConnector
+from indexer.connectors.comeet import ComeetConnector
 from indexer.connectors.csod import CsodConnector
 from indexer.connectors.dayforce import DayforceConnector
+from indexer.connectors.dover import DoverConnector
 from indexer.connectors.eightfold import EightfoldConnector
 from indexer.connectors.gem import GemConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
+from indexer.connectors.hibob import HiBobConnector
 from indexer.connectors.icims import ICIMSConnector
 from indexer.connectors.jazzhr import JazzHRConnector
 from indexer.connectors.jboard import JBoardConnector
@@ -87,6 +90,9 @@ CONNECTORS: dict[str, Connector] = {
         JobboardlyConnector(),
         MadgexConnector(),
         JobKitConnector(),
+        ComeetConnector(),
+        DoverConnector(),
+        HiBobConnector(),
     )
 }
 

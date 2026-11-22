@@ -1,0 +1,154 @@
+# Comeet employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: comeet
+sources:
+  - identifier: "wiliot/F6.003"  # 19 jobs
+    company_name: "wiliot"
+    url: "https://www.comeet.com/jobs/wiliot/F6.003"
+  - identifier: "zenity/19.000"  # 30 jobs
+    company_name: "zenity"
+    url: "https://www.comeet.com/jobs/zenity/19.000"
+  - identifier: "port/59.004"  # 29 jobs
+    company_name: "port"
+    url: "https://www.comeet.com/jobs/port/59.004"
+  - identifier: "sparsolutions/89.00A"  # 7 jobs
+    company_name: "sparsolutions"
+    url: "https://www.comeet.com/jobs/sparsolutions/89.00A"
+  - identifier: "realplay/9A.003"  # 14 jobs
+    company_name: "realplay"
+    url: "https://www.comeet.com/jobs/realplay/9A.003"
+  - identifier: "oligosecurity/5A.00B"  # 10 jobs
+    company_name: "oligosecurity"
+    url: "https://www.comeet.com/jobs/oligosecurity/5A.00B"
+  - identifier: "mitrelli/F6.008"  # 29 jobs
+    company_name: "mitrelli"
+    url: "https://www.comeet.com/jobs/mitrelli/F6.008"
+  - identifier: "biocatch/03.00E"  # 30 jobs
+    company_name: "biocatch"
+    url: "https://www.comeet.com/jobs/biocatch/03.00E"
+  - identifier: "solaredge/71.00A"  # 90 jobs
+    company_name: "solaredge"
+    url: "https://www.comeet.com/jobs/solaredge/71.00A"
+  - identifier: "travelier/64.006"  # 4 jobs
+    company_name: "travelier"
+    url: "https://www.comeet.com/jobs/travelier/64.006"
+  - identifier: "loox/77.00E"  # 1 jobs
+    company_name: "loox"
+    url: "https://www.comeet.com/jobs/loox/77.00E"
+  - identifier: "ppcr/0A.008"  # 11 jobs
+    company_name: "ppcr"
+    url: "https://www.comeet.com/jobs/ppcr/0A.008"
+  - identifier: "navina/E6.00C"  # 10 jobs
+    company_name: "navina"
+    url: "https://www.comeet.com/jobs/navina/E6.00C"
+  - identifier: "kornit/11.00F"  # 10 jobs
+    company_name: "kornit"
+    url: "https://www.comeet.com/jobs/kornit/11.00F"
+  - identifier: "jvp/35.00E"  # 5 jobs
+    company_name: "jvp"
+    url: "https://www.comeet.com/jobs/jvp/35.00E"
+  - identifier: "cujo/C4.005"  # 19 jobs
+    company_name: "cujo"
+    url: "https://www.comeet.com/jobs/cujo/C4.005"
+  - identifier: "grip/A8.001"  # 1 jobs
+    company_name: "grip"
+    url: "https://www.comeet.com/jobs/grip/A8.001"
+  - identifier: "sequoiaconnect/45.004"  # 125 jobs
+    company_name: "sequoiaconnect"
+    url: "https://www.comeet.com/jobs/sequoiaconnect/45.004"
+  - identifier: "bagirasystems/47.006"  # 46 jobs
+    company_name: "bagirasystems"
+    url: "https://www.comeet.com/jobs/bagirasystems/47.006"
+  - identifier: "vectoriousmedtech/68.003"  # 2 jobs
+    company_name: "vectoriousmedtech"
+    url: "https://www.comeet.com/jobs/vectoriousmedtech/68.003"
+  - identifier: "fiverr/60.002"  # 10 jobs
+    company_name: "fiverr"
+    url: "https://www.comeet.com/jobs/fiverr/60.002"
+  - identifier: "milpower/D4.00B"  # 5 jobs
+    company_name: "milpower"
+    url: "https://www.comeet.com/jobs/milpower/D4.00B"
+  - identifier: "insycle/D3.002"  # 4 jobs
+    company_name: "insycle"
+    url: "https://www.comeet.com/jobs/insycle/D3.002"
+  - identifier: "blockaid/69.00B"  # 16 jobs
+    company_name: "blockaid"
+    url: "https://www.comeet.com/jobs/blockaid/69.00B"
+  - identifier: "harmonya/89.004"  # 1 jobs
+    company_name: "harmonya"
+    url: "https://www.comeet.com/jobs/harmonya/89.004"
+  - identifier: "gett/A0.002"  # 8 jobs
+    company_name: "gett"
+    url: "https://www.comeet.com/jobs/gett/A0.002"
+  - identifier: "mindspace/71.00B"  # 21 jobs
+    company_name: "mindspace"
+    url: "https://www.comeet.com/jobs/mindspace/71.00B"
+  - identifier: "sensi/E7.00F"  # 15 jobs
+    company_name: "sensi"
+    url: "https://www.comeet.com/jobs/sensi/E7.00F"
+  - identifier: "xyte/67.00F"  # 1 jobs
+    company_name: "xyte"
+    url: "https://www.comeet.com/jobs/xyte/67.00F"
+  - identifier: "bondsports/F7.009"  # 3 jobs
+    company_name: "bondsports"
+    url: "https://www.comeet.com/jobs/bondsports/F7.009"
+  - identifier: "roiagency/CA.00A"  # 338 jobs
+    company_name: "roiagency"
+    url: "https://www.comeet.com/jobs/roiagency/CA.00A"
+  - identifier: "trullion/07.000"  # 6 jobs
+    company_name: "trullion"
+    url: "https://www.comeet.com/jobs/trullion/07.000"
+  - identifier: "madlan/33.00F"  # 3 jobs
+    company_name: "madlan"
+    url: "https://www.comeet.com/jobs/madlan/33.00F"
+  - identifier: "reimaginefreedom/89.007"  # 4 jobs
+    company_name: "reimaginefreedom"
+    url: "https://www.comeet.com/jobs/reimaginefreedom/89.007"
+  - identifier: "cobaltotalent/9A.00E"  # 228 jobs
+    company_name: "cobaltotalent"
+    url: "https://www.comeet.com/jobs/cobaltotalent/9A.00E"
+  - identifier: "withfaye/87.00A"  # 17 jobs
+    company_name: "withfaye"
+    url: "https://www.comeet.com/jobs/withfaye/87.00A"
+  - identifier: "silk/F6.00C"  # 2 jobs
+    company_name: "silk"
+    url: "https://www.comeet.com/jobs/silk/F6.00C"
+  - identifier: "jdc/F3.004"  # 26 jobs
+    company_name: "jdc"
+    url: "https://www.comeet.com/jobs/jdc/F3.004"
+  - identifier: "cardosystems/F2.003"  # 13 jobs
+    company_name: "cardosystems"
+    url: "https://www.comeet.com/jobs/cardosystems/F2.003"
+  - identifier: "revelarekitchens/C5.009"  # 35 jobs
+    company_name: "revelarekitchens"
+    url: "https://www.comeet.com/jobs/revelarekitchens/C5.009"
+  - identifier: "shamrockroofer/B9.00C"  # 47 jobs
+    company_name: "shamrockroofer"
+    url: "https://www.comeet.com/jobs/shamrockroofer/B9.00C"
+  - identifier: "quantummachines/D6.000"  # 66 jobs
+    company_name: "quantummachines"
+    url: "https://www.comeet.com/jobs/quantummachines/D6.000"
+  - identifier: "as_hrservices/79.004"  # 3 jobs
+    company_name: "as_hrservices"
+    url: "https://www.comeet.com/jobs/as_hrservices/79.004"
+  - identifier: "birdaero/97.006"  # 18 jobs
+    company_name: "birdaero"
+    url: "https://www.comeet.com/jobs/birdaero/97.006"
+  - identifier: "liveu/90.00C"  # 8 jobs
+    company_name: "liveu"
+    url: "https://www.comeet.com/jobs/liveu/90.00C"
+  - identifier: "autotestsqa/E3.002"  # 46 jobs
+    company_name: "autotestsqa"
+    url: "https://www.comeet.com/jobs/autotestsqa/E3.002"
+  - identifier: "minimus/19.00B"  # 2 jobs
+    company_name: "minimus"
+    url: "https://www.comeet.com/jobs/minimus/19.00B"
+  - identifier: "plus500/A1.00F"  # 15 jobs
+    company_name: "plus500"
+    url: "https://www.comeet.com/jobs/plus500/A1.00F"
+  - identifier: "cet/2A.00B"  # 16 jobs
+    company_name: "cet"
+    url: "https://www.comeet.com/jobs/cet/2A.00B"
+  - identifier: "rada/73.009"  # 63 jobs
+    company_name: "rada"
+    url: "https://www.comeet.com/jobs/rada/73.009"

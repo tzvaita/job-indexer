@@ -1,0 +1,154 @@
+# Dover employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: dover
+sources:
+  - identifier: "tonohealth"  # 7 jobs
+    company_name: "tonohealth"
+    url: "https://app.dover.com/jobs/tonohealth"
+  - identifier: "rever"  # 13 jobs
+    company_name: "rever"
+    url: "https://app.dover.com/jobs/rever"
+  - identifier: "dover"  # 5 jobs
+    company_name: "dover"
+    url: "https://app.dover.com/jobs/dover"
+  - identifier: "ro-bas"  # 4 jobs
+    company_name: "ro-bas"
+    url: "https://app.dover.com/jobs/ro-bas"
+  - identifier: "kronosai"  # 4 jobs
+    company_name: "kronosai"
+    url: "https://app.dover.com/jobs/kronosai"
+  - identifier: "jsrecruits"  # 1 jobs
+    company_name: "jsrecruits"
+    url: "https://app.dover.com/jobs/jsrecruits"
+  - identifier: "mixrank"  # 3 jobs
+    company_name: "mixrank"
+    url: "https://app.dover.com/jobs/mixrank"
+  - identifier: "rahenfield"  # 1 jobs
+    company_name: "rahenfield"
+    url: "https://app.dover.com/jobs/rahenfield"
+  - identifier: "rodeheaverllc"  # 1 jobs
+    company_name: "rodeheaverllc"
+    url: "https://app.dover.com/jobs/rodeheaverllc"
+  - identifier: "trisphereapps"  # 2 jobs
+    company_name: "trisphereapps"
+    url: "https://app.dover.com/jobs/trisphereapps"
+  - identifier: "arbissoftware"  # 1 jobs
+    company_name: "arbissoftware"
+    url: "https://app.dover.com/jobs/arbissoftware"
+  - identifier: "tlntbridge"  # 3 jobs
+    company_name: "tlntbridge"
+    url: "https://app.dover.com/jobs/tlntbridge"
+  - identifier: "oceansdaycare"  # 3 jobs
+    company_name: "oceansdaycare"
+    url: "https://app.dover.com/jobs/oceansdaycare"
+  - identifier: "talentsquare"  # 1 jobs
+    company_name: "talentsquare"
+    url: "https://app.dover.com/jobs/talentsquare"
+  - identifier: "kulfi"  # 7 jobs
+    company_name: "kulfi"
+    url: "https://app.dover.com/jobs/kulfi"
+  - identifier: "zooplive"  # 2 jobs
+    company_name: "zooplive"
+    url: "https://app.dover.com/jobs/zooplive"
+  - identifier: "workspacemovingsolutions"  # 5 jobs
+    company_name: "workspacemovingsolutions"
+    url: "https://app.dover.com/jobs/workspacemovingsolutions"
+  - identifier: "chasi"  # 1 jobs
+    company_name: "chasi"
+    url: "https://app.dover.com/jobs/chasi"
+  - identifier: "thecompressioncompany"  # 2 jobs
+    company_name: "thecompressioncompany"
+    url: "https://app.dover.com/jobs/thecompressioncompany"
+  - identifier: "starboard"  # 4 jobs
+    company_name: "starboard"
+    url: "https://app.dover.com/jobs/starboard"
+  - identifier: "designthinkadvisory"  # 6 jobs
+    company_name: "designthinkadvisory"
+    url: "https://app.dover.com/jobs/designthinkadvisory"
+  - identifier: "elm"  # 2 jobs
+    company_name: "elm"
+    url: "https://app.dover.com/jobs/elm"
+  - identifier: "acculabsinc"  # 1 jobs
+    company_name: "acculabsinc"
+    url: "https://app.dover.com/jobs/acculabsinc"
+  - identifier: "algo1"  # 1 jobs
+    company_name: "algo1"
+    url: "https://app.dover.com/jobs/algo1"
+  - identifier: "flowla"  # 3 jobs
+    company_name: "flowla"
+    url: "https://app.dover.com/jobs/flowla"
+  - identifier: "recap"  # 2 jobs
+    company_name: "recap"
+    url: "https://app.dover.com/jobs/recap"
+  - identifier: "valentprocure"  # 1 jobs
+    company_name: "valentprocure"
+    url: "https://app.dover.com/jobs/valentprocure"
+  - identifier: "veedma"  # 2 jobs
+    company_name: "veedma"
+    url: "https://app.dover.com/jobs/veedma"
+  - identifier: "geo"  # 2 jobs
+    company_name: "geo"
+    url: "https://app.dover.com/jobs/geo"
+  - identifier: "madebymary"  # 1 jobs
+    company_name: "madebymary"
+    url: "https://app.dover.com/jobs/madebymary"
+  - identifier: "metroretail"  # 1 jobs
+    company_name: "metroretail"
+    url: "https://app.dover.com/jobs/metroretail"
+  - identifier: "anchorbase"  # 3 jobs
+    company_name: "anchorbase"
+    url: "https://app.dover.com/jobs/anchorbase"
+  - identifier: "exclussi"  # 1 jobs
+    company_name: "exclussi"
+    url: "https://app.dover.com/jobs/exclussi"
+  - identifier: "aigravity"  # 1 jobs
+    company_name: "aigravity"
+    url: "https://app.dover.com/jobs/aigravity"
+  - identifier: "unionrebellion"  # 6 jobs
+    company_name: "unionrebellion"
+    url: "https://app.dover.com/jobs/unionrebellion"
+  - identifier: "devlug"  # 1 jobs
+    company_name: "devlug"
+    url: "https://app.dover.com/jobs/devlug"
+  - identifier: "skylabs-ai"  # 1 jobs
+    company_name: "skylabs-ai"
+    url: "https://app.dover.com/jobs/skylabs-ai"
+  - identifier: "novra"  # 4 jobs
+    company_name: "novra"
+    url: "https://app.dover.com/jobs/novra"
+  - identifier: "honoluluprosecutorsoffice"  # 2 jobs
+    company_name: "honoluluprosecutorsoffice"
+    url: "https://app.dover.com/jobs/honoluluprosecutorsoffice"
+  - identifier: "caledonia-resources"  # 2 jobs
+    company_name: "caledonia-resources"
+    url: "https://app.dover.com/jobs/caledonia-resources"
+  - identifier: "soukmedia"  # 5 jobs
+    company_name: "soukmedia"
+    url: "https://app.dover.com/jobs/soukmedia"
+  - identifier: "gigaclimate"  # 1 jobs
+    company_name: "gigaclimate"
+    url: "https://app.dover.com/jobs/gigaclimate"
+  - identifier: "elocuenciaconsulting"  # 2 jobs
+    company_name: "elocuenciaconsulting"
+    url: "https://app.dover.com/jobs/elocuenciaconsulting"
+  - identifier: "geekinformatics"  # 1 jobs
+    company_name: "geekinformatics"
+    url: "https://app.dover.com/jobs/geekinformatics"
+  - identifier: "viva-eve"  # 3 jobs
+    company_name: "viva-eve"
+    url: "https://app.dover.com/jobs/viva-eve"
+  - identifier: "digiscorp"  # 1 jobs
+    company_name: "digiscorp"
+    url: "https://app.dover.com/jobs/digiscorp"
+  - identifier: "etastreet"  # 1 jobs
+    company_name: "etastreet"
+    url: "https://app.dover.com/jobs/etastreet"
+  - identifier: "decima2"  # 2 jobs
+    company_name: "decima2"
+    url: "https://app.dover.com/jobs/decima2"
+  - identifier: "elyvion"  # 1 jobs
+    company_name: "elyvion"
+    url: "https://app.dover.com/jobs/elyvion"
+  - identifier: "corevc"  # 1 jobs
+    company_name: "corevc"
+    url: "https://app.dover.com/jobs/corevc"

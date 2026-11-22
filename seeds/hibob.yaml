@@ -1,0 +1,154 @@
+# HiBob employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: hibob
+sources:
+  - identifier: "manuportlogistics"  # 33 jobs
+    company_name: "manuportlogistics"
+    url: "https://manuportlogistics.careers.hibob.com/jobs"
+  - identifier: "thenationalcollege"  # 3 jobs
+    company_name: "thenationalcollege"
+    url: "https://thenationalcollege.careers.hibob.com/jobs"
+  - identifier: "beautypie"  # 12 jobs
+    company_name: "beautypie"
+    url: "https://beautypie.careers.hibob.com/jobs"
+  - identifier: "feebris"  # 1 jobs
+    company_name: "feebris"
+    url: "https://feebris.careers.hibob.com/jobs"
+  - identifier: "dflgroup-6bdea49467b"  # 5 jobs
+    company_name: "dflgroup-6bdea49467b"
+    url: "https://dflgroup-6bdea49467b.careers.hibob.com/jobs"
+  - identifier: "wagworks"  # 1 jobs
+    company_name: "wagworks"
+    url: "https://wagworks.careers.hibob.com/jobs"
+  - identifier: "mobilede"  # 26 jobs
+    company_name: "mobilede"
+    url: "https://mobilede.careers.hibob.com/jobs"
+  - identifier: "zimmermann"  # 7 jobs
+    company_name: "zimmermann"
+    url: "https://zimmermann.careers.hibob.com/jobs"
+  - identifier: "bioinnovation-3d109d"  # 5 jobs
+    company_name: "bioinnovation-3d109d"
+    url: "https://bioinnovation-3d109d.careers.hibob.com/jobs"
+  - identifier: "idh"  # 1 jobs
+    company_name: "idh"
+    url: "https://idh.careers.hibob.com/jobs"
+  - identifier: "dswiss"  # 8 jobs
+    company_name: "dswiss"
+    url: "https://dswiss.careers.hibob.com/jobs"
+  - identifier: "bluecirclehealth"  # 1 jobs
+    company_name: "bluecirclehealth"
+    url: "https://bluecirclehealth.careers.hibob.com/jobs"
+  - identifier: "verder-3d58e643f0324"  # 16 jobs
+    company_name: "verder-3d58e643f0324"
+    url: "https://verder-3d58e643f0324.careers.hibob.com/jobs"
+  - identifier: "brameag"  # 1 jobs
+    company_name: "brameag"
+    url: "https://brameag.careers.hibob.com/jobs"
+  - identifier: "onegroupsolutions"  # 9 jobs
+    company_name: "onegroupsolutions"
+    url: "https://onegroupsolutions.careers.hibob.com/jobs"
+  - identifier: "orbis"  # 6 jobs
+    company_name: "orbis"
+    url: "https://orbis.careers.hibob.com/jobs"
+  - identifier: "envevo"  # 9 jobs
+    company_name: "envevo"
+    url: "https://envevo.careers.hibob.com/jobs"
+  - identifier: "crimtan"  # 4 jobs
+    company_name: "crimtan"
+    url: "https://crimtan.careers.hibob.com/jobs"
+  - identifier: "bvgroup"  # 8 jobs
+    company_name: "bvgroup"
+    url: "https://bvgroup.careers.hibob.com/jobs"
+  - identifier: "blanccotechno-d3e7bd"  # 4 jobs
+    company_name: "blanccotechno-d3e7bd"
+    url: "https://blanccotechno-d3e7bd.careers.hibob.com/jobs"
+  - identifier: "ecarstrade"  # 12 jobs
+    company_name: "ecarstrade"
+    url: "https://ecarstrade.careers.hibob.com/jobs"
+  - identifier: "valr"  # 2 jobs
+    company_name: "valr"
+    url: "https://valr.careers.hibob.com/jobs"
+  - identifier: "bondbrandloyalty"  # 24 jobs
+    company_name: "bondbrandloyalty"
+    url: "https://bondbrandloyalty.careers.hibob.com/jobs"
+  - identifier: "keyengineering"  # 1 jobs
+    company_name: "keyengineering"
+    url: "https://keyengineering.careers.hibob.com/jobs"
+  - identifier: "brame"  # 1 jobs
+    company_name: "brame"
+    url: "https://brame.careers.hibob.com/jobs"
+  - identifier: "urogenpharmainc"  # 35 jobs
+    company_name: "urogenpharmainc"
+    url: "https://urogenpharmainc.careers.hibob.com/jobs"
+  - identifier: "usefulsimplet-e9b56f"  # 2 jobs
+    company_name: "usefulsimplet-e9b56f"
+    url: "https://usefulsimplet-e9b56f.careers.hibob.com/jobs"
+  - identifier: "aspectcapital-42aeea"  # 9 jobs
+    company_name: "aspectcapital-42aeea"
+    url: "https://aspectcapital-42aeea.careers.hibob.com/jobs"
+  - identifier: "additionallength"  # 4 jobs
+    company_name: "additionallength"
+    url: "https://additionallength.careers.hibob.com/jobs"
+  - identifier: "meandu"  # 5 jobs
+    company_name: "meandu"
+    url: "https://meandu.careers.hibob.com/jobs"
+  - identifier: "aipmanagement"  # 1 jobs
+    company_name: "aipmanagement"
+    url: "https://aipmanagement.careers.hibob.com/jobs"
+  - identifier: "autorek"  # 5 jobs
+    company_name: "autorek"
+    url: "https://autorek.careers.hibob.com/jobs"
+  - identifier: "n2group"  # 2 jobs
+    company_name: "n2group"
+    url: "https://n2group.careers.hibob.com/jobs"
+  - identifier: "momentholdingsli"  # 1 jobs
+    company_name: "momentholdingsli"
+    url: "https://momentholdingsli.careers.hibob.com/jobs"
+  - identifier: "identity"  # 3 jobs
+    company_name: "identity"
+    url: "https://identity.careers.hibob.com/jobs"
+  - identifier: "iren"  # 310 jobs
+    company_name: "iren"
+    url: "https://iren.careers.hibob.com/jobs"
+  - identifier: "librasoftwaregroup"  # 8 jobs
+    company_name: "librasoftwaregroup"
+    url: "https://librasoftwaregroup.careers.hibob.com/jobs"
+  - identifier: "bvg"  # 8 jobs
+    company_name: "bvg"
+    url: "https://bvg.careers.hibob.com/jobs"
+  - identifier: "epfinancialgroup"  # 3 jobs
+    company_name: "epfinancialgroup"
+    url: "https://epfinancialgroup.careers.hibob.com/jobs"
+  - identifier: "cri"  # 1 jobs
+    company_name: "cri"
+    url: "https://cri.careers.hibob.com/jobs"
+  - identifier: "basemc"  # 1 jobs
+    company_name: "basemc"
+    url: "https://basemc.careers.hibob.com/jobs"
+  - identifier: "freemanseventcareers"  # 9 jobs
+    company_name: "freemanseventcareers"
+    url: "https://freemanseventcareers.careers.hibob.com/jobs"
+  - identifier: "dymon"  # 1 jobs
+    company_name: "dymon"
+    url: "https://dymon.careers.hibob.com/jobs"
+  - identifier: "communauto"  # 6 jobs
+    company_name: "communauto"
+    url: "https://communauto.careers.hibob.com/jobs"
+  - identifier: "geminor"  # 5 jobs
+    company_name: "geminor"
+    url: "https://geminor.careers.hibob.com/jobs"
+  - identifier: "alexandergrou-45e090"  # 1 jobs
+    company_name: "alexandergrou-45e090"
+    url: "https://alexandergrou-45e090.careers.hibob.com/jobs"
+  - identifier: "fleetspace"  # 6 jobs
+    company_name: "fleetspace"
+    url: "https://fleetspace.careers.hibob.com/jobs"
+  - identifier: "goredistrictcouncil"  # 1 jobs
+    company_name: "goredistrictcouncil"
+    url: "https://goredistrictcouncil.careers.hibob.com/jobs"
+  - identifier: "astropay"  # 5 jobs
+    company_name: "astropay"
+    url: "https://astropay.careers.hibob.com/jobs"
+  - identifier: "theedlongcorporation"  # 4 jobs
+    company_name: "theedlongcorporation"
+    url: "https://theedlongcorporation.careers.hibob.com/jobs"

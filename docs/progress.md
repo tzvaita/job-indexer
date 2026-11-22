@@ -13,6 +13,8 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 
 ## Open items to confirm
 
+- **OpenPostings employer list:** the Group B seeds' candidates come from OpenPostings' `jobs.db` (no licence file). Only career-page URLs (facts) are used, each checked live; no code is copied. Confirm this is acceptable, or the seeds can be rebuilt from other sources.
+
 - **Custom-domain detection (CLAUDE.md section 6):** `detect` recognises platform hosts only. Sites on an employer's own domain (most SuccessFactors sites, some Eightfold and Phenom ones) can't be added by URL through `POST /v1/sources`; they're added by host with `indexer add`. Recognising them by page markup is not built.
 
 Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick them off here.
@@ -211,8 +213,16 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Paycom:** done except two scheduled runs. 50 portals. The portal's anonymous session + preview search (re-read up to three times if the list shifts) + job postings with Google Jobs JSON-LD.
 - **Phenom:** done except two scheduled runs. 50 sites (all on employers' own domains; added by `host/country/lang`). Search page CSRF + `POST /widgets` (100 a page) + job pages (JSON-LD, else the page data block). Follows the path the site lands on (Philips: `/na/en`).
 - **Eightfold AI:** done except two scheduled runs. 56 tenants. PCSX search (10 rows a page; the count is of rows, and jobs can repeat) + position details. About a third of the list is behind Cloudflare (needs rung 2).
-- **Avature:** partial. 29 portals so far (re-seed with better label handling running). SearchJobs list (25 a page, legend checked) + job pages with per-employer fields matched by keyword. Gaps: WAF-blocked portals (Delta, CBRE, need rung 5), other templates (Deloitte US, Australia Post), JavaScript-only searches.
+- **Avature:** partial. 61 portals (a re-seed with the better label handling added 32). SearchJobs list (25 a page, legend checked) + job pages with per-employer fields matched by keyword. Gaps: WAF-blocked portals (Delta, CBRE, need rung 5), other templates (Deloitte US, Australia Post), JavaScript-only searches.
 - **Group A2 complete** (16 of 16 built; Avature partial, Eightfold and Workday-style blocks need rung 2).
+
+### 2026-11-22: step 9, Group B
+
+- **Employer candidates** for all 15 platforms come from OpenPostings' `jobs.db` (no licence: URLs only, each checked live; open item for Tenny).
+- **Comeet** (50): the careers page's embedded `COMPANY_POSITIONS_DATA`, full text, one request per employer.
+- **Dover** (50): careers-page slug → company id → job groups, plus each job's portal resource for its text and pay.
+- **HiBob** (50): `/api/job-ad` with the `companyIdentifier` header the page sends; full text, pay fields.
+- **Manatal, Freshteam, Zoho Recruit:** built and tested; seeding.
 
 ### 2026-11-22: step 8, Group D job boards (in progress)
 
