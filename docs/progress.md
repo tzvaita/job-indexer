@@ -211,6 +211,8 @@ Group A1 connectors, one commit each. Process per platform: probe the endpoint l
 - **Paycom:** done except two scheduled runs. 50 portals. The portal's anonymous session + preview search (re-read up to three times if the list shifts) + job postings with Google Jobs JSON-LD.
 - **Phenom:** done except two scheduled runs. 50 sites (all on employers' own domains; added by `host/country/lang`). Search page CSRF + `POST /widgets` (100 a page) + job pages (JSON-LD, else the page data block). Follows the path the site lands on (Philips: `/na/en`).
 - **Eightfold AI:** done except two scheduled runs. 56 tenants. PCSX search (10 rows a page; the count is of rows, and jobs can repeat) + position details. About a third of the list is behind Cloudflare (needs rung 2).
+- **Avature:** partial. 29 portals so far (re-seed with better label handling running). SearchJobs list (25 a page, legend checked) + job pages with per-employer fields matched by keyword. Gaps: WAF-blocked portals (Delta, CBRE, need rung 5), other templates (Deloitte US, Australia Post), JavaScript-only searches.
+- **Group A2 complete** (16 of 16 built; Avature partial, Eightfold and Workday-style blocks need rung 2).
 - **Shared block detector (CLAUDE.md section 7, missing until now):** `indexer/transport/blocks.py` recognises AWS WAF, Cloudflare, Imperva and Akamai challenge or deny pages, including 2xx ones (Delta's Avature portal answers `202` with an empty body). A blocked response raises `Blocked` (no status, so no connector reads it as "not found"), isn't retried, and the run fails with error class `Blocked`. Escalation stays a person's decision.
 
 ## After a restart

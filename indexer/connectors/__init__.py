@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from indexer.connectors.adp import AdpConnector
 from indexer.connectors.ashby import AshbyConnector
+from indexer.connectors.avature import AvatureConnector
 from indexer.connectors.bamboohr import BambooHRConnector
 from indexer.connectors.base import Connector, SourceRef
 from indexer.connectors.breezy import BreezyConnector
@@ -69,6 +70,7 @@ CONNECTORS: dict[str, Connector] = {
         UltiProConnector(),
         PaycomConnector(),
         AdpConnector(),
+        AvatureConnector(),
     )
 }
 

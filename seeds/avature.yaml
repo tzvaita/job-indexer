@@ -1,0 +1,90 @@
+# Avature employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/avature.csv, with each portal's path found by trying the common ones.
+platform: avature
+sources:
+  - identifier: "cdcn.avature.net/careers"  # 133 jobs
+    company_name: "Consumer Direct Care Network"
+    url: "https://cdcn.avature.net/careers/SearchJobs"
+  - identifier: "tescoinsuranceandmoneyservices.avature.net/careers"  # 6 jobs
+    company_name: "Tesco Bank"
+    url: "https://tescoinsuranceandmoneyservices.avature.net/careers/SearchJobs"
+  - identifier: "leonardcheshire.avature.net/en_GB/careersmarketplace"  # 96 jobs
+    company_name: "Leonard Cheshire"
+    url: "https://leonardcheshire.avature.net/en_GB/careersmarketplace/SearchJobs"
+  - identifier: "fmlogistic.avature.net/fr_FR/careers"  # 2 jobs
+    company_name: "FM Logistic"
+    url: "https://fmlogistic.avature.net/fr_FR/careers/SearchJobs"
+  - identifier: "tmf.avature.net/careersmarketplace"  # 200 jobs
+    company_name: "TMF"
+    url: "https://tmf.avature.net/careersmarketplace/SearchJobs"
+  - identifier: "traderjoes.avature.net/careers"  # 20 jobs
+    company_name: "Trader Joe's"
+    url: "https://traderjoes.avature.net/careers/SearchJobs"
+  - identifier: "mt.avature.net/careers"  # 10 jobs
+    company_name: "METTLER TOLEDO"
+    url: "https://mt.avature.net/careers/SearchJobs"
+  - identifier: "deloittecm.avature.net/careers"  # 391 jobs
+    company_name: "Deloitte Central Mediterranean"
+    url: "https://deloittecm.avature.net/careers/SearchJobs"
+  - identifier: "talent.stjude.org/careers"  # 225 jobs
+    company_name: "St. Jude"
+  - identifier: "dhcareers.avature.net/en_US/jumeirahmarketplace"  # 185 jobs
+    company_name: "Dubai Holding"
+    url: "https://dhcareers.avature.net/en_US/jumeirahmarketplace/SearchJobs"
+  - identifier: "tql.avature.net/en_US/TQLexternalcareers"  # 597 jobs
+    company_name: "Total Quality Logistics"
+    url: "https://tql.avature.net/en_US/TQLexternalcareers/SearchJobs"
+  - identifier: "amswh.avature.net/careers"  # 5 jobs
+    company_name: "William Hill"
+    url: "https://amswh.avature.net/careers/SearchJobs"
+  - identifier: "jardinematheson.avature.net/careers"  # 3 jobs
+    company_name: "Jardine Matheson"
+    url: "https://jardinematheson.avature.net/careers/SearchJobs"
+  - identifier: "mclaren.avature.net/careers"  # 106 jobs
+    company_name: "McLaren"
+    url: "https://mclaren.avature.net/careers/SearchJobs"
+  - identifier: "jrg.avature.net/careers"  # 32 jobs
+    company_name: "JRG"
+    url: "https://jrg.avature.net/careers/SearchJobs"
+  - identifier: "sparknz.avature.net/careers"  # 17 jobs
+    company_name: "Spark"
+    url: "https://sparknz.avature.net/careers/SearchJobs"
+  - identifier: "bloomberg.avature.net/careers"  # 328 jobs
+    company_name: "Bloomberg"
+    url: "https://bloomberg.avature.net/careers/SearchJobs"
+  - identifier: "onecall.avature.net/careers"  # 3 jobs
+    company_name: "One Call"
+    url: "https://onecall.avature.net/careers/SearchJobs"
+  - identifier: "paybackgroup.avature.net/careers"  # 23 jobs
+    company_name: "PAYBACK GROUP"
+    url: "https://paybackgroup.avature.net/careers/SearchJobs"
+  - identifier: "mantech.avature.net/careers"  # 821 jobs
+    company_name: "ManTech"
+    url: "https://mantech.avature.net/careers/SearchJobs"
+  - identifier: "advocateaurorahealth.avature.net/careers"  # 674 jobs
+    company_name: "Advocate Health"
+    url: "https://advocateaurorahealth.avature.net/careers/SearchJobs"
+  - identifier: "fonterrakf.avature.net/careers"  # 24 jobs
+    company_name: "Fonterra"
+    url: "https://fonterrakf.avature.net/careers/SearchJobs"
+  - identifier: "laplanduk.avature.net/careersmarketplace"  # 10 jobs
+    company_name: "LaplandUK"
+    url: "https://laplanduk.avature.net/careersmarketplace/SearchJobs"
+  - identifier: "justicejobs.avature.net/careers"  # 425 jobs
+    company_name: "Ministry of Justice"
+    url: "https://justicejobs.avature.net/careers/SearchJobs"
+  - identifier: "tesco.avature.net/careers"  # 1000 jobs
+    company_name: "Tesco"
+    url: "https://tesco.avature.net/careers/SearchJobs"
+  - identifier: "metrobank.avature.net/amazingcareers"  # 6 jobs
+    company_name: "Metrobank"
+    url: "https://metrobank.avature.net/amazingcareers/SearchJobs"
+  - identifier: "broadinstitute.avature.net/careers"  # 34 jobs
+    company_name: "Broad Institute"
+    url: "https://broadinstitute.avature.net/careers/SearchJobs"
+  - identifier: "fb.avature.net/careers"  # 182 jobs
+    company_name: "Fletcher Building"
+    url: "https://fb.avature.net/careers/SearchJobs"
+  - identifier: "zungfu.avature.net/en_US/careers"  # 7 jobs
+    company_name: "Zung Fu"
+    url: "https://zungfu.avature.net/en_US/careers/SearchJobs"
