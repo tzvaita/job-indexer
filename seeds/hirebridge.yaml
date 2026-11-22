@@ -1,0 +1,154 @@
+# HireBridge employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from OpenPostings' employer list (career-page URLs only, no licence file; see docs/dependencies.md).
+platform: hirebridge
+sources:
+  - identifier: "8455"  # 31 jobs
+    company_name: "Custom Building Products Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8455"
+  - identifier: "8102"  # 6 jobs
+    company_name: "AvantGarde, LLC Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8102"
+  - identifier: "8501"  # 19 jobs
+    company_name: "Management Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8501"
+  - identifier: "6106"  # 28 jobs
+    company_name: "Kiawah Partners Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6106"
+  - identifier: "8343"  # 57 jobs
+    company_name: "Fazoli's Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8343"
+  - identifier: "7694"  # 35 jobs
+    company_name: "Charleston ENT & Allergy Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7694"
+  - identifier: "7873"  # 48 jobs
+    company_name: "SPB Hospitality Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7873"
+  - identifier: "7041"  # 20 jobs
+    company_name: "MN Adult and Teen Challenge Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7041"
+  - identifier: "8304"  # 51 jobs
+    company_name: "Thrive Communities Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8304"
+  - identifier: "8503"  # 17 jobs
+    company_name: "Corner Table Restaurants Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8503"
+  - identifier: "8236"  # 78 jobs
+    company_name: "Red Robin Franchisees Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8236"
+  - identifier: "8284"  # 44 jobs
+    company_name: "Nammo Defense Systems, Inc Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8284"
+  - identifier: "6963"  # 11 jobs
+    company_name: "Atlanta Airlines Terminal Company, LLC Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6963"
+  - identifier: "7743"  # 35 jobs
+    company_name: "Vertafore Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7743"
+  - identifier: "6379"  # 11 jobs
+    company_name: "Singapore American School Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6379"
+  - identifier: "6158"  # 46 jobs
+    company_name: "API Heat Transfer Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6158"
+  - identifier: "8116"  # 478 jobs
+    company_name: "BrightPath Early Learning & Child Care Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8116"
+  - identifier: "6506"  # 47 jobs
+    company_name: "Liberty Healthcare Corporation Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6506"
+  - identifier: "8362"  # 413 jobs
+    company_name: "J. Alexander's Restaurants Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8362"
+  - identifier: "7548"  # 10 jobs
+    company_name: "Digital Ally Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7548"
+  - identifier: "7148"  # 8 jobs
+    company_name: "FBR & Co. Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7148"
+  - identifier: "8379"  # 70 jobs
+    company_name: "TC4 & Co Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8379"
+  - identifier: "8346"  # 1 jobs
+    company_name: "Specialized Pavement Marking, Inc. Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8346"
+  - identifier: "7039"  # 39 jobs
+    company_name: "T. Parker Host Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7039"
+  - identifier: "8137"  # 14 jobs
+    company_name: "GreatLife Golf Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8137"
+  - identifier: "6995"  # 3 jobs
+    company_name: "EnergyUnited Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6995"
+  - identifier: "7787"  # 5 jobs
+    company_name: "St. Stephen's & St. Agnes School Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7787"
+  - identifier: "8431"  # 2 jobs
+    company_name: "MFH Properties, Inc. Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8431"
+  - identifier: "8471"  # 19 jobs
+    company_name: "JEVS Care at Home Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8471"
+  - identifier: "7765"  # 51 jobs
+    company_name: "PRGX Global, Inc Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7765"
+  - identifier: "6584"  # 33 jobs
+    company_name: "Maloney Properties LLC Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6584"
+  - identifier: "8141"  # 12 jobs
+    company_name: "Outform Group Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8141"
+  - identifier: "8291"  # 5 jobs
+    company_name: "University of Indianapolis Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8291"
+  - identifier: "6766"  # 35 jobs
+    company_name: "IMC Construction Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6766"
+  - identifier: "6099"  # 13 jobs
+    company_name: "Degenkolb Engineers Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6099"
+  - identifier: "6741"  # 78 jobs
+    company_name: "Goodwin Living Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6741"
+  - identifier: "7809"  # 35 jobs
+    company_name: "Red Robin Canada Team Members Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7809"
+  - identifier: "7736"  # 21 jobs
+    company_name: "Empire Merchants Metro Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7736"
+  - identifier: "8385"  # 44 jobs
+    company_name: "Fast Guard Service Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8385"
+  - identifier: "8096"  # 4 jobs
+    company_name: "Union Beverage Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8096"
+  - identifier: "7998"  # 2 jobs
+    company_name: "Bellevue Realty Management Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7998"
+  - identifier: "7938"  # 48 jobs
+    company_name: "RLDatix Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7938"
+  - identifier: "6990"  # 2 jobs
+    company_name: "International School of Beijing Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6990"
+  - identifier: "7901"  # 12 jobs
+    company_name: "American International School of Guangzhou Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7901"
+  - identifier: "8365"  # 33 jobs
+    company_name: "Maine Wing Management LLC Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8365"
+  - identifier: "6555"  # 17 jobs
+    company_name: "Integrea Community Mental Health Systems Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6555"
+  - identifier: "5406"  # 17 jobs
+    company_name: "The WorkPlace Group Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=5406"
+  - identifier: "7989"  # 59 jobs
+    company_name: "Desert Hospitality Management, LLC Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=7989"
+  - identifier: "8422"  # 27 jobs
+    company_name: "U.S. Pipe Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=8422"
+  - identifier: "6944"  # 85 jobs
+    company_name: "Gatti's Pizza Career Center"
+    url: "https://recruit.hirebridge.com/v3/Jobs/list.aspx?cid=6944"

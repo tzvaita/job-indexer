@@ -18,6 +18,7 @@ from indexer.connectors.freshteam import FreshteamConnector
 from indexer.connectors.gem import GemConnector
 from indexer.connectors.greenhouse import GreenhouseConnector
 from indexer.connectors.hibob import HiBobConnector
+from indexer.connectors.hirebridge import HireBridgeConnector
 from indexer.connectors.hireology import HireologyConnector
 from indexer.connectors.icims import ICIMSConnector
 from indexer.connectors.jazzhr import JazzHRConnector
@@ -108,6 +109,7 @@ CONNECTORS: dict[str, Connector] = {
         IsolvedHireConnector(),
         RivalConnector(),
         PaycorConnector(),
+        HireBridgeConnector(),
     )
 }
 
