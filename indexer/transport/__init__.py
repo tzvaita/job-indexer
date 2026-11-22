@@ -1,3 +1,3 @@
-from indexer.transport.http import FetchContext, FetchError, FetchFailure
+from indexer.transport.http import Blocked, FetchContext, FetchError, FetchFailure
 
-__all__ = ["FetchContext", "FetchError", "FetchFailure"]
+__all__ = ["Blocked", "FetchContext", "FetchError", "FetchFailure"]

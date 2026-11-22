@@ -21,6 +21,8 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from indexer.transport.blocks import block_reason
+
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 MAX_RETRY_AFTER = 60.0
 
@@ -33,6 +35,11 @@ class FetchError(Exception):
         self.url = url
         self.status = status
         self.message = message
+
+
+class Blocked(FetchError):
+    """A challenge or block page (CLAUDE.md section 7). Carries no status, so no connector
+    reads it as "not found"; the run fails and a person decides on escalation."""
 
 
 @dataclass
@@ -178,6 +185,12 @@ class FetchContext:
                 last_status, last_error = None, f"{type(exc).__name__}: {exc}"
             else:
                 self.bytes += len(response.content)
+                blocked = block_reason(response)
+                if blocked:
+                    # A challenge isn't retried: the same client gets the same answer.
+                    reason = f"blocked: {blocked} (HTTP {response.status_code})"
+                    self._record(str(response.url), response.status_code, reason, attempt)
+                    raise Blocked(url, None, reason)
                 if response.is_success or response.status_code in allow:
                     return response
                 last_status = response.status_code

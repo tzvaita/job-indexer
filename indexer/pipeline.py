@@ -40,7 +40,7 @@ from indexer.models import Posting, PostingChange, Run, Source
 from indexer.normalise import looks_like_placeholder
 from indexer.records import OPTIONAL_FIELDS, REQUIRED_FIELDS, JobRecord
 from indexer.sources import source_ref
-from indexer.transport import FetchContext, FetchError, FetchFailure
+from indexer.transport import Blocked, FetchContext, FetchError, FetchFailure
 
 RunStatus = Literal["ok", "partial", "failed"]
 
@@ -157,7 +157,7 @@ async def collect(
             raws.append(raw)
     except (SourceNotFound, IncompleteRun, FetchError) as exc:
         result.status, result.complete = "failed", False
-        result.error_class, result.error = type(exc).__name__, str(exc)
+        result.error_class, result.error = _error_class(exc), str(exc)
         result.present_ids.clear()
         _count_transport(result, ctx)
         return result
@@ -411,6 +411,17 @@ def apply(
     run.invalid_count = len(result.invalid)
     run.field_coverage = result.coverage()
     _check_coverage(session, source_id, run_id, result)
+
+
+def _error_class(exc: BaseException) -> str:
+    """The exception's name, or "Blocked" when a challenge page lies behind it (connectors
+    wrap fetch errors in IncompleteRun), so blocked sources stand out on the dashboard."""
+    seen = exc
+    while seen is not None:
+        if isinstance(seen, Blocked):
+            return "Blocked"
+        seen = seen.__cause__
+    return type(exc).__name__
 
 
 def record_failed_run(source_id: int, error_class: str, message: str) -> int:
