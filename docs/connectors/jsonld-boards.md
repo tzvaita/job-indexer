@@ -13,7 +13,7 @@ Job board platforms publish their listings for Google Jobs: each listing page ca
 
 | Step | Request | Notes |
 | --- | --- | --- |
-| Sitemaps | `GET {board}/robots.txt` → its `Sitemap:` lines (same-host ones first), else `{board}/sitemap.xml` | Indexes are followed; when an index names sitemaps that look like jobs (`job`, `vacanc`, `position`, `career`, or the platform's own pattern), only those are read. Gzipped sitemaps are read. Up to 200 sitemaps. **Any sitemap that can't be read fails the run.** |
+| Sitemaps | `GET {board}/robots.txt` → its `Sitemap:` lines (same-host ones first), else `{board}/sitemap.xml` | Indexes are followed; when an index names sitemaps whose **path** looks like jobs (the host often says "jobs" itself) (`job`, `vacanc`, `position`, `career`, or the platform's own pattern), only those are read. Gzipped sitemaps are read. Up to 200 sitemaps. **Any sitemap that can't be read fails the run.** |
 | Listing | `GET {job url}` (404 and 410 accepted) | The `JobPosting` JSON-LD. New and changed listings only; the sitemap's `lastmod` is part of the listing, so a changed `lastmod` re-reads the page. |
 
 **Identifier:** the board's host (`kcgovjobs.org`). Most boards run on their own domain, so they're added by host.
@@ -42,7 +42,7 @@ A stored listing whose `validThrough` passes between runs is caught too: the che
 
 ## Finding boards
 
-Search engines rarely index "powered by" footers, and the Common Crawl URL index timed out (504) on 2026-11-22. What worked: vendors' showcase and customer pages, links on vendors' own sites, and named customers, each **kept only when the page carries the platform's markup** (asset hosts, script names). Two "customers" turned out to run on other platforms (Chirorecruit: Jobboardly, listed by SmartJobBoard; jobs.ogv.energy: WP Job Manager, mentioned by Jobiqo). Guardian Jobs (Madgex) has closed.
+Search engines rarely index "powered by" footers, and the Common Crawl URL index timed out (504) on 2026-11-22. What worked: fingerprinting every board in public lists (the awesome-job-boards list on GitHub: 590 hosts), vendors' showcase and customer pages, links on vendors' own sites, and named customers, each **kept only when the page carries the platform's markup** (asset hosts, script names). Two "customers" turned out to run on other platforms (Chirorecruit: Jobboardly, listed by SmartJobBoard; jobs.ogv.energy: WP Job Manager, mentioned by Jobiqo). Guardian Jobs (Madgex) has closed.
 
 ## Known gaps
 

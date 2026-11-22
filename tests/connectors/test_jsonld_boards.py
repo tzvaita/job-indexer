@@ -151,3 +151,37 @@ async def test_smartjobboard_capped_list_falls_back_to_pages() -> None:
     async with ctx_for(aps_handler(capped=True)) as ctx:
         result = await dry_run(SmartJobBoardConnector(), APS, ctx, limit=1)
     assert result.status == "ok" and result.listed == 68
+
+
+async def test_sitemaps_are_chosen_by_path_not_host() -> None:
+    """definitejobs.co.uk says "jobs" in its host; only job_listing sitemaps are read."""
+    from indexer.connectors.wpjobmanager import WpJobManagerConnector
+
+    index = (
+        '<?xml version="1.0"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        "<sitemap><loc>https://definitejobs.co.uk/resume-sitemap.xml</loc></sitemap>"
+        "<sitemap><loc>https://definitejobs.co.uk/job_listing-sitemap1.xml</loc></sitemap>"
+        "</sitemapindex>"
+    )
+    urls = (
+        '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        "<url><loc>https://definitejobs.co.uk/job/welder/</loc></url></urlset>"
+    )
+    read: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        read.append(request.url.path)
+        if request.url.path == "/robots.txt":
+            return httpx.Response(200, text="Sitemap: https://definitejobs.co.uk/sitemap_index.xml")
+        if request.url.path == "/sitemap_index.xml":
+            return httpx.Response(200, text=index)
+        if request.url.path == "/job_listing-sitemap1.xml":
+            return httpx.Response(200, text=urls)
+        return httpx.Response(404)
+
+    async with ctx_for(handler) as ctx:
+        result = await dry_run(
+            WpJobManagerConnector(), SourceRef("wpjobmanager", "definitejobs.co.uk"), ctx, limit=0
+        )
+    assert result.status == "ok" and result.listed == 1
+    assert "/resume-sitemap.xml" not in read

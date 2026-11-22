@@ -91,7 +91,8 @@ class JsonLdBoardConnector(Connector):
             urls, children = await self._sitemap(url, ctx, first=read == 1)
             children = [c for c in children if not self._skipped(c)]
             if children:
-                wanted = [c for c in children if self.job_sitemap.search(c)]
+                # Match the path only: a board's host often says "jobs" itself.
+                wanted = [c for c in children if self.job_sitemap.search(urlsplit(c).path)]
                 queue.extend(wanted or children)
             for loc, lastmod in urls:
                 job_id = self.job_id(loc)
@@ -102,7 +103,7 @@ class JsonLdBoardConnector(Connector):
                     )
 
     def _skipped(self, url: str) -> bool:
-        return bool(self.skip_sitemap and self.skip_sitemap.search(url))
+        return bool(self.skip_sitemap and self.skip_sitemap.search(urlsplit(url).path))
 
     def job_id(self, url: str) -> str | None:
         """The job's id from its URL, or None if it isn't a job page."""

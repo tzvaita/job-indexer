@@ -1,6 +1,12 @@
 # WP Job Manager employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
-# Candidates from a board whose sitemap is WP Job Manager's (Yoast job_listing-sitemap.xml).
+# Candidates from boards from the awesome-job-boards list (github.com/emredurukn/awesome-job-boards), kept when their pages carry the platform's markup.
 platform: wpjobmanager
 sources:
-  - identifier: "jobs.ogv.energy"  # 16 jobs
+  - identifier: "jobs.ogv.energy"
     company_name: "Global Energy Network (OGV Energy)"
+  - identifier: "workew.com"  # 278 jobs
+    company_name: "Workew"
+  - identifier: "blockchainjobsboard.com"  # 480 jobs
+    company_name: "Blockchain Jobs Board"
+  - identifier: "jobspresso.co"  # 1391 jobs
+    company_name: "Jobspresso"

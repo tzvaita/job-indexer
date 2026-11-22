@@ -1,6 +1,12 @@
 # Jobboardly employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
-# Candidates from a board found on SmartJobBoard's customer page whose assets load from assets.jobboardly.com.
+# Candidates from boards from the awesome-job-boards list (github.com/emredurukn/awesome-job-boards), kept when their pages carry the platform's markup.
 platform: jobboardly
 sources:
-  - identifier: "chirorecruit.com"  # 427 jobs
+  - identifier: "chirorecruit.com"
     company_name: "Chiro Recruit"
+  - identifier: "libraryjobshq.com"  # 366 jobs
+    company_name: "Library Jobs HQ"
+  - identifier: "parlayjobs.com"  # 1238 jobs
+    company_name: "Parlay Jobs"
+  - identifier: "bestpmjobs.com"  # 2284 jobs
+    company_name: "Best PM Jobs"
