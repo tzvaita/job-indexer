@@ -1,0 +1,154 @@
+# ADP Workforce Now employers. Checked live on 2026-11-22 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the ats-scrapers employer list (MIT): https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/adp.csv.
+platform: adp
+sources:
+  - identifier: "881e864e-40d1-4686-b322-3248d0cfdc6d/273848956891_445"  # 3 jobs
+    company_name: "LocknCharge"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=881e864e-40d1-4686-b322-3248d0cfdc6d&ccId=273848956891_445&lang=en_US"
+  - identifier: "90842832-ca32-4849-bf35-7246f9cbbad8/19000101_000001"  # 7 jobs
+    company_name: "County of Modoc"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=90842832-ca32-4849-bf35-7246f9cbbad8&ccId=19000101_000001&lang=en_US"
+  - identifier: "278c3169-5aaa-4c2f-bd93-0d03362787dc/19000101_000001"  # 15 jobs
+    company_name: "Veridian Credit Union"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=278c3169-5aaa-4c2f-bd93-0d03362787dc&ccId=19000101_000001&lang=en_US"
+  - identifier: "84f1d156-faff-4b36-a5b8-52fcbea79d39/19000101_000001"  # 6 jobs
+    company_name: "SNIPES USA"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=84f1d156-faff-4b36-a5b8-52fcbea79d39&ccId=19000101_000001&lang=en_US"
+  - identifier: "0d59d750-7861-4c2e-92f4-c7da49dd100a/19000101_000001"  # 19 jobs
+    company_name: "Veranova"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=0d59d750-7861-4c2e-92f4-c7da49dd100a&ccId=19000101_000001&lang=en_US"
+  - identifier: "53950d4b-8fcf-40a6-b104-a870402a2188/19000101_000001"  # 14 jobs
+    company_name: "Easterseals South Florida"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=53950d4b-8fcf-40a6-b104-a870402a2188&ccId=19000101_000001&lang=en_US"
+  - identifier: "7009f437-62bb-4600-bce6-6a34d239270e/19000101_000001"  # 16 jobs
+    company_name: "EAC Consulting"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7009f437-62bb-4600-bce6-6a34d239270e&ccId=19000101_000001&lang=en_US"
+  - identifier: "d3db5d9f-b9ca-4d0c-b363-bad2e7d02e9a/19000101_000001"  # 4 jobs
+    company_name: "BGCLC"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=d3db5d9f-b9ca-4d0c-b363-bad2e7d02e9a&ccId=19000101_000001&lang=en_US"
+  - identifier: "f05d380d-7bee-4036-9da2-f05823595fe5/19000101_000001"  # 2 jobs
+    company_name: "Housing Authority of the City of Elizabeth"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f05d380d-7bee-4036-9da2-f05823595fe5&ccId=19000101_000001&lang=en_US"
+  - identifier: "90fb1e50-4913-4c59-9c0f-aa8b0a289497/19000101_000001"  # 4 jobs
+    company_name: "Vima Decor"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=90fb1e50-4913-4c59-9c0f-aa8b0a289497&ccId=19000101_000001&lang=en_US"
+  - identifier: "7de56b96-15a5-4660-8c81-782450fbe9ae/19000101_000001"  # 3 jobs
+    company_name: "CRITFC"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=7de56b96-15a5-4660-8c81-782450fbe9ae&ccId=19000101_000001&lang=en_US"
+  - identifier: "34b470d7-d416-49b6-8cf5-158c687f4cbb/19000101_000001"  # 6 jobs
+    company_name: "Parkson"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=34b470d7-d416-49b6-8cf5-158c687f4cbb&ccId=19000101_000001&lang=en_US"
+  - identifier: "55055b46-b7e0-4b1e-86b3-d4c73c5210af/19000101_000001"  # 2 jobs
+    company_name: "Long Wharf Theatre"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=55055b46-b7e0-4b1e-86b3-d4c73c5210af&ccId=19000101_000001&lang=en_US"
+  - identifier: "a01c3d71-4d0d-46a0-8a8f-3d500fa70bbe/19000101_000001"  # 7 jobs
+    company_name: "Youth Corps"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=a01c3d71-4d0d-46a0-8a8f-3d500fa70bbe&ccId=19000101_000001&lang=en_US"
+  - identifier: "1c21058f-86b9-4409-a52d-cc79be9f6952/19000101_000001"  # 8 jobs
+    company_name: "Curious Plot"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=1c21058f-86b9-4409-a52d-cc79be9f6952&ccId=19000101_000001&lang=en_US"
+  - identifier: "bc6ae421-66b6-4f46-9984-2624322853ed/19000101_000001"  # 4 jobs
+    company_name: "Town of Garner"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=bc6ae421-66b6-4f46-9984-2624322853ed&ccId=19000101_000001&lang=en_US"
+  - identifier: "5afb7f9f-29bb-4899-bdad-a3bdaef5c12c/19000101_000001"  # 16 jobs
+    company_name: "Sasaki"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5afb7f9f-29bb-4899-bdad-a3bdaef5c12c&ccId=19000101_000001&lang=en_US"
+  - identifier: "b9de44b8-b70f-4c2a-bf1f-8ffd0470f754/19000101_000001"  # 2 jobs
+    company_name: "Shasta Pools"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=b9de44b8-b70f-4c2a-bf1f-8ffd0470f754&ccId=19000101_000001&lang=en_US"
+  - identifier: "4d809c54-90f6-4a39-931d-93eceee03d3c/19000101_000001"  # 6 jobs
+    company_name: "Charles Wright Academy"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=4d809c54-90f6-4a39-931d-93eceee03d3c&ccId=19000101_000001&lang=en_US"
+  - identifier: "439affe1-e928-4295-accc-8991b13acddb/19000101_000001"  # 1 jobs
+    company_name: "Adam’s Pest Control"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=439affe1-e928-4295-accc-8991b13acddb&ccId=19000101_000001&lang=en_US"
+  - identifier: "0c2172f4-dddf-44f5-9300-133cc1de3cd2/19000101_000001"  # 2 jobs
+    company_name: "Boston Athenaeum"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=0c2172f4-dddf-44f5-9300-133cc1de3cd2&ccId=19000101_000001&lang=en_US"
+  - identifier: "03ede4cd-be1f-42c2-91d0-17feb56900c7/19000101_000001"  # 8 jobs
+    company_name: "Lexington Christian Academy"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=03ede4cd-be1f-42c2-91d0-17feb56900c7&ccId=19000101_000001&lang=en_US"
+  - identifier: "ca2f5865-1302-4017-a842-1c69276aae9b/19000101_000001"  # 12 jobs
+    company_name: "Friends House"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ca2f5865-1302-4017-a842-1c69276aae9b&ccId=19000101_000001&lang=en_US"
+  - identifier: "ab63fceb-9281-4387-a7b8-cac168acf88c/19000101_000001"  # 4 jobs
+    company_name: "MHAW"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=ab63fceb-9281-4387-a7b8-cac168acf88c&ccId=19000101_000001&lang=en_US"
+  - identifier: "cd2a948a-583f-421b-9a52-f5c888111d14/9201516002349_3"  # 1 jobs
+    company_name: "Found Village"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cd2a948a-583f-421b-9a52-f5c888111d14&ccId=9201516002349_3&lang=en_US"
+  - identifier: "5c887cc2-7416-4bf7-a56f-ed311998ce47/19000101_000001"  # 8 jobs
+    company_name: "Brasstown"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5c887cc2-7416-4bf7-a56f-ed311998ce47&ccId=19000101_000001&lang=en_US"
+  - identifier: "17aa709f-d22c-4d28-8c32-567d73bb7c5a/19000101_000001"  # 16 jobs
+    company_name: "DWIHN"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=17aa709f-d22c-4d28-8c32-567d73bb7c5a&ccId=19000101_000001&lang=en_US"
+  - identifier: "705611aa-2189-4583-8365-8f033635d865/19000101_000003"  # 5 jobs
+    company_name: "GSEMA"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=705611aa-2189-4583-8365-8f033635d865&ccId=19000101_000003&lang=en_US"
+  - identifier: "11234a05-dd20-44aa-9b1f-ca7bb9f6eba3/19000101_000001"  # 9 jobs
+    company_name: "Vaya Partners"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=11234a05-dd20-44aa-9b1f-ca7bb9f6eba3&ccId=19000101_000001&lang=en_US"
+  - identifier: "3fe15c4a-23fd-4aec-9918-58ce2e03eeec/19000101_000001"  # 19 jobs
+    company_name: "Misericordia Home"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=3fe15c4a-23fd-4aec-9918-58ce2e03eeec&ccId=19000101_000001&lang=en_US"
+  - identifier: "f38124a9-133d-4f42-acb5-90e38a4183a0/19000101_000001"  # 3 jobs
+    company_name: "Instant Urgent Care"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f38124a9-133d-4f42-acb5-90e38a4183a0&ccId=19000101_000001&lang=en_US"
+  - identifier: "b949ebe9-6150-4a85-9683-08c2b835aa28/9200509822615_2"  # 2 jobs
+    company_name: "Schonbek"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=b949ebe9-6150-4a85-9683-08c2b835aa28&ccId=9200509822615_2&lang=en_US"
+  - identifier: "6f43a498-8659-4a66-9e38-1d94edde767e/19000101_000001"  # 10 jobs
+    company_name: "AMDEX Corporation"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6f43a498-8659-4a66-9e38-1d94edde767e&ccId=19000101_000001&lang=en_US"
+  - identifier: "bdadd613-361f-4f44-b967-dc753aff6a67/19000101_000001"  # 5 jobs
+    company_name: "Village Bank"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=bdadd613-361f-4f44-b967-dc753aff6a67&ccId=19000101_000001&lang=en_US"
+  - identifier: "16c8d95c-cfb7-4b1d-b447-9de60d46f409/19000101_000001"  # 8 jobs
+    company_name: "GPS Solutions"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=16c8d95c-cfb7-4b1d-b447-9de60d46f409&ccId=19000101_000001&lang=en_US"
+  - identifier: "0b6b7dfb-eb77-4517-b9ee-5f88d136d591/19000101_000001"  # 6 jobs
+    company_name: "AIRTEC, Inc"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=0b6b7dfb-eb77-4517-b9ee-5f88d136d591&ccId=19000101_000001&lang=en_US"
+  - identifier: "bf0f822a-e9d6-4d12-94cd-a46066b10ecc/19000101_000001"  # 7 jobs
+    company_name: "Seerist"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=bf0f822a-e9d6-4d12-94cd-a46066b10ecc&ccId=19000101_000001&lang=en_US"
+  - identifier: "05896241-dd32-425e-9995-64da598a9ee5/19000101_000001"  # 1 jobs
+    company_name: "Strategic Growth Logistics"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=05896241-dd32-425e-9995-64da598a9ee5&ccId=19000101_000001&lang=en_US"
+  - identifier: "6c741f13-7aa3-4861-88b6-6fd7cbd45567/19000101_000001"  # 13 jobs
+    company_name: "SSFM"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6c741f13-7aa3-4861-88b6-6fd7cbd45567&ccId=19000101_000001&lang=en_US"
+  - identifier: "2b446759-bf89-46b6-8f64-e8f2fdbbd6a6/19000101_000001"  # 2 jobs
+    company_name: "Discover Puerto Rico"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=2b446759-bf89-46b6-8f64-e8f2fdbbd6a6&ccId=19000101_000001&lang=en_US"
+  - identifier: "04527ed3-e3e1-4449-9b9f-03659a8c69a9/19000101_000001"  # 5 jobs
+    company_name: "MSPSI"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=04527ed3-e3e1-4449-9b9f-03659a8c69a9&ccId=19000101_000001&lang=en_US"
+  - identifier: "8466ea70-0d62-4447-aa78-ae0276dc27bc/19000101_000001"  # 2 jobs
+    company_name: "Hogle Zoo"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=8466ea70-0d62-4447-aa78-ae0276dc27bc&ccId=19000101_000001&lang=en_US"
+  - identifier: "1b4c38fb-51e2-457b-98f7-271cb97e00ac/19000101_000001"  # 1 jobs
+    company_name: "Schiller DuCanto & Fleck"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=1b4c38fb-51e2-457b-98f7-271cb97e00ac&ccId=19000101_000001&lang=en_US"
+  - identifier: "53ce36f9-8b30-446b-8bd4-c27ca6c9c64f/19000101_000001"  # 10 jobs
+    company_name: "Safari Club International"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=53ce36f9-8b30-446b-8bd4-c27ca6c9c64f&ccId=19000101_000001&lang=en_US"
+  - identifier: "058d55ec-55d6-4e4a-9bef-7b83daed7997/19000101_000001"  # 7 jobs
+    company_name: "Leaders Credit Union"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=058d55ec-55d6-4e4a-9bef-7b83daed7997&ccId=19000101_000001&lang=en_US"
+  - identifier: "6c534c92-04a7-4f5c-8e7f-1c1982606b23/19000101_000001"  # 17 jobs
+    company_name: "Keller Logistics Group"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=6c534c92-04a7-4f5c-8e7f-1c1982606b23&ccId=19000101_000001&lang=en_US"
+  - identifier: "dad50d69-7629-4ff2-8f25-fd1704cc1a5d/19000101_000001"  # 7 jobs
+    company_name: "MicroAge"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=dad50d69-7629-4ff2-8f25-fd1704cc1a5d&ccId=19000101_000001&lang=en_US"
+  - identifier: "1bf9d9d4-54c4-40c2-a653-e0d1f599b72e/19000101_000001"  # 9 jobs
+    company_name: "AAFCPAs"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=1bf9d9d4-54c4-40c2-a653-e0d1f599b72e&ccId=19000101_000001&lang=en_US"
+  - identifier: "1c5708ba-3db3-4f24-9fd2-f7f14894943b/19000101_000001"  # 1 jobs
+    company_name: "SMT"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=1c5708ba-3db3-4f24-9fd2-f7f14894943b&ccId=19000101_000001&lang=en_US"
+  - identifier: "bc4e241c-a7d0-4b99-8649-c3131ae9a844/19000101_000001"  # 2 jobs
+    company_name: "Augusta Industrial Services"
+    url: "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=bc4e241c-a7d0-4b99-8649-c3131ae9a844&ccId=19000101_000001&lang=en_US"
