@@ -102,6 +102,9 @@ class FetchContext:
     backoff_base: float = 1.0
     transport: httpx.AsyncBaseTransport | None = None  # tests inject a MockTransport
     transport_rung: int = 1
+    # "http" (rung 1) or "fingerprint" (rung 2: a browser's TLS fingerprint via curl_cffi).
+    # Chosen by configuration, never switched automatically (CLAUDE.md section 7).
+    client: str = "http"
     limiter: RateLimiter | None = None  # default: in-process, at rate_per_host
 
     requests: int = 0
@@ -113,11 +116,17 @@ class FetchContext:
         self._client: httpx.AsyncClient | None = None
 
     async def __aenter__(self) -> FetchContext:
+        transport = self.transport
+        if transport is None and self.client == "fingerprint":
+            from indexer.transport.fingerprint import FingerprintTransport
+
+            transport = FingerprintTransport(timeout=self.timeout)
+            self.transport_rung = max(self.transport_rung, 2)
         self._client = httpx.AsyncClient(
             headers={"User-Agent": self.user_agent, "Accept": "application/json, */*"},
             timeout=self.timeout,
             follow_redirects=True,
-            transport=self.transport,
+            transport=transport,
         )
         return self
 

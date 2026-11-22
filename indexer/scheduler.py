@@ -32,7 +32,7 @@ from sqlalchemy.orm import Session
 from indexer.alerts import raise_alert
 from indexer.config import get_settings
 from indexer.connectors import get_connector
-from indexer.connectors.base import Connector
+from indexer.connectors.base import Connector, Transport
 from indexer.db import get_engine, session_scope
 from indexer.models import Platform, Run, Source
 from indexer.pipeline import record_failed_run, record_failure, run_source
@@ -58,15 +58,39 @@ def _conninfo() -> str:
 app = App(connector=PsycopgConnector(conninfo=_conninfo()))
 
 
-def make_fetch_context(connector: Connector, *, shared_limits: bool = True) -> FetchContext:
+def source_transport(connector: Connector, source_id: int | None) -> Transport:
+    """The connector's transport with the platform's and the source's configured overrides."""
+    if source_id is None:
+        return connector.transport
+    with session_scope() as session:
+        row = session.execute(
+            select(Platform.transport, Source.transport_override)
+            .join(Source, Source.platform_id == Platform.id)
+            .where(Source.id == source_id)
+        ).first()
+    if row is None:
+        return connector.transport
+    platform_settings, source_override = row
+    return connector.transport.with_overrides(
+        (platform_settings or {}).get("override"), source_override
+    )
+
+
+def make_fetch_context(
+    connector: Connector, *, source_id: int | None = None, shared_limits: bool = True
+) -> FetchContext:
     """Fetch context for one run. Database runs share per-host limits through Postgres."""
     settings = get_settings()
-    rate = connector.transport.rate_per_host
+    transport = source_transport(connector, source_id)
+    if transport.client == "browser" or transport.proxy:
+        raise NotImplementedError(f"transport rung {transport.rung} is not built")
+    rate = transport.rate_per_host
     return FetchContext(
         user_agent=settings.user_agent,
         rate_per_host=rate,
         timeout=settings.request_timeout,
-        transport_rung=connector.transport.rung,
+        transport_rung=transport.rung,
+        client=transport.client,
         limiter=PostgresRateLimiter(get_engine, rate) if shared_limits else None,
     )
 
@@ -143,7 +167,7 @@ async def refresh_source(source_id: int) -> None:
         run_id = record_failed_run(source_id, "NoConnector", str(exc))
         log.error("run %s: %s (rebuild the worker?)", run_id, exc)
         return
-    async with make_fetch_context(connector) as ctx:
+    async with make_fetch_context(connector, source_id=source_id) as ctx:
         result = await run_source(source_id, ctx)
     log.info(
         "run %s %s:%s %s new=%s changed=%s missing=%s closed=%s",

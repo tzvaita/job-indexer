@@ -39,13 +39,17 @@ def _resolve(target: str) -> SourceRef:
     return ref
 
 
-def _fetch_context(connector: Connector) -> FetchContext:
-    """For dry runs: in-process rate limit, no database needed."""
+def _fetch_context(connector: Connector, client: str | None = None) -> FetchContext:
+    """For dry runs: in-process rate limit, no database needed. `client` tries another
+    transport ("fingerprint": rung 2) without changing any configuration."""
     settings = get_settings()
+    transport = connector.transport.with_overrides({"client": client} if client else None)
     return FetchContext(
         user_agent=settings.user_agent,
-        rate_per_host=connector.transport.rate_per_host,
+        rate_per_host=transport.rate_per_host,
         timeout=settings.request_timeout,
+        transport_rung=transport.rung,
+        client=transport.client,
     )
 
 
@@ -84,6 +88,10 @@ def run(
     as_json: Annotated[
         bool, typer.Option("--json", help="Dry run: print records as JSON lines")
     ] = False,
+    client: Annotated[
+        str | None,
+        typer.Option(help="Dry run only: try another transport (fingerprint = rung 2)"),
+    ] = None,
 ) -> None:
     """Refresh one source (or every source of a platform) and record the run."""
     if (target is None) == (platform is None):
@@ -91,8 +99,10 @@ def run(
     if dry_run_:
         if target is None:
             raise typer.BadParameter("--dry-run takes a target, not --platform")
-        _dry_run(target, limit=limit, details=details, as_json=as_json)
+        _dry_run(target, limit=limit, details=details, as_json=as_json, client=client)
         return
+    if client is not None:
+        raise typer.BadParameter("--client only works with --dry-run; use `indexer transport set`")
     if limit is not None:
         # A truncated run would make every unlisted posting look missing.
         raise typer.BadParameter("--limit only works with --dry-run")
@@ -132,7 +142,7 @@ def run(
             from indexer.scheduler import make_fetch_context
 
             # Shares the per-host budget with any running worker.
-            async with make_fetch_context(connector) as ctx:
+            async with make_fetch_context(connector, source_id=source_id) as ctx:
                 return await run_source(source_id, ctx, details=details)
 
         result = asyncio.run(go())
@@ -141,12 +151,14 @@ def run(
     raise typer.Exit(1 if failures else 0)
 
 
-def _dry_run(target: str, *, limit: int | None, details: bool, as_json: bool) -> None:
+def _dry_run(
+    target: str, *, limit: int | None, details: bool, as_json: bool, client: str | None = None
+) -> None:
     source = _resolve(target)
     connector = get_connector(source.platform)
 
     async def go() -> RunResult:
-        async with _fetch_context(connector) as ctx:
+        async with _fetch_context(connector, client) as ctx:
             return await dry_run(connector, source, ctx, details=details, limit=limit)
 
     result = asyncio.run(go())
@@ -262,6 +274,9 @@ def seed_candidates(
         list[str] | None, typer.Option(help="Identifiers to try first (repeat the option)")
     ] = None,
     source_note: Annotated[str, typer.Option(help="Where the list came from")] = "",
+    client: Annotated[
+        str | None, typer.Option(help="Try candidates with another transport (fingerprint)")
+    ] = None,
 ) -> None:
     """Dry-run candidate employers and write those with open jobs to seeds/<platform>.yaml."""
     import random
@@ -297,7 +312,7 @@ def seed_candidates(
             rows,
             want=want,
             max_tries=max_tries,
-            make_ctx=lambda: _fetch_context(connector),
+            make_ctx=lambda: _fetch_context(connector, client),
             on_result=show,
         )
     )
@@ -314,6 +329,74 @@ def seed_candidates(
     typer.echo(
         f"{platform}: tried {tried}, {len(kept)} with jobs, {added} added to seeds/{platform}.yaml"
     )
+
+
+transport_app = typer.Typer(help="Show or set a platform's or source's transport (rung).")
+app.add_typer(transport_app, name="transport")
+
+
+@transport_app.command("show")
+def transport_show() -> None:
+    """Platforms and sources whose transport is configured away from their default."""
+    from sqlalchemy import select
+
+    from indexer.db import session_scope
+    from indexer.models import Platform, Source
+
+    with session_scope() as session:
+        for slug, transport in session.execute(select(Platform.slug, Platform.transport)):
+            if (transport or {}).get("override"):
+                typer.echo(f"platform {slug}: {transport['override']}")
+        rows = session.execute(
+            select(Platform.slug, Source.identifier, Source.transport_override)
+            .join(Platform)
+            .where(Source.transport_override.is_not(None))
+        )
+        for slug, identifier, override in rows:
+            typer.echo(f"source {slug}:{identifier}: {override}")
+
+
+@transport_app.command("set")
+def transport_set(
+    target: Annotated[str, typer.Argument(help="platform:identifier, or a platform slug")],
+    client: Annotated[str, typer.Argument(help="http (rung 1), fingerprint (rung 2), or default")],
+) -> None:
+    """Set a source's (or a whole platform's) client. A person's decision after an alert:
+    nothing escalates automatically (CLAUDE.md section 7)."""
+    from sqlalchemy import select
+
+    from indexer.db import session_scope
+    from indexer.models import Platform, Source
+
+    if client not in ("http", "fingerprint", "default"):
+        raise typer.BadParameter("client must be http, fingerprint or default")
+    with session_scope() as session:
+        if ":" in target:
+            ref = _resolve(target)
+            source = session.scalars(
+                select(Source).join(Platform)
+                .where(Platform.slug == ref.platform, Source.identifier == ref.identifier.lower())
+            ).first()  # fmt: skip
+            if source is None:
+                raise typer.BadParameter(f"{target} is not a source")
+            override = dict(source.transport_override or {})
+            override.pop("client", None)
+            if client != "default":
+                override["client"] = client
+            source.transport_override = override or None
+            typer.echo(f"source {target}: {source.transport_override or 'default'}")
+        else:
+            platform = session.scalars(select(Platform).where(Platform.slug == target)).first()
+            if platform is None:
+                raise typer.BadParameter(f"no platform {target!r}")
+            settings = dict(platform.transport or {})
+            override = dict(settings.get("override") or {})
+            override.pop("client", None)
+            if client != "default":
+                override["client"] = client
+            settings["override"] = override or None
+            platform.transport = settings
+            typer.echo(f"platform {target}: {override or 'default'}")
 
 
 @app.command("export-checklist")

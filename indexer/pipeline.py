@@ -144,7 +144,7 @@ async def collect(
     so an unchanged posting never looks changed just because detail wasn't re-read.
     """
     existing = existing or {}
-    result = RunResult(source=source, transport_rung=connector.transport.rung)
+    result = RunResult(source=source, transport_rung=ctx.transport_rung)
     raws: list[RawJob] = []
     try:
         async for raw in connector.list_jobs(source, ctx):
@@ -235,7 +235,7 @@ async def run_source(source_id: int, ctx: FetchContext, *, details: bool = True)
         record_failed_run(source_id, "NoConnector", str(exc))
         raise
     with session_scope() as session:
-        run = Run(source_id=source_id, status="running", transport_rung=connector.transport.rung)
+        run = Run(source_id=source_id, status="running", transport_rung=ctx.transport_rung)
         session.add(run)
         session.flush()
         run_id = run.id

@@ -15,6 +15,7 @@ Complete as of 2026-11-22 (build step 11).
 | pyyaml | Seed files | 2026-11-13 |
 | typer | `indexer` command line | 2026-11-13 |
 | procrastinate | Job queue and scheduler on Postgres. Brings in psycopg-pool, python-dateutil and tzdata | 2026-11-21 |
+| curl-cffi | Rung 2: a browser's TLS fingerprint for sites that refuse plain clients (`indexer/transport/fingerprint.py`, wrapped as an httpx transport; our own user agent is still sent). Brings in cffi, pycparser and certifi. Uses a bundled curl-impersonate build | 2026-11-22 |
 
 Development only: pytest, pytest-asyncio, ruff. Package manager: uv.
 

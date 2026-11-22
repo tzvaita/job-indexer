@@ -73,7 +73,7 @@ Postings keep their latest raw payload (compressed), so normaliser fixes can be 
 | Is it refreshing? | Dashboard overview: runs in the last 24 hours, failure rate, stale sources |
 | Problems | Dashboard alerts: zero results, listing drops (closures held), coverage drops, repeated failures, stalled runs |
 | Closures held by a safety check | `indexer alerts release <id>` once you've checked the source |
-| A blocked source (error class `Blocked`) | Its platform's docs page. Escalating transport (rung 2+) is a config change made by a person, never automatic |
+| A blocked source (error class `Blocked`) | Its platform's docs page. Try rung 2 without changing anything: `indexer run --dry-run platform:identifier --client fingerprint`. If that works, `indexer transport set platform:identifier fingerprint` (one source) or `indexer transport set platform fingerprint` (all of it); `default` undoes it, `indexer transport show` lists what's set. A person decides; nothing escalates automatically |
 | One source by hand | `docker compose exec app indexer run platform:identifier` (or `--dry-run`) |
 
 ## What has been tested

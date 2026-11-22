@@ -25,7 +25,7 @@ So steady state is about **50 GB of outbound traffic a month** at today's size, 
 | Change | Effect |
 | --- | --- |
 | More sources | Linear in requests and traffic; storage grows with postings. The per-host rate limits mean a platform's refresh time grows too: (sources × requests per source) ÷ allowed requests per second must stay below its interval (CLAUDE.md section 8) |
-| Rung 2 (`curl_cffi`) for blocked sites | No service cost (a library), needs Tenny's approval. Would reach Workday's, about 28 Eightfold tenants' and some other blocked sites |
+| Rung 2 (`curl_cffi`) for blocked sites | Approved and built 2026-11-22; no service cost (a library). Used for Workday. Same requests and traffic as rung 1 |
 | Rung 3–4 (proxies) | Paid by traffic (residential proxies especially). Not used; needs Tenny's approval |
-| Rung 5 (headless browser) | Much more CPU and memory per request; would reach the Cloudflare- and WAF-challenged sites (Polymer, JobBoard.io, JobBoardFire, some Avature portals). Not built |
+| Rung 5 (headless browser) | Much more CPU and memory per request; would reach the sites that still challenge at rung 2 (Polymer, JobBoardFire, some Avature portals). Not built |
 | Very large boards | A first read of a 140,000-listing board (usa.jobs) takes about 39 hours at 1 request a second; those are left out of the seeds |

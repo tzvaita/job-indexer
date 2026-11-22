@@ -53,6 +53,19 @@ class Transport:
             return 3
         return 2 if self.client == "fingerprint" else 1
 
+    def with_overrides(self, *overrides: dict | None) -> Transport:
+        """This transport with settings from configuration applied in order (the platform's,
+        then the source's): `{"client": "fingerprint"}`, `{"rate_per_host": 0.5}`. A person
+        sets these after an alert; nothing changes them automatically (CLAUDE.md section 7)."""
+        fields = {"client": self.client, "proxy": self.proxy, "rate_per_host": self.rate_per_host}
+        for override in overrides:
+            for key, value in (override or {}).items():
+                if key in fields and value is not None:
+                    fields[key] = value
+        if fields["client"] not in ("http", "fingerprint", "browser"):
+            raise ValueError(f"unknown transport client {fields['client']!r}")
+        return Transport(**fields)
+
 
 class Connector(ABC):
     platform: ClassVar[str]

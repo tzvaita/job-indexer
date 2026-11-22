@@ -5,7 +5,9 @@
 | Platform slug | `polymer` |
 | Status | **Blocked** (checked 2026-11-22) |
 
-`jobs.polymer.co/{company}` answers a **Cloudflare JavaScript challenge** ("Just a moment...", HTTP 403) to plain clients. Needs rung 2 (`curl_cffi`) or 5 (a browser), which need Tenny's approval.
+`jobs.polymer.co/{company}` answers a **Cloudflare JavaScript challenge** ("Just a moment...", HTTP 403) to plain clients. Needs rung 2 (`curl_cffi`) or 5 (a browser).
+
+**Rung 2, tried 2026-11-22:** the TLS handshake now passes (HTTP 200 instead of 403), but the page is still the JavaScript challenge, which the block detector recognises. So only rung 5 (a headless browser, not built) would reach it.
 
 **How boards were looked for:** search-engine queries for the platform's careers-page URLs and footer credit (the search engine ignores `site:`); OpenPostings' 61,610-employer list (none of these platforms appear in it); certificate-transparency logs for the vendor's subdomains (Cert Spotter: these vendors use wildcard certificates, so customers' boards don't appear); the Common Crawl index (504 on 2026-11-22).
 

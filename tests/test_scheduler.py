@@ -94,7 +94,7 @@ def test_reap_stalled_runs(db: str) -> None:
 async def test_refresh_source_task_runs_the_pipeline(db: str, monkeypatch) -> None:
     board = FakeGreenhouse(jobs(3))
     source_id = add_source("greenhouse", "discord")
-    monkeypatch.setattr(scheduler, "make_fetch_context", lambda connector: board.ctx())
+    monkeypatch.setattr(scheduler, "make_fetch_context", lambda connector, **_: board.ctx())
     await scheduler.refresh_source(source_id=source_id)
     assert len(postings(source_id)) == 3
     with session_scope() as session:

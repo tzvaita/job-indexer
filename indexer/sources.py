@@ -37,6 +37,10 @@ def upsert_platform(session: Session, slug: str) -> int:
             index_elements=["slug"],
             set_={
                 **values,
+                # The connector's defaults are refreshed; a person's override is kept.
+                "transport": insert(Platform).excluded.transport.op("||")(
+                    func.jsonb_build_object("override", Platform.transport["override"])
+                ),
                 "build_status": case(
                     (Platform.build_status == "planned", "building"),
                     else_=Platform.build_status,
