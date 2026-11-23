@@ -5,11 +5,19 @@ A short note per session: what changed and what is unverified (CLAUDE.md rule 7)
 ## Current state
 
 - **Done:** build steps 0 to 10 (deploy deferred by Tenny, 2026-11-21; CI never run, see open items). Step 11, handoff: the documents are written (README, deployment, operating costs, dependencies, API, coverage, a page per connector); a clean clone installed from the README alone on this machine (see `docs/deployment.md`); **not done:** an install on a different machine.
-- **Coverage** (`docs/coverage.md`, exported by `indexer export-checklist`): 55 connectors over the 78 platforms; 34 platforms with three or more sources that had a successful run, 15 with one or two; 2,094 active sources, about 79,500 open jobs. The other platforms each have a docs page saying why (blocked, or no live boards found).
-- **Rung 2** (`curl_cffi`) approved by Tenny and built on 2026-11-22; Workday runs on it.
+- **Coverage** (`docs/coverage.md`, exported by `indexer export-checklist` on 2026-11-22): 55 connectors over the 78 platforms; 48 platforms with three or more sources that had a successful run, 2 with one or two; 2,198 active sources, about 91,700 open jobs. The other platforms each have a docs page saying why (blocked, or no live boards found).
+- **Transport:** rung 1 everywhere except Workday, which runs on rung 2 (`curl_cffi`, approved by Tenny and built 2026-11-22; set in `seeds/workday.yaml`). Rungs 3–5 (proxies, headless browser) not built and not approved.
 - **Needs Tenny:** the open items below, above all the dashboard login and API keys before anything is public, a real user-agent contact, and whether the OpenPostings employer list may be used.
-- **Git:** everything committed on `main` except work in progress noted in the session log. No remote.
-- **Running:** `docker compose up -d` starts a worker that refreshes every active source on its interval (12 hours by default). Rebuild app and worker together after code changes.
+- **Git:** everything committed on `main` (last: "Progress and coverage after rung 2"); working tree clean. No remote.
+- **Running:** `docker compose up -d` starts a worker that refreshes every active source on its interval (12 hours by default); the scheduler (manager) has its own worker slot. Rebuild app and worker together after code changes. App and worker were rebuilt on the committed code on 2026-11-22.
+
+## Where to pick up (as of 2026-11-23)
+
+1. **Check the overnight runs** on the dashboard (`/dashboard/`, alerts and runs pages): Workday at rung 2 over a full day (any 429s or `Blocked`?), Eightfold's 22 new tenants and the older-API tenants, and the scheduler (runs keep coming every minute; no stalled jobs). Then `indexer export-checklist` and commit `docs/coverage.md`.
+2. **Connector checklists:** most connectors still need "two successful scheduled runs" confirmed per source on the dashboard. The 2 platforms with only one or two working sources (see `docs/coverage.md`) need more sources.
+3. **Workday's large employers** (over 500 jobs; the 2,000-cap facet split has never run live) once the small sites run cleanly at rung 2.
+4. **Platforms still not readable:** JobBoard.io (passes at rung 2, but no live customer board is known: find some), Polymer, JobBoardFire, challenged Avature portals (rung 5 only, not approved), and the Group C and D platforms documented as having no live boards.
+5. **Tenny's decisions** (open items below): dashboard login, API keys, user-agent contact, the OpenPostings list, a GitHub remote and CI, and deploy (deferred).
 
 ## Open items to confirm
 
@@ -22,7 +30,7 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 **Blocking step 0 (needs Tenny):**
 - [ ] Create a GitHub repo (public or private), add it as `origin`, push. Public also gives the user agent a contact URL.
 - [ ] First CI run passes. The workflow has never run; expect small fixes (it pins uv 0.12.9 and action versions that are untested).
-- [ ] Install from a fresh clone: `docker compose up --build` on an empty database serves the empty API and dashboard. So far only checked from the working folder, whose database was already set up.
+- [ ] Install from a fresh clone: done on this machine as a separate Compose project on 2026-11-22 (`docs/deployment.md`); not yet on a different machine.
 
 **Before step 5 (public demo):**
 - [ ] Dashboard login (CLAUDE.md section 10). Today the dashboard is open to anyone who can reach the port; Compose binds it to 127.0.0.1 only.
