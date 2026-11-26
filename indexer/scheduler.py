@@ -5,8 +5,10 @@ runs every minute and does the real scheduling from the database:
 
 1. claim active sources whose `next_run_at` has passed, moving `next_run_at` one
    refresh interval ahead (a lease: if the job is lost, the source comes due again);
-2. queue a `refresh_source` job for each, with a per-source lock (never two runs of
-   one source at once) and queueing lock (never two waiting);
+2. queue a `refresh_source` job for each, with a queueing lock per source (never two
+   waiting) and a lock per rate-limited host (`run_lock`): never two runs at one host at
+   once, so a worker slot never waits on a host budget another slot is using, and so
+   never two runs of one source;
 3. fail runs stuck in `running` (their worker died) and Procrastinate jobs whose worker
    stopped sending heartbeats, so their source lock is released.
 
@@ -25,6 +27,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from datetime import UTC, datetime, timedelta
+from urllib.parse import urlsplit
 
 from procrastinate import App, JobContext, PsycopgConnector
 from procrastinate.exceptions import AlreadyEnqueued
@@ -40,6 +43,7 @@ from indexer.db import get_engine, session_scope
 from indexer.models import Platform, Run, Source
 from indexer.pipeline import record_failed_run, record_failure, run_source
 from indexer.transport import FetchContext
+from indexer.transport.http import rate_key
 from indexer.transport.ratelimit import PostgresRateLimiter
 
 log = logging.getLogger(__name__)
@@ -106,6 +110,30 @@ def make_fetch_context(
 
 
 # --- database side (sync; called from tasks through a thread) ------------------------
+
+
+def run_lock(platform: str, identifier: str, url: str | None) -> str:
+    """The lock a source's runs take: its host's rate-limit unit (`rate_key`).
+
+    Runs at one host share one request budget, so two at once only split it while holding
+    two worker slots; long first runs at one platform once held every slot for an hour
+    (Eightfold, 2026-11-26). The host comes from the source's URL, else from an identifier
+    that starts with a host (custom-domain sources), else the platform stands in for it.
+    """
+    host = urlsplit(url).netloc if url else ""
+    if not host:
+        first = identifier.split("/")[0]
+        host = first if "." in first else ""
+    return f"host:{rate_key(host)}" if host else f"platform:{platform}"
+
+
+def run_locks(session: Session, source_ids: list[int]) -> dict[int, str]:
+    rows = session.execute(
+        select(Source.id, Platform.slug, Source.identifier, Source.url)
+        .join(Platform)
+        .where(Source.id.in_(source_ids))
+    )
+    return {sid: run_lock(slug, identifier, url) for sid, slug, identifier, url in rows}
 
 
 def claim_due_sources(
@@ -196,16 +224,17 @@ async def enqueue_due(target_app: App | None = None) -> list[int]:
     """Claim due sources and queue a refresh job for each. Returns the source ids queued."""
     target_app = target_app or app
 
-    def claim() -> list[int]:
+    def claim() -> dict[int, str]:
         with session_scope() as session:
-            return claim_due_sources(session)
+            claimed = claim_due_sources(session)
+            locks = run_locks(session, claimed)
+            return {source_id: locks[source_id] for source_id in claimed}
 
     queued = []
-    for source_id in await asyncio.to_thread(claim):
-        lock = f"source:{source_id}"
+    for source_id, lock in (await asyncio.to_thread(claim)).items():
         try:
             await target_app.configure_task(
-                "refresh_source", lock=lock, queueing_lock=lock
+                "refresh_source", lock=lock, queueing_lock=f"source:{source_id}"
             ).defer_async(source_id=source_id)
         except AlreadyEnqueued:
             continue  # a job for this source is already waiting

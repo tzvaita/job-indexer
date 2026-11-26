@@ -24,7 +24,7 @@ Edit `.env`:
 | `INDEXER_USER_AGENT` | `JobIndexerBot/0.1 (+<public contact>)`: a real public contact (the repo's URL or a dedicated email). **Required before scheduled runs against third-party sites** (CLAUDE.md rule 6) |
 | `INDEXER_ADMIN_TOKEN` | A long random token, to allow `POST /v1/sources`; leave empty to disable writes over the API |
 | `INDEXER_PORT`, `INDEXER_DB_PORT` | Host ports (both bind to `127.0.0.1` only) |
-| `INDEXER_WORKER_CONCURRENCY` | Parallel refreshes (default 4). Per-host rate limits are shared in Postgres, so more workers don't hit one site harder |
+| `INDEXER_WORKER_CONCURRENCY` | Parallel refreshes (default 8). Per-host rate limits are shared in Postgres, so more workers don't hit one site harder, and runs at one host take turns (a lock per host), so extra slots go to other hosts |
 
 Then:
 

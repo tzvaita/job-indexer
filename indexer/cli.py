@@ -230,7 +230,7 @@ def seed(
 
 @app.command()
 def worker(
-    concurrency: Annotated[int, typer.Option(help="Source runs at once")] = 4,
+    concurrency: Annotated[int, typer.Option(help="Source runs at once")] = 8,
 ) -> None:
     """Run the Procrastinate worker: the minute-by-minute manager plus source refreshes."""
     import logging

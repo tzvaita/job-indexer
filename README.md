@@ -102,7 +102,7 @@ Colour rules: a required field below 100% is red. An optional field is shaded bl
 | `DATABASE_URL` | `postgresql+psycopg://indexer:indexer@localhost:5433/indexer` | Postgres connection |
 | `INDEXER_USER_AGENT` | `JobIndexerBot/0.1 (+contact-pending)` | Sent with every request. **Set a real contact before scheduled runs.** |
 | `INDEXER_REQUEST_TIMEOUT` | `30` | Seconds per request |
-| `INDEXER_WORKER_CONCURRENCY` | `4` | Source runs at once in the worker container |
+| `INDEXER_WORKER_CONCURRENCY` | `8` | Source runs at once in the worker container (one at a time per host) |
 | `INDEXER_ADMIN_TOKEN` | empty | Bearer token for `POST /v1/sources`; empty disables it |
 
 ## Layout

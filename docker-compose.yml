@@ -37,7 +37,7 @@ services:
   # Runs the scheduler (a manager task every minute) and the source refreshes.
   worker:
     build: .
-    command: ["indexer", "worker", "--concurrency", "${INDEXER_WORKER_CONCURRENCY:-4}"]
+    command: ["indexer", "worker", "--concurrency", "${INDEXER_WORKER_CONCURRENCY:-8}"]
     environment:
       DATABASE_URL: postgresql+psycopg://indexer:${POSTGRES_PASSWORD:-indexer}@db:5432/indexer
       INDEXER_USER_AGENT: ${INDEXER_USER_AGENT:-JobIndexerBot/0.1 (+contact-pending)}

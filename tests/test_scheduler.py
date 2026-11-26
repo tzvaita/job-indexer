@@ -61,7 +61,8 @@ async def test_enqueue_due_queues_one_job_per_source(db: str) -> None:
         jobs_ = list(connector.jobs.values())
         assert {j["task_name"] for j in jobs_} == {"refresh_source"}
         assert {j["queueing_lock"] for j in jobs_} == {f"source:{i}" for i in queued}
-        assert {j["lock"] for j in jobs_} == {f"source:{i}" for i in queued}
+        # Both are Greenhouse slugs without a URL: one lock, so they take turns.
+        assert {j["lock"] for j in jobs_} == {"platform:greenhouse"}
 
         # Due again while its job still waits: the queueing lock skips it.
         with session_scope() as session:
@@ -70,6 +71,35 @@ async def test_enqueue_due_queues_one_job_per_source(db: str) -> None:
             )
         assert await scheduler.enqueue_due(app) == []
         assert len(connector.jobs) == 2
+
+
+def test_run_lock_is_the_hosts_rate_limit_unit() -> None:
+    lock = scheduler.run_lock
+    # Tenants behind one front end share one lock, as they share one request budget.
+    assert (
+        lock("workday", "kone.wd3/careers", "https://kone.wd3.myworkdayjobs.com/careers")
+        == (lock("workday", "ups.wd5/ups", "https://ups.wd5.myworkdayjobs.com/ups"))
+        == "host:myworkdayjobs.com"
+    )
+    # Custom-domain sources without a URL: the host leads the identifier.
+    assert lock("phenom", "joining.bouygues.com/global/en", None) == "host:bouygues.com"
+    assert lock("successfactors", "jobs.gxo.com", None) == "host:gxo.com"
+    assert lock("eightfold", "micron.eightfold.ai", None) == "host:eightfold.ai"
+    # A bare slug: the platform stands in for its host.
+    assert lock("greenhouse", "stripe", None) == "platform:greenhouse"
+
+
+async def test_runs_at_one_host_take_turns(db: str) -> None:
+    """Two sources at one host get one lock; a source at another host its own."""
+    with session_scope() as session:
+        a = upsert_source(session, SourceRef("eightfold", "micron.eightfold.ai"))
+        b = upsert_source(session, SourceRef("eightfold", "citi.eightfold.ai"))
+        c = upsert_source(session, SourceRef("lever", "zoox"), url="https://jobs.lever.co/zoox")
+    connector = testing.InMemoryConnector()
+    with scheduler.app.replace_connector(connector) as app:
+        assert sorted(await scheduler.enqueue_due(app)) == sorted([a, b, c])
+        locks = {j["args"]["source_id"]: j["lock"] for j in connector.jobs.values()}
+    assert locks == {a: "host:eightfold.ai", b: "host:eightfold.ai", c: "host:lever.co"}
 
 
 def test_reap_stalled_runs(db: str) -> None:
