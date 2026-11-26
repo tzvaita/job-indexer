@@ -167,6 +167,19 @@ class FetchContext:
             self._record(url, response.status_code, "invalid JSON", 1)
             raise FetchError(url, response.status_code, "invalid JSON") from exc
 
+    async def post_form(
+        self,
+        url: str,
+        data: dict[str, str],
+        *,
+        headers: dict[str, str] | None = None,
+    ) -> httpx.Response:
+        """POST an HTML form (ASP.NET WebForms paging postbacks, say).
+
+        Retried like GET. Only use it for read-only forms that are safe to repeat.
+        """
+        return await self.request("POST", url, data=data, headers=headers)
+
     async def request(
         self,
         method: str,
@@ -174,10 +187,13 @@ class FetchContext:
         *,
         params: dict[str, Any] | None = None,
         json: Any = None,
+        data: dict[str, str] | None = None,
         headers: dict[str, str] | None = None,
         allow: frozenset[int] = frozenset(),
     ) -> httpx.Response:
-        """One request with rate limiting and retries. Raises FetchError on final failure."""
+        """One request with rate limiting and retries. Raises FetchError on final failure.
+
+        `data` is sent form-encoded (an HTML form's POST), `json` as a JSON body."""
         assert self._client is not None, "use FetchContext as an async context manager"
         host = rate_key(urlsplit(url).netloc)
         last_status: int | None = None
@@ -188,7 +204,7 @@ class FetchContext:
             retry_after: float | None = None
             try:
                 response = await self._client.request(
-                    method, url, params=params, json=json, headers=headers
+                    method, url, params=params, json=json, data=data, headers=headers
                 )
             except httpx.HTTPError as exc:
                 last_status, last_error = None, f"{type(exc).__name__}: {exc}"

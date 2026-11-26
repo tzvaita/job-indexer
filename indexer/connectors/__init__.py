@@ -28,6 +28,7 @@ from indexer.connectors.hireology import HireologyConnector
 from indexer.connectors.icims import ICIMSConnector
 from indexer.connectors.jazzhr import JazzHRConnector
 from indexer.connectors.jboard import JBoardConnector
+from indexer.connectors.jobboardhq import JobBoardHqConnector
 from indexer.connectors.jobboardly import JobboardlyConnector
 from indexer.connectors.jobiqo import JobiqoConnector
 from indexer.connectors.jobkit import JobKitConnector
@@ -118,6 +119,7 @@ CONNECTORS: dict[str, Connector] = {
         RivalConnector(),
         PaycorConnector(),
         TalentReefConnector(),
+        JobBoardHqConnector(),
         BrassRingConnector(),
         HireBridgeConnector(),
         KulaConnector(),

@@ -1,0 +1,25 @@
+# jobBoardHQ employers. Checked live on 2026-11-26 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from certificate-transparency logs (Cert Spotter) for *.jobboardhq.com, and two own-domain boards found by footer credit; 2026-11-26.
+# Left out: kadenaafrc (the same board as kadenamfrc, its og:url); oracle (stale: newest job
+# 2026-09-17, every validThrough past); boards that show only the top 500 or 1000 jobs
+# (afdwjobs, grandforksmfrcjobs, jbcjobs, mcconnelljobs, scottmfrc, vandenberg,
+# www.njschooljobs.com); aj, kadenafss and sva (no job list).
+platform: jobboardhq
+sources:
+  - identifier: "jobs.macslist.org"  # 371 jobs
+    company_name: "jobs.macslist.org"
+  - identifier: "wrightpattjobs.jobboardhq.com"  # 273 jobs
+    company_name: "wrightpattjobs.jobboardhq.com"
+    url: "https://wrightpattjobs.jobboardhq.com/search"
+  - identifier: "tokiomarinegroup.jobboardhq.com"  # 384 jobs
+    company_name: "tokiomarinegroup.jobboardhq.com"
+    url: "https://tokiomarinegroup.jobboardhq.com/search"
+  - identifier: "kadenamfrc.jobboardhq.com"  # 62 jobs
+    company_name: "kadenamfrc.jobboardhq.com"
+    url: "https://kadenamfrc.jobboardhq.com/search"
+  - identifier: "lyntris.jobboardhq.com"  # 71 jobs
+    company_name: "lyntris.jobboardhq.com"
+    url: "https://lyntris.jobboardhq.com/search"
+  - identifier: "bealejobs.jobboardhq.com"  # 194 jobs
+    company_name: "bealejobs.jobboardhq.com"
+    url: "https://bealejobs.jobboardhq.com/search"
