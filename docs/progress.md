@@ -299,3 +299,10 @@ Tenny approved `curl_cffi` for rung 2.
 - **Measured serial refresh per host** (median run × sources, 2026-11-26): Phenom 5.6 h, Eightfold 5.2 h, BrassRing 1.6 h, the rest under 1 h; all inside the 12-hour interval with one run per host at a time.
 - **Worker restarts orphan runs:** each rebuild killed the runs in flight (about 16 today); they stay `running` until the reaper fails them after 2 hours (`StalledRun`, counted as a failure). `run_workers` installs no signal handlers, so a stop doesn't wait for runs to finish.
 - **Not tested:** jobBoardHQ scheduled runs (queued behind the backlog); the host lock over a full day; whether 8 slots strain the database pool under load (the limiter takes one short connection per request); a capped board split by its filters.
+
+## Session: alert upsert fix (2026-11-28)
+
+- **State on arrival:** stack up (since 2026-11-27 06:53 UTC), 2,345 active sources, about 260,000 open postings. Gaps in runs on 27–28 Nov (10:06–18:36 and 20:18–06:36 UTC) were the machine suspending, not an outage (`journalctl | grep 'PM: suspend'`); 1,657 jobs queued afterwards.
+- **Bug fixed:** `raise_alert` failed with `ProgrammingError` ("no unique or exclusion constraint matching the ON CONFLICT specification") from the 11th call on one connection: psycopg prepares the statement after 5 runs, Postgres moves to a generic plan after 5 more, and the bound `status != 'resolved'` predicate can't be matched to the partial index `ux_alerts_unresolved`. The failure took its run down (3 runs: JazzHR, BambooHR, JOIN). The predicate is now literal SQL. Regression test runs it 15 times on one session; fails on the old code, passes now. 436 tests pass. App and worker rebuilt (runs in flight at the rebuild will show as `StalledRun` after 2 hours).
+- **Scheduled runs use the placeholder user agent:** the worker has been refreshing third-party sites since 2026-11-21 with `+contact-pending`, though `docs/deployment.md` says a real contact is required before scheduled runs.
+- **Not tested:** the fix on the live worker over a day (check that no new `ProgrammingError` runs appear).
