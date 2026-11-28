@@ -347,3 +347,28 @@ Tenny approved Playwright ("approve playwright"). nodriver was recommended again
 - **Avature answered 406 "Request not processed" to every portal** (including CDCN) for a while after Delta's first browser run, then 200 again within the hour. Cause, most likely: a browser page loads its own scripts, stylesheets and third-party trackers (about 40 requests a Delta page) that the fetch layer's rate limit doesn't see. **Fixed in the browser transport:** stylesheets and other sites' requests are skipped (except AWS WAF's and Cloudflare's check services), and the page's own sub-requests are now added to the run's request count. Nothing closed (failed runs close nothing).
 - 469 tests.
 - **Not tested:** Delta's second scheduled run with the new filters (whether the AWS WAF check still passes with third-party requests limited to the check hosts); sub-requests that finish after a run's last page aren't counted; Polymer paging.
+
+## Session: the 17 platforms with no working source (2026-11-28)
+
+Tenny asked for every possible route to the 17. **10 now have a connector and live sources; 7 are still documented as unreadable.**
+
+| Platform | Sources | How they were found | Rung |
+| --- | --- | --- | --- |
+| WeRecruit | 50 | `careers.werecruit.io/sitemap.xml` (all 1,220 companies) | 1 |
+| Deel | 50 | Common Crawl index, `jobs.deel.com/*` | 1 |
+| Recooty | 50 | web search → `jobs.recooty.com/sitemap.xml` | 1 (0.5/s) |
+| HiringThing | 23 | web search for `*.hiringthing.com` | 1 |
+| TriNet Hire | 15 | web search for `app.trinethire.com/companies/…` | 5 |
+| ejobsitesoftware | 6 | the vendor's client page | 1 |
+| JobBoard.io | 6 | Common Crawl index, `*.jobboard.io` | 2 |
+| Nodex | 2 | testimonials, footer "Recruitment website by Nodex" | 1 |
+| CareerSiteCloud | 1 (WPP, 2,129 jobs) | web search | 1 |
+| JobBoard.com | 1 | HotLizard press releases | 1 |
+
+- **Still none:** Artha, Talenetic, jobboardsoftware (Exenzo), JobMount, eJobBoard, JobBoardFire, Paradox. What was tried is on each page ("Tried again 2026-11-28"). Paradox: big customers only embed its chat assistant; its own career site now redirects to Workday. JobMount's and CareerSiteCloud's vendor sites answer 403 to every client.
+- **Common Crawl's index answered for JobBoard.io, WeRecruit and Deel, then closed every connection** (HiringThing, Recooty, CareerSiteCloud, JobBoardFire queries). Web search found those instead. Retry Common Crawl for JobBoardFire and more CareerSiteCloud/HiringThing hosts.
+- **Shared code:** the list-page JSON-LD connector also reads JSON-LD `ItemList` URLs (Deel renders its links with JavaScript) and has a `check_list_page` hook for "not found" pages served with 200. The JSON-LD reader accepts raw newlines in strings (Recooty), drops "-"/"0" address placeholders (CareerSiteCloud, ejobsite) and repeated regions (Nodex); the JSON-LD board family undoes descriptions escaped twice (JobBoard.com).
+- **Politeness:** Recooty drew a Cloudflare challenge after 8 pages at 1/s; 0.5/s passed 12 in a row, so the connector paces at 0.5/s. TriNet Hire runs in the browser queue at 0.5/s. ejobsite fixtures had posters' personal emails replaced; the connector doesn't keep them.
+- **Seeds loaded 2026-11-28 13:40 UTC** (204 sources); their first runs were pulled forward to within 30 minutes so two scheduled runs land before 30 Nov. App and worker rebuilt together.
+- 495 tests (14 in `tests/connectors/test_found_platforms.py`, 8 ejobsite, 4 JobBoard.io).
+- **Not tested:** second scheduled runs; WeRecruit companies with only an English site; Recooty's Cloudflare behaviour over a whole run; TriNet's browser runs beyond the seeding sample.

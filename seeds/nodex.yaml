@@ -1,0 +1,9 @@
+# Nodex recruitment sites (footer "Recruitment website by Nodex"). Checked live on
+# 2026-11-28 (count after #). Candidates from Nodex's testimonials and press; other named
+# clients' sites no longer run Nodex or don't resolve. See docs/connectors/nodex.md.
+platform: nodex
+sources:
+  - identifier: "www.emotivtech.co.uk"  # 35 jobs
+    company_name: "Emotiv Recruitment"
+  - identifier: "www.antellarecruitment.co.uk"  # 19 jobs
+    company_name: "Antella Recruitment"

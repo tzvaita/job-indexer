@@ -1,0 +1,8 @@
+# JobBoard.com (HotLizard) boards. Checked live on 2026-11-28 (count after #). Candidates
+# from HotLizard's press releases; boards linking jobboard.com in their footer. Not seeded:
+# findmycv.com (its jobs come from the JobBoard.com network and aren't in its sitemap),
+# jobs.telegraph.co.uk (402), ftadviser.com (403). See docs/connectors/jobboardcom.md.
+platform: jobboardcom
+sources:
+  - identifier: "www.supplychainonline.co.uk"  # 8 jobs
+    company_name: "Supply Chain Online"

@@ -35,11 +35,39 @@ def job_postings(markup: str) -> list[dict[str, Any]]:
     return found
 
 
+def item_list_urls(markup: str) -> list[str]:
+    """The `url` of every `ListItem` in the page's JSON-LD `ItemList`s (career pages that
+    render their links with JavaScript, such as Deel's, list the jobs this way)."""
+    urls: list[str] = []
+
+    def walk(data: Any) -> None:
+        if isinstance(data, list):
+            for item in data:
+                walk(item)
+        elif isinstance(data, dict):
+            if "@graph" in data:
+                walk(data["@graph"])
+            for item in data.get("itemListElement") or []:
+                if not isinstance(item, dict):
+                    continue
+                inner = item.get("item")  # a ListItem's `item` is a URL or a Thing
+                url = item.get("url") or (inner.get("url") if isinstance(inner, dict) else inner)
+                if isinstance(url, str) and url:
+                    urls.append(url)
+
+    for block in (
+        Selector(text=markup).xpath('//script[@type="application/ld+json"]/text()').getall()
+    ):
+        walk(_loads(block))
+    return urls
+
+
 def _loads(text: str) -> Any:
     text = text.strip()
     for candidate in (text, _TRAILING_COMMA.sub(r"\1", text)):
         try:
-            return json.loads(candidate)
+            # strict=False: some sites put raw newlines inside strings (Recooty).
+            return json.loads(candidate, strict=False)
         except ValueError:
             continue
     return None
@@ -63,6 +91,10 @@ def _text(value: Any) -> str:
     return str(value or "")
 
 
+# Address parts some sites fill in when empty (CareerSiteCloud "-", ejobsite "0").
+_PLACEHOLDERS = {"-", "--", "0", "n/a", "na", "none", "null"}
+
+
 def locations(posting: dict[str, Any]) -> list[str]:
     """'Locality, Region, Country' for each jobLocation."""
     places = posting.get("jobLocation") or []
@@ -80,7 +112,15 @@ def locations(posting: dict[str, Any]) -> list[str]:
             _text(address.get(k)).strip()
             for k in ("addressLocality", "addressRegion", "addressCountry")
         ]
-        result.append(", ".join(p for p in parts if p))
+        kept: list[str] = []
+        for part in parts:
+            if not part or part.lower() in _PLACEHOLDERS:
+                continue
+            # "South Darenth, Kent" then region "Kent": don't repeat a part already given.
+            given = {t.strip().lower() for k in kept for t in k.split(",")}
+            if part.lower() not in given:
+                kept.append(part)
+        result.append(", ".join(kept))
     return unique_locations(result)
 
 

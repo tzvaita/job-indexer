@@ -1,0 +1,154 @@
+# Deel employers. Checked live on 2026-11-28 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from the Common Crawl URL index (jobs.deel.com/*, crawls 2025-51 to 2026-47).
+platform: deel
+sources:
+  - identifier: "bytebridge"  # 53 jobs
+    company_name: "Bytebridge"
+    url: "https://jobs.deel.com/bytebridge"
+  - identifier: "klarna"  # 80 jobs
+    company_name: "Klarna"
+    url: "https://jobs.deel.com/klarna"
+  - identifier: "wetransact"  # 3 jobs
+    company_name: "Wetransact"
+    url: "https://jobs.deel.com/wetransact"
+  - identifier: "zonos"  # 4 jobs
+    company_name: "Zonos"
+    url: "https://jobs.deel.com/zonos"
+  - identifier: "new-jersey-policy-perspective"  # 1 jobs
+    company_name: "New Jersey Policy Perspective"
+    url: "https://jobs.deel.com/new-jersey-policy-perspective"
+  - identifier: "Range"  # 3 jobs
+    company_name: "Range"
+    url: "https://jobs.deel.com/Range"
+  - identifier: "7th-level"  # 3 jobs
+    company_name: "7Th Level"
+    url: "https://jobs.deel.com/7th-level"
+  - identifier: "GLI"  # 42 jobs
+    company_name: "Gli"
+    url: "https://jobs.deel.com/GLI"
+  - identifier: "dott-1769520315673"  # 27 jobs
+    company_name: "Dott 1769520315673"
+    url: "https://jobs.deel.com/dott-1769520315673"
+  - identifier: "colossyan"  # 3 jobs
+    company_name: "Colossyan"
+    url: "https://jobs.deel.com/colossyan"
+  - identifier: "water-for-people"  # 7 jobs
+    company_name: "Water For People"
+    url: "https://jobs.deel.com/water-for-people"
+  - identifier: "e9691702-f222-4c1b-9b3d-4404949e74b8"  # 6 jobs
+    company_name: "N4 Studio"
+    url: "https://jobs.deel.com/e9691702-f222-4c1b-9b3d-4404949e74b8"
+  - identifier: "c618bc10-fe08-4638-b00d-2b823bd7911d"  # 5 jobs
+    company_name: "BW Epic Kosan Maritime"
+    url: "https://jobs.deel.com/c618bc10-fe08-4638-b00d-2b823bd7911d"
+  - identifier: "airbase"  # 11 jobs
+    company_name: "Airbase"
+    url: "https://jobs.deel.com/airbase"
+  - identifier: "8d80a7ac-56ca-4e5f-87d0-f106ddc5a243"  # 2 jobs
+    company_name: "Systematic Long Short"
+    url: "https://jobs.deel.com/8d80a7ac-56ca-4e5f-87d0-f106ddc5a243"
+  - identifier: "searidge-technologies"  # 2 jobs
+    company_name: "Searidge Technologies"
+    url: "https://jobs.deel.com/searidge-technologies"
+  - identifier: "bba3f896-457a-44db-9953-413941b898fe"  # 6 jobs
+    company_name: "7Rivers"
+    url: "https://jobs.deel.com/bba3f896-457a-44db-9953-413941b898fe"
+  - identifier: "syone"  # 18 jobs
+    company_name: "Syone"
+    url: "https://jobs.deel.com/syone"
+  - identifier: "xcite-ventures"  # 4 jobs
+    company_name: "Xcite Ventures"
+    url: "https://jobs.deel.com/xcite-ventures"
+  - identifier: "mothersearth"  # 3 jobs
+    company_name: "Mothersearth"
+    url: "https://jobs.deel.com/mothersearth"
+  - identifier: "compliancequest"  # 11 jobs
+    company_name: "Compliancequest"
+    url: "https://jobs.deel.com/compliancequest"
+  - identifier: "raffish-agency"  # 1 jobs
+    company_name: "Raffish Agency"
+    url: "https://jobs.deel.com/raffish-agency"
+  - identifier: "ledn"  # 5 jobs
+    company_name: "Ledn"
+    url: "https://jobs.deel.com/ledn"
+  - identifier: "aunetic-group"  # 2 jobs
+    company_name: "Aunetic Group"
+    url: "https://jobs.deel.com/aunetic-group"
+  - identifier: "mattilda"  # 4 jobs
+    company_name: "Mattilda"
+    url: "https://jobs.deel.com/mattilda"
+  - identifier: "ibasis"  # 1 jobs
+    company_name: "Ibasis"
+    url: "https://jobs.deel.com/ibasis"
+  - identifier: "keyway-ai"  # 2 jobs
+    company_name: "Keyway Ai"
+    url: "https://jobs.deel.com/keyway-ai"
+  - identifier: "next-gate-tech"  # 4 jobs
+    company_name: "Next Gate Tech"
+    url: "https://jobs.deel.com/next-gate-tech"
+  - identifier: "cellpoint-digital"  # 20 jobs
+    company_name: "Cellpoint Digital"
+    url: "https://jobs.deel.com/cellpoint-digital"
+  - identifier: "offsec"  # 23 jobs
+    company_name: "Offsec"
+    url: "https://jobs.deel.com/offsec"
+  - identifier: "b5e3689c-100a-472f-a2ad-4409cf300896"  # 4 jobs
+    company_name: "Esusu, Inc."
+    url: "https://jobs.deel.com/b5e3689c-100a-472f-a2ad-4409cf300896"
+  - identifier: "butterfly-effect"  # 7 jobs
+    company_name: "Butterfly Effect"
+    url: "https://jobs.deel.com/butterfly-effect"
+  - identifier: "skylink"  # 4 jobs
+    company_name: "Skylink"
+    url: "https://jobs.deel.com/skylink"
+  - identifier: "metarouter"  # 8 jobs
+    company_name: "Metarouter"
+    url: "https://jobs.deel.com/metarouter"
+  - identifier: "robostrategy"  # 18 jobs
+    company_name: "Robostrategy"
+    url: "https://jobs.deel.com/robostrategy"
+  - identifier: "5db66f45-868d-42c8-9cfe-25c88c2b79de"  # 3 jobs
+    company_name: "The iLUKA Collective"
+    url: "https://jobs.deel.com/5db66f45-868d-42c8-9cfe-25c88c2b79de"
+  - identifier: "synthflow-ai"  # 1 jobs
+    company_name: "Synthflow Ai"
+    url: "https://jobs.deel.com/synthflow-ai"
+  - identifier: "ImmigrantInvest"  # 10 jobs
+    company_name: "Immigrantinvest"
+    url: "https://jobs.deel.com/ImmigrantInvest"
+  - identifier: "azora"  # 13 jobs
+    company_name: "Azora"
+    url: "https://jobs.deel.com/azora"
+  - identifier: "dfns"  # 12 jobs
+    company_name: "Dfns"
+    url: "https://jobs.deel.com/dfns"
+  - identifier: "natural-capital-research"  # 1 jobs
+    company_name: "Natural Capital Research"
+    url: "https://jobs.deel.com/natural-capital-research"
+  - identifier: "fnality"  # 6 jobs
+    company_name: "Fnality"
+    url: "https://jobs.deel.com/fnality"
+  - identifier: "evident-insights"  # 8 jobs
+    company_name: "Evident Insights"
+    url: "https://jobs.deel.com/evident-insights"
+  - identifier: "we-mean-business-coalition"  # 2 jobs
+    company_name: "We Mean Business Coalition"
+    url: "https://jobs.deel.com/we-mean-business-coalition"
+  - identifier: "givestar-careers"  # 3 jobs
+    company_name: "Givestar Careers"
+    url: "https://jobs.deel.com/givestar-careers"
+  - identifier: "LANDIGlobal"  # 11 jobs
+    company_name: "Landiglobal"
+    url: "https://jobs.deel.com/LANDIGlobal"
+  - identifier: "bc8ec313-d5a9-4de7-84a1-0cc5a9dd0197"  # 2 jobs
+    company_name: "Boom"
+    url: "https://jobs.deel.com/bc8ec313-d5a9-4de7-84a1-0cc5a9dd0197"
+  - identifier: "Cochrane"  # 2 jobs
+    company_name: "Cochrane"
+    url: "https://jobs.deel.com/Cochrane"
+  - identifier: "salvo-grima-group"  # 10 jobs
+    company_name: "Salvo Grima Group"
+    url: "https://jobs.deel.com/salvo-grima-group"
+  - identifier: "swingvision"  # 5 jobs
+    company_name: "Swingvision"
+    url: "https://jobs.deel.com/swingvision"

@@ -3,17 +3,36 @@
 | | |
 | --- | --- |
 | Platform slug | `careersitecloud` |
-| Family | Structured data (planned: [jsonld-boards.md](jsonld-boards.md)) |
-| Status | **No live boards found** (checked 2026-11-22) |
+| Family | Structured data (sitemap + JSON-LD) |
+| Transport rung | 1 (plain HTTP) |
+| Rate limit | 1 request/second per host |
+| Code | `indexer/connectors/careersitecloud.py` |
+| Status | **Building** (2026-11-28): 1 site (WPP, 2,129 jobs); fewer than three sources |
 
-No board carrying its markup was found; see also jobmount.md.
+## How it was reached
 
-**How boards were looked for:** search-engine queries for the platform's footer credit and customers; vendor pages (showcase, customers, home page links); fingerprinting the 590 boards in the awesome-job-boards list and 804 hosts from other lists; certificate-transparency logs for the vendor's hosted subdomains (Cert Spotter; crt.sh was down); the Common Crawl URL index (504 on 2026-11-22).
+A web search on 2026-11-28 found `wpp.careersitecloud.com`, `contra-costa.careersitecloud.com` and `aspen-technology-labs.careersitecloud.com`. Only WPP's answers: the other two, and the vendor's own sites (careersitecloud.com, jobboardmount.com), answer **403 to every client**, including a normal browser user agent, so it isn't a block on us.
+
+## Endpoints (verified live 2026-11-28)
+
+| Purpose | Request | Notes |
+| --- | --- | --- |
+| Sitemap | `/sitemap.xml` | Lists every job page (WPP: 2,129). |
+| One job | `/job-{24 hex id}-{slug}` | `JobPosting` JSON-LD; empty address parts are "-" (dropped by the shared reader). |
+
+## Field mapping
+
+All from JSON-LD.
+
+## Known gaps
+
+- One readable site. WPP's covers many employers (Ogilvy, VML, Burson, GroupM), but it is one source.
+- JobMount (same vendor) may share the engine; no JobMount board was found.
 
 ## Done checklist
 
-- [ ] At least three boards in `seeds/careersitecloud.yaml`
-- [ ] Recorded fixtures and tests
-- [ ] A dry run that passes validation on all required fields
+- [ ] At least three sources from different employers or boards (`seeds/careersitecloud.yaml`)
+- [x] Recorded fixtures and tests
+- [x] A dry run that passes validation on all required fields
 - [ ] Two successful *scheduled* runs visible on the dashboard
-- [x] This page (why it isn't built yet)
+- [x] This page

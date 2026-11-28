@@ -8,6 +8,7 @@ URLs are job pages and how to recognise its boards. See docs/connectors/jsonld-b
 from __future__ import annotations
 
 import gzip
+import html
 import re
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
@@ -173,7 +174,7 @@ class JsonLdBoardConnector(Connector):
     def normalise(self, raw: RawJob) -> JobRecord:
         detail = raw.detail or {}
         posting: dict[str, Any] = detail.get("posting") or {}
-        description_html = str(posting.get("description") or "")
+        description_html = _unescaped(str(posting.get("description") or ""))
         locations = unique_locations(clean_location(p) for p in jsonld.locations(posting) if p)
         remote = jsonld.remote_status(posting)
         if remote is None and mentions_remote(*locations):
@@ -203,6 +204,14 @@ class JsonLdBoardConnector(Connector):
         return None
 
 
+def _unescaped(description: str) -> str:
+    """Some boards escape the description's HTML a second time ("&lt;p&gt;…"): undo that
+    when the text has escaped tags and no real ones."""
+    if "<" not in description and re.search(r"&lt;/?[a-zA-Z]", description):
+        return html.unescape(description)
+    return description
+
+
 def _now() -> datetime:
     return datetime.now(UTC)
 
@@ -224,6 +233,9 @@ class ListPageJsonLdConnector(JsonLdBoardConnector):
     def list_url(self, source: SourceRef) -> str:
         raise NotImplementedError
 
+    def check_list_page(self, source: SourceRef, html: str) -> None:
+        """Raise `SourceNotFound` for a "not found" page served with HTTP 200."""
+
     async def list_jobs(self, source: SourceRef, ctx: FetchContext) -> AsyncIterator[RawJob]:
         url = self.list_url(source)
         try:
@@ -232,9 +244,12 @@ class ListPageJsonLdConnector(JsonLdBoardConnector):
             if exc.status in GONE_STATUSES:
                 raise SourceNotFound(f"no careers page at {url}") from exc
             raise IncompleteRun(f"careers page failed: {exc}") from exc
+        self.check_list_page(source, response.text)
         origin = f"{urlsplit(str(response.url)).scheme}://{urlsplit(str(response.url)).netloc}"
         seen: set[str] = set()
-        for href in Selector(text=response.text).xpath("//a/@href").getall():
+        hrefs = Selector(text=response.text).xpath("//a/@href").getall()
+        hrefs += jsonld.item_list_urls(response.text)
+        for href in hrefs:
             link = href if href.startswith("http") else f"{origin}/{href.lstrip('/')}"
             job_id = (
                 self.job_id(link.split("?")[0])

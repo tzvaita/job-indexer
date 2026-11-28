@@ -1,0 +1,19 @@
+# JobBoard.io boards. Candidates from the Common Crawl URL index (*.jobboard.io, crawls
+# 2025-51 to 2026-47), checked live on 2026-11-28 at rung 2: each listed at least one job
+# and a sample passed validation (count after #). Most other hosts redirect to
+# jobboard.io/currently-unavailable/. Not seeded: influencermarketingsociety.com (its
+# sitemap lists 24,621 jobs, mostly old). See docs/connectors/jobboardio.md.
+platform: jobboardio
+sources:
+  - identifier: "adventisthealthprovidercareers.jobboard.io"  # 280 jobs
+    company_name: "Adventist Health Provider Careers"
+  - identifier: "aiaoregon.jobboard.io"  # 12 jobs
+    company_name: "AIA Oregon"
+  - identifier: "newhampshireunionleader.jobboard.io"  # 10 jobs
+    company_name: "New Hampshire Union Leader"
+  - identifier: "www.solidarityjobs.org"  # 3 jobs
+    company_name: "WCAPS Orgs in Solidarity"
+  - identifier: "nyccharterschools.jobboard.io"  # 1 job
+    company_name: "New York City Charter School Center"
+  - identifier: "vendoralley.jobboard.io"  # 1 job
+    company_name: "Giant Steps"

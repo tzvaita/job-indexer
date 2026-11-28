@@ -1,0 +1,154 @@
+# WeRecruit employers. Checked live on 2026-11-28 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from careers.werecruit.io/sitemap.xml (every company and offer on the platform), companies with 5 to 150 offers on 2026-11-28.
+platform: werecruit
+sources:
+  - identifier: "armor-lux"  # 80 jobs
+    company_name: "Armor Lux"
+    url: "https://careers.werecruit.io/fr/armor-lux"
+  - identifier: "auvergne-habitat"  # 9 jobs
+    company_name: "Auvergne Habitat"
+    url: "https://careers.werecruit.io/fr/auvergne-habitat"
+  - identifier: "solidom"  # 8 jobs
+    company_name: "Solidom"
+    url: "https://careers.werecruit.io/fr/solidom"
+  - identifier: "interim-23"  # 19 jobs
+    company_name: "Interim 23"
+    url: "https://careers.werecruit.io/fr/interim-23"
+  - identifier: "bulles-de-vie"  # 7 jobs
+    company_name: "Bulles De Vie"
+    url: "https://careers.werecruit.io/fr/bulles-de-vie"
+  - identifier: "domaine-et-demeure"  # 7 jobs
+    company_name: "Domaine Et Demeure"
+    url: "https://careers.werecruit.io/fr/domaine-et-demeure"
+  - identifier: "tendriade"  # 9 jobs
+    company_name: "Tendriade"
+    url: "https://careers.werecruit.io/fr/tendriade"
+  - identifier: "yelloh-village-berrua"  # 6 jobs
+    company_name: "Yelloh Village Berrua"
+    url: "https://careers.werecruit.io/fr/yelloh-village-berrua"
+  - identifier: "espaces-atypiques"  # 78 jobs
+    company_name: "Espaces Atypiques"
+    url: "https://careers.werecruit.io/fr/espaces-atypiques"
+  - identifier: "porc-armor-evolution"  # 22 jobs
+    company_name: "Porc Armor Evolution"
+    url: "https://careers.werecruit.io/fr/porc-armor-evolution"
+  - identifier: "anap"  # 15 jobs
+    company_name: "Anap"
+    url: "https://careers.werecruit.io/fr/anap"
+  - identifier: "eponyme-prime-enfance"  # 16 jobs
+    company_name: "Eponyme Prime Enfance"
+    url: "https://careers.werecruit.io/fr/eponyme-prime-enfance"
+  - identifier: "groupe-jti"  # 8 jobs
+    company_name: "Groupe Jti"
+    url: "https://careers.werecruit.io/fr/groupe-jti"
+  - identifier: "geiq-transport-hauts-de-france"  # 11 jobs
+    company_name: "Geiq Transport Hauts De France"
+    url: "https://careers.werecruit.io/fr/geiq-transport-hauts-de-france"
+  - identifier: "wema"  # 16 jobs
+    company_name: "Wema"
+    url: "https://careers.werecruit.io/fr/wema"
+  - identifier: "numih-france"  # 52 jobs
+    company_name: "Numih France"
+    url: "https://careers.werecruit.io/fr/numih-france"
+  - identifier: "crowe-fideliance"  # 24 jobs
+    company_name: "Crowe Fideliance"
+    url: "https://careers.werecruit.io/fr/crowe-fideliance"
+  - identifier: "valemploi-ardennes"  # 16 jobs
+    company_name: "Valemploi Ardennes"
+    url: "https://careers.werecruit.io/fr/valemploi-ardennes"
+  - identifier: "airseas"  # 9 jobs
+    company_name: "Airseas"
+    url: "https://careers.werecruit.io/fr/airseas"
+  - identifier: "camping-lvl"  # 11 jobs
+    company_name: "Camping Lvl"
+    url: "https://careers.werecruit.io/fr/camping-lvl"
+  - identifier: "solerys"  # 19 jobs
+    company_name: "Solerys"
+    url: "https://careers.werecruit.io/fr/solerys"
+  - identifier: "i-men-interim"  # 5 jobs
+    company_name: "I Men Interim"
+    url: "https://careers.werecruit.io/fr/i-men-interim"
+  - identifier: "vosg-interim"  # 16 jobs
+    company_name: "Vosg Interim"
+    url: "https://careers.werecruit.io/fr/vosg-interim"
+  - identifier: "sunzil"  # 11 jobs
+    company_name: "Sunzil"
+    url: "https://careers.werecruit.io/fr/sunzil"
+  - identifier: "les-recruteurs-saintais"  # 74 jobs
+    company_name: "Les Recruteurs Saintais"
+    url: "https://careers.werecruit.io/fr/les-recruteurs-saintais"
+  - identifier: "groupe-cefem"  # 8 jobs
+    company_name: "Groupe Cefem"
+    url: "https://careers.werecruit.io/fr/groupe-cefem"
+  - identifier: "topsec"  # 5 jobs
+    company_name: "Topsec"
+    url: "https://careers.werecruit.io/fr/topsec"
+  - identifier: "squiban"  # 22 jobs
+    company_name: "Squiban"
+    url: "https://careers.werecruit.io/fr/squiban"
+  - identifier: "mh-recrut"  # 83 jobs
+    company_name: "Mh Recrut"
+    url: "https://careers.werecruit.io/fr/mh-recrut"
+  - identifier: "33-interim"  # 63 jobs
+    company_name: "33 Interim"
+    url: "https://careers.werecruit.io/fr/33-interim"
+  - identifier: "yelloh-village-domaine-les-ranchisses"  # 17 jobs
+    company_name: "Yelloh Village Domaine Les Ranchisses"
+    url: "https://careers.werecruit.io/fr/yelloh-village-domaine-les-ranchisses"
+  - identifier: "sainte-recrut"  # 26 jobs
+    company_name: "Sainte Recrut"
+    url: "https://careers.werecruit.io/fr/sainte-recrut"
+  - identifier: "rm-interim-beauvais"  # 117 jobs
+    company_name: "Rm Interim Beauvais"
+    url: "https://careers.werecruit.io/fr/rm-interim-beauvais"
+  - identifier: "isd"  # 21 jobs
+    company_name: "Isd"
+    url: "https://careers.werecruit.io/fr/isd"
+  - identifier: "geirec"  # 15 jobs
+    company_name: "Geirec"
+    url: "https://careers.werecruit.io/fr/geirec"
+  - identifier: "mineris"  # 13 jobs
+    company_name: "Mineris"
+    url: "https://careers.werecruit.io/fr/mineris"
+  - identifier: "aserti"  # 19 jobs
+    company_name: "Aserti"
+    url: "https://careers.werecruit.io/fr/aserti"
+  - identifier: "nantes-interim"  # 21 jobs
+    company_name: "Nantes Interim"
+    url: "https://careers.werecruit.io/fr/nantes-interim"
+  - identifier: "motherson-aerospace"  # 48 jobs
+    company_name: "Motherson Aerospace"
+    url: "https://careers.werecruit.io/fr/motherson-aerospace"
+  - identifier: "rochefort-interim"  # 24 jobs
+    company_name: "Rochefort Interim"
+    url: "https://careers.werecruit.io/fr/rochefort-interim"
+  - identifier: "artem-recrutement"  # 61 jobs
+    company_name: "Artem Recrutement"
+    url: "https://careers.werecruit.io/fr/artem-recrutement"
+  - identifier: "sgl"  # 10 jobs
+    company_name: "Sgl"
+    url: "https://careers.werecruit.io/fr/sgl"
+  - identifier: "nemea"  # 20 jobs
+    company_name: "Nemea"
+    url: "https://careers.werecruit.io/fr/nemea"
+  - identifier: "sucs-et-velay-recrutement"  # 43 jobs
+    company_name: "Sucs Et Velay Recrutement"
+    url: "https://careers.werecruit.io/fr/sucs-et-velay-recrutement"
+  - identifier: "groupe-raja"  # 12 jobs
+    company_name: "Groupe Raja"
+    url: "https://careers.werecruit.io/fr/groupe-raja"
+  - identifier: "manpro-interim"  # 7 jobs
+    company_name: "Manpro Interim"
+    url: "https://careers.werecruit.io/fr/manpro-interim"
+  - identifier: "sab-menuiseries"  # 5 jobs
+    company_name: "Sab Menuiseries"
+    url: "https://careers.werecruit.io/fr/sab-menuiseries"
+  - identifier: "groupement-demployeurs-4-saisons"  # 13 jobs
+    company_name: "Groupement Demployeurs 4 Saisons"
+    url: "https://careers.werecruit.io/fr/groupement-demployeurs-4-saisons"
+  - identifier: "billard-engrenages"  # 6 jobs
+    company_name: "Billard Engrenages"
+    url: "https://careers.werecruit.io/fr/billard-engrenages"
+  - identifier: "c2-btp-interim"  # 49 jobs
+    company_name: "C2 Btp Interim"
+    url: "https://careers.werecruit.io/fr/c2-btp-interim"

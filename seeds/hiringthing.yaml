@@ -1,0 +1,73 @@
+# HiringThing employers. Checked live on 2026-11-28 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from web searches for hiringthing.com career sites (2026-11-28).
+platform: hiringthing
+sources:
+  - identifier: "theracare-of-new-york-inc.hiringthing.com"  # 52 jobs
+    company_name: "TheraCare"
+    url: "https://theracare-of-new-york-inc.hiringthing.com/"
+  - identifier: "oppco.hiringthing.com"  # 2 jobs
+    company_name: "Opportunity Communities"
+    url: "https://oppco.hiringthing.com/"
+  - identifier: "roblumco.hiringthing.com"  # 10 jobs
+    company_name: "Robinson Lumber Company"
+    url: "https://roblumco.hiringthing.com/"
+  - identifier: "theracare-doe-staffing-nys.hiringthing.com"  # 11 jobs
+    company_name: "DOE Staffing NYS"
+    url: "https://theracare-doe-staffing-nys.hiringthing.com/"
+  - identifier: "wholesaleproduce.hiringthing.com"  # 8 jobs
+    company_name: "Wholesale Produce Supply, LLC"
+    url: "https://wholesaleproduce.hiringthing.com/"
+  - identifier: "ablhealthcare.hiringthing.com"  # 10 jobs
+    company_name: "ABL Health Care, LLC"
+    url: "https://ablhealthcare.hiringthing.com/"
+  - identifier: "sedaa.hiringthing.com"  # 10 jobs
+    company_name: "SEDAA"
+    url: "https://sedaa.hiringthing.com/"
+  - identifier: "epicpiping.hiringthing.com"  # 119 jobs
+    company_name: "EPIC PIPING, LLC"
+    url: "https://epicpiping.hiringthing.com/"
+  - identifier: "roman-electric.hiringthing.com"  # 10 jobs
+    company_name: "Roman Electric Co., Inc."
+    url: "https://roman-electric.hiringthing.com/"
+  - identifier: "franklin-companies.hiringthing.com"  # 49 jobs
+    company_name: "Franklin Companies"
+    url: "https://franklin-companies.hiringthing.com/"
+  - identifier: "demco.hiringthing.com"  # 14 jobs
+    company_name: "Demco, Inc."
+    url: "https://demco.hiringthing.com/"
+  - identifier: "demos.hiringthing.com"  # 1 jobs
+    company_name: "Demos"
+    url: "https://demos.hiringthing.com/"
+  - identifier: "swbcpeo.hiringthing.com"  # 10 jobs
+    company_name: "SWBC PEO"
+    url: "https://swbcpeo.hiringthing.com/"
+  - identifier: "mycchh.hiringthing.com"  # 16 jobs
+    company_name: "Central Coast Home Health & Hospice"
+    url: "https://mycchh.hiringthing.com/"
+  - identifier: "sinacola.hiringthing.com"  # 36 jobs
+    company_name: "Sinacola"
+    url: "https://sinacola.hiringthing.com/"
+  - identifier: "es-mfg.hiringthing.com"  # 25 jobs
+    company_name: "ES MFG"
+    url: "https://es-mfg.hiringthing.com/"
+  - identifier: "skijapan.hiringthing.com"  # 16 jobs
+    company_name: "Ski Japan Travel Co Ltd"
+    url: "https://skijapan.hiringthing.com/"
+  - identifier: "laborrocket.hiringthing.com"  # 4 jobs
+    company_name: "Labor Rocket"
+    url: "https://laborrocket.hiringthing.com/"
+  - identifier: "pinnacle.hiringthing.com"  # 8 jobs
+    company_name: "PINNACLE"
+    url: "https://pinnacle.hiringthing.com/"
+  - identifier: "simplex.hiringthing.com"  # 11 jobs
+    company_name: "Simplex"
+    url: "https://simplex.hiringthing.com/"
+  - identifier: "yoursmartsource.hiringthing.com"  # 13 jobs
+    company_name: "Your SmartSource"
+    url: "https://yoursmartsource.hiringthing.com/"
+  - identifier: "south-georgia-staffing.hiringthing.com"  # 6 jobs
+    company_name: "South Georgia Staffing"
+    url: "https://south-georgia-staffing.hiringthing.com/"
+  - identifier: "visionspark1.hiringthing.com"  # 20 jobs
+    company_name: "VisionSpark"
+    url: "https://visionspark1.hiringthing.com/"

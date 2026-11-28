@@ -1,0 +1,8 @@
+# CareerSiteCloud career sites. Checked live on 2026-11-28: listed jobs and a sample passed
+# validation (count after #). Found by web search; contra-costa.careersitecloud.com and
+# aspen-technology-labs.careersitecloud.com answer 403 to every client (as does the vendor's
+# own site), so only one site is readable. See docs/connectors/careersitecloud.md.
+platform: careersitecloud
+sources:
+  - identifier: "wpp.careersitecloud.com"  # 2,129 jobs (WPP's agencies: Ogilvy, VML, Burson, ...)
+    company_name: "WPP"

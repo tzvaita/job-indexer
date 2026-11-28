@@ -1,0 +1,154 @@
+# Recooty employers. Checked live on 2026-11-28 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from jobs.recooty.com/sitemap.xml (every job on the site), companies with up to 100 jobs on 2026-11-28.
+platform: recooty
+sources:
+  - identifier: "davis-cartage-company"  # 23 jobs
+    company_name: "Davis Cartage Company"
+    url: "https://jobs.recooty.com/davis-cartage-company"
+  - identifier: "sage-it-systems"  # 10 jobs
+    company_name: "Sage It Systems"
+    url: "https://jobs.recooty.com/sage-it-systems"
+  - identifier: "developer-bazaar-technologies"  # 8 jobs
+    company_name: "Developer Bazaar Technologies"
+    url: "https://jobs.recooty.com/developer-bazaar-technologies"
+  - identifier: "virtalio"  # 3 jobs
+    company_name: "Virtalio"
+    url: "https://jobs.recooty.com/virtalio"
+  - identifier: "aktiv-coast-healthcare"  # 1 jobs
+    company_name: "Aktiv Coast Healthcare"
+    url: "https://jobs.recooty.com/aktiv-coast-healthcare"
+  - identifier: "ryc-business-it"  # 4 jobs
+    company_name: "Ryc Business It"
+    url: "https://jobs.recooty.com/ryc-business-it"
+  - identifier: "yourenergychoices"  # 6 jobs
+    company_name: "Yourenergychoices"
+    url: "https://jobs.recooty.com/yourenergychoices"
+  - identifier: "atilus"  # 9 jobs
+    company_name: "Atilus"
+    url: "https://jobs.recooty.com/atilus"
+  - identifier: "affinity-migration-group-pty-ltd"  # 54 jobs
+    company_name: "Affinity Migration Group Pty Ltd"
+    url: "https://jobs.recooty.com/affinity-migration-group-pty-ltd"
+  - identifier: "groenheide-agency"  # 20 jobs
+    company_name: "Groenheide Agency"
+    url: "https://jobs.recooty.com/groenheide-agency"
+  - identifier: "transformative-change"  # 1 jobs
+    company_name: "Transformative Change"
+    url: "https://jobs.recooty.com/transformative-change"
+  - identifier: "nortons-hiab-services-ltd"  # 4 jobs
+    company_name: "Nortons Hiab Services Ltd"
+    url: "https://jobs.recooty.com/nortons-hiab-services-ltd"
+  - identifier: "social-station"  # 14 jobs
+    company_name: "Social Station"
+    url: "https://jobs.recooty.com/social-station"
+  - identifier: "the-a-men-legacy-group"  # 16 jobs
+    company_name: "The A Men Legacy Group"
+    url: "https://jobs.recooty.com/the-a-men-legacy-group"
+  - identifier: "smartx-advisory-solutions"  # 2 jobs
+    company_name: "Smartx Advisory Solutions"
+    url: "https://jobs.recooty.com/smartx-advisory-solutions"
+  - identifier: "grapevine-retail-hassle-free-in-store-branding"  # 1 jobs
+    company_name: "Grapevine Retail Hassle Free In Store Branding"
+    url: "https://jobs.recooty.com/grapevine-retail-hassle-free-in-store-branding"
+  - identifier: "lim-soon-huat-agency-sdn-bhd"  # 4 jobs
+    company_name: "Lim Soon Huat Agency Sdn Bhd"
+    url: "https://jobs.recooty.com/lim-soon-huat-agency-sdn-bhd"
+  - identifier: "linkage-web-development"  # 19 jobs
+    company_name: "Linkage Web Development"
+    url: "https://jobs.recooty.com/linkage-web-development"
+  - identifier: "lisa-manpower"  # 43 jobs
+    company_name: "Lisa Manpower"
+    url: "https://jobs.recooty.com/lisa-manpower"
+  - identifier: "comandis-group-companies"  # 4 jobs
+    company_name: "Comandis Group Companies"
+    url: "https://jobs.recooty.com/comandis-group-companies"
+  - identifier: "merchant-innovate"  # 8 jobs
+    company_name: "Merchant Innovate"
+    url: "https://jobs.recooty.com/merchant-innovate"
+  - identifier: "discovery-care-group"  # 28 jobs
+    company_name: "Discovery Care Group"
+    url: "https://jobs.recooty.com/discovery-care-group"
+  - identifier: "dheya-career-mentors-india-pvt-ltd"  # 4 jobs
+    company_name: "Dheya Career Mentors India Pvt Ltd"
+    url: "https://jobs.recooty.com/dheya-career-mentors-india-pvt-ltd"
+  - identifier: "autheo"  # 30 jobs
+    company_name: "Autheo"
+    url: "https://jobs.recooty.com/autheo"
+  - identifier: "hashwave-technologies-pvt-ltd1"  # 2 jobs
+    company_name: "Hashwave Technologies Pvt Ltd1"
+    url: "https://jobs.recooty.com/hashwave-technologies-pvt-ltd1"
+  - identifier: "bingage"  # 8 jobs
+    company_name: "Bingage"
+    url: "https://jobs.recooty.com/bingage"
+  - identifier: "atom-com"  # 5 jobs
+    company_name: "Atom Com"
+    url: "https://jobs.recooty.com/atom-com"
+  - identifier: "keller-williams-capital-properties"  # 9 jobs
+    company_name: "Keller Williams Capital Properties"
+    url: "https://jobs.recooty.com/keller-williams-capital-properties"
+  - identifier: "the-art-guys"  # 4 jobs
+    company_name: "The Art Guys"
+    url: "https://jobs.recooty.com/the-art-guys"
+  - identifier: "leaffilter4"  # 18 jobs
+    company_name: "Leaffilter4"
+    url: "https://jobs.recooty.com/leaffilter4"
+  - identifier: "resendez-life-group"  # 20 jobs
+    company_name: "Resendez Life Group"
+    url: "https://jobs.recooty.com/resendez-life-group"
+  - identifier: "impel-authority-management-solutions"  # 5 jobs
+    company_name: "Impel Authority Management Solutions"
+    url: "https://jobs.recooty.com/impel-authority-management-solutions"
+  - identifier: "golfvx"  # 4 jobs
+    company_name: "Golfvx"
+    url: "https://jobs.recooty.com/golfvx"
+  - identifier: "f60host"  # 7 jobs
+    company_name: "F60Host"
+    url: "https://jobs.recooty.com/f60host"
+  - identifier: "equis-financial"  # 18 jobs
+    company_name: "Equis Financial"
+    url: "https://jobs.recooty.com/equis-financial"
+  - identifier: "busybee-teachers"  # 1 jobs
+    company_name: "Busybee Teachers"
+    url: "https://jobs.recooty.com/busybee-teachers"
+  - identifier: "gaval"  # 12 jobs
+    company_name: "Gaval"
+    url: "https://jobs.recooty.com/gaval"
+  - identifier: "tibarumal-gems-and-jewels"  # 4 jobs
+    company_name: "Tibarumal Gems And Jewels"
+    url: "https://jobs.recooty.com/tibarumal-gems-and-jewels"
+  - identifier: "kinderhotel-zell-am-see-gmbh"  # 9 jobs
+    company_name: "Kinderhotel Zell Am See Gmbh"
+    url: "https://jobs.recooty.com/kinderhotel-zell-am-see-gmbh"
+  - identifier: "j3-owens-group"  # 58 jobs
+    company_name: "J3 Owens Group"
+    url: "https://jobs.recooty.com/j3-owens-group"
+  - identifier: "dsifd"  # 10 jobs
+    company_name: "Dsifd"
+    url: "https://jobs.recooty.com/dsifd"
+  - identifier: "mitchell-financial-services-llc-"  # 1 jobs
+    company_name: "Mitchell Financial Services Llc"
+    url: "https://jobs.recooty.com/mitchell-financial-services-llc-"
+  - identifier: "s-i-t-l-a-s-r-l-"  # 9 jobs
+    company_name: "S I T L A S R L"
+    url: "https://jobs.recooty.com/s-i-t-l-a-s-r-l-"
+  - identifier: "rubin-financial-group"  # 30 jobs
+    company_name: "Rubin Financial Group"
+    url: "https://jobs.recooty.com/rubin-financial-group"
+  - identifier: "imedicalstaff-ltd"  # 9 jobs
+    company_name: "Imedicalstaff Ltd"
+    url: "https://jobs.recooty.com/imedicalstaff-ltd"
+  - identifier: "zahn-kumpan"  # 4 jobs
+    company_name: "Zahn Kumpan"
+    url: "https://jobs.recooty.com/zahn-kumpan"
+  - identifier: "abs"  # 5 jobs
+    company_name: "Abs"
+    url: "https://jobs.recooty.com/abs"
+  - identifier: "boldbrush"  # 2 jobs
+    company_name: "Boldbrush"
+    url: "https://jobs.recooty.com/boldbrush"
+  - identifier: "aarna-systems-pvt-ltd"  # 4 jobs
+    company_name: "Aarna Systems Pvt Ltd"
+    url: "https://jobs.recooty.com/aarna-systems-pvt-ltd"
+  - identifier: "mindstar"  # 1 jobs
+    company_name: "Mindstar"
+    url: "https://jobs.recooty.com/mindstar"

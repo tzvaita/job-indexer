@@ -1,0 +1,26 @@
+# ejobsitesoftware.com boards (self-hosted, each on its own domain). From the vendor's
+# client page (ejobsitesoftware.com/clients/), checked live on 2026-11-28: each feed listed
+# at least one job and matched the board's search page count (count after #).
+# Not seeded: seasonaljobs.co.nz (its feed is short of its search: 119 of 121-130),
+# scapejobs.com.au and tryhirehub.com (the feed is a broken template), and client sites
+# that no longer run the software or don't resolve. See docs/connectors/ejobsitesoftware.md.
+platform: ejobsitesoftware
+sources:
+  - identifier: "www.eyetasticjobs.com"  # 189 jobs
+    company_name: "Eyetastic Jobs"
+    url: "https://www.eyetasticjobs.com/"
+  - identifier: "jobqlick.com"  # 100 jobs (72 name a place)
+    company_name: "JobQlick"
+    url: "https://jobqlick.com/"
+  - identifier: "talentsource.asia"  # 34 jobs
+    company_name: "TalentSource"
+    url: "https://talentsource.asia/"
+  - identifier: "www.connectagri.com"  # 9 jobs
+    company_name: "ConnectAgri"
+    url: "https://www.connectagri.com/"
+  - identifier: "www.edutalentz.com"  # 3 jobs
+    company_name: "EduTalentZ"
+    url: "https://www.edutalentz.com/"
+  - identifier: "beveiligingsvacature.nl"  # 3 jobs
+    company_name: "Beveiligingsvacature.nl"
+    url: "https://beveiligingsvacature.nl/"

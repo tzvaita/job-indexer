@@ -1,0 +1,49 @@
+# TriNet Hire employers. Checked live on 2026-11-28 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from web searches for app.trinethire.com company pages (2026-11-28).
+platform: trinet
+sources:
+  - identifier: "496907-mmb-solutions-llc"  # 2 jobs
+    company_name: "Mmb Solutions Llc"
+    url: "https://app.trinethire.com/companies/496907-mmb-solutions-llc/jobs"
+  - identifier: "586876-pure-earth"  # 14 jobs
+    company_name: "Pure Earth"
+    url: "https://app.trinethire.com/companies/586876-pure-earth/jobs"
+  - identifier: "6-ozeka-llc"  # 1 jobs
+    company_name: "Ozeka Llc"
+    url: "https://app.trinethire.com/companies/6-ozeka-llc/jobs"
+  - identifier: "35180-qeexo-co"  # 11 jobs
+    company_name: "Qeexo Co"
+    url: "https://app.trinethire.com/companies/35180-qeexo-co/jobs"
+  - identifier: "1-trinet-cloud"  # 2 jobs
+    company_name: "Trinet Cloud"
+    url: "https://app.trinethire.com/companies/1-trinet-cloud/jobs"
+  - identifier: "284632-imagine"  # 7 jobs
+    company_name: "Imagine"
+    url: "https://app.trinethire.com/companies/284632-imagine/jobs"
+  - identifier: "18475-xcentium"  # 4 jobs
+    company_name: "Xcentium"
+    url: "https://app.trinethire.com/companies/18475-xcentium/jobs"
+  - identifier: "34201-aday"  # 11 jobs
+    company_name: "Aday"
+    url: "https://app.trinethire.com/companies/34201-aday/jobs"
+  - identifier: "20517-summit-technologies-inc"  # 50 jobs
+    company_name: "Summit Technologies Inc"
+    url: "https://app.trinethire.com/companies/20517-summit-technologies-inc/jobs"
+  - identifier: "7252-belite-bio-llc"  # 36 jobs
+    company_name: "Belite Bio Llc"
+    url: "https://app.trinethire.com/companies/7252-belite-bio-llc/jobs"
+  - identifier: "401890-premier-networx-inc"  # 2 jobs
+    company_name: "Premier Networx Inc"
+    url: "https://app.trinethire.com/companies/401890-premier-networx-inc/jobs"
+  - identifier: "84895-teachtown"  # 12 jobs
+    company_name: "Teachtown"
+    url: "https://app.trinethire.com/companies/84895-teachtown/jobs"
+  - identifier: "38964-pando-39"  # 1 jobs
+    company_name: "Pando 39"
+    url: "https://app.trinethire.com/companies/38964-pando-39/jobs"
+  - identifier: "294644-betterworks-systems-inc"  # 8 jobs
+    company_name: "Betterworks Systems Inc"
+    url: "https://app.trinethire.com/companies/294644-betterworks-systems-inc/jobs"
+  - identifier: "203100-precor-incorporated"  # 16 jobs
+    company_name: "Precor Incorporated"
+    url: "https://app.trinethire.com/companies/203100-precor-incorporated/jobs"
