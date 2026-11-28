@@ -115,6 +115,7 @@ class FetchContext:
     def __post_init__(self) -> None:
         self._limiter = self.limiter or HostRateLimiter(self.rate_per_host)
         self._client: httpx.AsyncClient | None = None
+        self._transport_in_use: httpx.AsyncBaseTransport | None = None
 
     async def __aenter__(self) -> FetchContext:
         transport = self.transport
@@ -128,6 +129,7 @@ class FetchContext:
 
             transport = BrowserTransport(user_agent=self.user_agent, timeout=self.timeout)
             self.transport_rung = max(self.transport_rung, 5)
+        self._transport_in_use = transport
         self._client = httpx.AsyncClient(
             headers={"User-Agent": self.user_agent, "Accept": "application/json, */*"},
             timeout=self.timeout,
@@ -215,6 +217,9 @@ class FetchContext:
             except httpx.HTTPError as exc:
                 last_status, last_error = None, f"{type(exc).__name__}: {exc}"
             else:
+                take_extra = getattr(self._transport_in_use, "take_extra", None)
+                if take_extra is not None:  # a browser page's own scripts and calls
+                    self.requests += take_extra()
                 self.bytes += len(response.content)
                 blocked = block_reason(response)
                 if blocked:

@@ -14,7 +14,15 @@ limits, retries, block detection, failure records) don't change:
   which shares its cookies, so they carry whatever session a page set.
 
 Honest by design (rule 6): the indexer's own User-Agent is sent, nothing hides that the
-browser is automated, and no captcha is solved. Images, fonts and media aren't loaded.
+browser is automated, and no captcha is solved.
+
+Polite by design: images, fonts, media and stylesheets aren't loaded, nor are other sites'
+requests (trackers, ad pixels), except the check services. A page still loads its own
+scripts and background requests, which the fetch layer's rate limit doesn't pace: each
+counted request is one page. They are counted (`take_extra`) and added to the run's
+request count, so the dashboard shows the real load. Avature answered 406 to every
+portal for a while after one unthrottled Delta run (156 pages, about 40 sub-requests
+each, trackers included; 2026-11-28).
 
 The browser follows redirects itself, so a GET reaches httpx as one answer with the
 final page; `response.url` is still the requested URL.
@@ -25,13 +33,17 @@ from __future__ import annotations
 import asyncio
 import time
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
 from indexer.transport.blocks import RENDERED_HEADER
 
 CHALLENGE_TITLES = ("just a moment", "attention required", "checking your browser")
-_SKIP_RESOURCES = {"image", "font", "media"}
+_SKIP_RESOURCES = {"image", "font", "media", "stylesheet"}
+# Other sites a page calls are skipped (trackers, ad pixels, CDNs) except the services
+# that run the JavaScript checks themselves (AWS WAF's challenge script, Cloudflare's).
+_CHECK_HOSTS = ("awswaf.com", "challenges.cloudflare.com")
 # Hop-by-hop or recomputed: never copied into the httpx response or a request.
 _DROP_HEADERS = {"content-length", "transfer-encoding", "connection", "content-encoding"}
 _REQUEST_SKIP = _DROP_HEADERS | {"host", "user-agent", "accept-encoding"}
@@ -53,6 +65,7 @@ class BrowserTransport(httpx.AsyncBaseTransport):
         self._browser: Any = None
         self._context: Any = None
         self._lock = asyncio.Lock()
+        self._extra_requests = 0
 
     async def _ensure(self) -> Any:
         async with self._lock:
@@ -67,7 +80,8 @@ class BrowserTransport(httpx.AsyncBaseTransport):
                     user_agent=self.user_agent, java_script_enabled=True
                 )
                 self._context.set_default_timeout(self.timeout * 1000)
-                await self._context.route("**/*", _skip_heavy_resources)
+                await self._context.route("**/*", self._filter)
+                self._context.on("requestfinished", self._count)
         return self._context
 
     async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
@@ -158,6 +172,33 @@ class BrowserTransport(httpx.AsyncBaseTransport):
         finally:
             await reply.dispose()
 
+    async def _filter(self, route: Any) -> None:
+        request = route.request
+        if request.resource_type in _SKIP_RESOURCES:
+            await route.abort()
+            return
+        if request.is_navigation_request() and request.frame.parent_frame is None:
+            await route.continue_()  # the page itself, counted by the fetch layer
+            return
+        page_url = request.frame.page.url if request.frame else ""
+        host = urlsplit(request.url).netloc.lower()
+        same_site = not page_url.startswith("http") or _site(request.url) == _site(page_url)
+        if same_site or host.endswith(_CHECK_HOSTS):
+            await route.continue_()
+        else:
+            await route.abort()
+
+    def _count(self, request: Any) -> None:
+        if request.is_navigation_request() and request.frame.parent_frame is None:
+            return  # counted by the fetch layer
+        self._extra_requests += 1
+
+    def take_extra(self) -> int:
+        """Sub-requests (scripts, background calls) made since the last call. Their
+        bytes aren't measured: that would mean reading every body."""
+        count, self._extra_requests = self._extra_requests, 0
+        return count
+
     async def aclose(self) -> None:
         for closing in (self._context, self._browser):
             if closing is not None:
@@ -179,8 +220,7 @@ def _is_check(headers: dict[str, str], title: str) -> bool:
     return title.strip().lower().startswith(CHALLENGE_TITLES)
 
 
-async def _skip_heavy_resources(route: Any) -> None:
-    if route.request.resource_type in _SKIP_RESOURCES:
-        await route.abort()
-    else:
-        await route.continue_()
+def _site(url: str) -> str:
+    from indexer.transport.http import rate_key
+
+    return rate_key(urlsplit(url).netloc)

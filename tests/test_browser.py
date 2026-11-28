@@ -65,7 +65,20 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         self.seen.append(("GET", self.path, self.headers.get("User-Agent", "")))
-        if self.path == "/api.json":
+        if self.path == "/busy":  # its own script, a stylesheet and another site's tracker
+            port = self.server.server_address[1]
+            body = (
+                "<html><head><title>Busy</title><link rel=stylesheet href='/style.css'>"
+                "<script src='/own.js'></script>"
+                f"<script src='http://localhost:{port}/tracker.js'></script></head>"
+                "<body>busy</body></html>"
+            ).encode()
+            self._reply(200, body, "text/html")
+        elif self.path in ("/own.js", "/tracker.js"):
+            self._reply(200, b"window.x = 1;", "application/javascript")
+        elif self.path == "/style.css":
+            self._reply(200, b"body{}", "text/css")
+        elif self.path == "/api.json":
             self._reply(200, b'{"jobs": [1, 2]}', "application/json")
         elif self.path == "/cf-404":  # an ordinary small page carrying Cloudflare's script
             body = b"<html><head><title>Not found</title></head><body>gone"
@@ -129,6 +142,17 @@ async def test_renders_javascript_and_sends_our_user_agent(server: str, chromium
     gets = [s for s in Handler.seen if s[0] == "GET"]
     assert all(ua == UA for _, _, ua in gets)
     assert ("GET", "/pixel.png", UA) not in Handler.seen  # images aren't loaded
+
+
+async def test_loads_only_its_own_scripts_and_counts_them(server: str, chromium: None) -> None:
+    Handler.seen.clear()
+    async with browser_ctx() as ctx:
+        await ctx.get(f"{server}/busy")
+        requests = ctx.requests
+    paths = [path for _, path, _ in Handler.seen]
+    assert "/own.js" in paths
+    assert "/style.css" not in paths and "/tracker.js" not in paths
+    assert requests == 2  # the page and its own script
 
 
 async def test_waits_out_a_check_that_passes(server: str, chromium: None) -> None:

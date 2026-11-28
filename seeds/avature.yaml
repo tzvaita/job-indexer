@@ -186,4 +186,4 @@ sources:
   - identifier: "delta.avature.net/en_US/careers"  # 141 jobs; AWS WAF check, passes in a browser (2026-11-28)
     company_name: "Delta Air Lines"
     url: "https://delta.avature.net/en_US/careers/SearchJobs"
-    transport: {client: browser}
+    transport: {client: browser, rate_per_host: 0.25}
