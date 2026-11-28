@@ -2,7 +2,19 @@
 
 Base URL: `http://localhost:8001` locally. Interactive OpenAPI docs at `/docs`, schema at `/openapi.json`. All responses are JSON. Times are ISO 8601 in UTC.
 
-The public API has **no keys or rate limits yet**. Both are needed before it is exposed publicly (CLAUDE.md section 10).
+## Keys and rate limits
+
+Every `/v1` route is rate limited in fixed one-minute windows, counted in Postgres:
+
+- **With a key** (`Authorization: Bearer jik_…`): the key's own limit, 600 requests a minute unless set otherwise. Keys are made by the operator with `indexer api-keys create <name> [--per-minute N]`, listed with `indexer api-keys list` and revoked with `indexer api-keys revoke <id>`. Only a SHA-256 hash of each key is stored.
+- **Without a key:** `INDEXER_API_ANON_PER_MINUTE` per client IP (default 30). Set it to `0` to require a key.
+- **The admin token** is not limited.
+
+Each limited response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset` (seconds). Over the limit: `429` with `Retry-After`. An unknown or revoked key: `401`, even when anonymous access is on. In `/docs`, **Authorize** takes a key.
+
+```bash
+curl -H "Authorization: Bearer $KEY" 'http://localhost:8001/v1/jobs?q=python&limit=5'
+```
 
 ## Paging
 
@@ -98,4 +110,4 @@ Totals: `platforms`, `sources`, `open_postings`, `open_jobs`, `companies`, `runs
 
 ## Errors
 
-`400` for a bad cursor, `404` for an unknown id, `422` for invalid parameters (FastAPI's standard error body with `detail`).
+`400` for a bad cursor, `401` for an unknown or revoked key (or no key when one is required), `404` for an unknown id, `422` for invalid parameters, `429` over the rate limit (FastAPI's standard error body with `detail`).

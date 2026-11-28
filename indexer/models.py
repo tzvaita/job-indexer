@@ -1,7 +1,7 @@
 """SQLAlchemy tables. So far: platforms, sources, runs, postings, posting_changes,
-fetch_failures, alerts, host_rate_limits, companies and jobs. The rest of the data model
-in CLAUDE.md section 5 is added in the steps that use it. Procrastinate's tables come
-from its own Alembic branch."""
+fetch_failures, alerts, host_rate_limits, companies, jobs, api_keys and rate_counters.
+The rest of the data model in CLAUDE.md section 5 is added in the steps that use it.
+Procrastinate's tables come from its own Alembic branch."""
 
 from __future__ import annotations
 
@@ -237,6 +237,31 @@ class Alert(Base):
     updated_at: Mapped[datetime] = _now()
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     note: Mapped[str | None] = mapped_column(Text)
+
+
+class ApiKey(Base):
+    """One key for the public /v1 API. Only a hash of the key is stored."""
+
+    __tablename__ = "api_keys"
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    name: Mapped[str] = mapped_column(String(100))
+    prefix: Mapped[str] = mapped_column(String(16))  # shown in listings to tell keys apart
+    key_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    per_minute: Mapped[int] = mapped_column(Integer, server_default="600")
+    created_at: Mapped[datetime] = _now()
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class RateCounter(Base):
+    """Requests in one fixed time window for one bucket (an API key, a client IP, logins)."""
+
+    __tablename__ = "rate_counters"
+
+    bucket: Mapped[str] = mapped_column(String(200), primary_key=True)
+    window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
+    count: Mapped[int] = mapped_column(Integer, server_default="1")
 
 
 class HostRateLimit(Base):

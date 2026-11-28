@@ -1,7 +1,7 @@
 """Dashboard pages: overview, field coverage, platform, runs.
 
-Server-rendered with Jinja; no JavaScript yet. The dashboard has no login yet;
-it must get one before the demo is deployed (CLAUDE.md section 10).
+Server-rendered with Jinja; no JavaScript yet. Every page needs the dashboard login
+(`indexer.auth.require_login`; the login form is in `indexer.web.login`).
 """
 
 from __future__ import annotations
@@ -15,10 +15,13 @@ from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
+from indexer.auth import require_login
 from indexer.db import get_session
 from indexer.web import dashboard
 
-router = APIRouter(prefix="/dashboard", include_in_schema=False)
+router = APIRouter(
+    prefix="/dashboard", include_in_schema=False, dependencies=[Depends(require_login)]
+)
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 DbSession = Annotated[Session, Depends(get_session)]
 

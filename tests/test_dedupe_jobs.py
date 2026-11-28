@@ -108,14 +108,12 @@ def test_a_changed_posting_that_no_longer_matches_splits_off(db: str) -> None:
     assert jobs_count() == 2
 
 
-def test_duplicates_page(db: str) -> None:
-    from indexer.api.app import app
-
+def test_duplicates_page(signed_in) -> None:
     a, b, _ = sources()
     add(a, "gh1", title="Backend Engineer", location="Berlin")
     add(b, "lv1", title="Backend Engineer", location="Berlin")
     add(a, "gh2", title="Designer", location="Oslo")
     add(b, "lv2", title="Designer", location="Rome")
-    html = TestClient(app).get("/dashboard/duplicates").text
+    html = signed_in.get("/dashboard/duplicates").text
     assert "greenhouse:acme · Berlin" in html and "lever:acme · Berlin" in html
     assert "different places" in html

@@ -3,8 +3,8 @@
 Lists use cursor paging: pass `limit`, then `cursor` = the previous response's
 `next_cursor` until it is null.
 
-Not yet: API keys and rate limits for the public API (needed before the demo goes
-live). Writes need the admin token today.
+Every route is rate limited (`indexer.auth.api_access`): per API key, or per client IP
+without one. Writes also need the admin token.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from indexer.auth import api_access
 from indexer.config import get_settings
 from indexer.connectors import detect_source
 from indexer.db import get_session
@@ -37,7 +38,7 @@ from indexer.search import (
 )
 from indexer.sources import find_source, upsert_source
 
-router = APIRouter(prefix="/v1", tags=["v1"])
+router = APIRouter(prefix="/v1", tags=["v1"], dependencies=[Depends(api_access)])
 DbSession = Annotated[Session, Depends(get_session)]
 Limit = Annotated[int, Query(ge=1, le=MAX_LIMIT, description="Items per page")]
 Cursor = Annotated[

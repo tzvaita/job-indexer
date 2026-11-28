@@ -166,7 +166,7 @@ def test_sync_catalogue_adds_planned_rows_and_keeps_manual_status(db: str) -> No
     assert status == "live"
 
 
-def test_overview_counts(populated: dict[str, int]) -> None:
+def test_overview_counts(populated: dict[str, int], signed_in: TestClient) -> None:
     with session_scope() as session:
         o = dashboard.overview(session)
     assert o.open_postings == 6
@@ -177,13 +177,13 @@ def test_overview_counts(populated: dict[str, int]) -> None:
     assert sum(len(tiles) for _, _, tiles in o.groups) == 78
     assert o.status_counts == {"building": len(CONNECTORS), "planned": 78 - len(CONNECTORS)}
 
-    html = TestClient(_app()).get("/dashboard/").text
+    html = signed_in.get("/dashboard/").text
     assert "33.3%" in html
     assert html.count('class="pf ') == 78
     assert 'href="/dashboard/platforms/workday"' in html
 
 
-def test_coverage_heatmap(populated: dict[str, int]) -> None:
+def test_coverage_heatmap(populated: dict[str, int], signed_in: TestClient) -> None:
     with session_scope() as session:
         rows = {r.slug: r for r in dashboard.coverage_matrix(session)}
     assert set(rows) == {"greenhouse"}  # only platforms with open postings
@@ -194,14 +194,16 @@ def test_coverage_heatmap(populated: dict[str, int]) -> None:
     assert cells["title"].judgement == "good"
     assert cells["employment_type"].judgement == "na"  # Greenhouse does not provide it
 
-    html = TestClient(_app()).get("/dashboard/coverage").text
+    html = signed_in.get("/dashboard/coverage").text
     assert 'href="/dashboard/platforms/greenhouse?missing=salary#samples">50%' in html
     assert 'href="/dashboard/platforms/greenhouse?missing=location#samples">83%' in html
     assert 'class="cov bad"' in html
 
 
-def test_platform_page_shows_missing_fields_and_run_drop(populated: dict[str, int]) -> None:
-    client = TestClient(_app())
+def test_platform_page_shows_missing_fields_and_run_drop(
+    populated: dict[str, int], signed_in: TestClient
+) -> None:
+    client = signed_in
 
     html = client.get("/dashboard/platforms/greenhouse?missing=salary").text
     assert "3 open postings missing salary" in html
@@ -228,8 +230,8 @@ def test_platform_page_shows_missing_fields_and_run_drop(populated: dict[str, in
     assert client.get("/dashboard/platforms/greenhouse?missing=nope").status_code == 400
 
 
-def test_runs_page_filters_and_pages(populated: dict[str, int]) -> None:
-    client = TestClient(_app())
+def test_runs_page_filters_and_pages(populated: dict[str, int], signed_in: TestClient) -> None:
+    client = signed_in
     html = client.get("/dashboard/runs").text
     assert html.count("<tr>") == 1 + 3  # header + 3 runs
     failed = client.get("/dashboard/runs?status=failed").text
@@ -247,19 +249,13 @@ def test_runs_page_filters_and_pages(populated: dict[str, int]) -> None:
     assert first.rows[1].duration_s == pytest.approx(2, abs=0.01)
 
 
-def test_empty_database_pages_render(db: str) -> None:
-    client = TestClient(_app())
+def test_empty_database_pages_render(signed_in: TestClient) -> None:
+    client = signed_in
     for path in ("/dashboard/", "/dashboard/coverage", "/dashboard/runs"):
         assert client.get(path).status_code == 200, path
 
 
-def _app():
-    from indexer.api.app import app
-
-    return app
-
-
-def test_alerts_page_and_overview_count(populated: dict[str, int]) -> None:
+def test_alerts_page_and_overview_count(populated: dict[str, int], signed_in: TestClient) -> None:
     from indexer.alerts import raise_alert, set_status
 
     with session_scope() as session:
@@ -278,7 +274,7 @@ def test_alerts_page_and_overview_count(populated: dict[str, int]) -> None:
         )
         set_status(session, b, "resolved", "fixed upstream")
 
-    client = TestClient(_app())
+    client = signed_in
     with session_scope() as session:
         assert dashboard.overview(session).open_alerts == 1
     html = client.get("/dashboard/alerts").text

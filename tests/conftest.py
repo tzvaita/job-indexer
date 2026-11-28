@@ -41,6 +41,8 @@ def schema_url(monkeypatch: pytest.MonkeyPatch):
     sep = "&" if "?" in DATABASE_URL else "?"
     url = f"{DATABASE_URL}{sep}options=-csearch_path%3D{schema}"
     monkeypatch.setenv("DATABASE_URL", url)
+    # API tests make many requests a minute from one address; test_auth checks the limit.
+    monkeypatch.setenv("INDEXER_API_ANON_PER_MINUTE", "100000")
     from indexer.db import get_engine
 
     get_engine.cache_clear()
@@ -59,3 +61,22 @@ def db(schema_url: str) -> str:
 
     command.upgrade(alembic_config(), "heads")  # ours and procrastinate's branch
     return schema_url
+
+
+DASHBOARD_PASSWORD = "test-dashboard-password"
+
+
+@pytest.fixture
+def signed_in(db: str, monkeypatch: pytest.MonkeyPatch):
+    """A TestClient logged in to the dashboard."""
+    from fastapi.testclient import TestClient
+
+    from indexer.api.app import app
+
+    monkeypatch.setenv("INDEXER_DASHBOARD_PASSWORD", DASHBOARD_PASSWORD)
+    client = TestClient(app)
+    response = client.post(
+        "/dashboard/login", data={"password": DASHBOARD_PASSWORD}, follow_redirects=False
+    )
+    assert response.status_code == 303, response.text
+    return client

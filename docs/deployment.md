@@ -23,6 +23,9 @@ Edit `.env`:
 | `POSTGRES_PASSWORD` | A long random password (also change it inside `DATABASE_URL` if you use the CLI on the host) |
 | `INDEXER_USER_AGENT` | `JobIndexerBot/0.1 (+<public contact>)`: a real public contact (the repo's URL or a dedicated email). **Required before scheduled runs against third-party sites** (CLAUDE.md rule 6) |
 | `INDEXER_ADMIN_TOKEN` | A long random token, to allow `POST /v1/sources`; leave empty to disable writes over the API |
+| `INDEXER_DASHBOARD_PASSWORD` | A long random password for `/dashboard/`. **Empty: the dashboard refuses every request** |
+| `INDEXER_SECRET_KEY` | A long random string that signs login cookies. Empty: a random key per app start, so logins end on restart |
+| `INDEXER_API_ANON_PER_MINUTE` | `/v1` requests a minute per client IP without an API key (default 30); `0` requires a key |
 | `INDEXER_PORT`, `INDEXER_DB_PORT` | Host ports (both bind to `127.0.0.1` only) |
 | `INDEXER_WORKER_CONCURRENCY` | Parallel refreshes (default 8). Per-host rate limits are shared in Postgres, so more workers don't hit one site harder, and runs at one host take turns (a lock per host), so extra slots go to other hosts |
 
@@ -40,8 +43,9 @@ New sources get a first run spread over 12 hours, so the first full index builds
 The app listens on `127.0.0.1:${INDEXER_PORT}`. Put a reverse proxy with TLS in front of it on the public port.
 
 - **Public:** the search page `/`, job pages `/jobs/…`, and the API `/v1/…` with its docs at `/docs`.
-- **Not public:** `/dashboard/…` has **no login yet** (open item). Until one is built, restrict it at the proxy (basic authentication or an IP allow-list), or don't route it at all.
-- **The API has no keys or rate limits yet** (open item, CLAUDE.md section 10: "before the demo goes live"). Rate-limit `/v1/` at the proxy meanwhile.
+- **Behind a login:** `/dashboard/…` needs `INDEXER_DASHBOARD_PASSWORD`. Sessions last 7 days (an HttpOnly cookie, marked Secure over HTTPS); failed logins are limited to 10 per IP per 15 minutes.
+- **Rate limited:** `/v1/…` per API key or per client IP ([api.md](api.md#keys-and-rate-limits)). Make keys with `docker compose exec app indexer api-keys create <name>`.
+- **Client addresses behind the proxy:** the limits count by client IP, so uvicorn must trust the proxy's `X-Forwarded-For`. Set `FORWARDED_ALLOW_IPS` on the `app` service to the proxy's address (uvicorn reads it; proxy headers are on by default). Otherwise every visitor shares the proxy's address and one limit, and cookies aren't marked Secure.
 
 Choosing the proxy (and any hosting provider) is Tenny's decision (CLAUDE.md rule 5); nothing here depends on a particular one.
 

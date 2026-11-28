@@ -25,6 +25,19 @@ class Settings:
     admin_token: str | None = field(
         default_factory=lambda: os.environ.get("INDEXER_ADMIN_TOKEN") or None
     )
+    # Dashboard login (CLAUDE.md section 10). Unset: the dashboard refuses every request.
+    dashboard_password: str | None = field(
+        default_factory=lambda: os.environ.get("INDEXER_DASHBOARD_PASSWORD") or None
+    )
+    # Signs dashboard login cookies. Unset: a random key per process, so logins end when
+    # the app restarts.
+    secret_key: str | None = field(
+        default_factory=lambda: os.environ.get("INDEXER_SECRET_KEY") or None
+    )
+    # /v1 requests per minute per client IP without an API key. 0: a key is required.
+    api_anon_per_minute: int = field(
+        default_factory=lambda: int(os.environ.get("INDEXER_API_ANON_PER_MINUTE", "30"))
+    )
 
 
 def get_settings() -> Settings:

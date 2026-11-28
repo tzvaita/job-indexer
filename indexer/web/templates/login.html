@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Log in · Job Indexer{% endblock %}
+{% block nav %}
+<strong>Job Indexer</strong>
+<a href="/">Search</a>
+<a href="/docs">API</a>
+{% endblock %}
+{% block content %}
+<form class="login" method="post" action="/dashboard/login">
+  <h1>Dashboard login</h1>
+  {% if error %}<p class="login-error" role="alert">{{ error }}</p>{% endif %}
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit">Log in</button>
+</form>
+{% endblock %}

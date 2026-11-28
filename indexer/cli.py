@@ -496,6 +496,60 @@ def alerts_release(alert_id: int, note: Annotated[str | None, typer.Option()] = 
     typer.echo(f"alert {alert_id} released: {closed} posting(s) closed")
 
 
+keys_app = typer.Typer(help="Make, list and revoke API keys for /v1.", no_args_is_help=True)
+app.add_typer(keys_app, name="api-keys")
+
+
+@keys_app.command("create")
+def keys_create(
+    name: Annotated[str, typer.Argument(help="Who or what the key is for")],
+    per_minute: Annotated[int, typer.Option(help="Requests a minute", min=1)] = 600,
+) -> None:
+    """Make a key. It is printed once; only its hash is stored."""
+    from indexer.auth import create_api_key
+    from indexer.db import session_scope
+
+    with session_scope() as session:
+        row, key = create_api_key(session, name, per_minute)
+        key_id = row.id
+    typer.echo(f"key {key_id} ({name}, {per_minute}/min). Store it now; it is not shown again:")
+    typer.echo(key)
+
+
+@keys_app.command("list")
+def keys_list() -> None:
+    """List keys (never the keys themselves)."""
+    from indexer.db import session_scope
+    from indexer.models import ApiKey
+
+    with session_scope() as session:
+        rows = session.scalars(select(ApiKey).order_by(ApiKey.id)).all()
+        if not rows:
+            typer.echo("no API keys")
+        for k in rows:
+            state = f"revoked {k.revoked_at:%Y-%m-%d}" if k.revoked_at else "live"
+            used = f"{k.last_used_at:%Y-%m-%d %H:%M}" if k.last_used_at else "never"
+            typer.echo(
+                f"{k.id:>4}  {k.prefix}…  {k.name:<30} {k.per_minute:>6}/min  "
+                f"used {used:<16}  {state}"
+            )
+
+
+@keys_app.command("revoke")
+def keys_revoke(key_id: int) -> None:
+    """Revoke a key at once."""
+    from indexer.auth import revoke_api_key
+    from indexer.db import session_scope
+
+    try:
+        with session_scope() as session:
+            revoke_api_key(session, key_id)
+    except LookupError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from None
+    typer.echo(f"key {key_id} revoked")
+
+
 # --- output ------------------------------------------------------------------------
 
 

@@ -30,7 +30,7 @@ def test_migrations_upgrade_and_downgrade(schema_url: str) -> None:
     command.upgrade(cfg, "heads")
 
 
-def test_seed_and_serve(db: str) -> None:
+def test_seed_and_serve(db: str, signed_in) -> None:
     from fastapi.testclient import TestClient
 
     from indexer.api.app import app
@@ -46,7 +46,7 @@ def test_seed_and_serve(db: str) -> None:
         "companies": 0,
         "runs_24h": 0,
     }
-    assert client.get("/dashboard/").status_code == 200
+    assert signed_in.get("/dashboard/").status_code == 200
     assert client.get("/").status_code == 200  # public search, empty
 
     seeds = [ROOT / "seeds" / "greenhouse.yaml", ROOT / "seeds" / "lever.yaml"]

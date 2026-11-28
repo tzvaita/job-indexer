@@ -34,10 +34,10 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - [ ] Install from a fresh clone: done on this machine as a separate Compose project on 2026-11-22 (`docs/deployment.md`); not yet on a different machine.
 
 **Before step 5 (public demo):**
-- [ ] Dashboard login (CLAUDE.md section 10). Today the dashboard is open to anyone who can reach the port; Compose binds it to 127.0.0.1 only.
+- [x] Dashboard login (CLAUDE.md section 10): built 2026-11-28.
 - [ ] Real contact in the user agent (`INDEXER_USER_AGENT`); still `+contact-pending`.
 - [ ] Terms of use and robots rules for Greenhouse and Lever (and each later platform).
-- [ ] API keys and rate limits on the public API. Today only `POST /v1/sources` is protected (admin token).
+- [x] API keys and rate limits on the public API: built 2026-11-28.
 - [ ] An HTML sanitiser (a new dependency, e.g. nh3) if the job page should show formatted descriptions; it shows plain text now. The API returns the raw HTML, documented as unsanitised.
 - [ ] A real `INDEXER_ADMIN_TOKEN` in the deployed environment.
 
@@ -80,7 +80,7 @@ Tenny chose on 2026-11-21 to move on to step 3 and confirm these later. Tick the
 - **Tables:** only the tables in use exist so far (platforms, sources, runs, postings, posting_changes). The others in section 5 come with the steps that use them.
 - **Platform catalogue:** `indexer/catalogue.py` lists the 78 platforms with their group (A1, A2, B, C, D) and a guessed family. `indexer seed` inserts the missing ones as `planned`. A platform with a connector moves from `planned` to `building`; `live` and `blocked` are set by hand and never overwritten. The group lives only in the catalogue, not in a column.
 - **Dashboard has no JavaScript yet.** Step 2 needed none, so HTMX and Chart.js are not loaded. They come in with the source page sparkline.
-- **Dashboard has no login yet.** CLAUDE.md wants one before the demo goes live (step 5). Compose only publishes on 127.0.0.1.
+- **Dashboard login (2026-11-28):** one password (`INDEXER_DASHBOARD_PASSWORD`), a signed HttpOnly cookie for 7 days; no password set means the dashboard refuses everything. See `indexer/auth.py`.
 - **Stale source:** active, and no `ok` or `partial` run within twice its refresh interval (or none ever).
 - **Coverage against the previous run** compares only sources that have both runs, weighted by postings seen, so adding a source doesn't show up as a coverage change.
 - **Closures (step 3):** misses are counted only on ok, complete runs; failed runs in between don't reset the count, partial runs don't add to it. Exactly 40% missing is not held; more than 40% is. While closures are held, `missed_runs` keeps counting; `indexer alerts release` closes every open posting with a miss, and only if the alert is about the source's latest complete run.
@@ -316,3 +316,13 @@ Read the challenge page and Vaya's Terms of Service. Gaps against them, for Tenn
 - **"Sites powered by those platforms":** custom-domain detection isn't built.
 - **Terms:** AI-generated work must be disclosed (README has no statement yet); the submission must not infringe third-party rights (the OpenPostings employer list).
 - The page's platform list matches `indexer/catalogue.py` exactly.
+
+## Session: dashboard login, API keys and rate limits (2026-11-28)
+
+- **Dashboard login** (`indexer/auth.py`, `indexer/web/login.py`): one password from `INDEXER_DASHBOARD_PASSWORD`; a correct one sets an HMAC-signed, HttpOnly, SameSite=Lax cookie (path `/dashboard`, 7 days, Secure over HTTPS) keyed by `INDEXER_SECRET_KEY` and the password, so changing the password ends every session. No password set: every dashboard page answers 503 (fails closed). 10 failed logins per IP per 15 minutes, then 429. After login it returns only to `/dashboard…` paths. The form is parsed by hand, so no multipart package was added. Log out from the header.
+- **API keys and limits:** every `/v1` route goes through `api_access`. A key (`indexer api-keys create|list|revoke`, `jik_…`, SHA-256 stored) gets its own per-minute limit (default 600); without a key, `INDEXER_API_ANON_PER_MINUTE` per client IP (default 30; 0 requires a key); the admin token is unlimited. Fixed one-minute windows in a new `rate_counters` table, counted in their own transaction; the manager deletes windows older than a day. `X-RateLimit-*` headers, 429 with `Retry-After`. `/docs` has an Authorize button.
+- **Migration** `f3c9a1b7d2e4`: `api_keys`, `rate_counters`.
+- **Local `.env`** (gitignored) now holds a generated dashboard password and secret key, so the local dashboard keeps working.
+- **Checked live** on the rebuilt stack: dashboard redirects to login, wrong password 401, right password then 200; anonymous `/v1` shows the 30/min headers; a 2/min key gave 200, 200, 429, then 401 after revoking (the test key stays in the table, revoked); public search unaffected; manager jobs succeed with the cleanup.
+- 449 tests (14 new in `tests/test_auth.py`; dashboard tests now log in through a `signed_in` fixture).
+- **Not done / not tested:** client IPs behind a reverse proxy (`FORWARDED_ALLOW_IPS` must be set at deploy; documented in `docs/deployment.md`); the Secure cookie flag over real HTTPS; no API key self-service (operator issues keys); the public search page itself isn't rate limited.

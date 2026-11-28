@@ -14,7 +14,7 @@ docker compose up -d --build
 ```
 
 - Job search: http://localhost:8001/
-- Dashboard: http://localhost:8001/dashboard/ (no login yet; do not expose it publicly)
+- Dashboard: http://localhost:8001/dashboard/ (password: `INDEXER_DASHBOARD_PASSWORD` in `.env`; without it the dashboard refuses every request)
 - API docs (OpenAPI): http://localhost:8001/docs; guide in `docs/api.md`
 - Health: http://localhost:8001/health
 
@@ -89,7 +89,7 @@ Search returns **jobs**. Each posting belongs to one job; until deduplication (s
 | `/dashboard/coverage` | Heatmap of platforms × fields: share of open postings with each field filled. Each cell links to the postings missing that field |
 | `/dashboard/platforms/{slug}` | One platform: coverage now, on the latest run and on the run before; sources; recent runs; sample records with empty fields highlighted (`?missing=salary` filters) |
 | `/dashboard/runs` | Every run, newest first, filterable by `status`, `platform` and `source` |
-| `/dashboard/alerts` | Alerts by status. Read-only until the dashboard has a login; handle them with `indexer alerts` |
+| `/dashboard/alerts` | Alerts by status. Read-only; handle them with `indexer alerts` |
 
 Colour rules: a required field below 100% is red. An optional field is shaded blue by share when the platform provides it, amber when it provides it but none are filled, and grey when the platform does not provide it.
 
@@ -103,7 +103,10 @@ Colour rules: a required field below 100% is red. An optional field is shaded bl
 | `INDEXER_USER_AGENT` | `JobIndexerBot/0.1 (+contact-pending)` | Sent with every request. **Set a real contact before scheduled runs.** |
 | `INDEXER_REQUEST_TIMEOUT` | `30` | Seconds per request |
 | `INDEXER_WORKER_CONCURRENCY` | `8` | Source runs at once in the worker container (one at a time per host) |
-| `INDEXER_ADMIN_TOKEN` | empty | Bearer token for `POST /v1/sources`; empty disables it |
+| `INDEXER_ADMIN_TOKEN` | empty | Bearer token for `POST /v1/sources`; empty disables it. Never rate limited |
+| `INDEXER_DASHBOARD_PASSWORD` | empty | Dashboard login; empty: the dashboard refuses every request |
+| `INDEXER_SECRET_KEY` | empty | Signs login cookies; empty: a random key per app start |
+| `INDEXER_API_ANON_PER_MINUTE` | `30` | `/v1` requests a minute per client IP without an API key; `0` requires a key (`indexer api-keys create`) |
 
 ## Layout
 

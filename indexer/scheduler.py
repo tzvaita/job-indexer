@@ -36,6 +36,7 @@ from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
 from indexer.alerts import raise_alert
+from indexer.auth import delete_old_counters
 from indexer.config import get_settings
 from indexer.connectors import get_connector
 from indexer.connectors.base import Connector, Transport
@@ -261,6 +262,7 @@ async def fail_stalled_jobs(target_app: App | None = None) -> list[int]:
 async def manager(context: JobContext, timestamp: int) -> None:
     def reap() -> list[int]:
         with session_scope() as session:
+            delete_old_counters(session)  # API and login rate-limit windows
             return reap_stalled_runs(session)
 
     reaped = await asyncio.to_thread(reap)

@@ -98,6 +98,12 @@
     ol.results .t { font-size: 16px; font-weight: 600; text-decoration: none; }
     ol.results .meta { color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 2px 12px; }
     .description { white-space: pre-line; max-width: 75ch; overflow-wrap: anywhere; }
+    header form.logout { margin-left: auto; }
+    header form.logout button { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; }
+    form.login { max-width: 320px; margin: 48px auto; display: grid; gap: 8px; }
+    form.login input[type=password] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
+    form.login button { font: inherit; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--fg); color: var(--bg); cursor: pointer; }
+    .login-error { margin: 0; padding: 8px 10px; border-radius: 6px; background: var(--bad-bg); color: var(--bad); }
     a.button { display: inline-block; background: var(--fg); color: var(--bg); padding: 7px 14px; border-radius: 6px; text-decoration: none; }
   </style>
 </head>
@@ -113,6 +119,7 @@
     <a href="/dashboard/duplicates" {% if page == 'duplicates' %}class="on"{% endif %}>Duplicates</a>
     <a href="/">Search</a>
     <a href="/docs">API</a>
+    <form class="logout" method="post" action="/dashboard/logout"><button type="submit">Log out</button></form>
     {% endblock %}
   </header>
   <main>{% block content %}{% endblock %}</main>
