@@ -10,9 +10,12 @@ import re
 
 import httpx
 
-_CF_CHALLENGE = re.compile(
-    r"/cdn-cgi/challenge-platform/|<title>\s*Just a moment\.\.\.\s*</title>", re.I
-)
+_CF_TITLE = re.compile(r"<title>\s*Just a moment\.\.\.\s*</title>", re.I)
+_CF_SCRIPT = "/cdn-cgi/challenge-platform/"
+# Set by the browser transport (rung 5) on pages it rendered. Cloudflare injects its
+# challenge-platform script into ordinary pages too, which a browser keeps in the DOM;
+# there the title and headers decide.
+RENDERED_HEADER = "x-indexer-rendered"
 _AKAMAI_DENY = re.compile(r"<title>\s*Access Denied\s*</title>.*Reference\s*#", re.I | re.S)
 _INCAPSULA = "/_Incapsula_Resource"
 # Challenge pages are small; a big page that merely mentions a marker is a real page.
@@ -33,7 +36,9 @@ def block_reason(response: httpx.Response) -> str | None:
     if len(body) > SMALL_PAGE:
         return None
     text = body.decode(response.encoding or "utf-8", errors="replace")
-    if _CF_CHALLENGE.search(text):
+    if _CF_TITLE.search(text):
+        return "Cloudflare challenge"
+    if _CF_SCRIPT in text and headers.get(RENDERED_HEADER) != "1":
         return "Cloudflare challenge"
     if _INCAPSULA in text:
         return "Imperva challenge"

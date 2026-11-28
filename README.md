@@ -26,6 +26,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Python 3.12.
 
 ```bash
 uv sync
+uv run playwright install --only-shell chromium   # rung 5; browser tests skip without it
 docker compose up -d db
 export DATABASE_URL=postgresql+psycopg://indexer:indexer@localhost:5433/indexer
 uv run alembic upgrade heads              # ours and procrastinate's branch
@@ -103,6 +104,7 @@ Colour rules: a required field below 100% is red. An optional field is shaded bl
 | `INDEXER_USER_AGENT` | `JobIndexerBot/0.1 (+contact-pending)` | Sent with every request. **Set a real contact before scheduled runs.** |
 | `INDEXER_REQUEST_TIMEOUT` | `30` | Seconds per request |
 | `INDEXER_WORKER_CONCURRENCY` | `8` | Source runs at once in the worker container (one at a time per host) |
+| `INDEXER_BROWSER_CONCURRENCY` | `1` | Browser (rung 5) runs at once, on their own queue; each holds a headless Chromium |
 | `INDEXER_ADMIN_TOKEN` | empty | Bearer token for `POST /v1/sources`; empty disables it. Never rate limited |
 | `INDEXER_DASHBOARD_PASSWORD` | empty | Dashboard login; empty: the dashboard refuses every request |
 | `INDEXER_SECRET_KEY` | empty | Signs login cookies; empty: a random key per app start |

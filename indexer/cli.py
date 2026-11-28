@@ -41,7 +41,7 @@ def _resolve(target: str) -> SourceRef:
 
 def _fetch_context(connector: Connector, client: str | None = None) -> FetchContext:
     """For dry runs: in-process rate limit, no database needed. `client` tries another
-    transport ("fingerprint": rung 2) without changing any configuration."""
+    transport ("fingerprint": rung 2, "browser": rung 5) without changing any configuration."""
     settings = get_settings()
     transport = connector.transport.with_overrides({"client": client} if client else None)
     return FetchContext(
@@ -90,7 +90,7 @@ def run(
     ] = False,
     client: Annotated[
         str | None,
-        typer.Option(help="Dry run only: try another transport (fingerprint = rung 2)"),
+        typer.Option(help="Dry run only: try another transport (fingerprint, browser)"),
     ] = None,
 ) -> None:
     """Refresh one source (or every source of a platform) and record the run."""
@@ -231,6 +231,9 @@ def seed(
 @app.command()
 def worker(
     concurrency: Annotated[int, typer.Option(help="Source runs at once")] = 8,
+    browser_concurrency: Annotated[
+        int, typer.Option(help="Browser (rung 5) runs at once; each holds a Chromium", min=1)
+    ] = 1,
 ) -> None:
     """Run the Procrastinate worker: the minute-by-minute manager plus source refreshes."""
     import logging
@@ -238,7 +241,7 @@ def worker(
     from indexer.scheduler import run_workers
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-    asyncio.run(run_workers(concurrency))
+    asyncio.run(run_workers(concurrency, browser_concurrency))
 
 
 @app.command()
@@ -267,7 +270,8 @@ def seed_candidates(
     ] = None,
     source_note: Annotated[str, typer.Option(help="Where the list came from")] = "",
     client: Annotated[
-        str | None, typer.Option(help="Try candidates with another transport (fingerprint)")
+        str | None,
+        typer.Option(help="Try candidates with another transport (fingerprint, browser)"),
     ] = None,
 ) -> None:
     """Dry-run candidate employers and write those with open jobs to seeds/<platform>.yaml."""
@@ -354,7 +358,9 @@ def transport_show() -> None:
 @transport_app.command("set")
 def transport_set(
     target: Annotated[str, typer.Argument(help="platform:identifier, or a platform slug")],
-    client: Annotated[str, typer.Argument(help="http (rung 1), fingerprint (rung 2), or default")],
+    client: Annotated[
+        str, typer.Argument(help="http (rung 1), fingerprint (rung 2), browser (rung 5) or default")
+    ],
 ) -> None:
     """Set a source's (or a whole platform's) client. A person's decision after an alert:
     nothing escalates automatically (CLAUDE.md section 7)."""
@@ -363,8 +369,8 @@ def transport_set(
     from indexer.db import session_scope
     from indexer.models import Platform, Source
 
-    if client not in ("http", "fingerprint", "default"):
-        raise typer.BadParameter("client must be http, fingerprint or default")
+    if client not in ("http", "fingerprint", "browser", "default"):
+        raise typer.BadParameter("client must be http, fingerprint, browser or default")
     with session_scope() as session:
         if ":" in target:
             ref = _resolve(target)

@@ -197,6 +197,10 @@ def test_the_manager_has_its_own_worker_and_lock(monkeypatch) -> None:
 
     monkeypatch.setattr(scheduler.app, "run_worker_async", fake_run_worker_async)
     monkeypatch.setattr(scheduler.app, "open_async", lambda: FakeOpen())
-    asyncio.run(scheduler.run_workers(4))
+    asyncio.run(scheduler.run_workers(4, browser_concurrency=2))
     queues = {tuple(w["queues"]): w["concurrency"] for w in started}
-    assert queues == {(scheduler.MANAGER_QUEUE,): 1, (scheduler.SOURCES_QUEUE,): 4}
+    assert queues == {
+        (scheduler.MANAGER_QUEUE,): 1,
+        (scheduler.SOURCES_QUEUE,): 4,
+        (scheduler.BROWSER_QUEUE,): 2,  # browser runs never take a source slot
+    }

@@ -50,6 +50,8 @@ from indexer.transport.ratelimit import PostgresRateLimiter
 log = logging.getLogger(__name__)
 
 SOURCES_QUEUE = "sources"
+# Browser runs (rung 5) get their own queue and a small worker (CLAUDE.md section 7).
+BROWSER_QUEUE = "browser"
 MANAGER_QUEUE = "manager"
 # Sources claimed per manager tick; the rest wait for the next minute.
 CLAIM_LIMIT = 200
@@ -97,7 +99,7 @@ def make_fetch_context(
     transport = source_transport(connector, source_id)
     if client:
         transport = transport.with_overrides({"client": client})
-    if transport.client == "browser" or transport.proxy:
+    if transport.proxy:
         raise NotImplementedError(f"transport rung {transport.rung} is not built")
     rate = transport.rate_per_host
     return FetchContext(
@@ -135,6 +137,25 @@ def run_locks(session: Session, source_ids: list[int]) -> dict[int, str]:
         .where(Source.id.in_(source_ids))
     )
     return {sid: run_lock(slug, identifier, url) for sid, slug, identifier, url in rows}
+
+
+def browser_sources(session: Session, source_ids: list[int]) -> set[int]:
+    """The sources among `source_ids` whose configured transport is the browser."""
+    rows = session.execute(
+        select(Source.id, Platform.slug, Platform.transport, Source.transport_override)
+        .join(Platform)
+        .where(Source.id.in_(source_ids))
+    )
+    found = set()
+    for source_id, slug, platform_override, source_override in rows:
+        try:
+            connector = get_connector(slug)
+        except KeyError:
+            continue
+        transport = connector.transport.with_overrides(platform_override, source_override)
+        if transport.client == "browser":
+            found.add(source_id)
+    return found
 
 
 def claim_due_sources(
@@ -225,17 +246,21 @@ async def enqueue_due(target_app: App | None = None) -> list[int]:
     """Claim due sources and queue a refresh job for each. Returns the source ids queued."""
     target_app = target_app or app
 
-    def claim() -> dict[int, str]:
+    def claim() -> dict[int, tuple[str, str]]:
         with session_scope() as session:
             claimed = claim_due_sources(session)
             locks = run_locks(session, claimed)
-            return {source_id: locks[source_id] for source_id in claimed}
+            browser = browser_sources(session, claimed)
+            return {
+                sid: (locks[sid], BROWSER_QUEUE if sid in browser else SOURCES_QUEUE)
+                for sid in claimed
+            }
 
     queued = []
-    for source_id, lock in (await asyncio.to_thread(claim)).items():
+    for source_id, (lock, queue) in (await asyncio.to_thread(claim)).items():
         try:
             await target_app.configure_task(
-                "refresh_source", lock=lock, queueing_lock=f"source:{source_id}"
+                "refresh_source", lock=lock, queueing_lock=f"source:{source_id}", queue=queue
             ).defer_async(source_id=source_id)
         except AlreadyEnqueued:
             continue  # a job for this source is already waiting
@@ -277,8 +302,9 @@ async def manager(context: JobContext, timestamp: int) -> None:
         )
 
 
-async def run_workers(concurrency: int) -> None:
-    """The manager's worker (one slot) and the source runs' worker, in one process.
+async def run_workers(concurrency: int, browser_concurrency: int = 1) -> None:
+    """The manager's worker (one slot), the source runs' worker and the browser runs'
+    worker (rung 5, a few slots: each run holds a Chromium), in one process.
 
     With one shared worker, a few long first runs (big boards, a details call per job) held
     every slot and the manager's jobs waited behind them: nothing was scheduled and stalled
@@ -291,4 +317,8 @@ async def run_workers(concurrency: int) -> None:
                 install_signal_handlers=False,
             ),
             app.run_worker_async(queues=[SOURCES_QUEUE], concurrency=concurrency, name="sources"),
+            app.run_worker_async(
+                queues=[BROWSER_QUEUE], concurrency=browser_concurrency, name="browser",
+                install_signal_handlers=False,
+            ),
         )  # fmt: skip

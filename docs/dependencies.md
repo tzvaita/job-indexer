@@ -15,6 +15,7 @@ Complete as of 2026-11-22 (build step 11).
 | pyyaml | Seed files | 2026-11-13 |
 | typer | `indexer` command line | 2026-11-13 |
 | procrastinate | Job queue and scheduler on Postgres. Brings in psycopg-pool, python-dateutil and tzdata | 2026-11-21 |
+| playwright | Rung 5: a headless Chromium for pages that need JavaScript or a JavaScript check (`indexer/transport/browser.py`, wrapped as an httpx transport; our own user agent is sent, no stealth, no captcha solving). Brings in greenlet and pyee. The Docker image installs Chromium's headless shell and its system libraries (`playwright install --with-deps --only-shell chromium`), about 1 GB of the image | 2026-11-28 |
 | curl-cffi | Rung 2: a browser's TLS fingerprint for sites that refuse plain clients (`indexer/transport/fingerprint.py`, wrapped as an httpx transport; our own user agent is still sent). Brings in cffi, pycparser and certifi. Uses a bundled curl-impersonate build | 2026-11-22 |
 
 Development only: pytest, pytest-asyncio, ruff. Package manager: uv.
