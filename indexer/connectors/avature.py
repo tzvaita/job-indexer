@@ -47,6 +47,21 @@ def _base(identifier: str) -> str:
     return f"https://{host}/{portal}"
 
 
+def _source_base(source: SourceRef) -> str:
+    """The portal's base URL with its path in the original case.
+
+    Identifiers are stored lower-case, but Avature portal paths aren't case-insensitive:
+    `delta.avature.net/en_us/careers` answers 404 where `en_US` works (seen 2026-11-28;
+    five seeded portals had failed as SourceNotFound since 2026-11-22). The source's URL
+    keeps the case, so it is used when it names the same portal."""
+    base = _base(source.identifier)
+    if source.url:
+        found = re.match(r"(https://[^/]+/[^?#]*?)/(?:SearchJobs|JobDetail)\b", source.url)
+        if found and found.group(1).lower() == base.lower():
+            return found.group(1)
+    return base
+
+
 class AvatureConnector(HtmlTemplateConnector):
     platform: ClassVar[str] = "avature"
     name: ClassVar[str] = "Avature"
@@ -83,7 +98,7 @@ class AvatureConnector(HtmlTemplateConnector):
     async def list_jobs(self, source: SourceRef, ctx: FetchContext) -> AsyncIterator[RawJob]:
         """`SearchJobs?jobOffset=N`, a fixed number a page (25 on the portals seen), until
         the legend's total ("1-25 of 133 results") is reached."""
-        base = _base(source.identifier)
+        base = _source_base(source)
         seen: set[str] = set()
         offset, total = 0, None
         for _ in range(MAX_PAGES):
@@ -96,8 +111,13 @@ class AvatureConnector(HtmlTemplateConnector):
             page = Selector(text=response.text)
             if offset == 0 and "/Login" in str(response.url):
                 raise SourceNotFound(f"{source.identifier} leads to a login page, not a portal")
+            # Templates put the "1-25 of 133 results" legend in one of two places.
             legend = _LEGEND.search(
-                " ".join(page.css(".list-controls__text__legend").xpath("string(.)").getall())
+                " ".join(
+                    page.css(".list-controls__text__legend, .pagination__legend")
+                    .xpath("string(.)")
+                    .getall()
+                )
             )
             links = page.xpath('//a[contains(@href, "/JobDetail/")]')
             if offset == 0 and not legend and not links:
@@ -121,9 +141,10 @@ class AvatureConnector(HtmlTemplateConnector):
                 job_id = found.group(1)
                 if job_id not in seen:
                     seen.add(job_id)
-                    yield RawJob(
-                        source=source, external_id=job_id, data={"title": title, "url": href}
-                    )
+                    data = {"title": title, "url": href}
+                    if place := _card_place(link):
+                        data["place"] = place
+                    yield RawJob(source=source, external_id=job_id, data=data)
             if total is None or not rows:
                 break  # no legend: a single page
             offset = end
@@ -190,7 +211,8 @@ class AvatureConnector(HtmlTemplateConnector):
             ),
             None,
         )
-        places = [*jsonld.locations(structured), place]
+        # Some templates (Delta's) show the place only on the list card.
+        places = [*jsonld.locations(structured), place or job.get("place")]
         locations = unique_locations(clean_location(p) for p in places if p)
         remote_field = (
             field("remote/hybrid", "remote", "work type", "workplace type") or ""
@@ -225,6 +247,19 @@ class AvatureConnector(HtmlTemplateConnector):
             posted_at=jsonld.parse_date(structured.get("datePosted"))
             or _date(field("date", "date published", "posted date", "posting date")),
         )
+
+
+def _card_place(link: Selector) -> str | None:
+    """The place on a list card's subtitle line, next to the reference number (Delta's
+    template: "United States, New York, New York." then "Ref #34503")."""
+    card = link.xpath(
+        'ancestor::*[contains(concat(" ", normalize-space(@class), " "), " list__item__text ")][1]'
+    )
+    for span in card.css(".list__item__text__subtitle span"):
+        text = " ".join(span.xpath("string(.)").get("").split()).rstrip(".").strip()
+        if text and not text.lower().startswith(("ref", "job id", "req")):
+            return text
+    return None
 
 
 def _date(value: str | None) -> datetime | None:

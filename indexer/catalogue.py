@@ -95,7 +95,7 @@ CATALOGUE: tuple[CataloguePlatform, ...] = (
     _p("hiringthing", "HiringThing", "C", "unknown"),
     _p("kula", "Kula.ai", "C", "unknown"),
     _p("paradox", "Paradox", "C", "unknown"),
-    _p("polymer", "Polymer", "C", "unknown"),
+    _p("polymer", "Polymer", "C", "public_feed"),
     _p("recooty", "Recooty", "C", "unknown"),
     _p("trinet", "TriNet", "C", "unknown"),
     _p("werecruit", "WeRecruit", "C", "unknown"),

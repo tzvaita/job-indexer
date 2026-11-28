@@ -28,10 +28,12 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
         company_name: Discord
         url: https://job-boards.greenhouse.io/discord   # optional
         refresh_hours: 72                                # optional
+        transport: {client: browser}                     # optional, this source only
 
     An optional top-level `transport: {client: fingerprint}` is the platform's transport
     override (a person's decision after blocks, CLAUDE.md section 7), kept in the file so a
     fresh install starts with it. Without it, an override set in the database is left alone.
+    A source's own `transport:` works the same way for that source.
     """
     with session_scope() as session:
         sync_catalogue(session)
@@ -52,6 +54,9 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
                     url=entry.get("url"),
                     first_run_at=jittered_first_run(),  # new sources only; spread over 12h
                 )
+                if entry.get("transport"):
+                    _check_override(entry["transport"])
+                    session.get(Source, source_id).transport_override = dict(entry["transport"])
                 if entry.get("refresh_hours"):
                     # For large boards whose full read takes longer than the default 12h
                     # interval allows for (CLAUDE.md section 8, scheduling).
@@ -62,10 +67,14 @@ def seed_database(files: Iterable[Path]) -> Iterator[tuple[Path, tuple[int, int]
         yield path, (1, count)
 
 
-def set_platform_override(session: Any, platform_id: int, override: dict[str, Any]) -> None:
+def _check_override(override: dict[str, Any]) -> None:
     unknown = set(override) - {"client", "rate_per_host"}
     if unknown:
         raise ValueError(f"unknown transport settings {sorted(unknown)}")
+
+
+def set_platform_override(session: Any, platform_id: int, override: dict[str, Any]) -> None:
+    _check_override(override)
     platform = session.get(Platform, platform_id)
     platform.transport = {**(platform.transport or {}), "override": dict(override)}
 
@@ -183,6 +192,9 @@ def write_seed_file(
             lines.append(f"    url: {_yaml_str(e['url'])}")
         if e.get("refresh_hours"):
             lines.append(f"    refresh_hours: {e['refresh_hours']}")
+        if e.get("transport"):
+            items = ", ".join(f"{k}: {_yaml_scalar(v)}" for k, v in e["transport"].items())
+            lines.append(f"    transport: {{{items}}}")
     for c in kept:
         if c.identifier in have:
             continue

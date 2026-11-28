@@ -47,6 +47,7 @@ from indexer.connectors.paylocity import PaylocityConnector
 from indexer.connectors.personio import PersonioConnector
 from indexer.connectors.phenom import PhenomConnector
 from indexer.connectors.pinpoint import PinpointConnector
+from indexer.connectors.polymer import PolymerConnector
 from indexer.connectors.recruitee import RecruiteeConnector
 from indexer.connectors.rippling import RipplingConnector
 from indexer.connectors.rival import RivalConnector
@@ -126,6 +127,7 @@ CONNECTORS: dict[str, Connector] = {
         FirstStageConnector(),
         GoHireConnector(),
         HireHiveConnector(),
+        PolymerConnector(),
     )
 }
 

@@ -104,3 +104,24 @@ def test_a_seed_file_carries_a_platform_override(db: str, tmp_path) -> None:
     assert data["sources"][0]["refresh_hours"] == 72
     list(seed_database([path]))
     assert source_transport(GreenhouseConnector(), source_id).rung == 2
+
+
+def test_a_seed_entry_carries_its_own_override(db: str, tmp_path) -> None:
+    import yaml
+
+    from indexer.seeding import seed_database, write_seed_file
+
+    path = tmp_path / "greenhouse.yaml"
+    path.write_text(
+        "platform: greenhouse\nsources:\n"
+        '  - identifier: "plain"\n'
+        '  - identifier: "walled"\n    transport: {client: browser}\n'
+    )
+    list(seed_database([path]))
+    with session_scope() as session:
+        ids = dict(session.execute(select(Source.identifier, Source.id)).all())
+    gh = GreenhouseConnector()
+    assert source_transport(gh, ids["plain"]).rung == 1
+    assert source_transport(gh, ids["walled"]).rung == 5
+    write_seed_file(path, "greenhouse", [], ["header"])  # seed-candidates keeps it
+    assert yaml.safe_load(path.read_text())["sources"][1]["transport"] == {"client": "browser"}

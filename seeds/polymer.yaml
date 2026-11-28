@@ -1,0 +1,67 @@
+# Polymer employers. Checked live on 2026-11-28 with `indexer seed-candidates`: each listed at least one job (count after #) and a sample of 3 passed validation.
+# Candidates from Common Crawl URL index (CC-MAIN-2026-*) for jobs.polymer.co/*, checked live 2026-11-28.
+platform: polymer
+sources:
+  - identifier: "opensend"  # 4 jobs
+    company_name: "Opensend"
+    url: "https://jobs.polymer.co/opensend"
+  - identifier: "amide-technologies"  # 3 jobs
+    company_name: "Amide Technologies"
+    url: "https://jobs.polymer.co/amide-technologies"
+  - identifier: "eli"  # 11 jobs
+    company_name: "Eli"
+    url: "https://jobs.polymer.co/eli"
+  - identifier: "unify-america"  # 3 jobs
+    company_name: "Unify America"
+    url: "https://jobs.polymer.co/unify-america"
+  - identifier: "pascal"  # 5 jobs
+    company_name: "Pascal"
+    url: "https://jobs.polymer.co/pascal"
+  - identifier: "gymdesk"  # 1 jobs
+    company_name: "Gymdesk"
+    url: "https://jobs.polymer.co/gymdesk"
+  - identifier: "return"  # 18 jobs
+    company_name: "Return"
+    url: "https://jobs.polymer.co/return"
+  - identifier: "pirate-wires"  # 7 jobs
+    company_name: "Pirate Wires"
+    url: "https://jobs.polymer.co/pirate-wires"
+  - identifier: "harmony-desalting"  # 1 jobs
+    company_name: "harmony desalting"
+    url: "https://jobs.polymer.co/harmony-desalting"
+  - identifier: "themis"  # 5 jobs
+    company_name: "Themis"
+    url: "https://jobs.polymer.co/themis"
+  - identifier: "solidec"  # 2 jobs
+    company_name: "Solidec"
+    url: "https://jobs.polymer.co/solidec"
+  - identifier: "rune"  # 14 jobs
+    company_name: "Rune"
+    url: "https://jobs.polymer.co/rune"
+  - identifier: "hyfe-foods"  # 1 jobs
+    company_name: "Hyfé"
+    url: "https://jobs.polymer.co/hyfe-foods"
+  - identifier: "the-ivy-group"  # 1 jobs
+    company_name: "The Ivy Group"
+    url: "https://jobs.polymer.co/the-ivy-group"
+  - identifier: "axoft"  # 8 jobs
+    company_name: "Axoft"
+    url: "https://jobs.polymer.co/axoft"
+  - identifier: "fleet-robotics"  # 1 jobs
+    company_name: "Fleet Robotics Inc."
+    url: "https://jobs.polymer.co/fleet-robotics"
+  - identifier: "mantel-capture-inc"  # 4 jobs
+    company_name: "Mantel Capture, Inc"
+    url: "https://jobs.polymer.co/mantel-capture-inc"
+  - identifier: "precisepk"  # 2 jobs
+    company_name: "PrecisePK"
+    url: "https://jobs.polymer.co/precisepk"
+  - identifier: "phnx-materials-1b6b383a-90d5-4ac5-9186-13a2742184ba"  # 11 jobs
+    company_name: "PHNX Materials"
+    url: "https://jobs.polymer.co/phnx-materials-1b6b383a-90d5-4ac5-9186-13a2742184ba"
+  - identifier: "greatapegames"  # 1 jobs
+    company_name: "Great Ape Games"
+    url: "https://jobs.polymer.co/greatapegames"
+  - identifier: "sora-fuel-corporation"  # 3 jobs
+    company_name: "Sora Fuel Corporation"
+    url: "https://jobs.polymer.co/sora-fuel-corporation"

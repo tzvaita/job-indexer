@@ -50,7 +50,7 @@ All `ok`, none invalid; second runs unchanged. The first seeding pass kept 29 of
 
 ## Known gaps
 
-- **Blocked portals** (Delta, CBRE): AWS WAF JavaScript challenge, recorded as `Blocked` at rungs 1–2. **Rung 5, tried 2026-11-28:** Delta's check passes by itself in the browser and the job list loads (dry run: 10 jobs listed, 11 requests), but all 10 were invalid: Delta's template puts no place where the connector reads it. Needs that template's fields before Delta is seeded at rung 5 (`transport: {client: browser}`). `cbre.avature.net` no longer resolves.
+- **Blocked portals** (Delta, CBRE): AWS WAF JavaScript challenge, recorded as `Blocked` at rungs 1–2. **Rung 5, 2026-11-28:** Delta's check passes by itself in the browser and the job list loads. Its template differs: the "1-10 of 141 results" legend is in `.pagination__legend` (10 a page), and the place is only on the list card's subtitle ("United States, New York, New York."; country first, kept as written), not on the job page, whose JSON-LD has an empty address. The connector now reads both. Dry run: 141 listed, 20 of 20 sampled valid (35 requests). **Delta is seeded with `transport: {client: browser}`** on that one source. `cbre.avature.net` no longer resolves.
 - **Portals on other templates** (14 of 33 checked failures: Deloitte US, Australia Post, ECB, ...) have no `article__content` fields; their place and text aren't read.
 - **Portals whose search needs JavaScript** (Premium Retail's map search) list no links.
 - **Places only in the advert text** (Land O'Lakes' older portal) are left invalid.

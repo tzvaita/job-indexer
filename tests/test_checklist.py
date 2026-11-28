@@ -10,7 +10,7 @@ from tests.test_pipeline import FakeGreenhouse, add_source, load
 
 
 def test_status_comes_from_the_docs_page() -> None:
-    assert doc_status("polymer") == "Blocked (checked 2026-11-22)"
+    assert doc_status("jobboardfire") == "Blocked (checked 2026-11-22)"
     assert doc_status("no-such-platform") is None
 
 

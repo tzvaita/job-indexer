@@ -35,6 +35,7 @@ No paid services, proxies or third-party scraper libraries.
 | --- | --- | --- |
 | [ats-scrapers](https://github.com/kalil0321/ats-scrapers) employer lists (`ats-companies/*.csv`) | MIT | Candidate employers for `seeds/*.yaml`, checked live with `indexer seed-candidates` before use. Not a runtime dependency; no code copied. |
 | [OpenPostings](https://github.com/Masterjx9/OpenPostings) employer list (`jobs.db`, table `companies`: name, career-page URL, ATS) | **No licence file** | Candidate employers for the Group B seeds, used as leads only: each URL is checked live with `indexer seed-candidates` before it is kept. Career-page URLs are facts; no code was copied (CLAUDE.md rule 4). **Open item:** Tenny to confirm this use is acceptable. |
+| [Common Crawl URL index](https://index.commoncrawl.org/) | Free public data | Polymer board candidates (`jobs.polymer.co/*`), each checked live before it was kept (2026-11-28) |
 | [awesome-job-boards](https://github.com/emredurukn/awesome-job-boards) | see repo | Board hosts fingerprinted to find Group D boards. |
 
 ## Found by hand, not used at runtime

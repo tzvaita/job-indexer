@@ -183,3 +183,7 @@ sources:
   - identifier: "skanska.avature.net/careers"  # 118 jobs
     company_name: "Skanska"
     url: "https://skanska.avature.net/careers/SearchJobs"
+  - identifier: "delta.avature.net/en_US/careers"  # 141 jobs; AWS WAF check, passes in a browser (2026-11-28)
+    company_name: "Delta Air Lines"
+    url: "https://delta.avature.net/en_US/careers/SearchJobs"
+    transport: {client: browser}

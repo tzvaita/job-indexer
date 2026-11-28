@@ -102,3 +102,70 @@ async def test_older_layout_text() -> None:
     # The advert's text is read; it names no place in a field, so it stays invalid.
     [invalid] = result.invalid
     assert all("description" not in e for e in invalid.errors)
+
+
+# --- Delta's template: legend in the pagination, place only on the list card -----------
+# Recorded through the browser transport (rung 5) on 2026-11-28: 141 jobs over 15 pages.
+
+DELTA = SourceRef("avature", "delta.avature.net/en_US/careers", company_name="Delta Air Lines")
+
+
+def delta_ctx() -> FetchContext:
+    calls: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/SearchJobs"):
+            offset = int(request.url.params.get("jobOffset", 0))
+            calls.append(offset)
+            with gzip.open(FIXTURES / f"delta_offset{offset}.html.gz", "rt") as fh:
+                return httpx.Response(200, text=fh.read())
+        with gzip.open(FIXTURES / "delta_34503.html.gz", "rt") as fh:
+            return httpx.Response(200, text=fh.read())
+
+    ctx = FetchContext(user_agent="t", rate_per_host=0, backoff_base=0, max_attempts=1,
+                       transport=httpx.MockTransport(handler))  # fmt: skip
+    ctx.calls = calls  # type: ignore[attr-defined]
+    return ctx
+
+
+async def test_delta_pages_by_its_pagination_legend() -> None:
+    async with delta_ctx() as ctx:
+        result = await dry_run(avature, DELTA, ctx, limit=1)
+    assert result.status == "ok" and result.listed == 141
+    assert ctx.calls == list(range(0, 141, 10))
+
+
+async def test_delta_place_comes_from_the_list_card() -> None:
+    async with delta_ctx() as ctx:
+        result = await dry_run(avature, DELTA, ctx, limit=3)
+    assert not result.invalid
+    assert all(result.coverage()[f] == 1.0 for f in REQUIRED_FIELDS)
+    by_id = {r.external_id: r for r in result.records}
+    # Every job page here is 34503's; the place differs per card.
+    assert by_id["34503"].location == "United States, New York, New York"
+    assert by_id["34503"].company == "Delta Air Lines, Inc."  # from the job page's JSON-LD
+    assert "redefining how brands" in by_id["34503"].description_text
+    assert by_id["34503"].posted_at is not None
+    assert len({r.location for r in result.records}) > 1
+
+
+async def test_a_lower_cased_identifier_keeps_the_urls_case() -> None:
+    # Identifiers are stored lower-case; the portal path is case-sensitive (Delta: en_US).
+    stored = SourceRef(
+        "avature",
+        "delta.avature.net/en_us/careers",
+        url="https://delta.avature.net/en_US/careers/SearchJobs",
+        company_name="Delta Air Lines",
+    )
+    async with delta_ctx() as ctx:
+        seen: list[str] = []
+        original = ctx._client._transport.handle_async_request  # noqa: SLF001
+
+        async def spy(request):
+            seen.append(request.url.path)
+            return await original(request)
+
+        ctx._client._transport.handle_async_request = spy  # noqa: SLF001
+        result = await dry_run(avature, stored, ctx, limit=1)
+    assert result.status == "ok"
+    assert seen[0] == "/en_US/careers/SearchJobs"
