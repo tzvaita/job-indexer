@@ -10,7 +10,7 @@ from decimal import Decimal
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from indexer.catalogue import CATALOGUE, GROUPS
 from indexer.connectors import CONNECTORS
@@ -288,3 +288,15 @@ def test_alerts_page_and_overview_count(populated: dict[str, int]) -> None:
     assert "fixed upstream" in resolved and "listing drop" not in resolved
     assert client.get("/dashboard/alerts?status=bogus").status_code == 400
     assert 'href="/dashboard/alerts"><div class="n">1</div>' in client.get("/dashboard/").text
+
+
+def test_raise_alert_survives_prepared_statements(populated: dict[str, int]) -> None:
+    """Regression: the upsert failed from the 11th run on one connection (generic plan)."""
+    from indexer.alerts import raise_alert
+
+    with session_scope() as session:
+        alpha = populated["alpha"]
+        ids = {raise_alert(session, "listing_drop", source_id=alpha) for _ in range(15)}
+        assert len(ids) == 1
+        count = session.scalar(text("select count from alerts where id = :id"), {"id": ids.pop()})
+    assert count == 15

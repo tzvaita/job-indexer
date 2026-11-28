@@ -15,7 +15,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select, text, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -46,7 +46,12 @@ def raise_alert(
     )
     stmt = stmt.on_conflict_do_update(
         index_elements=["type", "source_id"],
-        index_where=Alert.status != "resolved",
+        # Literal SQL, not a bound parameter: once psycopg prepares the statement (after
+        # 5 runs on a connection) Postgres switches to a generic plan after 5 more, and a
+        # parameter there can't be matched to the partial index's predicate, so the
+        # 11th upsert on a long-lived connection failed with "no unique or exclusion
+        # constraint matching the ON CONFLICT specification".
+        index_where=text("status <> 'resolved'"),
         set_={
             "count": Alert.count + 1,
             "run_id": stmt.excluded.run_id,
