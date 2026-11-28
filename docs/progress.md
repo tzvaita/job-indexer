@@ -306,3 +306,13 @@ Tenny approved `curl_cffi` for rung 2.
 - **Bug fixed:** `raise_alert` failed with `ProgrammingError` ("no unique or exclusion constraint matching the ON CONFLICT specification") from the 11th call on one connection: psycopg prepares the statement after 5 runs, Postgres moves to a generic plan after 5 more, and the bound `status != 'resolved'` predicate can't be matched to the partial index `ux_alerts_unresolved`. The failure took its run down (3 runs: JazzHR, BambooHR, JOIN). The predicate is now literal SQL. Regression test runs it 15 times on one session; fails on the old code, passes now. 435 tests pass. App and worker rebuilt (runs in flight at the rebuild will show as `StalledRun` after 2 hours).
 - **Scheduled runs use the placeholder user agent:** the worker has been refreshing third-party sites since 2026-11-21 with `+contact-pending`, though `docs/deployment.md` says a real contact is required before scheduled runs.
 - **Not tested:** the fix on the live worker over a day (check that no new `ProgrammingError` runs appear).
+
+## Challenge page check (2026-11-28)
+
+Read the challenge page and Vaya's Terms of Service. Gaps against them, for Tenny to prioritise:
+
+- **Deadline 30 Nov 2026** ("Enter by"; entry or completion is unclear, ask the poster). Submission needs a connected repository and a **working demo**, so the deferred deploy, GitHub remote, dashboard login, API keys and user-agent contact are now on the critical path.
+- **Coverage:** the page wants working coverage on *every* platform. Live now: 54 platforms with 3+ sources that ran ok; 6 with 1–2 (firststage, gohire, hirehive, jobkit, kula, madgex); 18 with none (16 "no live boards found", polymer and jobboardfire blocked; ejobsitesoftware has boards but isn't built).
+- **"Sites powered by those platforms":** custom-domain detection isn't built.
+- **Terms:** AI-generated work must be disclosed (README has no statement yet); the submission must not infringe third-party rights (the OpenPostings employer list).
+- The page's platform list matches `indexer/catalogue.py` exactly.
