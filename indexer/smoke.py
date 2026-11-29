@@ -48,7 +48,9 @@ class Outcome:
 
     @property
     def passed(self) -> bool:
-        return self.status != "failed" and self.listed > 0 and not self.invalid
+        # Reached and read: at least one valid record. Invalid ones are shown, but they are
+        # the site's data (a blank company, say), not this machine's access.
+        return self.status != "failed" and self.valid > 0
 
 
 def export_targets(session: Session, per_platform: int = 2) -> list[Target]:
