@@ -2,7 +2,7 @@
 
 The whole system is three containers on one machine: `db` (Postgres 16), `app` (API, dashboard and search pages; runs migrations on start) and `worker` (the scheduler and source refreshes). Everything is in `docker-compose.yml`.
 
-**Not deployed yet.** Tenny deferred a public deployment on 2026-11-21. These instructions are tested locally only (see "What has been tested" below).
+**Hosting chosen 2026-11-29 (DigitalOcean, see "Hosting" below); not deployed yet.** These instructions are tested locally only (see "What has been tested" below).
 
 ## Requirements
 
@@ -47,7 +47,28 @@ The app listens on `127.0.0.1:${INDEXER_PORT}`. Put a reverse proxy with TLS in 
 - **Rate limited:** `/v1/…` per API key or per client IP ([api.md](api.md#keys-and-rate-limits)). Make keys with `docker compose exec app indexer api-keys create <name>`.
 - **Client addresses behind the proxy:** the limits count by client IP, so uvicorn must trust the proxy's `X-Forwarded-For`. Set `FORWARDED_ALLOW_IPS` on the `app` service to the proxy's address (uvicorn reads it; proxy headers are on by default). Otherwise every visitor shares the proxy's address and one limit, and cookies aren't marked Secure.
 
-Choosing the proxy (and any hosting provider) is Tenny's decision (CLAUDE.md rule 5); nothing here depends on a particular one.
+The repo includes one: **Caddy** (approved by Tenny on 2026-11-29), as the `caddy` service in `docker-compose.yml` under the `public` profile, configured by [`deploy/Caddyfile`](../deploy/Caddyfile). It gets a Let's Encrypt certificate for `INDEXER_DOMAIN` and renews it by itself. Set in `.env`:
+
+```bash
+INDEXER_DOMAIN=jobs.example.com     # a DNS A record pointing at the server; or <ip-with-dashes>.sslip.io
+FORWARDED_ALLOW_IPS=*               # trust Caddy's X-Forwarded-For (the app port is 127.0.0.1-only)
+```
+
+and start everything with `docker compose --profile public up -d --build`. `FORWARDED_ALLOW_IPS=*` is safe here because the app's port binds to `127.0.0.1` and Caddy replaces any client-sent `X-Forwarded-For` with the real address.
+
+## Hosting
+
+Chosen by Tenny on 2026-11-29: **DigitalOcean**, a Basic Regular droplet with 4 vCPUs, 8 GB of memory, 160 GB of disk and 5 TB of traffic ($48 a month, billed by the second), in New York. A US address matters: Paradox's McHire job pages are region-locked ([connectors/paradox.md](connectors/paradox.md)). Prices compared on 2026-11-29 are in [operating-costs.md](operating-costs.md#hosting-options-compared-2026-11-29).
+
+### Setting up a new server
+
+1. Create the droplet (Ubuntu 24.04, SSH key login).
+2. As root: `git clone <repo> /opt/job-indexer && /opt/job-indexer/deploy/setup-server.sh` (Docker Engine and Compose, 4 GB swap, a firewall allowing only SSH, 80 and 443).
+3. `cd /opt/job-indexer && cp .env.example .env` and fill it in (table above, plus `INDEXER_DOMAIN` and `FORWARDED_ALLOW_IPS`).
+4. **Smoke test before moving anything.** A server's address is a datacenter one; some sites treat those differently from a home connection. On the old machine: `indexer smoke-export targets.jsonl` (two sources per platform whose latest run was ok, with their transports). Copy the file over, then on the new server: `docker compose build && docker compose run --rm --no-deps -v "$PWD/targets.jsonl:/tmp/targets.jsonl:ro" worker indexer smoke /tmp/targets.jsonl > smoke.tsv`. It dry-runs each source for three postings and writes nothing; the last lines list the platforms where no source passed. Run the same on the old machine (`--shared-limits` there, to share per-host limits with its worker) to separate new failures from old ones.
+5. **Move the database** (keeps the history, first-seen dates and closures). On the old machine: `docker compose stop worker` (so two workers never read the same sites), then `docker compose exec -T db pg_dump -U indexer -Fc indexer > indexer.dump`, and copy the file across. On the new server: `docker compose up -d db`, then `docker compose exec -T db pg_restore -U indexer -d indexer --clean --if-exists --no-owner < indexer.dump`.
+6. `docker compose --profile public up -d --build`, then check `https://$INDEXER_DOMAIN/health` and the dashboard. Runs that were in flight on the old machine show as `StalledRun` after two hours; re-queue `NoConnector` sources if any (`docs/progress.md`, "After a restart").
+7. Leave the old machine's worker stopped.
 
 ## Updating
 
@@ -84,4 +105,5 @@ Postings keep their latest raw payload (compressed), so normaliser fixes can be 
 
 - `docker compose up -d --build` on the development machine (Linux, Docker 27), repeatedly, with migrations, seeding, the worker's scheduled runs and the dashboard.
 - **A clean clone, on 2026-11-22:** `git clone`, `cp .env.example .env` (ports changed to 5544 and 8011), `docker compose -p freshtest up -d --build`, `indexer seed`, following the README only: the image built, migrations ran, every page answered 200 (search, dashboard, checklist, API docs, health, `/v1/platforms`), 2,234 sources loaded and a dry run read Greenhouse. Then torn down. This was on the same machine (Docker and its image cache were already there), so it stands in for, but isn't, a fresh machine.
-- **Not tested:** a different machine, TLS and a proxy in front, backups and restores, and running for weeks.
+- **Caddy:** the image (`caddy:2.10.2-alpine`) and `deploy/Caddyfile` validate (`caddy validate`); not yet run with a real domain and certificate.
+- **Not tested:** a different machine, `deploy/setup-server.sh`, TLS and a proxy in front, backups and restores, and running for weeks.

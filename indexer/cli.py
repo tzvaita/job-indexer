@@ -419,6 +419,46 @@ def export_checklist(
     typer.echo(f"{output}: {len(rows)} platforms, {working} with three or more working sources")
 
 
+@app.command("smoke-export")
+def smoke_export(
+    output: Annotated[Path, typer.Argument(help="Where to write the target list (JSON lines)")],
+    per_platform: Annotated[int, typer.Option(help="Sources per platform")] = 2,
+) -> None:
+    """List sources whose latest run was ok, per platform, for `indexer smoke` elsewhere."""
+    from indexer.db import session_scope
+    from indexer.smoke import dump, export_targets
+
+    with session_scope() as session:
+        targets = export_targets(session, per_platform)
+    output.write_text(dump(targets))
+    platforms = len({t.platform for t in targets})
+    typer.echo(f"{output}: {len(targets)} sources on {platforms} platforms")
+
+
+@app.command()
+def smoke(
+    targets_file: Annotated[Path, typer.Argument(help="Target list from `indexer smoke-export`")],
+    limit: Annotated[int, typer.Option(help="Postings to read per source")] = 3,
+    parallel: Annotated[int, typer.Option(help="Platforms at once")] = 6,
+    output: Annotated[Path | None, typer.Option(help="Also write the report here")] = None,
+    shared_limits: Annotated[
+        bool, typer.Option(help="Share per-host limits with a worker on this database")
+    ] = False,
+) -> None:
+    """Dry-run every listed source (writes nothing): does this machine read the same sites?"""
+    from indexer.smoke import load, report
+    from indexer.smoke import smoke as run_smoke
+
+    targets = load(targets_file.read_text())
+    outcomes = asyncio.run(
+        run_smoke(targets, limit=limit, parallel=parallel, shared_limits=shared_limits)
+    )
+    text = report(outcomes)
+    if output is not None:
+        output.write_text(text)
+    typer.echo(text, nl=False)
+
+
 @app.command("reindex-jobs")
 def reindex_jobs() -> None:
     """Create missing jobs and refresh every job's fields and search index."""

@@ -25,6 +25,9 @@ services:
       INDEXER_DASHBOARD_PASSWORD: ${INDEXER_DASHBOARD_PASSWORD:-}  # empty: dashboard refuses all
       INDEXER_SECRET_KEY: ${INDEXER_SECRET_KEY:-}  # signs login cookies; empty: random per start
       INDEXER_API_ANON_PER_MINUTE: ${INDEXER_API_ANON_PER_MINUTE:-30}  # 0: API key required
+      # Whose X-Forwarded-For uvicorn trusts. Behind Caddy (below) set "*" in .env: the app's
+      # port binds to 127.0.0.1 only, and Caddy replaces the header with the real client.
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
     ports:
       - "127.0.0.1:${INDEXER_PORT:-8001}:8000"
     depends_on:
@@ -51,5 +54,27 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  # Public HTTPS in front of the app (docs/deployment.md): certificates from Let's Encrypt,
+  # renewed automatically. Starts only with `--profile public`.
+  caddy:
+    image: caddy:2.10.2-alpine
+    profiles: ["public"]
+    environment:
+      INDEXER_DOMAIN: ${INDEXER_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:

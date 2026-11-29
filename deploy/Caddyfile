@@ -1,0 +1,6 @@
+# Caddy in front of the app (docker compose --profile public). INDEXER_DOMAIN comes from
+# .env; Caddy gets and renews the HTTPS certificate for it.
+{$INDEXER_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8000
+}
