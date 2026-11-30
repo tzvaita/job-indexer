@@ -372,3 +372,9 @@ Tenny asked for every possible route to the 17. **10 now have a connector and li
 - **Seeds loaded 2026-11-28 13:40 UTC** (204 sources); their first runs were pulled forward to within 30 minutes so two scheduled runs land before 30 Nov. App and worker rebuilt together.
 - 495 tests (14 in `tests/connectors/test_found_platforms.py`, 8 ejobsite, 4 JobBoard.io).
 - **Not tested:** second scheduled runs; WeRecruit companies with only an English site; Recooty's Cloudflare behaviour over a whole run; TriNet's browser runs beyond the seeding sample.
+
+## Session: hosting choice and deploy prep (2026-11-29)
+
+- Compared hosts (prices in `docs/operating-costs.md`). Tenny chose DigitalOcean (8 GB droplet, New York) and approved Caddy for HTTPS. Card payment was then declined by the bank, and Tenny does not want to pay $48 a month: still open between the DigitalOcean $200 / 60-day free trial (needs a working card), OVHcloud US VPS-2 (from $8.50), or serving from this machine through a Cloudflare quick tunnel (free; `cloudflared` not yet approved).
+- Added: the `caddy` service (`--profile public`) and `deploy/Caddyfile`; `deploy/setup-server.sh`; `indexer smoke-export` and `indexer smoke` (one short dry run per source, no database); new-server steps in `docs/deployment.md`.
+- Baseline smoke test from this machine: 70 of 71 platforms passed. JobBoard.com failed because its newest three jobs have a blank company on the site; CareerPlug `iicrc-careers` timed out; SuccessFactors `jobs.gxo.com` listed 0 jobs (to look at).
